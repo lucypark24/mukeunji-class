@@ -135,6 +135,13 @@ section{padding:40px 0 56px}
 .a-char::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E7D6B 0 18px,#C8423A 18px 30px,#F2C14E 30px 38px,#2F5C9E 38px 52px)}
 .a-char h3{font-family:"Song Myung","Jua",serif;font-size:27px}
 
+/* 디지털 안전 캠페인송: 라벤더 + 오선지 */
+.a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7);grid-column:span 6}
+.a-song p{max-width:40em}
+.a-song .staff{max-width:none}
+.a-song .staff{height:22px;background:repeating-linear-gradient(180deg,rgba(91,63,168,.28) 0 1.5px,transparent 1.5px 5px);border-radius:2px;position:relative;margin:2px 0}
+.a-song .staff i{position:absolute;top:50%;width:10px;height:8px;border-radius:50%;background:#5B3FA8;transform:translateY(-50%) rotate(-20deg)}
+
 /* 그림 맞히기 퀴즈: 노랑 + 낙서 */
 .a-quiz{--bg:#FFE27A;--ink2:#5E3B00;--tint:rgba(255,255,255,.55)}
 .a-quiz .scribble{position:absolute;right:18px;bottom:16px;width:96px;height:60px;opacity:.55}
@@ -299,6 +306,20 @@ footer .r{margin-left:auto}
           <p>한 사람이 그림을 그리면 나머지가 맞혀요. 수업 시작이나 마무리에 다 함께 즐겨요.</p>
           <a class="go" href="https://catchmind-classroom.vercel.app/" target="_blank" rel="noopener">새 창에서 열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <svg class="scribble" viewBox="0 0 96 60" aria-hidden="true"><path d="M6 44c10-22 22-30 30-18s-6 24 6 22 14-34 26-32 6 26 22 20" fill="none" stroke="#5E3B00" stroke-width="3" stroke-linecap="round"/></svg>
+        </article>
+
+        <article class="app a-song" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · AI 음악</span><h3>디지털 안전 캠페인송</h3></div>
+            <img src="campaign/assets/sing.png" alt="">
+          </div>
+          <div class="staff" aria-hidden="true"><i style="left:12%;top:30%"></i><i style="left:30%;top:60%"></i><i style="left:48%;top:40%"></i><i style="left:66%;top:70%"></i><i style="left:84%;top:35%"></i></div>
+          <p>주제·장르·나의 아이디어로 가사 프롬프트를 만들고, 내 말로 다듬어 Suno로 캠페인송을 완성해요.</p>
+          <div class="chips">
+            <a href="campaign/index.html#make">가사 프롬프트 만들기</a>
+            <a href="campaign/index.html#song">노래 만들기</a>
+          </div>
+          <a class="go" href="campaign/index.html">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
       </div>

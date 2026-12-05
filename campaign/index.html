@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디지털 안전 캠페인송 만들기 · 노래 프롬프트 만들기</title>
+<meta name="description" content="주제와 장르를 고르면 AI에게 부탁할 캠페인송 가사 프롬프트와 노래 만들기 프롬프트가 완성돼요.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 다정한 노래 만들기 노트. 장식보다 여백, 글자는 쉽게.
+   IDEA: 왼쪽에서 카드를 고르면 오른쪽 '가사 부탁 프롬프트'가 바로 채워지고,
+         아래에서 고른 가사를 붙여 넣으면 음악 AI용 문장이 완성됨.
+   COLOUR: 바탕 #FFFDF8, 글자 #4A3B5C, 단계마다 다른 파스텔(파랑·핑크·민트·노랑·라벤더·복숭아)
+   TYPE: Jua 제목 + Noto Sans KR 본문 */
+:root{color-scheme:light;--bg:#FFFDF8;--ink:#4A3B5C;--soft:#7A6B8C;--line:#EBE2F7;--coral:#F2784B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+button,textarea,input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(3.5vw,16px)}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+
+/* 위쪽 메뉴 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:400 22px/1 "Jua";color:#8A6CCF}
+.brand span{font-size:13px;color:var(--soft);display:block;margin-top:3px}
+.nav nav{margin-left:auto;display:flex;gap:4px}
+.nav nav a{text-decoration:none;color:inherit;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px}
+.nav nav a:hover{background:#FFF1D6}
+
+/* 첫 화면 */
+.hero{background:linear-gradient(120deg,#FFE3EC 0%,#FFF1BF 45%,#DDF6E8 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:20px;padding-top:40px;padding-bottom:70px;position:relative;z-index:1}
+.kicker{display:inline-block;background:rgba(255,255,255,.85);color:#2F7FD9;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.15;margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:#EC6F9B}
+.hero p{font-size:18px;color:var(--soft);margin:0 0 22px;max-width:31em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;font-weight:500;font-size:15px;box-shadow:0 3px 10px rgba(74,59,92,.08)}
+.flow li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#4C8DF0;color:#fff;font:400 15px/1 "Jua"}
+.flow li:nth-child(2) b{background:#EC6F9B}.flow li:nth-child(3) b{background:#2FB383}
+.stage{position:relative;height:300px}
+.stage .disc{position:absolute;left:50%;top:50%;width:270px;height:270px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 72%)}
+.stage img{position:absolute;filter:drop-shadow(0 8px 14px rgba(74,59,92,.16))}
+.stage .big{width:250px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.stage .s1{width:116px;left:0;top:4%;animation:float 5s ease-in-out infinite}
+.stage .s2{width:116px;right:0;bottom:2%;animation:float 5s ease-in-out -2.5s infinite}
+.note{position:absolute;width:34px;height:34px;opacity:.85}
+.note.n1{left:22%;bottom:6%;animation:float 4s ease-in-out -1s infinite}
+.note.n2{right:12%;top:6%;animation:float 4.5s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* 본문 두 칸 */
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:12px;padding-bottom:56px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.c-blue{--c:#4C8DF0;--t:#EAF3FF}.c-pink{--c:#EC6F9B;--t:#FFEEF4}.c-mint{--c:#2FB383;--t:#E5F8EE}
+.c-yel{--c:#E39B00;--t:#FFF5D6}.c-lav{--c:#8A6CCF;--t:#F1EBFF}.c-peach{--c:#F2784B;--t:#FFEEE5}.c-sky{--c:#1FA3C4;--t:#E1F5FA}
+.step{background:var(--t);border:1.5px solid transparent;border-radius:26px;padding:24px 24px 26px}
+.step.done{border-color:var(--c)}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--c);font:400 21px/1 "Jua";transition:background .2s,color .2s}
+.step.done .num{background:var(--c);color:#fff}
+.shead h2{font-size:26px;line-height:1.2}
+.shead .opt{margin-left:auto;font-size:13px;font-weight:700;color:var(--c);background:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.hint{margin:0 0 16px 52px;color:var(--soft);font-size:15px}
+.sub{font:400 18px/1.3 "Jua";margin:18px 0 10px}
+.sub small{font-family:"Noto Sans KR";font-size:13px;color:var(--soft);margin-left:6px}
+
+/* 주제 카드 */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:2px solid #fff;background:#fff;border-radius:20px;padding:14px 14px 16px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--g)}
+.tcard svg{width:44px;height:44px;border-radius:14px;padding:9px;background:var(--gt);stroke:var(--g)}
+.tcard b{font:400 19px/1.25 "Jua"}
+.tcard span{font-size:13.5px;color:var(--soft);line-height:1.45}
+.tcard[aria-pressed="true"]{border-color:var(--g);background:var(--gt)}
+.tcard[aria-pressed="true"] svg{background:var(--g);stroke:#fff}
+.tcard:nth-child(8n+1){--g:#4C8DF0;--gt:#EAF3FF}.tcard:nth-child(8n+2){--g:#EC6F9B;--gt:#FFEEF4}
+.tcard:nth-child(8n+3){--g:#2FB383;--gt:#E5F8EE}.tcard:nth-child(8n+4){--g:#E39B00;--gt:#FFF5D6}
+.tcard:nth-child(8n+5){--g:#8A6CCF;--gt:#F1EBFF}.tcard:nth-child(8n+6){--g:#F2784B;--gt:#FFEEE5}
+.tcard:nth-child(8n+7){--g:#1FA3C4;--gt:#E1F5FA}.tcard:nth-child(8n+8){--g:#D4507F;--gt:#FFEEF4}
+
+/* 고르기 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:#fff;cursor:pointer;font-weight:500;font-size:16px;transition:background .15s,border-color .15s,transform .15s}
+.chip:hover{border-color:var(--c);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.chip small{display:block;font-size:12px;font-weight:400;opacity:.8;line-height:1.2;margin-top:-2px}
+.chip.two{padding:6px 16px;text-align:left;line-height:1.35}
+.empty{margin:0;padding:18px;border-radius:18px;background:#fff;color:var(--soft);font-size:15px;text-align:center}
+.own{display:flex;gap:8px;margin-top:12px}
+.own textarea{flex:1;border:2px solid #fff;border-radius:14px;padding:10px 14px;font-size:16px;background:#fff;resize:vertical;line-height:1.6}
+.own textarea:focus{outline:none;border-color:var(--c)}
+.words input{width:0}
+.own input{flex:1;min-height:46px;border:2px solid #fff;border-radius:14px;padding:0 14px;font-size:16px;background:#fff}
+.own input:focus{outline:none;border-color:var(--c)}
+
+/* 오른쪽 프롬프트 */
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.paper{background:#fff;border:1.5px solid #FFE3B3;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(74,59,92,.07)}
+.ptop{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#FFEFB0,#FFD9C9)}
+.ptop img{width:64px;height:auto;flex:none}
+.ptop h2{font-size:22px;line-height:1.2}
+.ptop p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.bar{padding:14px 20px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--soft)}
+.bar .lbl b{color:var(--coral);font-family:"Jua";font-weight:400;font-size:17px}
+.track{height:12px;border-radius:999px;background:#FFF0D6;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#FFC93C,#F2784B,#EC6F9B);transition:width .35s}
+.prompt{margin:14px 20px 0;padding:16px;border-radius:18px;background:#FFFBEE;border:1.5px solid #FFE9B8;font-size:15px;line-height:1.75;white-space:pre-wrap;max-height:46vh;overflow:auto}
+.prompt .ph{color:var(--soft)}
+.prompt mark{background:#FFE08A;color:inherit;border-radius:4px;padding:0 2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 20px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font:400 17px/1 "Jua";text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(242,120,75,.35)}
+.btn[disabled]{background:#F6C2AD;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.sub{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.ais{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px 20px}
+.ais h3{font-size:18px;margin-bottom:8px}
+.ais .row{display:flex;flex-wrap:wrap;gap:8px}
+.ais a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#E1F5FA;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.ais a:hover{background:#1FA3C4;color:#fff}
+.ais p{margin:8px 0 0;font-size:13px;color:var(--soft)}
+
+/* 2부: 고르기 + 노래 만들기 */
+.part{padding:46px 0 52px}
+.part.pick{background:#E9F8F0;border-top:1.5px solid #CFEEDD;border-bottom:1.5px solid #CFEEDD}
+.phead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.phead img{width:90px;flex:none}
+.phead h2{font-size:32px;line-height:1.15}
+.phead p{margin:4px 0 0;color:var(--soft)}
+.tag{display:inline-block;font:700 13px/1 "Noto Sans KR";color:#fff;background:#2FB383;border-radius:999px;padding:5px 10px;margin-right:8px;vertical-align:middle}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.m{background:#fff;border-radius:22px;padding:20px}
+.m b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#4C8DF0;color:#fff;font:400 19px/1 "Jua";margin-bottom:10px}
+.m:nth-child(2) b{background:#EC6F9B}.m:nth-child(3) b{background:#2FB383}.m:nth-child(4) b{background:#E39B00}
+.m h3{font-size:20px;margin-bottom:4px}
+.m p{margin:0;font-size:15px;color:var(--soft)}
+.fix{margin-top:26px}
+.fix h3{font-size:22px;margin-bottom:4px}
+.fix > p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid #CFEEDD;background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;font-size:15px}
+.fx:hover{border-color:#2FB383}
+.fx span{flex:1}
+.fx em{font-style:normal;flex:none;font-size:13px;font-weight:700;color:#1E8A60;background:#E5F8EE;border-radius:999px;padding:4px 10px}
+
+.part.make{background:linear-gradient(180deg,#F1EBFF,#FFFDF8)}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.box{background:#fff;border-radius:24px;padding:22px;border:1.5px solid #E3D8FA;position:sticky;top:84px}
+.box h3{font-size:22px;margin-bottom:4px}
+.box > p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.field{display:block;font-weight:700;font-size:14px;color:var(--soft);margin:12px 0 6px}
+.box input,.box textarea{width:100%;border:2px solid #EEE6FF;border-radius:14px;padding:12px 14px;font-size:16px;background:#FBF9FF}
+.box input{min-height:48px}
+.box textarea{min-height:320px;resize:vertical;line-height:1.7}
+.box input:focus,.box textarea:focus{outline:none;border-color:#8A6CCF;background:#fff}
+.lyinfo{margin:8px 0 0;font-size:13px;color:var(--soft)}
+.out{display:flex;flex-direction:column;gap:16px}
+.ocard{background:#fff;border-radius:24px;padding:20px 22px;border:1.5px solid #E3D8FA}
+.ocard .oh{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.ocard h3{font-size:21px}
+.ocard .oh a{margin-left:auto;font-size:14px;font-weight:700;color:#6E52B8;text-decoration:none;background:#F1EBFF;border-radius:999px;padding:6px 12px}
+.ocard .oh a:hover{background:#8A6CCF;color:#fff}
+.ocard > p{margin:0 0 10px;color:var(--soft);font-size:14px}
+.slot{border-radius:16px;background:#FBF9FF;border:1.5px solid #EEE6FF;padding:12px 14px;margin-top:10px}
+.slot .sl{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.slot .sl b{font-size:14px;color:#6E52B8}
+.slot .sl button{margin-left:auto;border:0;background:#8A6CCF;color:#fff;border-radius:999px;padding:6px 14px;font:400 15px/1 "Jua";cursor:pointer}
+.slot .sl button[disabled]{background:#CFC3EC;cursor:not-allowed}
+.slot pre{margin:0;font:14px/1.65 "Noto Sans KR",sans-serif;white-space:pre-wrap;max-height:220px;overflow:auto}
+.slot pre .ph{color:var(--soft)}
+.howto{margin:6px 0 0;padding:0;list-style:none;counter-reset:h;display:flex;flex-direction:column;gap:12px}
+.howto li{counter-increment:h;position:relative;padding:0 0 0 44px}
+.howto li::before{content:counter(h);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#8A6CCF;color:#fff;display:grid;place-items:center;font:400 17px/1 "Jua"}
+.howto li b{display:block;font:400 18px/1.3 "Jua";padding-top:5px}
+.howto li span{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}
+.howto em{font-style:normal;font-weight:700;color:#6E52B8;background:#F1EBFF;border-radius:6px;padding:0 5px}
+.tips h3{font-size:20px;margin-bottom:8px}
+.tips ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.tips li b{color:#6E52B8}
+.mis{margin-top:16px;border-top:1.5px dashed #E3D8FA;padding-top:14px}
+.mis h4{font:400 19px/1.3 "Jua";margin:0 0 8px}
+.mis .auto{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.ck{display:flex;align-items:flex-start;gap:10px;font-size:15px}
+.ck i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #D5C6F5;margin-top:1px;display:grid;place-items:center}
+.ck.on i{background:#2FB383;border-color:#2FB383}
+.ck.on i::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck.off{display:none}
+.wt{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin:0 2px;background:#F1EBFF;color:var(--soft)}
+.wt.ok{background:#E5F8EE;color:#1E8A60}
+.mis label{display:flex;align-items:center;gap:10px;font-size:15px;padding:5px 0;cursor:pointer}
+.mis label input{width:22px;height:22px;min-height:0;accent-color:#2FB383;flex:none;margin:0}
+.mstate{margin:8px 0 0;font-size:14px;font-weight:700;color:#D9602F}
+.mstate.ok{color:#1E8A60}
+.warn{margin:14px 0 0;font-size:13px;color:var(--soft);line-height:1.6}
+
+footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{width:30px;height:30px;object-fit:contain}
+footer .jua{font-size:17px;color:var(--ink)}
+footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font:400 17px/1.2 "Jua";transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){
+  .main{grid-template-columns:1fr}
+  .side{position:static}
+  .prompt{max-height:none}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk{grid-template-columns:1fr}.box{position:static}
+  .topics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px}
+  .stage{height:230px;max-width:380px;width:100%;margin:0 auto}
+  .stage .big{width:190px}.stage .s1,.stage .s2{width:90px}
+  .nav nav{display:none}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hint{margin-left:0}
+  .fixes,.mgrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="MUKEUNJI 수업 앱 처음으로">
+      <img src="assets/logo.png" alt="">
+      <div><b>MUKEUNJI</b><span>묵은지 선생님 수업 앱</span></div>
+    </a>
+    <nav aria-label="바로 가기">
+      <a href="#make">고르기</a>
+      <a href="#paper">가사 프롬프트</a>
+      <a href="#song">노래 만들기</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">DIGITAL SAFETY SONG MAKER</span>
+      <h1>디지털 안전<br><em>캠페인송</em> 만들기</h1>
+      <p>주제와 장르를 고르면 AI에게 가사 3개를 부탁하는 문장이 완성돼요. 마음에 드는 가사 하나로 우리만의 캠페인송을 만들어요!</p>
+      <ol class="flow">
+        <li><b>1</b>주제와 장르 고르기</li>
+        <li><b>2</b>AI에게 가사 3개 받기</li>
+        <li><b>3</b>하나 골라 노래 만들기</li>
+      </ol>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="disc"></div>
+      <svg class="note n1" viewBox="0 0 24 24" fill="#EC6F9B"><path d="M9 17.5a3 3 0 1 1-2-2.83V4l12-2v13.5a3 3 0 1 1-2-2.83V6.2L9 7.5z"/></svg>
+      <svg class="note n2" viewBox="0 0 24 24" fill="#4C8DF0"><path d="M10 18a3 3 0 1 1-2-2.83V3h8v4h-6z"/></svg>
+      <img class="big" src="assets/sing.png" alt="">
+      <img class="s1" src="assets/heart.png" alt="">
+      <img class="s2" src="assets/cheer.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="wrap main" id="make">
+  <div class="steps">
+
+    <article class="step c-blue" id="s1">
+      <div class="shead"><span class="num">1</span><h2>어떤 주제로 노래할까요?</h2></div>
+      <p class="hint">하나를 고르면 그 주제에 어울리는 메시지가 2번에 나타나요.</p>
+      <div class="topics" id="topics"></div>
+    </article>
+
+    <article class="step c-pink" id="s2">
+      <div class="shead"><span class="num">2</span><h2>노래로 꼭 전하고 싶은 말</h2><span class="opt">2개까지</span></div>
+      <p class="hint">친구들이 노래를 듣고 꼭 기억했으면 하는 말을 골라요.</p>
+      <div id="msgs"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>
+      <div class="own"><input id="msgOwn" maxlength="40" placeholder="직접 쓰기 (예: 친구 사진은 허락받고 올려요)" aria-label="전하고 싶은 말 직접 쓰기"></div>
+    </article>
+
+    <article class="step c-mint" id="s3">
+      <div class="shead"><span class="num">3</span><h2>어떤 장르로 만들까요?</h2></div>
+      <p class="hint">노래의 스타일을 하나 골라요.</p>
+      <div class="chips" id="genres"></div>
+    </article>
+
+    <article class="step c-yel" id="s4">
+      <div class="shead"><span class="num">4</span><h2>노래 분위기와 목소리</h2></div>
+      <p class="hint">어떤 느낌으로, 누가 부르면 좋을까요?</p>
+      <div class="sub">노래 분위기</div>
+      <div class="chips" id="moods"></div>
+      <div class="sub">부르는 목소리</div>
+      <div class="chips" id="voices"></div>
+    </article>
+
+    <article class="step c-peach" id="s5">
+      <div class="shead"><span class="num">5</span><h2>나의 아이디어 쓰기</h2><span class="opt">꼭 써요</span></div>
+      <p class="hint">AI는 내 아이디어로 가사를 써요. 내 생각이 많이 들어갈수록 우리만의 노래가 돼요.</p>
+      <div class="sub">노래에 넣고 싶은 장면 <small>겪었거나 본 일을 한두 문장으로</small></div>
+      <div class="own" style="margin-top:0"><textarea id="scene" maxlength="120" rows="2" placeholder="예: 단체 대화방에서 친구 사진에 놀리는 말이 올라왔을 때, 내가 '그만하자'라고 썼어요." aria-label="노래에 넣고 싶은 장면"></textarea></div>
+      <div class="sub">가사에 꼭 넣을 단어 <small>1개 이상, 3개까지</small></div>
+      <div class="own words" style="margin-top:0">
+        <input id="w1" maxlength="10" placeholder="단어 1" aria-label="꼭 넣을 단어 1">
+        <input id="w2" maxlength="10" placeholder="단어 2" aria-label="꼭 넣을 단어 2">
+        <input id="w3" maxlength="10" placeholder="단어 3" aria-label="꼭 넣을 단어 3">
+      </div>
+      <div class="sub">우리가 만든 후렴 구호 <small>짧고 외치기 쉽게</small></div>
+      <div class="own" style="margin-top:0"><input id="hook" maxlength="30" placeholder="예: 멈추고 생각하고 지켜요" aria-label="후렴 구호"></div>
+    </article>
+
+    <article class="step c-lav" id="s6">
+      <div class="shead"><span class="num">6</span><h2>더 넣고 싶은 것</h2><span class="opt">안 골라도 돼요</span></div>
+      <p class="hint">누구에게 들려줄지, 노래 제목을 정해요.</p>
+      <div class="sub">누구에게 들려줄까요?</div>
+      <div class="chips" id="hearers"></div>
+      <div class="sub">노래 제목 <small>비워 두면 AI가 지어 줘요</small></div>
+      <div class="own" style="margin-top:0"><input id="title" maxlength="24" placeholder="예: 비밀번호는 나만 알아요" aria-label="노래 제목"></div>
+    </article>
+
+  </div>
+
+  <aside class="side" id="paper" aria-label="AI에게 부탁할 가사 프롬프트">
+    <div class="paper">
+      <div class="ptop">
+        <img id="mood" src="assets/think.png" alt="">
+        <div><h2>가사 3개 부탁하기</h2><p id="say">카드를 고를 때마다 글이 바뀌어요.</p></div>
+      </div>
+      <div class="bar">
+        <div class="lbl"><span>나의 캠페인송 계획</span><b id="cnt">0 / 5</b></div>
+        <div class="track"><i id="fill"></i></div>
+      </div>
+      <div class="prompt" id="prompt" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn main" id="copy" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>프롬프트 복사하기</span></button>
+        <button class="btn sub" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>글 파일로 저장</button>
+        <button class="btn sub" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>처음부터 다시</button>
+      </div>
+    </div>
+    <div class="ais">
+      <h3>복사한 다음, Gemini에 붙여 넣어요</h3>
+      <div class="row">
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a>
+      </div>
+      <p>새 탭에서 열려요. '음악 만들기' 도구는 켜지 말고 보통 대화창에 붙여 넣어요.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="part make" id="song">
+  <div class="wrap">
+    <div class="phead">
+      <img src="assets/ai.png" alt="">
+      <div><h2>내 손으로 다듬고 노래 만들기</h2><p>AI 가사를 그대로 쓰지 않아요. 내 말로 다듬어 우리 노래로 만든 다음, Suno로 노래를 만들어요.</p></div>
+    </div>
+    <div class="mk">
+      <div class="box">
+        <h3>가사 붙여 넣고 내 말로 다듬기</h3>
+        <p>AI가 준 가사 3개 중 마음에 드는 것을 [Verse], [Chorus] 표시까지 복사해 와요. 그다음 이 칸에서 직접 고쳐요.</p>
+        <label class="field" for="songTitle">노래 제목</label>
+        <input id="songTitle" maxlength="40" placeholder="예: 비밀번호는 나만 알아요">
+        <label class="field" for="lyrics">가사</label>
+        <textarea id="lyrics" placeholder="[Verse 1]&#10;여기에 가사를 붙여 넣어요&#10;&#10;[Chorus]&#10;..."></textarea>
+        <p class="lyinfo" id="lyinfo">아직 가사가 없어요.</p>
+        <div class="mis">
+          <h4>다듬기 미션</h4>
+          <div class="auto">
+            <div class="ck" id="mChanged"><i></i><span>내 말로 바꾼 줄 <b id="chg">0</b>줄 <small>(2줄 이상)</small></span></div>
+            <div class="ck" id="mHook"><i></i><span>우리 후렴 구호가 들어갔어요</span></div>
+          </div>
+          <label><input type="checkbox" id="m1"> 소리 내어 끝까지 불러 봤어요</label>
+          <label><input type="checkbox" id="m2"> 부르기 어려운 곳을 짧게 고쳤어요</label>
+          <label><input type="checkbox" id="m3"> 짝이나 모둠에게 들려주고 의견을 들었어요</label>
+          <p class="mstate" id="mstate">미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.</p>
+        </div>
+      </div>
+      <div class="out">
+        <div class="ocard">
+          <div class="oh"><h3>Suno로 노래 만드는 방법</h3><a href="https://suno.com/create" target="_blank" rel="noopener">Suno 열기</a></div>
+          <p>순서대로 따라 하면 돼요. 복사 버튼을 누르고 Suno의 같은 이름 칸에 붙여 넣어요.</p>
+          <ol class="howto">
+            <li><b>Suno 열고 로그인하기</b><span>위의 'Suno 열기'를 누르고, 선생님이 알려 준 계정으로 들어가요.</span></li>
+            <li><b>만들기 화면 열기</b><span>왼쪽 메뉴에서 <em>Create</em>를 누르고, 위쪽에서 <em>Advanced</em>(또는 <em>Custom</em>)를 골라요. 가사와 스타일을 따로 넣는 칸이 나타나요.</span></li>
+            <li><b>Instrumental은 꺼 두기</b><span><em>Instrumental</em>이 켜져 있으면 노래 없이 반주만 나와요. 꺼져 있는지 확인해요.</span></li>
+            <li><b>Lyrics 칸에 가사 넣기</b><span>[Verse], [Chorus] 표시까지 그대로 넣어요. 이 표시를 보고 Suno가 1절과 후렴을 나눠 불러요.</span>
+              <div class="slot"><div class="sl"><b>Lyrics (가사)</b><button type="button" id="cpLyrics" disabled>복사</button></div><pre id="lyOut"></pre></div></li>
+            <li><b>Styles 칸에 음악 스타일 넣기</b><span>장르·분위기·목소리가 영어로 들어 있어요. 영어로 넣어야 Suno가 더 잘 알아들어요.</span>
+              <div class="slot"><div class="sl"><b>Styles (음악 스타일)</b><button type="button" id="cpStyle" disabled>복사</button></div><pre id="style"></pre></div></li>
+            <li><b>Title 칸에 제목 넣기</b><span>노래 목록에 이 이름으로 저장돼요.</span>
+              <div class="slot"><div class="sl"><b>Title (제목)</b><button type="button" id="cpTitle" disabled>복사</button></div><pre id="tiOut"></pre></div></li>
+            <li><b>Create 누르고 기다리기</b><span>보통 노래가 2곡 만들어져요. 1~2분쯤 기다리면 오른쪽 목록에 나타나요.</span></li>
+            <li><b>들어 보고 고르기</b><span>두 곡을 끝까지 들어 보고, 가사가 또렷하고 메시지가 잘 들리는 곡을 골라요.</span></li>
+          </ol>
+        </div>
+        <div class="ocard tips">
+          <h3>마음에 안 들 때</h3>
+          <ul>
+            <li><b>발음이 뭉개져요</b> → 가사에서 긴 줄을 짧게 나누고 다시 만들어요.</li>
+            <li><b>분위기가 달라요</b> → 위에서 장르나 분위기를 바꾸면 Styles 문장이 바뀌어요. 새로 복사해서 넣어요.</li>
+            <li><b>후렴이 약해요</b> → 가사의 [Chorus]를 한 번 더 넣어 끝부분에서 다시 부르게 해요.</li>
+            <li><b>노래가 너무 길어요</b> → [Verse 2]와 두 번째 [Chorus]를 지우고 다시 만들어요.</li>
+          </ul>
+        </div>
+        <p class="warn">음악 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 곡 수가 정해져 있으니 Create는 꼭 필요할 때만 눌러요. 다 만든 노래는 친구들 앞에서 함께 들어 봐요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="">
+    <span class="jua">MUKEUNJI</span><span>생각을 현실로, 함께 만드는 디지털 세상</span>
+    <a href="../">다른 수업 앱 보기</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const TOPICS=[
+ {ko:'사이버 폭력 멈추기',d:'온라인에서도 친구를 아껴요',ic:sv('<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9.5 12.5l2 2 3.5-4"/>'),
+  m:['단체 대화방에서 놀리거나 따돌리지 않아요','친구를 대화방에서 내보내거나 빼고 놀지 않아요','친구 사진은 허락받고 올려요','장난이라도 상처가 되면 폭력이에요','보고만 있지 말고 친구 편이 되어 줘요','힘들 때는 믿을 수 있는 사람에게 꼭 알려요','증거를 남기고 신고하는 방법을 알아요','사과는 진심으로, 용기 내서 해요']},
+ {ko:'고운 말 댓글',d:'화면 너머에도 친구가 있어요',ic:sv('<path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/>'),
+  m:['화면 너머에도 마음이 있는 사람이 있어요','욕설과 비난 대신 고운 말을 써요','칭찬 댓글을 먼저 남겨요','화날 때는 잠깐 멈추고 생각해요','얼굴 보고 못 할 말은 쓰지 않아요','줄임말과 비속어 대신 바른 말을 써요','생각이 달라도 예의 있게 말해요','내 댓글 하나가 누군가의 하루를 바꿔요']},
+ {ko:'스마트폰 바르게 쓰기',d:'스스로 시간을 지켜요',ic:sv('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/><circle cx="12" cy="10" r="3"/><path d="M12 8.6V10l1 .8"/>'),
+  m:['정해진 시간만큼만 써요','잘 때는 스마트폰을 멀리 둬요','걸을 때는 화면 대신 앞을 봐요','친구와 얼굴 보고 함께 놀아요','밥 먹을 때는 가족과 이야기해요','알림을 끄고 할 일에 집중해요','눈이 피곤하면 먼 곳을 바라봐요','게임 아이템 결제는 꼭 먼저 물어봐요']},
+ {ko:'가짜뉴스 구별하기',d:'믿기 전에 확인해요',ic:sv('<path d="M4 5h12v14H6a2 2 0 0 1-2-2z"/><path d="M16 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12h6M7 15h3"/>'),
+  m:['누가 쓴 글인지 출처를 확인해요','퍼뜨리기 전에 한 번 더 생각해요','여러 곳에서 찾아 비교해요','깜짝 놀랄 제목은 한 번 의심해요','언제 쓴 글인지 날짜를 확인해요','사진과 영상도 바뀔 수 있다는 걸 알아요','많이 퍼진 글이라고 다 진짜는 아니에요','모르면 \'잘 모르겠어\'라고 말하는 용기']},
+ {ko:'개인정보 보호',d:'나와 친구의 정보를 지켜요',ic:sv('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.4 3.4 0 0 1 6.4 0M14 10h4M14 13.5h3"/>'),
+  m:['이름·주소·전화번호는 함부로 올리지 않아요','학교 이름과 교복 사진도 개인정보예요','사진을 올리기 전에 배경을 한 번 더 봐요','지금 있는 곳을 실시간으로 올리지 않아요','친구의 정보도 내 정보처럼 지켜요','모르는 사이트에는 내 정보를 적지 않아요','한번 올린 것은 지우기 어렵다는 걸 기억해요','가입할 때는 보호자와 함께 확인해요']},
+ {ko:'딥페이크 바로 알기',d:'가짜 얼굴, 가짜 목소리를 조심해요',ic:sv('<circle cx="9" cy="10" r="5.5"/><path d="M7 9h.01M11 9h.01M7.2 12.3a2.6 2.6 0 0 0 3.6 0"/><path d="M15 6.5a5.5 5.5 0 0 1 0 7"/><path d="M17.5 4.5a8.5 8.5 0 0 1 0 11"/><path d="M5 19.5h8"/>'),
+  m:['친구 얼굴로 가짜 사진이나 영상을 만들지 않아요','장난으로 만든 딥페이크도 큰 상처가 돼요','딥페이크를 만들고 퍼뜨리는 것은 범죄예요','받은 딥페이크는 퍼뜨리지 않고 바로 알려요','진짜 같아도 한 번 더 의심해요','목소리도 가짜로 만들 수 있다는 걸 알아요','내 얼굴 사진은 아무 데나 올리지 않아요','피해를 입으면 혼자 고민하지 말고 꼭 알려요']},
+];
+const GENRES=[
+ ['밝은 팝','bright pop, bouncy rhythm, simple catchy melody'],
+ ['K-POP','upbeat K-pop, catchy hook, dance beat'],
+ ['트로트','Korean trot, retro brass, cheerful'],
+ ['신나는 트로트','fast dance trot, accordion, festive brass'],
+ ['힙합 랩','hip-hop, rap verses with a sung chorus, groovy beat'],
+ ['R&B','smooth R&B, soulful groove, soft keys'],
+ ['발라드','warm pop ballad, piano and strings'],
+ ['록 밴드','pop rock, electric guitar, energetic drums'],
+ ['펑크 록','pop punk, fast drums, power chords'],
+ ['댄스 EDM','EDM dance pop, synths, big drop'],
+ ['디스코','disco funk, groovy bass, strings'],
+ ['시티팝','80s city pop, funky bass, bright synths'],
+ ['재즈','swing jazz, walking bass, brass section'],
+ ['레게','reggae, offbeat guitar, laid-back groove'],
+ ['라틴','latin pop, reggaeton beat, percussion'],
+ ['어쿠스틱','acoustic folk pop, ukulele and guitar, hand claps'],
+ ['국악 퓨전','Korean traditional fusion, gayageum and janggu, modern beat'],
+ ['뮤지컬','musical theater, big chorus, orchestral'],
+ ['응원가','stadium cheer anthem, marching drums, group chant'],
+ ['8비트 게임 음악','8-bit chiptune, retro video game sound']
+];
+const MOODS=[['신나고 씩씩한','energetic, powerful'],['밝고 희망찬','bright, hopeful'],['따뜻하고 다정한','warm, gentle'],['귀엽고 발랄한','cute, playful'],['멋있고 당당한','cool, confident'],['잔잔하고 감동적인','calm, touching'],['유쾌하고 재미있는','funny, humorous'],['흥겹고 들썩이는','festive, groovy'],['힘차고 웅장한','epic, grand'],['진지하고 단단한','serious, determined'],['상큼하고 시원한','fresh, breezy'],['몽글몽글 꿈꾸는','dreamy, soft'],['긴장감 있는','tense, suspenseful build'],['뭉클하고 벅찬','emotional, uplifting climax']];
+const VOICES=[['다 함께 합창','group choir'],['여자 목소리','female vocal'],['남자 목소리','male vocal'],['남녀 듀엣','male and female duet']];
+const HEARERS=['우리 반 친구들','우리 학교 전체','가족과 이웃','온라인에서 만나는 모든 사람'];
+const SAYS=[['think','카드를 고를 때마다 글이 바뀌어요.'],['idea','좋아요! 하나씩 더 골라 봐요.'],['idea','어떤 노래가 될지 기대돼요.'],['sparkle','우와, 멋진 캠페인송이 되겠어요!'],['sparkle','거의 다 왔어요!'],['v','완성! 복사해서 AI에게 부탁해요.']];
+
+const S={topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null};
+const $=id=>document.getElementById(id);
+const toastEl=$('toast');let tt;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1600)}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function chipSet(el,list,key,opts={}){
+  el.innerHTML='';
+  list.forEach((it,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=Array.isArray(it)?it[0]:it;b.dataset.i=i;
+    b.addEventListener('click',()=>{
+      if(opts.multi){const arr=S[key];const k=arr.indexOf(i);
+        if(k>=0)arr.splice(k,1);else{if(arr.length>=opts.max){toast(opts.max+'개까지 고를 수 있어요');return}arr.push(i)}}
+      else S[key]=(S[key]===i)?null:i;
+      paint();
+    });
+    el.appendChild(b);
+  });
+}
+function paintChips(el,key,multi,max){
+  [...el.children].forEach(b=>{const i=+b.dataset.i;const on=multi?S[key].includes(i):S[key]===i;b.setAttribute('aria-pressed',on);
+    if(multi)b.setAttribute('aria-disabled',(!on&&S[key].length>=max)?'true':'false')});
+}
+
+const tEl=$('topics');
+TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tcard';b.dataset.i=i;
+  b.innerHTML=t.ic+'<b>'+t.ko+'</b><span>'+t.d+'</span>';
+  b.addEventListener('click',()=>{S.topic=(S.topic===i)?null:i;S.msgs=[];buildMsgs();paint()});
+  tEl.appendChild(b)});
+function buildMsgs(){const r=$('msgs');
+  if(S.topic===null){r.innerHTML='<p class="empty">먼저 1번에서 주제를 골라 주세요.</p>';return}
+  const box=document.createElement('div');box.className='chips';r.innerHTML='';r.appendChild(box);
+  chipSet(box,TOPICS[S.topic].m,'msgs',{multi:true,max:2});}
+chipSet($('genres'),GENRES,'genre');chipSet($('moods'),MOODS,'mood');chipSet($('voices'),VOICES,'voice');chipSet($('hearers'),HEARERS,'hearer');
+['msgOwn','hook','title','scene','w1','w2','w3'].forEach(id=>$(id).addEventListener('input',paint));
+
+function vals(){
+  const t=S.topic!==null?TOPICS[S.topic]:null;
+  const msgs=t?S.msgs.map(i=>t.m[i]):[];const own=$('msgOwn').value.trim();if(own)msgs.push(own);
+  return{t,topic:t?t.ko:'',msgs,
+    genre:S.genre!==null?GENRES[S.genre][0]:'',mood:S.mood!==null?MOODS[S.mood][0]:'',voice:S.voice!==null?VOICES[S.voice][0]:'',
+    hearer:S.hearer!==null?HEARERS[S.hearer]:'',hook:$('hook').value.trim(),title:$('title').value.trim(),
+    scene:$('scene').value.trim(),words:['w1','w2','w3'].map(id=>$(id).value.trim()).filter(Boolean)};
+}
+function count(v){return [v.topic,v.msgs.length,v.genre,v.mood,v.voice,v.scene,v.words.length].filter(Boolean).length}
+function build(v,html){
+  const m=s=>html?'<mark>'+esc(s)+'</mark>':s;let t='';
+  t+='너는 캠페인송을 잘 쓰는 작사가야. 아래 계획에 맞춰 디지털 안전 캠페인송의 가사를 서로 다른 느낌으로 3개 써 줘.\n지금은 음악이나 노래 파일을 만들지 말고, 글로 된 가사만 3개 써 줘. 노래는 가사를 고른 다음에 따로 만들 거야.\n\n';
+  if(v.topic)t+='[주제] '+m(v.topic)+'\n';
+  if(v.msgs.length)t+='[꼭 전할 메시지] '+v.msgs.map(m).join(', ')+'\n';
+  if(v.genre)t+='[장르] '+m(v.genre)+'\n';
+  if(v.mood)t+='[분위기] '+m(v.mood)+' 느낌\n';
+  if(v.voice)t+='[부르는 사람] '+m(v.voice)+'\n';
+  if(v.hearer)t+='[들려줄 사람] '+m(v.hearer)+'\n';
+  if(v.scene)t+='[내가 떠올린 장면] '+m(v.scene)+'\n';
+  if(v.words.length)t+='[꼭 넣을 단어] '+v.words.map(m).join(', ')+'\n';
+  if(v.hook)t+='[우리가 만든 후렴 구호] '+m(v.hook)+'\n';
+  t+='[노래 제목] '+(v.title?m(v.title):'가사마다 어울리는 제목을 지어 줘')+'\n';
+  t+='\n꼭 지켜 줘\n'
+   +'- 누구나 읽고 바로 따라 부를 수 있는 쉬운 우리말로 써 줘.\n'
+   +(v.scene?'- 내가 떠올린 장면을 가사 1절에 꼭 넣어 줘.\n':'')
+   +(v.words.length?'- 꼭 넣을 단어는 3개 가사 모두에 빠짐없이 넣어 줘.\n':'')
+   +(v.hook?'- 우리가 만든 후렴 구호는 바꾸지 말고 후렴에 그대로 넣어 줘.\n':'')
+   +'- 가사마다 [Verse 1], [Chorus], [Verse 2], [Chorus] 순서로 나누고, 이 표시는 영어 그대로 써 줘.\n'
+   +'- 후렴(Chorus)은 4줄 안팎으로 짧게, 같은 말이 반복되어 외우기 쉽게 써 줘.\n'
+   +'- 3개는 제목, 표현, 후렴이 모두 달라야 해. "가사 1", "가사 2", "가사 3"으로 번호를 붙여 줘.\n'
+   +'- 가사마다 끝에 어떤 점을 살렸는지 한 줄로 알려 줘.\n'
+   +'- 겁주거나 놀리는 말 대신, 바르게 행동하는 방법을 밝고 다정하게 알려 줘.\n'
+   +'- 이미 있는 노래 가사를 따라 하지 말고, 실제 사람 이름이나 상표 이름은 넣지 말아 줘.\n'
+   +'- 다시 한번, 음악은 만들지 말고 가사 글만 보여 줘.';
+  return t;
+}
+function paint(){
+  [...tEl.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.topic));
+  const mb=document.querySelector('#msgs .chips');if(mb)paintChips(mb,'msgs',true,2);
+  paintChips($('genres'),'genre');paintChips($('moods'),'mood');paintChips($('voices'),'voice');paintChips($('hearers'),'hearer');
+  const v=vals(),n=count(v);
+  $('s1').classList.toggle('done',!!v.topic);$('s2').classList.toggle('done',v.msgs.length>0);$('s3').classList.toggle('done',!!v.genre);
+  $('s4').classList.toggle('done',!!(v.mood&&v.voice));$('s5').classList.toggle('done',!!(v.scene&&v.words.length));$('s6').classList.toggle('done',!!(v.hearer||v.title));
+  $('cnt').textContent=n+' / 7';$('fill').style.width=(n/7*100)+'%';
+  const sy=SAYS[Math.min(5,Math.round(n*5/7))];$('mood').src='assets/'+sy[0]+'.png';$('say').textContent=sy[1];
+  const p=$('prompt');
+  if(!v.topic&&!v.genre&&!v.msgs.length)p.innerHTML='<span class="ph">왼쪽에서 주제부터 골라 주세요. 고르는 대로 여기에 AI에게 부탁할 글이 써져요.</span>';
+  else p.innerHTML=build(v,true);
+  const ok=!!(v.topic&&v.genre&&v.scene&&v.words.length);
+  $('copy').disabled=!ok;
+  $('copy').querySelector('span').textContent=ok?'프롬프트 복사하기':(!v.topic?'주제를 먼저 골라요':!v.genre?'장르를 골라요':'5번 나의 아이디어를 써요');
+  paintSong();
+}
+
+// 노래 만들기
+function styleText(){
+  const parts=[];
+  if(S.genre!==null)parts.push(GENRES[S.genre][1]);
+  if(S.mood!==null)parts.push(MOODS[S.mood][1]);
+  if(S.voice!==null)parts.push(VOICES[S.voice][1]);
+  parts.push('Korean lyrics, clear pronunciation, campaign song, catchy singalong chorus');
+  return parts.join(', ');
+}
+let ORIG='';
+const norm=x=>x.replace(/\s+/g,'');
+function lyLines(x){return x.split('\n').map(l=>l.trim()).filter(l=>l&&!/^\[.*\]$/.test(l))}
+function mission(ly){
+  const v=vals();
+  const o=new Set(lyLines(ORIG).map(norm));
+  const changed=ORIG?lyLines(ly).filter(l=>!o.has(norm(l))).length:0;
+  $('chg').textContent=changed;$('mChanged').classList.toggle('on',changed>=2);
+  const nl=norm(ly);
+  $('mHook').classList.toggle('off',!v.hook);const hOk=!v.hook||nl.includes(norm(v.hook));$('mHook').classList.toggle('on',!!v.hook&&hOk);
+  const all=!!ly&&changed>=2&&hOk&&['m1','m2','m3'].every(id=>$(id).checked);
+  $('mstate').textContent=all?'미션 완료! 이제 Suno에 넣을 가사를 복사해요.':(!ly?'미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.':'아직 남은 미션이 있어요. 다 마치면 가사를 복사할 수 있어요.');
+  $('mstate').classList.toggle('ok',all);
+  return all;
+}
+function paintSong(){
+  const ly=$('lyrics').value.trim(),ti=$('songTitle').value.trim();
+  if(!ly)ORIG='';else if(!ORIG&&ly.length>=30)ORIG=ly;
+  const done=mission(ly);
+  const lines=ly?ly.split('\n').filter(s=>s.trim()).length:0;
+  $('lyinfo').textContent=ly?('가사 '+lines+'줄을 붙여 넣었어요.'+(/\[(verse|chorus)/i.test(ly)?'':' [Verse], [Chorus] 표시가 있으면 노래가 더 잘 나와요.')):'아직 가사가 없어요.';
+  $('style').textContent=styleText();
+  $('cpStyle').disabled=S.genre===null;
+  if(S.genre===null)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
+  if(ly){$('lyOut').textContent=ly}else{$('lyOut').innerHTML='<span class="ph">왼쪽에 가사를 붙여 넣으면 여기에 나타나요.</span>'}
+  $('cpLyrics').disabled=!done;
+  if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">제목을 쓰면 여기에 나타나요.</span>'}
+  $('cpTitle').disabled=!ti;
+}
+['lyrics','songTitle'].forEach(id=>$(id).addEventListener('input',paintSong));
+['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',paintSong));
+$('lyrics').addEventListener('paste',()=>{if(!$('lyrics').value.trim())setTimeout(()=>{ORIG=$('lyrics').value.trim();paintSong()},0)});
+
+async function copyText(t,msg){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast(msg);
+}
+$('copy').addEventListener('click',()=>{const v=vals();if(!(v.topic&&v.genre))return;copyText(build(v,false),'복사했어요! AI에게 붙여 넣어요')});
+$('save').addEventListener('click',()=>{const v=vals();if($('copy').disabled){toast('주제, 장르, 나의 아이디어를 먼저 써요');return}
+  const blob=new Blob([build(v,false)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=(v.title||v.topic)+' 캠페인송 가사 프롬프트.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('글 파일로 저장했어요')});
+$('reset').addEventListener('click',()=>{Object.assign(S,{topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null});
+  ['msgOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();$('make').scrollIntoView();toast('처음부터 다시 해요')});
+$('cpStyle').addEventListener('click',()=>copyText(styleText(),'음악 스타일을 복사했어요'));
+$('cpLyrics').addEventListener('click',()=>copyText($('lyrics').value.trim(),'가사를 복사했어요'));
+$('cpTitle').addEventListener('click',()=>copyText($('songTitle').value.trim(),'제목을 복사했어요'));
+paint();
+})();
+</script>
+</body>
+</html>
