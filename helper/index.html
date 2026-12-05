@@ -150,6 +150,10 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mchips button{border:0;border-radius:999px;background:var(--skin);color:#4A3B5C;font-weight:700;min-height:40px;padding:0 14px;font-size:15px}
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
+#t-guess{padding:0;overflow:hidden}
+#guessFrame{display:block;width:100%;height:max(640px,calc(100vh - 200px));border:0;border-radius:28px}
+body.wide main{grid-template-columns:minmax(0,1fr)}body.wide aside{display:none}
+
 /* 전체화면 */
 body.fs header .top p, body.fs aside .bubble{display:none}
 .done-overlay{position:fixed;inset:0;background:rgba(58,47,72,.45);display:none;place-items:center;z-index:9;padding:20px}
@@ -169,7 +173,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
 @media (max-width:600px){
  .top img{width:48px;height:48px}.top p{display:none}
  .iconbtn span{display:none}
- nav{gap:3px}nav a{flex:1 1 auto;justify-content:center;font-size:15px;padding:10px 6px 12px;border-radius:14px 14px 0 0}nav a svg{display:none}
+ nav{gap:3px}nav a{flex:none;white-space:nowrap;justify-content:center;font-size:15px;padding:10px 10px 12px;border-radius:14px 14px 0 0}nav a svg{display:none}
  .btn.big{font-size:22px;min-height:58px;padding:0 24px;width:100%}
 }
 @media (prefers-reduced-motion:reduce){#teacher.pop,.stage .name,.done-card{animation:none}}
@@ -188,6 +192,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
   <a href="#ladder" data-t="ladder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg>사다리 타기</a>
   <a href="#timer" data-t="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>타이머</a>
   <a href="#song" data-t="song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>노래 미션</a>
+  <a href="#guess" data-t="guess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>무엇일까요</a>
  </nav>
 </header>
 
@@ -294,6 +299,11 @@ body.fs header .top p, body.fs aside .bubble{display:none}
    </div>
   </section>
 
+  <!-- 무엇일까요 -->
+  <section class="tool" id="t-guess">
+   <iframe id="guessFrame" title="GUESS! 무엇일까요?" data-src="guess/index.html"></iframe>
+  </section>
+
   <!-- 타이머 -->
   <section class="tool" id="t-timer">
    <h2>수업용 타이머</h2>
@@ -354,14 +364,15 @@ const bell=()=>{for(let r=0;r<3;r++)[880,1175,1568].forEach((f,i)=>tone(f,.6,'si
 /* 캐릭터 */
 const poses={main:'main',wheel:'excited',pick:'think',ladder:'explain',timer:'fight',cheer:'cheer',done:'done',best:'best',idea:'idea',surprise:'surprise'};
 function say(text,pose){$('#bubble').textContent=text;const im=$('#teacher');im.src='assets2/'+(poses[pose]||pose)+'.png';im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop')}
-const greet={wheel:'돌림판을 돌려 볼까요?',pick:'오늘은 누가 뽑힐까요?',ladder:'사다리를 타고 내려가 봐요!',timer:'시간을 맞추고 시작해요!',song:'노래가 끝나기 전에 미션 완료!'};
+const greet={wheel:'돌림판을 돌려 볼까요?',pick:'오늘은 누가 뽑힐까요?',ladder:'사다리를 타고 내려가 봐요!',timer:'시간을 맞추고 시작해요!',song:'노래가 끝나기 전에 미션 완료!',guess:'무엇일까요? 맞혀 봐요!'};
 
 /* 탭 */
-const tabs=['wheel','pick','ladder','timer','song'];
+const tabs=['wheel','pick','ladder','timer','song','guess'];
 function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'wheel';
  $$('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
  $$('#tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(!(t==='timer'&&running)&&!(t==='song'&&playing))say(greet[t],t==='song'?'fight':t);
+ if(!(t==='timer'&&running)&&!(t==='song'&&playing))say(greet[t],{song:'fight',guess:'idea'}[t]||t);
+ document.body.classList.toggle('wide',t==='guess');if(t==='guess'){const f=$('#guessFrame');if(!f.src)f.src=f.dataset.src}
  if(t==='wheel')drawWheel();if(t==='ladder')drawLadder()}
 addEventListener('hashchange',route);
 
