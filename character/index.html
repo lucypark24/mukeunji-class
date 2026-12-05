@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩장금이 캐릭터 수라간</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 밝고 단정한 조선 궁궐 부엌(수라간), 코딩장금이가 정성껏 맞이함
+   IDEA: 캐릭터 수라간 — 수라상 차림표에서 고르면 두루마리 주문서가 써짐
+   PICTURE: 노랑 줄무늬 차양 아래 간판과 선생님, 오른쪽에 영수증 주문서
+   COLOUR and TYPE: 크림 바탕, 노랑 차양, 메뉴마다 선명한 포인트 색, 선택은 브라운 / Jua(간판·메뉴) + Pretendard(본문)
+   LAYOUT: 차양 → 간판 → 메뉴 탭 → 메뉴판 | 주문서 → 주문 내역 → 이용 방법 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6EA,#1c1a17);--paper:light-dark(#fff,#2a2622);--ink:light-dark(#3d2a21,#f6ede6);--soft:light-dark(#8b7266,#bba99f);
+--line:light-dark(#F1E6D8,#40382f);--wash:light-dark(#FFF6E2,#2f2a22);
+--br:#7A2135;--dbr:light-dark(#3B2420,#f3d6c4);--pu:#23356B;--ye:#F2B630;--red:#C8402F;--blue:#2E5FA8;--green:#2E8B6E;--wood:#5B3A29;--c:#F5A100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.jua,button,.chip,.tab{font-family:Jua,Pretendard,sans-serif;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+/* 차양 */
+.roof{position:relative;z-index:2;height:74px;background:
+radial-gradient(circle at 18px 34px,#4a5568 15px,#3a4352 16px,transparent 17px) 0 0/36px 40px repeat-x,
+repeating-linear-gradient(90deg,#4a5568 0 15px,#3a4352 15px 18px,#4a5568 18px 36px) 0 0/100% 34px no-repeat;}
+.roof:before{content:"";position:absolute;left:0;right:0;top:50px;height:12px;background:repeating-linear-gradient(90deg,var(--green) 0 22px,var(--red) 22px 30px,var(--ye) 30px 36px,var(--blue) 36px 52px,#fff 52px 56px)}
+.roof:after{content:"";position:absolute;left:0;right:0;top:62px;height:12px;background:var(--wood);box-shadow:0 6px 10px rgba(60,30,10,.18)}
+header{background:radial-gradient(1200px 380px at 80% 0,light-dark(#F7E7C6,#2c261c),transparent 70%),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-top:46px}
+.sign{display:inline-flex;align-items:center;gap:10px;background:var(--wood);color:#F6D88A;font:19px 'Song Myung',serif;border-radius:6px;padding:7px 18px 6px 8px;border:3px solid #3e271b;box-shadow:inset 0 0 0 2px #8a6040,0 4px 0 #2c1c13}
+.sign{white-space:nowrap;max-width:100%}.sign i{white-space:nowrap;font-style:normal;background:var(--red);color:#fff;border-radius:4px;padding:1px 9px;font:15px Jua,sans-serif}
+h1{font:clamp(36px,5.8vw,60px)/1.15 'Song Myung',serif;margin:18px 0 12px;color:var(--dbr);text-wrap:balance}
+h1 b{font-weight:400;color:var(--red);background:linear-gradient(transparent 64%,light-dark(#F7DDA0,#5a4520) 64%)}
+.lead{margin:0 0 34px;color:var(--soft);font-size:17px;max-width:520px}
+.chef{display:flex;align-items:flex-end;gap:4px}
+.chef img{width:clamp(130px,17vw,196px);display:block}
+.bubble{background:var(--paper);border:2px solid var(--line);border-radius:22px 22px 6px 22px;padding:12px 16px;font:18px/1.35 Jua,sans-serif;color:var(--dbr);margin-bottom:110px;max-width:200px;box-shadow:0 6px 16px rgba(120,80,30,.08)}
+main{padding:10px 0 56px}
+.secttl{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.secttl h2{font:30px 'Song Myung',serif;margin:0;color:var(--dbr)}
+.secttl span{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+/* 탭 */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 18px 4px 6px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .15s,background .15s}
+.tab img{width:44px;height:44px;object-fit:contain}
+.tab .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent}
+.tab.ok .ck{background:var(--c);border-color:var(--c);color:#fff}
+.tab[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--paper));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px;align-items:start}
+/* 메뉴판 */
+.menu{background:var(--paper);border:2px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 14px 34px rgba(120,80,30,.07)}
+.mhead{background:var(--c);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px;position:relative;min-height:92px}
+.mhead img{width:98px;position:absolute;right:16px;bottom:-14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.mhead .no{font:15px Jua,sans-serif;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px}
+.mhead h3{font-size:clamp(24px,3.2vw,30px);margin:0;line-height:1.1}
+.mhead p{margin:2px 0 0;font-size:14px;opacity:.95;padding-right:110px}
+.mbody{padding:26px 24px 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .12s,background .12s,transform .12s}
+.chip:hover{border-color:var(--c);transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.cus{margin-top:20px;display:flex;align-items:center;gap:12px;background:var(--wash);border-radius:18px;padding:8px 8px 8px 18px}
+.cus label{font:18px Jua,sans-serif;color:var(--dbr);flex:none}
+input[type=text]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap;align-items:center}
+.nav .mid{display:flex;gap:10px}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 22px;font-size:18px;cursor:pointer;background:var(--br);color:#fff;transition:transform .1s,filter .1s}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(2px)}
+button.ye{background:var(--ye);color:#5A3A2E}
+button.gh{background:var(--paper);color:var(--dbr);border:2px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* 영수증 주문서 */
+.receipt{position:sticky;top:16px;background:light-dark(#FFFDF6,#2a2622);border-radius:6px;padding:26px 24px 28px;margin:14px 0;box-shadow:0 14px 34px rgba(90,50,20,.12);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.receipt:before,.receipt:after{content:"";position:absolute;left:-12px;right:-12px;height:18px;border-radius:9px;background:linear-gradient(180deg,#8a5a3c,#5B3A29 60%,#3e271b);box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.receipt:before{top:-12px}.receipt:after{bottom:-12px}
+.rtop{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px dashed var(--line)}
+.rtop img{width:74px}
+.rtop b{font:28px 'Song Myung',serif;color:var(--dbr);display:block;line-height:1.1}
+.rtop span{font-size:13px;color:var(--soft)}
+.rows{margin:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:15px;padding-bottom:14px;border-bottom:2px dashed var(--line)}
+.rows dt{color:var(--soft)}.rows dd{margin:0;font-weight:700;text-align:right}
+.rows dd.no{font-weight:400;color:light-dark(#c4b3a8,#6f645c)}
+.toggle{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.toggle input{width:22px;height:22px;accent-color:var(--br)}
+.lang{display:flex;gap:4px;background:var(--wash);border-radius:14px;padding:4px;margin:8px 0 10px}
+.lang button{flex:1;min-height:40px;font-size:16px;background:transparent;color:var(--soft)}
+.lang button[aria-selected=true]{background:var(--paper);color:var(--dbr);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.prompt{width:100%;min-height:230px;font:inherit;font-size:15px;line-height:1.7;border-radius:14px;border:2px solid var(--line);padding:12px 14px;background:var(--wash);color:var(--ink);resize:vertical}
+.toast{min-height:22px;font-size:14px;color:#2f8a47;margin:8px 0}
+.receipt .btns button{flex:1}
+/* 주문 내역 */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:6px}
+.ticket{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.ticket:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:20px 0 0 20px;background:var(--tc)}
+.ticket .n{font-size:13px;color:var(--soft)}
+.ticket .t{font:21px Jua,sans-serif;color:var(--dbr);line-height:1.2}
+.ticket .tg{display:flex;flex-wrap:wrap;gap:6px}
+.ticket .tg span{background:var(--wash);border-radius:8px;padding:2px 9px;font-size:13px}
+.ticket .btns{margin-top:auto}.ticket button{min-height:40px;font-size:15px;padding:4px 12px;flex:1}
+.empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;border:2px dashed var(--line);border-radius:22px;padding:22px;color:var(--soft)}
+.empty img{width:96px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px;font-size:15px}
+.how b{display:flex;align-items:center;gap:8px;font:20px Jua,sans-serif;color:var(--dbr);margin-bottom:6px}
+.how b i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ye);display:grid;place-items:center;font-size:16px}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+.qnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.qnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--paper);border:2px solid var(--line);color:var(--dbr);text-decoration:none;font:17px Jua,sans-serif}
+.qnav a.hot{background:var(--pu);border-color:var(--pu);color:#fff}
+.tipshead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;background:linear-gradient(120deg,#23356B,#2E5FA8);color:#fff;border-radius:28px;padding:24px 28px 0;overflow:hidden}
+.tipshead h3{font-size:clamp(26px,3.6vw,34px);margin:0 0 6px}
+.tipshead p{margin:0 0 24px;opacity:.95}
+.tipshead img{width:clamp(110px,14vw,150px);align-self:end;display:block}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tcard{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.tcard h4{font:22px Jua,sans-serif;color:var(--dbr);margin:0 0 10px}
+.tcard.wide{grid-column:1/-1}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.formula span{padding:6px 12px;border-radius:12px;color:#fff;font:16px Jua,sans-serif}
+.formula em{font-style:normal;color:var(--soft);font-weight:700}
+.ex{margin-top:14px;background:var(--wash);border-radius:14px;padding:12px 14px;font-size:15px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs div{border-radius:16px;padding:14px 16px;font-size:15px}
+.vs .bad{background:light-dark(#F4F1EE,#2f2b28)}.vs .good{background:light-dark(#E8F7EE,#1f3328)}
+.vs b{display:block;font:18px Jua,sans-serif;margin-bottom:4px}
+.vs .bad b{color:var(--soft)}.vs .good b{color:#2a9460}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tips li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.tips li i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ye);color:#5A3A2E;display:grid;place-items:center;font:16px Jua,sans-serif}
+.tips li b{display:block;font-size:16px;color:var(--dbr)}
+.phr{display:grid;gap:8px}
+.phr div{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--wash);border-radius:14px;padding:8px 8px 8px 14px;font-size:15px}
+.phr button{min-height:40px;font-size:15px;padding:4px 14px;flex:none}
+.safe{background:light-dark(#FFF4D6,#352c18);border-color:light-dark(#FFE08A,#5a4520)}
+@media(max-width:700px){.tgrid,.vs{grid-template-columns:minmax(0,1fr)}.tipshead{padding:20px 20px 0}}
+.brag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.bform{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px}
+.bform label.t{font:18px Jua,sans-serif;color:var(--dbr);display:block;margin-bottom:6px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:150px;border:3px dashed var(--line);border-radius:18px;background:var(--wash);cursor:pointer;padding:16px;color:var(--soft)}
+.drop b{font:20px Jua,sans-serif;color:var(--br)}
+.drop.on{border-color:var(--br)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.bnote{font-size:14px;color:var(--soft);background:light-dark(#EEF6F1,#1f2e27);border-radius:14px;padding:10px 14px}
+.bcard{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+.bcard img{width:100%;max-width:420px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 10px 24px rgba(60,30,10,.15)}
+.bcard .btns{justify-content:center;margin-top:14px}
+.board{margin-top:16px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#7A2135,#C8402F);color:#fff;border-radius:22px;padding:18px 22px;flex-wrap:wrap}
+.board p{margin:0;flex:1;min-width:200px}.board b{font:22px Jua,sans-serif;display:block}
+.board a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:14px;background:#fff;color:#7A2135;text-decoration:none;font:18px Jua,sans-serif}
+@media(max-width:800px){.brag{grid-template-columns:minmax(0,1fr)}}
+footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-top:2px dashed var(--line)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.receipt{position:static}}
+@media(max-width:600px){.bubble{display:none}.chef img{width:110px}.hero{padding-top:36px}.lead{margin-bottom:24px;font-size:16px}.how{grid-template-columns:minmax(0,1fr)}.mhead img{width:78px}.mhead p{padding-right:80px}.mbody{padding:22px 16px}.chip{font-size:17px;padding:6px 14px}.cus{flex-direction:column;align-items:stretch;padding:12px}.nav{display:grid;grid-template-columns:1fr 1fr}.nav .mid{grid-column:1/-1;order:-1}.nav .mid button{flex:1}.sign{font-size:15px;padding:5px 12px 4px 6px;gap:6px}.sign i{font-size:13px;padding:1px 6px}h1{font-size:34px}.hero{grid-template-columns:minmax(0,1fr) 110px}.awning{height:44px}}
+@media(prefers-reduced-motion:no-preference){.chef img{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<div class="roof" aria-hidden="true"></div>
+<header><div class="wrap hero">
+  <div>
+    <span class="sign"><i>영업 중</i>MUKEUNJI 캐릭터 수라간</span>
+    <h1>나만의 캐릭터를<br><b>지어 올리옵니다</b></h1>
+    <p class="lead">수라상 차림표에서 원하는 재료를 고르면, 코딩장금이가 AI에게 올릴 주문서를 정성껏 써 드려요.</p>
+    <nav class="qnav" aria-label="바로 가기"><a href="#menu-board">차림표</a><a href="#orders">올린 주문서</a><a href="#brag" class="hot">자랑하기</a><a href="#tips">장금이 비법서</a><a href="#howto">이용 방법</a></nav>
+  </div>
+  <div class="chef"><div class="bubble">어서 오시옵소서!<br>어떤 캐릭터를 지어 올릴까요?</div><img src="jg/main.webp" alt="코딩장금이"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="secttl" id="menu-board"><h2>수라상 차림표</h2><span></span></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="차림 종류"></div>
+  <div class="grid">
+    <section class="menu" id="menu" role="tabpanel"></section>
+    <aside class="receipt" aria-labelledby="h-order">
+      <div class="rtop"><img src="jg/done.webp" alt=""><div><b id="h-order">주문서</b><span id="ono">주문 제 1호</span></div></div>
+      <dl class="rows" id="rows"></dl>
+      <input type="text" id="nick" maxlength="14" placeholder="캐릭터 이름 (예: 별빛 유튜버)">
+      <label class="toggle" style="margin-top:6px"><input type="checkbox" id="usePhoto" checked> AI에 내 사진도 함께 올릴 거예요</label>
+      <div class="lang" role="tablist">
+        <button id="tko" type="button" role="tab" aria-selected="true">한국어</button>
+        <button id="ten" type="button" role="tab" aria-selected="false">English</button>
+      </div>
+      <textarea class="prompt" id="prompt" readonly aria-label="완성된 주문서"></textarea>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="btns">
+        <button id="copy" type="button">주문서 복사</button>
+        <button class="ye" id="save" type="button">주문서 올리기</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="secttl" id="orders"><h2>올린 주문서</h2><span></span></div>
+  <div class="bar"><p class="note" style="margin:0">여러 주문서를 모아 두고, 하나씩 AI에 넣어 여러 캐릭터를 만들어 봐요.</p>
+    <div class="btns"><button class="ye" id="four" type="button">장금이 추천 4가지</button><button class="gh" id="clearAll" type="button">모두 지우기</button></div></div>
+  <div class="coll" id="coll"></div>
+
+  <div class="secttl" id="brag"><h2>자랑하기</h2><span></span></div>
+  <div class="brag">
+    <div class="bform">
+      <div><span class="t jua" style="font:18px Jua,sans-serif;color:var(--dbr)">1. 내가 만든 캐릭터 그림 올리기</span>
+        <label class="drop" id="drop"><input type="file" id="bfile" accept="image/*"><b>그림 고르기</b><span>AI로 만든 캐릭터 그림을 골라요</span></label></div>
+      <div><label class="t" for="bname">2. 캐릭터 이름</label><input type="text" id="bname" maxlength="14" placeholder="예: 별빛 우주 요리사"></div>
+      <div><label class="t" for="bmsg">3. 한 줄 자랑</label><input type="text" id="bmsg" maxlength="36" placeholder="예: 로봇 친구랑 우주를 지키는 요리사예요!"></div>
+      <div><label class="t" for="bby">4. 만든 사람 (별명)</label><input type="text" id="bby" maxlength="10" placeholder="예: 3반 별빛"></div>
+      <p class="bnote">그림은 이 화면에서만 자랑 카드로 꾸며지고, 어디에도 올라가지 않아요. 진짜 이름 대신 별명을 써요.</p>
+    </div>
+    <div class="bcard"><img id="bimg" alt="자랑 카드 미리보기"><div class="btns"><button type="button" id="bsave">자랑 카드 저장하기</button></div><div class="toast" id="btoast" aria-live="polite"></div></div>
+  </div>
+  <div class="board" id="boardBox"><p><b>우리 반 자랑 게시판</b><span id="boardTxt">저장한 자랑 카드를 띵커벨 게시판에 올려 친구들에게 자랑해요! 친구들 캐릭터도 구경해 봐요.</span></p><a id="boardLink" href="#" target="_blank" rel="noopener" hidden>띵커벨 게시판 열기</a></div>
+
+  <div class="secttl" id="howto"><h2>이용 방법</h2><span></span></div>
+  <div class="how">
+    <div><b><i>1</i>메뉴 고르기</b>수라상 차림표에서 마음에 드는 재료를 골라요. 원하는 게 없으면 직접 써도 돼요.</div>
+    <div><b><i>2</i>주문서 복사</b>완성된 주문서의 '주문서 복사' 버튼을 눌러요.</div>
+    <div><b><i>3</i>AI에 주문하기</b>선생님이 알려 준 이미지 AI에 내 사진을 올리고 주문서를 붙여 넣어요.</div>
+  </div>
+  <p class="note">그림이 마음에 안 들면 재료를 바꿔 다시 주문해 봐요. 더 잘 주문하는 방법은 아래 장금이 비법서에 있어요.</p>
+  <div class="secttl" id="tips"><h2>장금이 비법서</h2><span></span></div>
+  <div class="tipshead"><div><h3>AI에게 주문 잘하는 비법</h3><p>같은 재료라도 어떻게 주문하느냐에 따라 캐릭터가 달라져요. 코딩장금이의 비법을 알려 줄게요!</p></div><img src="jg/tips.webp" alt=""></div>
+  <div class="tgrid">
+    <div class="tcard wide"><h4>비법 1. 주문 공식을 기억해요</h4>
+      <div class="formula"><span style="background:#B8703C">누구</span><em>+</em><span style="background:#F5A100">그림체</span><em>+</em><span style="background:#8E63C7">직업 · 옷</span><em>+</em><span style="background:#F2649A">표정</span><em>+</em><span style="background:#2FB36E">포즈</span><em>+</em><span style="background:#F27A2E">소품</span><em>+</em><span style="background:#2E96E0">배경</span><em>+</em><span style="background:#D9529B">색감</span></div>
+      <div class="ex">예: 첨부한 사진 속 인물의 얼굴을 살려서 <b>픽사풍 3D</b> 캐릭터로 그려 주세요. <b>우주비행사</b> 옷을 입고 <b>활짝 웃으며 손을 흔드는</b> 모습, <b>로봇 친구</b>와 함께, 배경은 <b>반짝이는 우주</b>, <b>파스텔</b> 색감으로요.</div>
+    </div>
+    <div class="tcard wide"><h4>비법 2. 자세하게 말할수록 좋아요</h4>
+      <div class="vs"><div class="bad"><b>아쉬운 주문</b>"귀여운 캐릭터 그려 줘."<br>무엇을 그릴지 AI가 마음대로 정해요.</div>
+      <div class="good"><b>좋은 주문</b>"하늘색 원피스에 노란 리본을 달고, 강아지를 안고 웃는 3D 캐릭터로 그려 줘."<br>내가 원하는 모습에 훨씬 가까워져요.</div></div>
+    </div>
+    <div class="tcard"><h4>비법 3. 주문할 때 알아 두면 좋은 것</h4>
+      <ol class="tips">
+        <li><i>1</i><span><b>사진은 밝고 정면으로</b>얼굴이 크게 나오고, 모자나 마스크 없이 한 명만 나온 사진이 좋아요.</span></li>
+        <li><i>2</i><span><b>한 번에 하나씩 고치기</b>마음에 안 들면 처음부터 다시 하지 말고, 고칠 부분만 말해요.</span></li>
+        <li><i>3</i><span><b>같은 캐릭터 지키기</b>"방금 그린 캐릭터와 같은 얼굴로"라고 말하면 내 캐릭터가 유지돼요.</span></li>
+        <li><i>4</i><span><b>글자는 빼기</b>AI는 글자를 자주 틀려요. 이름은 나중에 직접 넣어요.</span></li>
+        <li><i>5</i><span><b>여러 번 뽑아 보기</b>같은 주문서도 할 때마다 조금씩 달라요. 가장 마음에 드는 걸 골라요.</span></li>
+      </ol>
+    </div>
+    <div class="tcard"><h4>비법 4. 고칠 때 쓰는 주문 문장</h4>
+      <div class="phr" id="phr"><div><span>방금 그린 캐릭터와 같은 얼굴, 같은 머리 모양으로 포즈만 바꿔 주세요.</span><button type="button" class="gh" data-phr="0">복사</button></div><div><span>다른 건 그대로 두고 배경만 별이 반짝이는 우주로 바꿔 주세요.</span><button type="button" class="gh" data-phr="1">복사</button></div><div><span>얼굴을 사진 속 인물과 더 닮게 그려 주세요.</span><button type="button" class="gh" data-phr="2">복사</button></div><div><span>더 귀엽게, 눈을 더 크고 반짝이게 그려 주세요.</span><button type="button" class="gh" data-phr="3">복사</button></div><div><span>흰 배경의 정사각형 그림으로, 스티커처럼 만들어 주세요.</span><button type="button" class="gh" data-phr="4">복사</button></div><div><span>이 캐릭터의 여러 가지 표정 6개를 한 장에 모아 그려 주세요.</span><button type="button" class="gh" data-phr="5">복사</button></div><div><span>그림 안에 있는 글자는 모두 지워 주세요.</span><button type="button" class="gh" data-phr="6">복사</button></div></div>
+      <div class="toast" id="toast2" aria-live="polite"></div>
+    </div>
+    <div class="tcard wide safe"><h4>꼭 지켜요! 안전 약속</h4>
+      <ol class="tips">
+        <li><i>1</i><span>친구 사진은 꼭 친구에게 허락을 받고 써요.</span></li>
+        <li><i>2</i><span>이름, 학교, 주소, 전화번호는 주문서에 넣지 않아요.</span></li>
+        <li><i>3</i><span>이상한 그림이 나오면 바로 선생님께 알려요.</span></li>
+        <li><i>4</i><span>만든 캐릭터로 친구를 놀리지 않아요.</span></li>
+      </ol>
+    </div>
+  </div>
+</main>
+<footer>MUKEUNJI · 코딩장금이 · 생각을 현실로, 함께 만드는 디지털 세상</footer>
+
+<script>
+{
+const G=[
+ {k:'style',t:'그림체',img:'style',c:'#D99A12',h:'어떤 그림으로 그려 볼까요?',o:[
+  ['민화','알록달록한 조선 민화','a colorful Korean folk painting (minhwa) style'],
+  ['수묵화','먹으로 그린 동양 수묵화','an East Asian ink wash painting style'],
+  ['귀여운 2D','귀여운 2D 캐릭터 일러스트','a cute 2D character illustration style'],
+  ['3D 애니메이션','부드러운 조명의 3D 애니메이션 영화','a 3D animated movie style with soft lighting'],
+  ['지브리풍','지브리 애니메이션 느낌의 따뜻한 손그림','a warm hand-drawn Studio Ghibli inspired style'],
+  ['디즈니풍','디즈니 애니메이션 느낌','a Disney animation inspired style'],
+  ['픽사풍','픽사 3D 애니메이션 느낌','a Pixar inspired 3D animation style'],
+  ['SD 꼬마','머리가 크고 몸이 작은 SD 꼬마','a super-deformed chibi style with a big head and tiny body'],
+  ['이모티콘','메신저 이모티콘처럼 단순하고 귀여운','a simple cute messenger emoticon style'],
+  ['수채화','따뜻한 수채화 동화책','a warm watercolor storybook style'],
+  ['웹툰','깔끔한 선의 한국 웹툰','a Korean webtoon style with clean line art'],
+  ['일본 애니메이션','반짝이는 눈의 일본 애니메이션','a Japanese anime style with sparkling eyes'],
+  ['픽셀아트','레트로 게임 픽셀아트','a retro video game pixel art style'],
+  ['말랑클레이','손으로 빚은 말랑한 클레이 인형','a soft handmade clay figure style'],
+  ['스티커','두꺼운 흰 테두리가 있는 스티커','a die-cut sticker style with a thick white outline'],
+  ['봉제 인형','폭신한 봉제 인형','a fluffy plush toy style'],
+  ['피규어','반짝이는 장난감 피규어','a shiny collectible toy figure style'],
+  ['블록 장난감','플라스틱 블록 장난감 인형','a plastic building-block toy figure style'],
+  ['크레용','아이가 그린 듯한 크레용 그림','a crayon drawing style'],
+  ['색연필','부드러운 색연필 그림','a soft colored pencil drawing style'],
+  ['종이 공예','색종이를 오려 붙인 종이 공예','a cut-paper craft style'],
+  ['슈퍼히어로 만화','신나는 슈퍼히어로 만화책','a fun superhero comic book style']]},
+ {k:'job',ph:'예: 우주 요리사, 동물 조련사',t:'직업 · 옷',img:'job',c:'#C8402F',h:'오늘 나는 무엇이 되어 볼까요?',o:[
+  ['수라간 요리사','궁중 부엌 수라간의 요리사 한복과 머리 장식','a Joseon royal kitchen cook hanbok with a traditional headpiece'],
+  ['궁중 의녀','조선 궁중 의녀 한복','a Joseon royal court physician hanbok'],
+  ['선비','갓을 쓴 조선 선비 옷','a Joseon scholar outfit with a gat hat'],
+  ['왕 · 왕비','화려한 조선 왕실 옷','a splendid Joseon royal outfit'],
+  ['유튜버','카메라 앞에서 방송하는 인기 유튜버 옷차림','a popular YouTuber outfit, ready to film'],
+  ['아이돌','반짝이는 무대 의상을 입은 아이돌','a sparkly K-pop idol stage outfit'],
+  ['게이머','후드티와 게이밍 헤드셋의 프로 게이머','a pro gamer hoodie and gaming headset'],
+  ['웹툰 작가','편한 옷에 태블릿 펜을 든 웹툰 작가','a webtoon artist outfit with a drawing tablet pen'],
+  ['과학자','하얀 실험 가운과 보안경의 과학자','a scientist white lab coat and safety goggles'],
+  ['우주비행사','멋진 우주복의 우주비행사','a cool astronaut suit'],
+  ['프로그래머','후드티를 입은 프로그래머','a programmer hoodie'],
+  ['로봇 박사','공구 벨트를 찬 로봇 박사','a robot engineer outfit with a tool belt'],
+  ['요리사','요리사 모자와 앞치마','a chef hat and apron'],
+  ['파티시에','케이크를 만드는 파티시에 옷','a pastry chef outfit'],
+  ['축구 선수','축구 유니폼','a soccer uniform'],
+  ['발레리나','하늘하늘한 발레복','a ballet tutu outfit'],
+  ['태권도 선수','태권도 도복','a taekwondo uniform'],
+  ['의사','의사 가운과 청진기','a doctor coat with a stethoscope'],
+  ['수의사','동물 병원 수의사 옷','a veterinarian outfit'],
+  ['소방관','소방관 옷과 헬멧','a firefighter uniform and helmet'],
+  ['경찰관','경찰관 제복','a police officer uniform'],
+  ['선생님','단정한 선생님 옷','a neat teacher outfit'],
+  ['화가','물감이 묻은 앞치마와 베레모','a painter apron and beret'],
+  ['파일럿','비행기 조종사 제복','a pilot uniform'],
+  ['탐험가','탐험가 조끼와 모자','an explorer vest and hat'],
+  ['탐정','체크무늬 탐정 코트와 모자','a checked detective coat and hat'],
+  ['마법사','별무늬 마법사 망토와 모자','a starry wizard cloak and hat'],
+  ['슈퍼히어로','망토를 두른 슈퍼히어로 옷','a superhero suit with a cape'],
+  ['공주 · 왕자','반짝이는 공주 · 왕자 옷','a sparkly prince or princess outfit'],
+  ['해적','해적 선장 옷','a pirate captain outfit'],
+  ['한복','알록달록한 한복','a colorful Korean hanbok'],
+  ['평소 옷','편한 평소 옷','comfy everyday clothes']]},
+ {k:'expr',ph:'예: 눈을 동그랗게 뜬 신기한 표정',t:'표정',img:'expr',c:'#D4577F',h:'어떤 표정을 지어 볼까요?',o:[
+  ['활짝 웃음','활짝 웃는','a big happy smile'],
+  ['윙크','윙크하는','a playful wink'],
+  ['신남','신이 난','a super excited face'],
+  ['반짝 눈','눈이 반짝반짝 빛나는','sparkling starry eyes'],
+  ['메롱','혀를 쏙 내민 장난스러운','a cheeky face sticking out the tongue'],
+  ['수줍음','볼이 빨개진 수줍은','a shy face with blushing cheeks'],
+  ['뿌듯','뿌듯하고 자랑스러운','a proud face'],
+  ['자신만만','자신만만한','a confident face'],
+  ['깜짝','깜짝 놀란','a surprised face'],
+  ['생각 중','곰곰이 생각하는','a thoughtful face'],
+  ['감동','감동받은','a touched, happy face'],
+  ['씩씩','씩씩한','a brave, determined face'],
+  ['볼 빵빵','볼을 빵빵하게 부풀린','a funny face with puffed cheeks'],
+  ['졸려요','하품하며 졸린','a sleepy yawning face'],
+  ['하트 눈','눈이 하트가 된','heart-shaped eyes'],
+  ['멋짐 폭발','영화 주인공처럼 멋진','a cool movie-star face']]},
+ {k:'pose',ph:'예: 한 손으로 볼을 받친 포즈',t:'포즈',img:'pose',c:'#2E8B6E',h:'어떤 포즈를 취해 볼까요?',o:[
+  ['기본 서 있기','정면을 보고 편하게 서 있는','standing naturally, facing forward'],
+  ['대자로 서기','정면을 보고 팔과 다리를 대자로 쫙 벌리고 선 (팔다리가 몸과 겹치지 않고, 머리부터 발끝까지 잘리지 않게)','standing facing forward in a wide star pose with arms and legs spread apart, limbs not overlapping the body, whole body from head to toe visible'],
+  ['차렷','차렷 자세로 반듯하게 선','standing up straight at attention'],
+  ['살짝 옆모습','몸을 살짝 돌려 3/4 각도로 선','standing at a three-quarter angle'],
+  ['걷기','자연스럽게 걷는','walking naturally'],
+  ['앉아 있기','의자에 편하게 앉아 있는','sitting comfortably on a chair'],
+  ['팔짱 끼기','팔짱을 끼고 선','standing with arms crossed'],
+  ['손 모으기','두 손을 앞으로 모으고 선','standing with hands clasped in front'],
+  ['주머니에 손','주머니에 손을 넣고 선','standing with hands in pockets'],
+  ['손 흔들기','반갑게 손을 흔드는','waving hello'],
+  ['브이','브이를 하는','making a V sign'],
+  ['엄지 척','엄지를 척 올린','giving a thumbs up'],
+  ['손 하트','손으로 하트를 만든','making a heart with fingers'],
+  ['머리 위 하트','두 팔로 머리 위에 큰 하트를 만든','making a big heart above the head with both arms'],
+  ['만세','두 팔을 번쩍 든 만세','cheering with both arms raised'],
+  ['점프','신나게 점프하는','jumping in the air'],
+  ['춤추기','신나게 춤추는','dancing happily'],
+  ['노래하기','마이크를 들고 노래하는','singing into a microphone'],
+  ['방송 인사','카메라를 보며 인사하는','greeting the camera like a streamer'],
+  ['당당하게','허리에 손을 얹고 당당하게 선','standing proudly with hands on hips'],
+  ['날아가기','슈퍼히어로처럼 하늘을 나는','flying like a superhero'],
+  ['달리기','힘차게 달리는','running energetically'],
+  ['책 읽기','책을 읽는','reading a book'],
+  ['턱 괴기','앉아서 턱을 괴고 생각하는','sitting with chin in hand'],
+  ['경례','씩씩하게 경례하는','saluting proudly']]},
+ {k:'bg',ph:'예: 우리 반 교실, 바닷가 캠핑장',t:'배경',img:'bg',c:'#2E5FA8',h:'어디에 있는 캐릭터일까요?',o:[
+  ['수라간 부엌','가마솥과 항아리가 있는 조선 궁궐 부엌','a Joseon palace kitchen with iron pots and jars'],
+  ['경복궁','단청이 아름다운 경복궁','Gyeongbokgung palace with colorful dancheong'],
+  ['한옥 마을','기와지붕이 있는 한옥 마을','a hanok village with tiled roofs'],
+  ['전통 장터','북적이는 조선 장터','a busy traditional Korean market'],
+  ['교실','밝은 교실','a bright classroom'],
+  ['방송 스튜디오','조명이 있는 유튜브 방송 스튜디오','a colorful YouTube streaming studio with lights'],
+  ['콘서트 무대','반짝이는 콘서트 무대','a sparkling concert stage with spotlights'],
+  ['우주','별이 반짝이는 우주','outer space with twinkling stars'],
+  ['바닷속','물고기가 헤엄치는 바닷속','under the sea with colorful fish'],
+  ['숲속','햇살 가득한 숲속','a sunny forest'],
+  ['공룡 정글','공룡이 사는 정글','a jungle with friendly dinosaurs'],
+  ['놀이공원','신나는 놀이공원','a fun amusement park'],
+  ['사탕 나라','달콤한 사탕과 과자 나라','a sweet candy land'],
+  ['구름 위 성','구름 위에 있는 성','a castle on the clouds'],
+  ['벚꽃길','벚꽃이 흩날리는 길','a cherry blossom street'],
+  ['눈 오는 마을','눈이 내리는 마을','a snowy village'],
+  ['무지개 하늘','무지개가 뜬 하늘','a sky with a rainbow'],
+  ['도서관','아늑한 도서관','a cozy library'],
+  ['운동장','넓은 학교 운동장','a big school playground'],
+  ['미래 도시','하늘을 나는 자동차가 있는 미래 도시','a futuristic city with flying cars'],
+  ['파스텔 단색','깔끔한 파스텔 단색 배경','a plain pastel background'],
+  ['흰 배경','깔끔한 흰색 배경','a plain white background']]},
+ {k:'prop',ph:'예: 파란 우산, 곰돌이 가방',t:'소품',img:'prop',c:'#D9692B',multi:3,h:'소품은 3개까지 골라요!',o:[
+  ['부채','전통 부채','a traditional Korean fan'],
+  ['복주머니','복주머니','a lucky pouch (bokjumeoni)'],
+  ['노리개','한복 노리개','a norigae hanbok ornament'],
+  ['약재 바구니','약초가 담긴 바구니','a basket of herbs'],
+  ['안경','동그란 안경','round glasses'],
+  ['선글라스','멋진 선글라스','cool sunglasses'],
+  ['머리띠','귀여운 머리띠','a cute headband'],
+  ['고양이 귀 머리띠','고양이 귀 머리띠','a cat-ear headband'],
+  ['리본','머리 리본','a hair ribbon'],
+  ['왕관','반짝이는 왕관','a sparkly crown'],
+  ['모자','귀여운 모자','a cute hat'],
+  ['헤드셋','헤드셋','a headset'],
+  ['마이크','마이크','a microphone'],
+  ['카메라','카메라','a camera'],
+  ['스마트폰','스마트폰','a smartphone'],
+  ['노트북','노트북','a laptop'],
+  ['게임기','게임기','a game controller'],
+  ['로봇 친구','작은 로봇 친구','a small robot friend'],
+  ['응원봉','반짝이는 응원봉','a glowing light stick'],
+  ['마법봉','별 마법봉','a star magic wand'],
+  ['책','좋아하는 책','a favorite book'],
+  ['축구공','축구공','a soccer ball'],
+  ['붓과 팔레트','붓과 팔레트','a paintbrush and palette'],
+  ['돋보기','돋보기','a magnifying glass'],
+  ['풍선','알록달록 풍선','colorful balloons'],
+  ['아이스크림','아이스크림','an ice cream cone'],
+  ['날개','작은 천사 날개','small angel wings'],
+  ['망토','펄럭이는 망토','a flowing cape'],
+  ['강아지','강아지','a puppy'],
+  ['고양이','고양이','a kitten'],
+  ['토끼','토끼','a bunny'],
+  ['공룡 인형','공룡 인형','a dinosaur plush']]},
+ {k:'color',t:'색감',img:'color',c:'#7A2135',h:'어떤 색으로 꾸밀까요?',o:[
+  ['파스텔','부드러운 파스텔 색감','soft pastel colors'],
+  ['알록달록','알록달록 선명한 색감','bright vivid rainbow colors'],
+  ['핑크','사랑스러운 핑크 색감','a lovely pink color palette'],
+  ['하늘색','시원한 하늘색 색감','a cool sky blue color palette'],
+  ['보라색','신비로운 보라색 색감','a magical purple color palette'],
+  ['초록','싱그러운 초록 색감','a fresh green color palette'],
+  ['노을','따뜻한 노을빛 색감','warm sunset colors'],
+  ['밤하늘','반짝이는 밤하늘 색감','a sparkly night sky palette'],
+  ['흑백','멋진 흑백','stylish black and white']]}
+];
+
+const CUS=['job','expr','pose','bg','prop'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grp=k=>G.find(g=>g.k===k);
+const blank=()=>({style:null,job:null,expr:null,pose:null,bg:null,prop:[],color:null,cus:{job:'',expr:'',pose:'',bg:'',prop:''}});
+const clone=s=>({...s,prop:[...s.prop],cus:{...s.cus}});
+let sel=blank(),step=0,lang='ko',coll=[],made=1,extraVal='';
+
+const has=(s,g)=>g.multi?(s[g.k].length>0||!!s.cus[g.k]):(s[g.k]!==null||!!s.cus[g.k]);
+const anyPicked=s=>G.some(g=>has(s,g));
+
+function renderTabs(){
+ $('#tabs').innerHTML=G.map((g,i)=>`<button type="button" class="tab${has(sel,g)?' ok':''}" style="--c:${g.c}" role="tab" id="t${i}" aria-selected="${i===step}" data-i="${i}"><img src="jg/${g.img}.webp" alt=""><span>${g.t}</span><span class="ck" aria-label="${has(sel,g)?'고름':'안 고름'}">✓</span></button>`).join('');
+}
+function renderMenu(){
+ const g=G[step],m=$('#menu');m.style.setProperty('--c',g.c);
+ m.innerHTML=`<div class="mhead"><div><span class="no">차림 ${step+1} / ${G.length}</span><h3>${g.t} 차림</h3><p>${g.h}</p></div><img src="jg/${g.img}.webp" alt=""></div>
+ <div class="mbody">
+  <div class="chips">${g.o.map((o,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${g.multi?sel[g.k].includes(i):(!sel.cus[g.k]&&sel[g.k]===i)}">${o[0]}</button>`).join('')}</div>
+  ${CUS.includes(g.k)?`<div class="cus"><label for="cus">직접 쓰기</label><input type="text" id="cus" maxlength="30" placeholder="${g.ph}" value="${esc(sel.cus[g.k])}"></div>`:''}
+  ${step===G.length-1?`<div class="cus"><label for="extra">더 넣을 것</label><input type="text" id="extra" maxlength="40" placeholder="예: 주근깨, 양갈래 머리, 노란 우비" value="${esc(extraVal)}"></div>`:''}
+  <div class="nav"><button type="button" class="gh" id="prev"${step?'':' disabled'}>이전 차림</button>
+   <div class="mid"><button type="button" class="gh" id="none">선택 취소</button><button type="button" class="ye" id="rand">랜덤 추천</button></div>
+   <button type="button" id="next">${step<G.length-1?'다음 차림':'주문서 보기'}</button></div>
+ </div>`;
+}
+function pickOf(s,k){const g=grp(k),cu=s.cus[k];
+ if(g.multi){const a=s[k].map(i=>g.o[i]);if(cu)a.push(['',cu,cu+' (written in Korean)']);return a}
+ if(cu)return ['',cu,cu+' (written in Korean)'];return s[k]===null?null:g.o[s[k]]}
+function build(s,l,photo,extra){
+ if(!anyPicked(s)&&!extra)return '';
+ const st=pickOf(s,'style'),jb=pickOf(s,'job'),ex=pickOf(s,'expr'),po=pickOf(s,'pose'),bg=pickOf(s,'bg'),pr=pickOf(s,'prop'),co=pickOf(s,'color');
+ if(l==='ko'){
+  let t=(photo?'첨부한 사진 속 인물의 얼굴 생김새와 머리 모양을 살려서, 이 사람을 ':'나만의 캐릭터를 ')+(st?`${st[1]} 스타일의 캐릭터로 그려 주세요.`:'귀여운 캐릭터로 그려 주세요.');
+  if(jb)t+=`\n- 직업 · 옷: ${jb[1]}`;
+  if(ex)t+=`\n- 표정: ${ex[1]}${s.cus.expr?'':' 표정'}`;
+  if(po)t+=`\n- 포즈: ${po[1]}${s.cus.pose?'':' 모습'}`;
+  if(pr.length)t+=`\n- 소품: ${pr.map(p=>p[1]).join(', ')}`;
+  if(bg)t+=`\n- 배경: ${bg[1]}`;
+  if(co)t+=`\n- 색감: ${co[1]}`;
+  if(extra)t+=`\n- 더하기: ${extra}`;
+  return t+'\n전신이 보이게, 밝고 귀엽고 사랑스럽게 그려 주세요. 그림 안에 글자는 넣지 말아 주세요.';
+ }
+ let t=(photo?"Using the attached photo as a reference for the person's face and hairstyle, draw this person":'Draw an original character')+(st?` as an adorable character in ${st[2]}.`:' as an adorable character.');
+ if(jb)t+=`\n- Job / outfit: ${jb[2]}`;
+ if(ex)t+=`\n- Expression: ${ex[2]}`;
+ if(po)t+=`\n- Pose: ${po[2]}`;
+ if(pr.length)t+=`\n- Items: ${pr.map(p=>p[2]).join(', ')}`;
+ if(bg)t+=`\n- Background: ${bg[2]}`;
+ if(co)t+=`\n- Colors: ${co[2]}`;
+ if(extra)t+=`\n- Extra (in Korean): ${extra}`;
+ return t+'\nFull body, bright, cute and lovable. No text in the image.';
+}
+const labelOf=(s,g)=>{const p=pickOf(s,g.k);if(g.multi)return [...s[g.k].map(i=>g.o[i][0]),...(s.cus[g.k]?[s.cus[g.k]]:[])].join(', ');return s.cus[g.k]||(p?p[0]:'')};
+function renderOrder(){
+ $('#rows').innerHTML=G.map(g=>{const v=labelOf(sel,g);return `<dt>${g.t}</dt><dd class="${v?'':'no'}">${esc(v||'아직 안 골랐어요')}</dd>`}).join('');
+ const t=build(sel,lang,$('#usePhoto').checked,extraVal.trim());
+ $('#prompt').value=t;$('#prompt').placeholder='차림표에서 고르면 여기에 주문서가 써져요.';
+ $('#copy').disabled=!t;$('#save').disabled=!t;
+ $('#ono').textContent=`주문 제 ${made}호`;
+}
+function renderAll(){renderTabs();renderMenu();renderOrder()}
+
+function renderColl(){
+ if(!coll.length){$('#coll').innerHTML=`<div class="empty"><img src="jg/empty.webp" alt=""><span>아직 올린 주문서가 없어요.<br>'주문서 올리기'나 '장금이 추천 4가지'를 눌러 봐요!</span></div>`;return}
+ const cs=G.map(g=>g.c);
+ $('#coll').innerHTML=coll.map((c,i)=>`<div class="ticket" style="--tc:${cs[c.no%cs.length]}"><div><div class="n">주문 제 ${c.no}호</div><div class="t">${esc(c.name||'나의 캐릭터')}</div></div>
+  <div class="tg">${G.map(g=>labelOf(c.s,g)).filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div>
+  <div class="btns"><button type="button" data-a="copy" data-i="${i}">복사</button><button type="button" class="gh" data-a="edit" data-i="${i}">고치기</button><button type="button" class="gh" data-a="del" data-i="${i}">지우기</button></div></div>`).join('');
+}
+
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
+async function doCopy(t){
+ let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  try{const a=$('#prompt'),old=a.value;a.value=t;a.removeAttribute('readonly');a.select();ok=document.execCommand('copy');a.setAttribute('readonly','');if(ok)a.value=old}catch(e2){}
+ }
+ if(ok)toast('복사 완료! AI 그림 도구에 붙여 넣어 보세요.');
+ else{toast('복사가 안 됐어요. 주문서 글을 길게 눌러 직접 복사해 주세요.');$('#prompt').value=t;$('#prompt').select()}
+}
+const rnd=n=>Math.floor(Math.random()*n);
+function randProps(){const n=rnd(3)+1,s=new Set();while(s.size<n)s.add(rnd(grp('prop').o.length));return [...s]}
+function randomSel(){const s=blank();for(const g of G)s[g.k]=g.multi?randProps():rnd(g.o.length);return s}
+
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;step=+t.dataset.i;renderAll()});
+$('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;step=(step+(e.key==='ArrowRight'?1:G.length-1))%G.length;renderAll();$('#t'+step).focus()});
+$('#menu').addEventListener('click',e=>{
+ const g=G[step],c=e.target.closest('.chip');
+ if(c){const i=+c.dataset.i;
+  if(g.multi){const a=sel[g.k];if(a.includes(i))sel[g.k]=a.filter(x=>x!==i);else if(a.length>=g.multi){toast(`${g.t}은 ${g.multi}개까지 고를 수 있어요.`);return}else sel[g.k]=[...a,i]}
+  else if(sel[g.k]===i&&!sel.cus[g.k])sel[g.k]=null;
+  else{sel[g.k]=i;if(CUS.includes(g.k))sel.cus[g.k]=''}
+  renderAll();return}
+ const id=e.target.id;
+ if(id==='next'){if(step<G.length-1){step++;renderAll();$('#t'+step).scrollIntoView({block:'nearest',inline:'nearest'})}else $('#h-order').scrollIntoView({behavior:'smooth',block:'center'})}
+ if(id==='prev'&&step>0){step--;renderAll()}
+ if(id==='rand'){sel[g.k]=g.multi?randProps():rnd(g.o.length);if(CUS.includes(g.k))sel.cus[g.k]='';renderAll()}
+ if(id==='none'){sel[g.k]=g.multi?[]:null;if(CUS.includes(g.k))sel.cus[g.k]='';renderAll()}
+});
+$('#menu').addEventListener('input',e=>{
+ if(e.target.id==='extra'){extraVal=e.target.value;renderOrder()}
+ if(e.target.id==='cus'){const g=G[step];sel.cus[g.k]=e.target.value.trim();if(!g.multi)document.querySelectorAll('#menu .chip').forEach(c=>c.setAttribute('aria-pressed',!sel.cus[g.k]&&sel[g.k]===+c.dataset.i));renderTabs();renderOrder()}
+});
+$('#nick').addEventListener('input',renderOrder);
+$('#usePhoto').addEventListener('change',renderOrder);
+function setLang(l){lang=l;$('#tko').setAttribute('aria-selected',l==='ko');$('#ten').setAttribute('aria-selected',l==='en');renderOrder()}
+$('#tko').onclick=()=>setLang('ko');$('#ten').onclick=()=>setLang('en');
+$('#copy').onclick=()=>{if($('#prompt').value)doCopy($('#prompt').value)};
+function add(s,name,extra){if(coll.length>=12){toast('주문서는 12개까지 올릴 수 있어요.');return false}coll.push({s:clone(s),name,extra,no:made++});return true}
+$('#save').onclick=()=>{if(add(sel,$('#nick').value.trim(),extraVal.trim())){renderColl();renderOrder();toast('주문서를 올렸어요!')}};
+$('#four').onclick=()=>{let n=0;for(let i=0;i<4;i++)if(add(randomSel(),'',''))n++;renderColl();renderOrder();if(n)toast(`장금이 추천 주문서 ${n}개를 올렸어요!`);$('#coll').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#clearAll').onclick=()=>{coll=[];renderColl()};
+$('#coll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=coll[i];if(!c)return;
+ if(b.dataset.a==='copy')doCopy(build(c.s,lang,$('#usePhoto').checked,c.extra));
+ if(b.dataset.a==='del'){coll.splice(i,1);renderColl()}
+ if(b.dataset.a==='edit'){sel=clone(c.s);$('#nick').value=c.name;extraVal=c.extra;coll.splice(i,1);step=0;renderColl();renderAll();$('#tabs').scrollIntoView({behavior:'smooth'})}});
+const PHR=['방금 그린 캐릭터와 같은 얼굴, 같은 머리 모양으로 포즈만 바꿔 주세요.', '다른 건 그대로 두고 배경만 별이 반짝이는 우주로 바꿔 주세요.', '얼굴을 사진 속 인물과 더 닮게 그려 주세요.', '더 귀엽게, 눈을 더 크고 반짝이게 그려 주세요.', '흰 배경의 정사각형 그림으로, 스티커처럼 만들어 주세요.', '이 캐릭터의 여러 가지 표정 6개를 한 장에 모아 그려 주세요.', '그림 안에 있는 글자는 모두 지워 주세요.'];
+$('#phr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const t=PHR[+b.dataset.phr];let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){}
+ $('#toast2').textContent=ok?'복사했어요! AI에게 붙여 넣어 보세요.':'복사가 안 됐어요. 문장을 길게 눌러 직접 복사해 주세요.';setTimeout(()=>$('#toast2').textContent='',3500)});
+
+const BOARD_URL='https://b.tkbell.co.kr/tkboard/woi/1256396/Fv79UK4Mhx.do?pageSeq=1138786';
+if(BOARD_URL.startsWith('https://')){const l=$('#boardLink');l.href=BOARD_URL;l.hidden=false}
+let bImg=null,bURL='';
+const stamp=new Image();stamp.src='jg/expr.webp';
+function wrapText(ctx,t,x,y,maxW,lh){let line='',lines=[];for(const ch of t){const test=line+ch;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=ch}else line=test}lines.push(line);lines.slice(0,2).forEach((l,i)=>ctx.fillText(l,x,y+i*lh))}
+async function drawCard(){
+ try{await Promise.all([document.fonts.load('60px "Song Myung"'),document.fonts.load('40px Jua')])}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#FBF6EA';x.fillRect(0,0,W,H);
+ // roof
+ x.fillStyle='#4a5568';x.fillRect(0,0,W,70);x.fillStyle='#3a4352';for(let i=0;i<W;i+=54){x.beginPath();x.arc(i+27,70,24,0,Math.PI);x.fill()}
+ const cols=['#2E8B6E','#C8402F','#F2B630','#2E5FA8','#ffffff'],ws=[34,12,10,24,6];let px=0,k=0;while(px<W){x.fillStyle=cols[k%5];x.fillRect(px,96,ws[k%5],18);px+=ws[k%5];k++}
+ x.fillStyle='#5B3A29';x.fillRect(0,114,W,18);
+ // sign
+ x.fillStyle='#5B3A29';x.beginPath();x.roundRect(250,170,580,84,10);x.fill();x.strokeStyle='#8a6040';x.lineWidth=4;x.strokeRect(258,178,564,68);
+ x.fillStyle='#F6D88A';x.font='44px "Song Myung", serif';x.textAlign='center';x.textBaseline='middle';x.fillText('코딩장금이 수라간 자랑 카드',540,213);
+ // frame
+ const fx=140,fy=300,fw=800,fh=720;x.fillStyle='#fff';x.shadowColor='rgba(60,30,10,.18)';x.shadowBlur=30;x.shadowOffsetY=10;x.beginPath();x.roundRect(fx-20,fy-20,fw+40,fh+40,28);x.fill();x.shadowColor='transparent';
+ if(bImg){const r=Math.min(fw/bImg.width,fh/bImg.height),w=bImg.width*r,h=bImg.height*r;x.drawImage(bImg,fx+(fw-w)/2,fy+(fh-h)/2,w,h)}
+ else{x.fillStyle='#F3EBDD';x.beginPath();x.roundRect(fx,fy,fw,fh,16);x.fill();x.fillStyle='#a08d80';x.font='40px Jua, sans-serif';x.fillText('여기에 내 캐릭터 그림이 들어가요',540,fy+fh/2)}
+ // stamp
+ if(stamp.complete&&stamp.naturalWidth){const sw=190,sh=sw*stamp.naturalHeight/stamp.naturalWidth;x.drawImage(stamp,W-sw-40,fy+fh-sh+40,sw,sh)}
+ x.save();x.translate(170,1020);x.rotate(-0.18);x.strokeStyle='#C8402F';x.lineWidth=7;x.beginPath();x.arc(0,0,74,0,Math.PI*2);x.stroke();x.fillStyle='#C8402F';x.font='34px "Song Myung", serif';x.fillText('참 잘',0,-16);x.fillText('했어요',0,26);x.restore();
+ // texts
+ x.textAlign='center';x.fillStyle='#3B2420';x.font='64px "Song Myung", serif';x.fillText($('#bname').value.trim()||'나의 캐릭터',540,1110);
+ x.fillStyle='#5a4238';x.font='38px Jua, sans-serif';wrapText(x,$('#bmsg').value.trim()||'한 줄 자랑을 적어 보세요!',540,1180,880,50);
+ x.fillStyle='#8b7266';x.font='30px Jua, sans-serif';const by=$('#bby').value.trim();x.fillText((by?'만든 사람: '+by+'  ·  ':'')+'MUKEUNJI 수라간',540,1300);
+ return c;
+}
+let lastCanvas=null,drawT;
+async function refreshCard(){lastCanvas=await drawCard();$('#bimg').src=lastCanvas.toDataURL('image/png')}
+function sched(){clearTimeout(drawT);drawT=setTimeout(refreshCard,200)}
+['#bname','#bmsg','#bby'].forEach(id=>$(id).addEventListener('input',sched));
+stamp.onload=sched;
+$('#bfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('#btoast').textContent='그림 파일만 올릴 수 있어요.';return}
+ if(bURL)URL.revokeObjectURL(bURL);bURL=URL.createObjectURL(f);const im=new Image();im.onload=()=>{bImg=im;$('#drop').classList.add('on');refreshCard()};im.src=bURL;e.target.value=''});
+$('#bsave').onclick=async()=>{
+ if(!lastCanvas)await refreshCard();
+ const blob=await new Promise(r=>lastCanvas.toBlob(r,'image/png'));const name=($('#bname').value.trim()||'나의캐릭터').replace(/[\\/:*?"<>|]/g,'')+'_자랑카드.png';
+ try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});$('#btoast').textContent='저장했어요! 게시판에 올려 자랑해 봐요.';return}}catch(e){}
+ if(!window.claude){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#btoast').textContent='저장했어요! 게시판에 올려 자랑해 봐요.';return}
+ $('#btoast').textContent='저장 버튼이 안 되면 카드 그림을 길게 누르거나 오른쪽 클릭해서 "이미지 저장"을 눌러요.';
+};
+refreshCard();
+renderAll();renderColl();
+}
+</script>
+</body>
+</html>
