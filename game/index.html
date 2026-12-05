@@ -148,6 +148,27 @@ button{font:inherit;color:inherit}
 .fx span{flex:1}
 .fx em{font-style:normal;flex:none;font-size:13px;font-weight:700;color:var(--lav-d);background:#fff;border-radius:999px;padding:4px 10px}
 
+/* 게임세상 속으로 */
+.world{padding:48px 0 56px}
+.whead{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.whead img{width:90px;flex:none}
+.whead h2{font-size:32px;line-height:1.15}
+.whead p{margin:4px 0 0;color:var(--soft)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.gm{background:#fff;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.gm:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,59,92,.1)}
+.gm .shot{display:block;aspect-ratio:720/456;position:relative;background:linear-gradient(140deg,#FFE3EC,#EEE6FF 55%,#E3F4FF)}
+.gm .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.gm .shot{overflow:hidden}.gm .shot img.st{position:absolute;inset:0;object-fit:contain;padding:22px}
+.gm .shot span{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.gm .gb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gm h3{font-size:22px;line-height:1.2}
+.gm p{margin:0;color:var(--soft);font-size:15px}
+.gm dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
+.gm dt{font-weight:700;color:var(--lav-d)}.gm dd{margin:0;color:var(--ink)}
+.gm .btn{margin-top:auto;align-self:flex-start;background:var(--lav);color:#fff;min-height:46px;padding:0 22px;box-shadow:0 6px 14px rgba(138,108,207,.28)}
+.wnote{margin:16px 0 0;color:var(--soft);font-size:14px}
+
 footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 footer img{width:30px;height:30px;object-fit:contain}
@@ -187,6 +208,7 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
       <a href="#make">기획하기</a>
       <a href="#paper">기획서</a>
       <a href="#mission">게임 개발자 미션</a>
+      <a href="#world">게임세상 속으로</a>
     </nav>
   </div>
 </header>
@@ -318,6 +340,72 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
       <p>누르면 바로 복사돼요.</p>
       <div class="fixes" id="fixes"></div>
     </div>
+  </div>
+</section>
+
+<section class="world" id="world">
+  <div class="wrap">
+    <div class="whead">
+      <img src="assets/cheer.png" alt="">
+      <div><h2>게임세상 속으로</h2><p>묵은지 선생님이 AI와 함께 만든 게임이에요. 해 보고, 나는 어떤 게임을 만들지 떠올려 봐요.</p></div>
+    </div>
+    <div class="wgrid">
+      <article class="gm">
+        <a class="shot" href="world/racing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/world/racing.webp" alt="스위티 그랑프리 첫 화면" loading="lazy"><span>레이싱</span></a>
+        <div class="gb">
+          <h3>스위티 그랑프리</h3>
+          <p>사탕과 케이크로 만든 트랙을 달리는 디저트 카트 레이싱! 레이서를 골라 1등에 도전해요.</p>
+          <dl><dt>조작</dt><dd>← → 핸들 · ↑ 가속 · Space 부스트</dd><dt>난이도</dt><dd>초급 · 중급 · 고급</dd></dl>
+          <a class="btn" href="world/racing/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+      <article class="gm">
+        <a class="shot" href="world/sky/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/world/sky.webp" alt="슈가 스카이 스쿼드론 첫 화면" loading="lazy"><span>슈팅</span></a>
+        <div class="gb">
+          <h3>슈가 스카이 스쿼드론</h3>
+          <p>달콤한 하늘을 날며 하트 샷과 비눗방울로 디저트 악당을 물리쳐요. 마지막엔 거대 컵케이크 보스!</p>
+          <dl><dt>조작</dt><dd>방향키 이동 · Space 발사 · X 러브 봄</dd><dt>난이도</dt><dd>초급 · 중급 · 고급</dd></dl>
+          <a class="btn" href="world/sky/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+      <article class="gm">
+        <a class="shot" href="world/balloon/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/world/balloon.webp" alt="풍선팡팡 첫 화면" loading="lazy"><span>클릭</span></a>
+        <div class="gb">
+          <h3>풍선팡팡</h3>
+          <p>하늘로 날아오르는 풍선을 콕콕 눌러 팡팡! 60초 동안 최고 점수에 도전해요.</p>
+          <dl><dt>조작</dt><dd>마우스 클릭 · 화면 터치</dd><dt>특징</dt><dd>황금 · 무지개 · 시계 풍선, 번개는 조심!</dd></dl>
+          <a class="btn" href="world/balloon/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+      <article class="gm">
+        <a class="shot" href="world/block/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/world/block.webp" alt="뽀작뽀작 블록 첫 화면" loading="lazy"><span>아케이드</span></a>
+        <div class="gb">
+          <h3>뽀작뽀작 블록</h3>
+          <p>표정이 살아 있는 말랑 블록을 쌓아요. 한 줄을 꽉 채우면 블록이 웃으며 사라져요.</p>
+          <dl><dt>조작</dt><dd>← → 이동 · ↑ 돌리기 · Space 바로 내리기</dd><dt>속도</dt><dd>느긋 · 보통 · 빠름</dd></dl>
+          <a class="btn" href="world/block/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+      <article class="gm">
+        <a class="shot" href="world/sejong/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/world/sejong.webp" alt="세종대왕 테트리스 첫 화면" loading="lazy"><span>퍼즐</span></a>
+        <div class="gb">
+          <h3>세종대왕 테트리스</h3>
+          <p>떨어지는 자음과 모음을 이어 한글 낱말을 완성하는 국악풍 퍼즐 게임. 오늘의 과거시험에도 도전해요.</p>
+          <dl><dt>조작</dt><dd>마우스나 손가락으로 글자를 끌어 낱말 잇기</dd><dt>난이도</dt><dd>편안하게 · 도전</dd></dl>
+          <a class="btn" href="world/sejong/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+      <article class="gm">
+        <a class="shot" href="https://cake-game.cjstkyy10.workers.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="st" src="assets/cheer.png" alt=""><span>균형</span></a>
+        <div class="gb">
+          <h3>흔들흔들 10단 케이크 배달</h3>
+          <p>말랑말랑 무지개 슬라임이 10단 케이크를 싣고 바람 부는 언덕길을 달려요. 케이크가 무너지지 않게 균형을 잡아 배달해요!</p>
+          <dl><dt>조작</dt><dd>균형 잡으며 달리기</dd><dt>특징</dt><dd>바람 부는 언덕길</dd></dl>
+          <a class="btn" href="https://cake-game.cjstkyy10.workers.dev/" target="_blank" rel="noopener">게임 시작</a>
+        </div>
+      </article>
+    </div>
+    <p class="wnote">게임은 새 탭에서 열려요. 다 하고 나면 이 탭으로 돌아와요.</p>
   </div>
 </section>
 
