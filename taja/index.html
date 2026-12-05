@@ -124,6 +124,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
 .rec td.n,.rec th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* 선생님 */
+.editor{background:var(--sky);border-radius:18px;padding:4px 16px 14px;margin-top:10px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{border:2px solid var(--line);background:var(--field);border-radius:14px;min-height:46px;padding:0 16px;font-weight:700}
 .seg button[aria-pressed=true]{background:#E3D7FF;border-color:var(--purple);color:#4A3B5C}
@@ -294,6 +295,7 @@ const FIREBASE_CONFIG = {
 
 /* ===== 글감 (직접 쓴 글과 속담) ===== */
 const TEXTS = [
+ {id:'t0',title:'애국가 1절',body:'동해 물과 백두산이 마르고 닳도록\n하느님이 보우하사 우리나라 만세\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세'},
  {id:'t1',title:'아침 교실',body:'창문을 열면 맑은 바람이 교실로 들어온다.\n친구들은 하나둘 자리에 앉아 가방을 정리한다.\n칠판 옆 화분에는 어제보다 조금 더 자란 새싹이 있다.\n오늘은 어떤 재미있는 일이 기다리고 있을까?\n선생님의 인사와 함께 우리 반의 하루가 시작된다.'},
  {id:'t2',title:'바다로 간 거북이',body:'작은 거북이 한 마리가 모래밭에서 태어났다.\n거북이는 반짝이는 바다를 향해 천천히 기어갔다.\n파도가 밀려올 때마다 몸이 뒤로 밀렸지만 포기하지 않았다.\n마침내 차가운 물이 등을 감싸자 거북이는 힘껏 헤엄쳤다.\n넓은 바다는 거북이에게 새로운 세상을 보여 주었다.'},
  {id:'t3',title:'우리 반 텃밭',body:'봄이 되자 우리 반은 학교 뒤뜰에 작은 텃밭을 만들었다.\n상추와 방울토마토 모종을 심고 이름표도 꽂아 두었다.\n쉬는 시간마다 물을 주러 가는 친구들이 점점 늘어났다.\n여름이 오자 빨갛게 익은 토마토가 주렁주렁 열렸다.\n함께 기른 채소로 비빔밥을 만들어 먹은 날은 정말 행복했다.'},
@@ -307,7 +309,7 @@ const WORDSETS = [
  {id:'w4',title:'겹받침 낱말',words:'닭 흙 삶 값 몫 넋 넓이 앉다 읽다 젊다 굶다 밟다 핥다 옳다 싫다 많다 괜찮아 훌륭해 왼쪽 맑음'}
 ];
 const LIMITS = [[0,'끝까지'],[60,'1분'],[120,'2분'],[180,'3분'],[300,'5분']];
-const COUNTS = [10,20,30];
+const COUNTS = [0,10,20,30];
 
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -356,43 +358,63 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(
 $('#homeBtn').onclick=()=>{ if(Room.code&&!Room.teacher) Room.leave(); TR.changing=null; go('home') };
 
 /* ===== 시험 고르기 (혼자 연습, 선생님 공통) ===== */
-const pick={solo:store.get('taja-pick-solo',{kind:'long',src:'t1',limit:0,count:20}),teach:store.get('taja-pick-teach',{kind:'long',src:'t1',limit:180,count:20})};
+const pick={solo:store.get('taja-pick-solo',{kind:'long',src:'t0',limit:0,count:20,order:0}),teach:store.get('taja-pick-teach',{kind:'long',src:'t0',limit:0,count:20,order:0})};
 function renderPicker(sel,who){
-  const p=pick[who], box=$(sel);
-  const srcs=p.kind==='long'?allTexts():WORDSETS;
+  const p=pick[who], box=$(sel), L=p.kind==='long';
+  const srcs=L?allTexts():allWords();
   if(!srcs.some(s=>s.id===p.src)) p.src=srcs[0].id;
+  const cur=srcs.find(s=>s.id===p.src);
   box.innerHTML=`
    <label class="f">종류</label>
-   <div class="seg" data-k="kind"><button type="button" data-v="long" aria-pressed="${p.kind==='long'}">긴 글</button><button type="button" data-v="word" aria-pressed="${p.kind==='word'}">낱말</button></div>
-   <label class="f" for="${who}Src">${p.kind==='long'?'글':'낱말 묶음'}</label>
-   <select id="${who}Src">${srcs.map(s=>`<option value="${esc(s.id)}"${s.id===p.src?' selected':''}>${esc(s.title)}</option>`).join('')}${p.kind==='long'?'<option value="__new">+ 글 직접 넣기</option>':''}</select>
-   <div id="${who}New" hidden>
-     <label class="f" for="${who}NT">제목</label><input type="text" id="${who}NT" maxlength="30" placeholder="예: 3단원 읽기 자료">
-     <label class="f" for="${who}NB">글 (줄을 바꾸면 따로 쳐요)</label><textarea id="${who}NB" placeholder="교과서 문단이나 시를 붙여 넣으세요."></textarea>
-     <div class="row" style="margin-top:8px"><button class="btn mint" type="button" id="${who}Save">이 글 저장</button></div>
+   <div class="seg" data-k="kind"><button type="button" data-v="long" aria-pressed="${L}">긴 글</button><button type="button" data-v="word" aria-pressed="${!L}">낱말</button></div>
+   <label class="f" for="${who}Src">${L?'지문':'낱말 묶음'}</label>
+   <div class="row"><select id="${who}Src" style="flex:1 1 220px;width:auto">${srcs.map(s=>`<option value="${esc(s.id)}"${s.id===p.src?' selected':''}>${s.id.startsWith('c')?'[내가 만든] ':''}${esc(s.title)}</option>`).join('')}</select>
+     <button class="btn lav" type="button" id="${who}Add">${L?'지문 직접 넣기':'낱말 문제 내기'}</button>${cur&&cur.id.startsWith('c')?`<button class="btn" type="button" id="${who}Edit">고치기</button><button class="btn ghost" type="button" id="${who}Del">지우기</button>`:''}</div>
+   <div id="${who}New" class="editor" hidden>
+     <label class="f" for="${who}NT">제목</label><input type="text" id="${who}NT" maxlength="30" placeholder="${L?'예: 3단원 읽기 자료':'예: 이번 주 받아쓰기 낱말'}">
+     <label class="f" for="${who}NB">${L?'지문 (복사해서 붙여 넣으세요. 줄이 길면 알아서 나눠요)':'낱말 (띄어쓰기, 쉼표, 줄 바꿈으로 나눠 주세요)'}</label>
+     <textarea id="${who}NB" placeholder="${L?'교과서 문단이나 시를 붙여 넣으세요.':'예: 사과 바나나 포도 수박 딸기'}"></textarea>
+     <div class="row" style="margin-top:8px"><button class="btn mint" type="button" id="${who}Save">저장하고 고르기</button><button class="btn" type="button" id="${who}Cancel">취소</button><span class="small" id="${who}Cnt"></span></div>
    </div>
    <p class="small" id="${who}Prev" style="margin:8px 0 0"></p>
-   ${p.kind==='word'?`<label class="f">낱말 수</label><div class="seg" data-k="count">${COUNTS.map(n=>`<button type="button" data-v="${n}" aria-pressed="${p.count===n}">${n}개</button>`).join('')}</div>`:''}
+   ${!L?`<label class="f">낱말 수</label><div class="seg" data-k="count">${COUNTS.map(n=>`<button type="button" data-v="${n}" aria-pressed="${p.count===n}">${n?n+'개':'묶음 전부'}</button>`).join('')}</div>
+   <label class="f">순서</label><div class="seg" data-k="order"><button type="button" data-v="0" aria-pressed="${!p.order}">섞어서</button><button type="button" data-v="1" aria-pressed="${!!p.order}">넣은 순서대로</button></div>`:''}
    <label class="f">시간</label>
    <div class="seg" data-k="limit">${LIMITS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${p.limit===v}">${l}</button>`).join('')}</div>`;
-  const sv=()=>store.set('taja-pick-'+who,p);
-  box.querySelectorAll('.seg').forEach(seg=>seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=seg.dataset.k;p[k]=k==='kind'?b.dataset.v:+b.dataset.v;sv();renderPicker(sel,who)});
-  const srcSel=$('#'+who+'Src'), prev=$('#'+who+'Prev');
-  const showPrev=()=>{const s=srcs.find(x=>x.id===p.src); if(!s){prev.textContent='';return}
-    prev.textContent=p.kind==='long'?toLines(s.body).slice(0,2).join(' / ')+' …  ('+toLines(s.body).length+'줄)':s.words.split(/\s+/).slice(0,8).join(', ')+' …';
-    const isCustom=s.id.startsWith('c'); prev.innerHTML=esc(prev.textContent)+(isCustom?` <button class="btn ghost" type="button" id="${who}Del">이 글 지우기</button>`:'');
-    if(isCustom) $('#'+who+'Del').onclick=()=>{store.set('taja-custom',customTexts().filter(x=>x.id!==s.id));p.src='t1';sv();renderPicker(sel,who)} };
-  srcSel.onchange=()=>{ if(srcSel.value==='__new'){$('#'+who+'New').hidden=false;prev.textContent='';$('#'+who+'NT').focus();return} $('#'+who+'New').hidden=true;p.src=srcSel.value;sv();showPrev() };
-  const save=$('#'+who+'Save'); if(save) save.onclick=()=>{const t=$('#'+who+'NT').value.trim()||'직접 넣은 글',b=$('#'+who+'NB').value; if(!toLines(b).length){$('#'+who+'NB').focus();return}
-    const id='c'+Date.now().toString(36); store.set('taja-custom',customTexts().concat([{id,title:t,body:b}])); p.src=id;sv();renderPicker(sel,who)};
-  showPrev();
+  const sv=()=>store.set('taja-pick-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
+  const key=L?'taja-custom':'taja-custom-words', mine=()=>store.get(key,[]);
+  box.querySelectorAll('.seg').forEach(seg=>seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=seg.dataset.k;p[k]=k==='kind'?b.dataset.v:+b.dataset.v;redo()});
+  const prev=$('#'+who+'Prev'), ed=$('#'+who+'New'), nt=$('#'+who+'NT'), nb=$('#'+who+'NB'), cnt=$('#'+who+'Cnt');
+  const count=()=>{cnt.textContent=L?toLines(nb.value).length+'줄':splitWords(nb.value).length+'개'};
+  nb.oninput=count;
+  if(cur) prev.textContent=L?toLines(cur.body).slice(0,2).join(' / ')+' …  (모두 '+toLines(cur.body).length+'줄)':splitWords(cur.words).slice(0,10).join(', ')+' …  (모두 '+splitWords(cur.words).length+'개)';
+  let editing=null;
+  const open=it=>{editing=it||null;ed.hidden=false;nt.value=it?it.title:'';nb.value=it?(L?it.body:splitWords(it.words).join(' ')):'';count();(it?nb:nt).focus()};
+  $('#'+who+'Src').onchange=e=>{p.src=e.target.value;redo()};
+  $('#'+who+'Add').onclick=()=>open(null);
+  $('#'+who+'Cancel').onclick=()=>{ed.hidden=true};
+  const eb=$('#'+who+'Edit'); if(eb) eb.onclick=()=>open(cur);
+  const db=$('#'+who+'Del'); if(db) db.onclick=()=>{store.set(key,mine().filter(x=>x.id!==cur.id));p.src=srcs[0].id;redo()};
+  $('#'+who+'Save').onclick=()=>{
+    const t=nt.value.trim()||(L?'직접 넣은 지문':'직접 낸 낱말'), b=nb.value;
+    if(L?!toLines(b).length:!splitWords(b).length){nb.focus();return}
+    const item=L?{title:t,body:b}:{title:t,words:splitWords(b).join(' ')};
+    const list=mine();
+    if(editing){const i=list.findIndex(x=>x.id===editing.id);if(i>=0)list[i]={...list[i],...item};p.src=editing.id}
+    else{const id=(L?'c':'cw')+Date.now().toString(36);list.push({id,...item});p.src=id; if(!L) p.count=0}
+    store.set(key,list); redo();
+  };
 }
+function splitWords(s){return String(s||'').split(/[\s,，、·]+/).map(w=>w.trim()).filter(Boolean)}
+function allWords(){return WORDSETS.concat(store.get('taja-custom-words',[]))}
 /* 고른 것으로 시험지 만들기 */
 function buildTest(p){
   if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
-  const s=WORDSETS.find(x=>x.id===p.src)||WORDSETS[0]; const ws=s.words.split(/\s+/).filter(Boolean);
-  let units=[]; const need=p.limit?120:p.count; while(units.length<need) units=units.concat(shuffle(ws));
-  return {kind:'word',title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:p.count};
+  const s=allWords().find(x=>x.id===p.src)||WORDSETS[0]; const ws=splitWords(s.words);
+  const mix=a=>p.order?a.slice():shuffle(a);
+  const need=p.limit?Math.max(120,ws.length):(p.count||ws.length);
+  let units=[]; while(units.length<need) units=units.concat(mix(ws));
+  return {kind:'word',title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:need};
 }
 function testTags(t){ const a=[t.kind==='long'?'긴 글 검정':'낱말 연습',t.title]; a.push(t.limit?LIMITS.find(l=>l[0]===t.limit)?.[1]+' 동안':(t.kind==='word'?t.units.length+'개':'끝까지')); return a }
 
