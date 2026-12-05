@@ -10,6 +10,7 @@
 | `helper/` | 수업 도우미 (돌림판·랜덤 뽑기·사다리 타기·타이머·노래 미션) | `/helper/` |
 | `character/` | 코딩장금이 캐릭터 수라간 (나만의 캐릭터 만들기) | `/character/` |
 | (외부 링크) | 그림 맞히기 퀴즈 | https://catchmind-classroom.vercel.app/ |
+| (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 
 ## 새 앱 추가 방법
 
