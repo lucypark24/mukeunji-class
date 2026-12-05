@@ -130,6 +130,9 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
 .roomhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FFE3EC,#E9E0FF 55%,#DDF0FF);border-radius:24px;padding:16px 22px;color:#3A2F48;margin-bottom:16px}
 .roomhead .rc{font-family:Jua,sans-serif;font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:.12em}
 .roomhead small{display:block;font-weight:700}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--sky);border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.share .grow{flex:1 1 260px}.share small{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.share input{font-size:16px!important;background:var(--card)!important}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
 .pl{background:var(--field);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
 .pl b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -251,7 +254,11 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
   <section class="card" id="v-troom" hidden>
     <div class="roomhead">
       <div><small>방 번호</small><div class="rc" id="trCode">000000</div></div>
-      <div><small>시험</small><div class="jua" style="font-size:24px" id="trTest"></div><div class="small" id="trUrl" style="color:#5A4A6E"></div></div>
+      <div><small>시험</small><div class="jua" style="font-size:24px" id="trTest"></div></div>
+    </div>
+    <div class="share">
+      <div class="grow"><small>학생용 링크 (방 번호가 미리 들어가 있어요)</small><input type="text" id="trLink" readonly aria-label="학생용 링크"></div>
+      <button class="btn mint" type="button" id="trLinkCopy">학생 링크 복사</button>
     </div>
     <div class="row">
       <button class="btn big" type="button" id="trStart">시험 시작</button>
@@ -650,7 +657,7 @@ async function makeRoom(test,code){
 function openRoom(code){
   TR.offs.forEach(f=>f&&f()); TR.offs=[]; TR.code=code; Room.teacher=true;
   show('troom'); $('#trCode').textContent=code;
-  const url=location.href.split(/[?#]/)[0]; $('#trUrl').textContent=/^https?:/.test(url)&&!/claude|usercontent/.test(url)?url.replace(/^https?:\/\//,'')+'  →  시험 입장':'';
+  $('#trLink').value=location.href.split(/[?#]/)[0]+'?room='+code;
   $('#demoBox').hidden=!Net.demo;
   TR.offs.push(Net.on(`rooms/${code}/info`,v=>{TR.info=v;drawRoom()}));
   TR.offs.push(Net.on(`rooms/${code}/players`,v=>{TR.players=v||{};drawRoom()}));
@@ -687,6 +694,11 @@ $('#makeRoom').onclick=()=>makeRoom(buildTest(pick.teach),TR.changing||null).the
 $('#reopenRoom').onclick=async()=>{ const c=store.get('taja-myroom',null); if(!c) return; await ready(); const i=await Net.get(`rooms/${c}/info`); if(!i){$('#tErr').textContent='이전 방이 없어요. 새로 만들어 주세요.';return} makeRoom(null,c) };
 $('#trStart').onclick=()=>{ const all=Object.keys(TR.players); const reset={}; all.forEach(id=>{reset[id+'/state']='wait';reset[id+'/prog']=0;reset[id+'/cpm']=0}); Net.update(`rooms/${TR.code}/players`,reset); Net.update(`rooms/${TR.code}/info`,{status:'run',round:(TR.info.round||0)+1,startAt:Net.now()+4000}); say('시험 시작! 3, 2, 1...','fire') };
 $('#trEnd').onclick=endTest;
+$('#trLink').onclick=e=>e.target.select();
+$('#trLinkCopy').onclick=async()=>{ const b=$('#trLinkCopy'),inp=$('#trLink');
+  try{await navigator.clipboard.writeText(inp.value);b.textContent='복사했어요'}
+  catch(e){inp.focus();inp.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){} b.textContent=ok?'복사했어요':'링크를 선택해 두었어요. Ctrl+C 를 눌러 주세요'}
+  setTimeout(()=>b.textContent='학생 링크 복사',2200) };
 $('#trAgain').onclick=()=>{ Net.update(`rooms/${TR.code}/info`,{status:'wait'}); say('같은 시험으로 한 번 더 해요.','cheer') };
 $('#trChange').onclick=()=>{ TR.changing=TR.code; go('tsetup') };
 $('#trCopy').onclick=async()=>{
