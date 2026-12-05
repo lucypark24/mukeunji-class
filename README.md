@@ -9,6 +9,7 @@
 | (루트) | 메인화면 (앱 모음, `index.html` + `assets/`) | `/` |
 | `helper/` | 수업 도우미 (돌림판·랜덤 뽑기·사다리 타기·타이머·노래 미션) | `/helper/` |
 | `character/` | 코딩장금이 캐릭터 수라간 (나만의 캐릭터 만들기) | `/character/` |
+| `game/` | 나는야 게임개발자 (게임 만들기 프롬프트) | `/game/` |
 | (외부 링크) | 그림 맞히기 퀴즈 | https://catchmind-classroom.vercel.app/ |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 

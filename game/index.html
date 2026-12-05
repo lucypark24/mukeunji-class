@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는야 게임개발자 · 게임 프롬프트 만들기</title>
+<meta name="description" content="카드를 골라 게임을 기획하면 AI에게 부탁할 게임 만들기 프롬프트가 완성돼요.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 다정한 게임 기획 노트. 장식보다 여백, 글자는 쉽게.
+   IDEA: 왼쪽에서 카드를 고르면 오른쪽 기획서(프롬프트)가 바로 채워짐.
+   COLOUR: 바탕 #FBF7FF, 글자 #4A3B5C, 라벤더 #8A6CCF, 핑크·노랑·민트·하늘 파스텔
+   TYPE: Jua 제목 + Noto Sans KR 본문 */
+:root{color-scheme:light;--bg:#FBF7FF;--ink:#4A3B5C;--soft:#7A6B8C;--lav:#8A6CCF;--lav-d:#6E52B8;--lav2:#EEE6FF;--pink:#FFE3EC;--pink-d:#E2779E;--yel:#FFF1C2;--yel-d:#D9A21B;--mint:#DDF5E6;--mint-d:#4FA97A;--sky:#E3F4FF;--sky-d:#4A90C8;--line:#EBE2F7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(3.5vw,16px)}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+
+/* 위쪽 메뉴 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,247,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:400 22px/1 "Jua";color:var(--lav)}
+.brand span{font-size:13px;color:var(--soft);display:block;margin-top:3px}
+.nav nav{margin-left:auto;display:flex;gap:4px}
+.nav nav a{text-decoration:none;color:inherit;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px}
+.nav nav a:hover{background:var(--lav2)}
+
+/* 첫 화면 */
+.hero{background:linear-gradient(120deg,#FFE3EC 0%,#EEE6FF 48%,#E3F4FF 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:20px;padding-top:40px;padding-bottom:70px;position:relative;z-index:1}
+.kicker{display:inline-block;background:rgba(255,255,255,.85);color:var(--lav-d);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.12;margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:var(--lav)}
+.hero p{font-size:18px;color:var(--soft);margin:0 0 22px;max-width:30em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;font-weight:500;font-size:15px;box-shadow:0 3px 10px rgba(138,108,207,.1)}
+.flow li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:#fff;font:400 15px/1 "Jua"}
+.flow li:nth-child(2) b{background:var(--pink-d)}.flow li:nth-child(3) b{background:var(--mint-d)}
+.stage{position:relative;height:300px}
+.stage .disc{position:absolute;left:50%;top:50%;width:270px;height:270px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 72%)}
+.stage img{position:absolute;filter:drop-shadow(0 8px 14px rgba(74,59,92,.16))}
+.stage .big{width:250px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.stage .s1{width:120px;left:0;top:4%;animation:float 5s ease-in-out infinite}
+.stage .s2{width:120px;right:0;bottom:2%;animation:float 5s ease-in-out -2.5s infinite}
+.bubble{position:absolute;right:2%;top:8%;background:#fff;border-radius:16px;padding:8px 14px;font:400 17px/1.3 "Jua";box-shadow:0 6px 16px rgba(74,59,92,.12);max-width:180px}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* 본문 두 칸 */
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:12px;padding-bottom:56px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 24px 26px}
+.step.done{border-color:#D5C6F5}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lav2);color:var(--lav-d);font:400 21px/1 "Jua";transition:background .2s,color .2s}
+.step.done .num{background:var(--lav);color:#fff}
+.shead h2{font-size:26px;line-height:1.2}
+.shead .opt{margin-left:auto;font-size:13px;font-weight:700;color:var(--soft);background:var(--bg);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.hint{margin:0 0 16px 52px;color:var(--soft);font-size:15px}
+.sub{font:400 18px/1.3 "Jua";margin:18px 0 10px}
+.sub small{font-family:"Noto Sans KR";font-size:13px;color:var(--soft);margin-left:6px}
+
+/* 게임 종류 카드 */
+.genres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:14px 16px 16px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.gcard:hover{transform:translateY(-2px);border-color:#D5C6F5}
+.gcard svg{width:44px;height:44px;border-radius:14px;padding:8px;background:#fff}
+.gcard b{font:400 21px/1.2 "Jua"}
+.gcard span{font-size:14px;color:var(--soft);line-height:1.45}
+.gcard[aria-pressed="true"]{border-color:var(--lav);background:var(--lav2)}
+.gcard[aria-pressed="true"] svg{background:var(--lav);stroke:#fff}
+
+/* 고르기 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:500;font-size:16px;transition:background .15s,border-color .15s,transform .15s}
+.chip:hover{border-color:#D5C6F5;transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:#fff}
+.chip[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.c-pink .chip[aria-pressed="true"]{background:var(--pink-d);border-color:var(--pink-d)}
+.c-mint .chip[aria-pressed="true"]{background:var(--mint-d);border-color:var(--mint-d)}
+.c-yel .chip[aria-pressed="true"]{background:var(--yel-d);border-color:var(--yel-d)}
+.c-sky .chip[aria-pressed="true"]{background:var(--sky-d);border-color:var(--sky-d)}
+.empty{margin:0;padding:18px;border-radius:18px;background:var(--bg);color:var(--soft);font-size:15px;text-align:center;border:1.5px dashed var(--line)}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input,.name input{flex:1;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.own input:focus,.name input:focus{outline:none;border-color:var(--lav)}
+.name{display:flex;gap:8px}
+
+/* 오른쪽 기획서 */
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.paper{background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(74,59,92,.07)}
+.ptop{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#EEE6FF,#E3F4FF)}
+.ptop img{width:64px;height:auto;flex:none}
+.ptop h2{font-size:22px;line-height:1.2}
+.ptop p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.bar{padding:14px 20px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--soft)}
+.bar .lbl b{color:var(--lav-d);font-family:"Jua";font-weight:400;font-size:17px}
+.track{height:12px;border-radius:999px;background:var(--lav2);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#F2A7C3,#8A6CCF);transition:width .35s}
+.prompt{margin:14px 20px 0;padding:16px 16px;border-radius:18px;background:var(--bg);border:1.5px solid var(--line);font-size:15px;line-height:1.75;white-space:pre-wrap;max-height:46vh;overflow:auto}
+.prompt .ph{color:var(--soft)}
+.prompt mark{background:#FFF1C2;color:inherit;border-radius:4px;padding:0 2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 20px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font:400 17px/1 "Jua";text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--lav);color:#fff;box-shadow:0 6px 18px rgba(138,108,207,.35)}
+.btn.main[disabled]{background:#CFC3EC;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.sub{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.lang{display:flex;gap:6px;padding:12px 20px 0}
+.lang button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ais{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px 20px}
+.ais h3{font-size:18px;margin-bottom:8px}
+.ais .row{display:flex;flex-wrap:wrap;gap:8px}
+.ais a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--lav2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.ais a:hover{background:var(--lav);color:#fff}
+.ais p{margin:8px 0 0;font-size:13px;color:var(--soft)}
+
+/* 미션 */
+.mission{background:#fff;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:44px 0 52px}
+.mhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.mhead img{width:90px;flex:none}
+.mhead h2{font-size:32px;line-height:1.15}
+.mhead p{margin:4px 0 0;color:var(--soft)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.m{background:var(--bg);border-radius:22px;padding:20px}
+.m b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--lav);color:#fff;font:400 19px/1 "Jua";margin-bottom:10px}
+.m:nth-child(2) b{background:var(--pink-d)}.m:nth-child(3) b{background:var(--mint-d)}.m:nth-child(4) b{background:var(--sky-d)}
+.m h3{font-size:20px;margin-bottom:4px}
+.m p{margin:0;font-size:15px;color:var(--soft)}
+.fix{margin-top:26px}
+.fix h3{font-size:22px;margin-bottom:4px}
+.fix > p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:15px}
+.fx:hover{border-color:var(--lav)}
+.fx span{flex:1}
+.fx em{font-style:normal;flex:none;font-size:13px;font-weight:700;color:var(--lav-d);background:#fff;border-radius:999px;padding:4px 10px}
+
+footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{width:30px;height:30px;object-fit:contain}
+footer .jua{font-size:17px;color:var(--ink)}
+footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font:400 17px/1.2 "Jua";transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){
+  .main{grid-template-columns:1fr}
+  .side{position:static}
+  .prompt{max-height:none}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px}
+  .stage{height:230px;max-width:380px;width:100%;margin:0 auto}
+  .stage .big{width:190px}.stage .s1,.stage .s2{width:92px}
+  .nav nav{display:none}
+  .genres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hint{margin-left:0}
+  .fixes,.mgrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="MUKEUNJI 수업 앱 처음으로">
+      <img src="assets/logo.png" alt="">
+      <div><b>MUKEUNJI</b><span>묵은지 선생님 수업 앱</span></div>
+    </a>
+    <nav aria-label="바로 가기">
+      <a href="#make">기획하기</a>
+      <a href="#paper">기획서</a>
+      <a href="#mission">게임 개발자 미션</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">AI GAME MAKER</span>
+      <h1>나는야 <em>게임개발자</em></h1>
+      <p>카드를 골라 게임을 기획하면 AI에게 부탁할 문장이 저절로 완성돼요. 복사해서 AI에게 붙여 넣으면 나만의 게임이 생겨요!</p>
+      <ol class="flow">
+        <li><b>1</b>카드 고르기</li>
+        <li><b>2</b>기획서 복사하기</li>
+        <li><b>3</b>AI에게 붙여 넣기</li>
+      </ol>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="disc"></div>
+      <img class="big" src="assets/coding.png" alt="">
+      <img class="s1" src="assets/ai.png" alt="">
+      <img class="s2" src="assets/robot.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="wrap main" id="make">
+  <div class="steps">
+
+    <article class="step" id="s1">
+      <div class="shead"><span class="num">1</span><h2>어떤 게임을 만들까요?</h2></div>
+      <p class="hint">하나를 고르면 그 게임에 어울리는 규칙이 3번에 나타나요.</p>
+      <div class="genres" id="genres"></div>
+    </article>
+
+    <article class="step c-pink" id="s2">
+      <div class="shead"><span class="num">2</span><h2>누가 주인공일까요?</h2></div>
+      <p class="hint">마음에 드는 주인공을 하나 골라요. 없으면 직접 써도 돼요.</p>
+      <div class="chips" id="heroes"></div>
+      <div class="own"><input id="heroOwn" maxlength="20" placeholder="직접 쓰기 (예: 날개 달린 고양이)" aria-label="주인공 직접 쓰기"></div>
+    </article>
+
+    <article class="step c-mint" id="s3">
+      <div class="shead"><span class="num">3</span><h2>어떤 규칙으로 놀까요?</h2><span class="opt">2개까지</span></div>
+      <p class="hint">게임에서 주인공이 하는 일을 골라요.</p>
+      <div id="rules"><p class="empty">먼저 1번에서 게임 종류를 골라 주세요.</p></div>
+      <div class="own"><input id="ruleOwn" maxlength="30" placeholder="직접 쓰기 (예: 무지개를 밟으면 날 수 있어요)" aria-label="규칙 직접 쓰기"></div>
+    </article>
+
+    <article class="step c-yel" id="s4">
+      <div class="shead"><span class="num">4</span><h2>점수와 끝나는 때를 정해요</h2></div>
+      <p class="hint">성공하면 몇 점을 줄까요? 게임은 언제 끝날까요?</p>
+      <div class="sub">성공하면 몇 점?</div>
+      <div class="chips" id="scores"></div>
+      <div class="sub">게임이 끝나는 때</div>
+      <div class="chips" id="ends"></div>
+    </article>
+
+    <article class="step c-sky" id="s5">
+      <div class="shead"><span class="num">5</span><h2>게임 화면은 어떤 느낌일까요?</h2></div>
+      <p class="hint">색깔과 배경 분위기를 골라요.</p>
+      <div class="chips" id="looks"></div>
+    </article>
+
+    <article class="step" id="s6">
+      <div class="shead"><span class="num">6</span><h2>더 넣고 싶은 것</h2><span class="opt">안 골라도 돼요</span></div>
+      <p class="hint">조작 방법과 재미있는 기능을 더해 봐요.</p>
+      <div class="sub">어떻게 움직일까요?</div>
+      <div class="chips" id="controls"></div>
+      <div class="sub">더 넣을 기능 <small>3개까지</small></div>
+      <div class="chips" id="extras"></div>
+    </article>
+
+    <article class="step c-pink" id="s7">
+      <div class="shead"><span class="num">7</span><h2>게임 이름 짓기</h2><span class="opt">안 써도 돼요</span></div>
+      <p class="hint">이름을 비워 두면 AI가 멋진 이름을 지어 줘요.</p>
+      <div class="name"><input id="gname" maxlength="20" placeholder="예: 햄스터 씨앗 모으기" aria-label="게임 이름"></div>
+    </article>
+
+  </div>
+
+  <aside class="side" id="paper" aria-label="AI에게 부탁할 기획서">
+    <div class="paper">
+      <div class="ptop">
+        <img id="mood" src="assets/think.png" alt="">
+        <div><h2>AI에게 부탁할 기획서</h2><p id="say">카드를 고를 때마다 글이 바뀌어요.</p></div>
+      </div>
+      <div class="bar">
+        <div class="lbl"><span>나의 게임 기획</span><b id="cnt">0 / 5</b></div>
+        <div class="track"><i id="fill"></i></div>
+      </div>
+      <div class="lang" role="group" aria-label="프롬프트 언어">
+        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="prompt" id="prompt" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn main" id="copy" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>프롬프트 복사하기</button>
+        <button class="btn sub" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>글 파일로 저장</button>
+        <button class="btn sub" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>처음부터 다시</button>
+      </div>
+    </div>
+    <div class="ais">
+      <h3>복사한 다음, AI에 붙여 넣어요</h3>
+      <div class="row">
+        <a href="https://www.canva.com/ai" target="_blank" rel="noopener">캔바 AI</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+      </div>
+      <p>새 탭에서 열려요. 선생님이 정해 준 AI를 써요.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="mission" id="mission">
+  <div class="wrap">
+    <div class="mhead">
+      <img src="assets/done.png" alt="">
+      <div><h2>게임 개발자 미션</h2><p>게임이 만들어지면 진짜 개발자처럼 확인하고 고쳐 봐요.</p></div>
+    </div>
+    <div class="mgrid">
+      <div class="m"><b>1</b><h3>실행해 보기</h3><p>AI가 만든 게임을 실행하고 시작 버튼을 눌러 봐요.</p></div>
+      <div class="m"><b>2</b><h3>확인하기</h3><p>주인공이 잘 움직이는지, 점수가 올라가는지 살펴봐요.</p></div>
+      <div class="m"><b>3</b><h3>고쳐 달라고 하기</h3><p>이상한 곳이 있으면 아래 문장을 복사해서 AI에게 부탁해요.</p></div>
+      <div class="m"><b>4</b><h3>친구와 바꿔 하기</h3><p>친구 게임을 해 보고 재미있던 점을 말해 줘요.</p></div>
+    </div>
+    <div class="fix">
+      <h3>고칠 때 쓰는 문장</h3>
+      <p>누르면 바로 복사돼요.</p>
+      <div class="fixes" id="fixes"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="">
+    <span class="jua">오늘도 멋진 게임개발자!</span>
+    <span>묵은지 선생님 · MUKEUNJI</span>
+    <a href="../">다른 수업 앱 보기</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const I={
+  race:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg>',
+  shoot:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="#8A6CCF"/></svg>',
+  click:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v9l-2-2a1.5 1.5 0 0 0-2 2l4 5c1 1 2 2 4 2h2a4 4 0 0 0 4-4v-4a1.5 1.5 0 0 0-3 0v-1a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0V4a1.5 1.5 0 0 0-3 0z"/></svg>',
+  arcade:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="14.5" r=".8"/></svg>',
+  puzzle:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/></svg>',
+  adv:'<svg viewBox="0 0 24 24" fill="none" stroke="#8A6CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>'
+};
+const GENRES=[
+ {id:'race',ko:'레이싱',d:'길을 달리며 장애물을 피해요',en:'racing',
+  rules:[['장애물 피하며 달리기','dodge obstacles while running'],['길 위의 코인 모으기','collect coins on the road'],['부스터로 빨리 달리기','speed up with a booster'],['결승선까지 먼저 가기','reach the finish line first'],['상대 자동차와 경주하기','race against rival cars'],['점프대 넘기','jump over ramps']]},
+ {id:'shoot',ko:'슈팅',d:'날아오는 것을 맞혀요',en:'shooting',
+  rules:[['날아오는 운석 맞히기','hit incoming meteors'],['풍선 터뜨리기','pop balloons'],['총알 피하며 쏘기','shoot while dodging bullets'],['큰 보스 물리치기','defeat a big boss'],['아이템 먹고 힘 세지기','power up by collecting items'],['움직이는 과녁 맞히기','hit moving targets']]},
+ {id:'click',ko:'클릭',d:'화면을 눌러 점수를 모아요',en:'clicking',
+  rules:[['튀어나오는 두더지 누르기','tap moles that pop up'],['빨리 많이 누르기','tap as fast as possible'],['같은 색만 골라 누르기','tap only the matching color'],['움직이는 별 잡기','catch moving stars'],['눌러서 점점 키우기','tap to make it grow'],['숫자 순서대로 누르기','tap numbers in order']]},
+ {id:'arcade',ko:'아케이드',d:'떨어지는 것을 받고 피해요',en:'arcade',
+  rules:[['떨어지는 과일 받기','catch falling fruit'],['떨어지는 폭탄 피하기','avoid falling bombs'],['좌우로 움직여 피하기','move left and right to dodge'],['반짝이는 별 모으기','collect shiny stars'],['갈수록 빨라지기','get faster over time'],['하트 먹고 생명 늘리기','grab hearts for extra lives']]},
+ {id:'puzzle',ko:'퍼즐',d:'맞추고 짝지어요',en:'puzzle',
+  rules:[['같은 그림 3개 맞추기','match three of the same picture'],['카드 짝 맞추기','find matching card pairs'],['블록 쌓아 줄 지우기','stack blocks to clear lines'],['길 이어 연결하기','connect the path'],['같은 숫자 합치기','merge the same numbers'],['낱말 완성하기','complete the word']]},
+ {id:'adv',ko:'모험',d:'점프하며 목적지까지 가요',en:'adventure platformer',
+  rules:[['점프해서 발판 건너기','jump across platforms'],['열쇠 찾아 문 열기','find the key to open the door'],['몬스터 피해 가기','avoid monsters'],['보물 상자 모으기','collect treasure chests'],['깃발까지 가기','reach the flag'],['숨은 길 찾기','find a hidden path']]}
+];
+const HEROES=[['햄스터','a cute hamster'],['강아지','a puppy'],['고양이','a kitten'],['토끼','a bunny'],['펭귄','a penguin'],['아기 공룡','a baby dinosaur'],['판다','a panda'],['로봇','a little robot'],['우주인','an astronaut'],['꼬마 마법사','a little wizard'],['닌자','a ninja'],['자동차','a race car'],['비행기','a small plane'],['오리','a duckling'],['슬라임','a bouncy slime'],['묵은지 선생님','a teacher with long black wavy hair']];
+const SCORES=[['1점씩','1 point per success'],['10점씩','10 points per success'],['100점씩','100 points per success'],['연속 성공하면 2배','double points for a streak (combo)']];
+const ENDS=[['30초가 지나면','after 30 seconds'],['60초가 지나면','after 60 seconds'],['생명 3개를 다 쓰면','when all 3 lives are lost'],['100점을 모으면','when the player reaches 100 points'],['결승선에 도착하면','when the player reaches the goal']];
+const LOOKS=[['파스텔 귀여운','cute pastel colors'],['알록달록 만화','bright colorful cartoon'],['8비트 픽셀','8-bit pixel art'],['우주 밤하늘','outer space at night'],['바닷속','under the sea'],['숲속 자연','green forest'],['사탕 나라','candy land'],['눈 내리는 겨울','snowy winter'],['반짝이는 네온','glowing neon']];
+const CONTROLS=[['키보드 방향키','arrow keys'],['스페이스바','the space bar'],['마우스 클릭','mouse clicks'],['화면 터치','touch (works on tablets)']];
+const EXTRAS=[['배경음악','background music'],['효과음','sound effects'],['시작 화면','a start screen with a start button'],['최고 점수 기록','a saved high score'],['레벨 올라가기','levels that get harder'],['일시정지 버튼','a pause button'],['남은 시간 표시','a visible countdown timer'],['축하 효과','a celebration effect when you win']];
+const FIXES=['점수가 안 올라가요. 점수가 올라가게 고쳐 줘.','게임이 너무 빨라요. 조금 더 느리게 해 줘.','게임이 너무 쉬워요. 조금 더 어렵게 해 줘.','주인공을 더 크고 귀엽게 그려 줘.','시작 버튼과 다시 하기 버튼을 크게 만들어 줘.','태블릿에서도 손가락으로 할 수 있게 버튼을 만들어 줘.','효과음을 넣어 줘.','게임이 끝나면 내 점수를 크게 보여 줘.'];
+
+const S={genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[],lang:'ko'};
+const $=id=>document.getElementById(id);
+const toastEl=$('toast');let tt;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1600)}
+
+function chipSet(el,list,key,opts={}){
+  el.innerHTML='';
+  list.forEach((it,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=it[0];b.dataset.i=i;
+    b.addEventListener('click',()=>{
+      if(opts.multi){
+        const arr=S[key];const k=arr.indexOf(i);
+        if(k>=0)arr.splice(k,1);
+        else{if(arr.length>=opts.max){toast(opts.max+'개까지 고를 수 있어요');return}arr.push(i)}
+      }else{S[key]=(S[key]===i)?null:i}
+      if(opts.onPick)opts.onPick();
+      paint();
+    });
+    el.appendChild(b);
+  });
+}
+function paintChips(el,key,multi,max){
+  [...el.children].forEach(b=>{const i=+b.dataset.i;const on=multi?S[key].includes(i):S[key]===i;b.setAttribute('aria-pressed',on);
+    if(multi)b.setAttribute('aria-disabled',(!on&&S[key].length>=max)?'true':'false')});
+}
+
+// 1 genres
+const gEl=$('genres');
+GENRES.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.className='gcard';b.dataset.i=i;
+  b.innerHTML=I[g.id]+'<b>'+g.ko+'</b><span>'+g.d+'</span>';
+  b.addEventListener('click',()=>{S.genre=(S.genre===i)?null:i;S.rules=[];buildRules();paint();});
+  gEl.appendChild(b)});
+function buildRules(){const r=$('rules');
+  if(S.genre===null){r.innerHTML='<p class="empty">먼저 1번에서 게임 종류를 골라 주세요.</p>';return}
+  const box=document.createElement('div');box.className='chips';r.innerHTML='';r.appendChild(box);
+  chipSet(box,GENRES[S.genre].rules,'rules',{multi:true,max:2});}
+chipSet($('heroes'),HEROES,'hero',{onPick:()=>{$('heroOwn').value=''}});
+chipSet($('scores'),SCORES,'score');chipSet($('ends'),ENDS,'end');chipSet($('looks'),LOOKS,'look');
+chipSet($('controls'),CONTROLS,'control');chipSet($('extras'),EXTRAS,'extras',{multi:true,max:3});
+['heroOwn','ruleOwn','gname'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='heroOwn'&&$(id).value.trim())S.hero=null;paint()}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;paint()}));
+
+function josa(w){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return '로';const j=c%28;return (j===0||j===8)?'로':'으로'}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function vals(){
+  const g=S.genre!==null?GENRES[S.genre]:null;
+  const heroOwn=$('heroOwn').value.trim(),ruleOwn=$('ruleOwn').value.trim(),name=$('gname').value.trim();
+  const ko=S.lang==='ko',L=ko?0:1;
+  const hero=heroOwn||(S.hero!==null?HEROES[S.hero][L]:'');
+  const rules=g?S.rules.map(i=>g.rules[i][L]):[];if(ruleOwn)rules.push(ruleOwn);
+  return{g,name,hero,rules,
+    genre:g?(ko?g.ko+' 게임 ('+g.d+')':'a '+g.en+' game'):'',
+    score:S.score!==null?SCORES[S.score][L]:'',end:S.end!==null?ENDS[S.end][L]:'',
+    look:S.look!==null?LOOKS[S.look][L]:'',control:S.control!==null?CONTROLS[S.control][L]:'',
+    extras:S.extras.map(i=>EXTRAS[i][L])};
+}
+function count(v){return [v.genre,v.hero,v.rules.length,(v.score||v.end),v.look].filter(Boolean).length}
+function build(v,html){
+  const m=s=>html?'<mark>'+esc(s)+'</mark>':s;
+  const ko=S.lang==='ko';let t='';
+  if(ko){
+    t+='너는 친절한 게임 개발자야. 아래 기획서대로 웹 브라우저에서 바로 할 수 있는 게임을 만들어 줘.\n\n';
+    t+='[게임 이름] '+(v.name?m(v.name):'멋진 이름을 지어 줘')+'\n';
+    if(v.genre)t+='[게임 종류] '+m(v.genre)+'\n';
+    if(v.hero)t+='[주인공] '+m(v.hero)+'\n';
+    if(v.rules.length)t+='[규칙] '+v.rules.map(m).join(', ')+'\n';
+    if(v.score)t+='[점수] 성공하면 '+m(v.score)+'\n';
+    if(v.end)t+='[끝나는 때] '+m(v.end)+' 게임이 끝나요\n';
+    if(v.look)t+='[화면 느낌] '+m(v.look)+' 느낌\n';
+    if(v.control)t+='[조작] '+m(v.control)+josa(v.control)+' 움직여요\n';
+    if(v.extras.length)t+='[더 넣을 것] '+v.extras.map(m).join(', ')+'\n';
+    t+='\n꼭 지켜 줘\n- HTML 파일 하나로 만들고, 그림 파일 없이 도형과 색으로 그려 줘.\n- 시작 버튼을 누르면 시작하고, 끝나면 점수와 \'다시 하기\' 버튼을 보여 줘.\n- 점수는 화면 위쪽에 항상 크게 보여 줘.\n- 화면의 글자는 모두 한글로, 쉬운 말로 써 줘.\n- 무섭거나 폭력적인 장면 없이 밝고 귀엽게 만들어 줘.\n- 처음 하는 사람도 알 수 있게 시작 화면에 하는 방법을 짧게 적어 줘.';
+  }else{
+    t+='You are a friendly game developer. Please make a game that runs right away in a web browser, following this plan.\n\n';
+    t+='[Game title] '+(v.name?m(v.name):'please make up a fun title')+'\n';
+    if(v.genre)t+='[Game type] '+m(v.genre)+'\n';
+    if(v.hero)t+='[Main character] '+m(v.hero)+'\n';
+    if(v.rules.length)t+='[Rules] '+v.rules.map(m).join(', ')+'\n';
+    if(v.score)t+='[Score] '+m(v.score)+'\n';
+    if(v.end)t+='[Game over] the game ends '+m(v.end)+'\n';
+    if(v.look)t+='[Look] '+m(v.look)+'\n';
+    if(v.control)t+='[Controls] '+m(v.control)+'\n';
+    if(v.extras.length)t+='[Extras] '+v.extras.map(m).join(', ')+'\n';
+    t+='\nPlease make sure\n- Use a single HTML file and draw everything with shapes and colors (no image files).\n- Start with a start button; at the end show the score and a "Play again" button.\n- Always show the score large at the top of the screen.\n- Write all on-screen text in simple Korean.\n- Keep it bright and cute, with nothing scary or violent.\n- Put short how-to-play instructions on the start screen.';
+  }
+  return t;
+}
+const MOODS=[['think','카드를 고를 때마다 글이 바뀌어요.'],['idea','좋아요! 하나씩 더 골라 봐요.'],['idea','점점 게임 모양이 보여요.'],['sparkle','우와, 재미있겠어요!'],['sparkle','거의 다 왔어요!'],['v','완성! 복사해서 AI에게 부탁해요.']];
+function paint(){
+  [...gEl.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.genre));
+  paintChips($('heroes'),'hero');paintChips($('scores'),'score');paintChips($('ends'),'end');paintChips($('looks'),'look');paintChips($('controls'),'control');paintChips($('extras'),'extras',true,3);
+  const rb=document.querySelector('#rules .chips');if(rb)paintChips(rb,'rules',true,2);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  const v=vals(),n=count(v);
+  $('s1').classList.toggle('done',!!v.genre);$('s2').classList.toggle('done',!!v.hero);$('s3').classList.toggle('done',v.rules.length>0);
+  $('s4').classList.toggle('done',!!(v.score||v.end));$('s5').classList.toggle('done',!!v.look);
+  $('s6').classList.toggle('done',!!(v.control||v.extras.length));$('s7').classList.toggle('done',!!v.name);
+  $('cnt').textContent=n+' / 5';$('fill').style.width=(n*20)+'%';
+  $('mood').src='assets/'+MOODS[n][0]+'.png';$('say').textContent=MOODS[n][1];
+  const p=$('prompt');
+  if(!v.genre&&!v.hero&&!v.rules.length){p.innerHTML='<span class="ph">왼쪽에서 게임 종류부터 골라 주세요. 고르는 대로 여기에 기획서가 써져요.</span>'}
+  else p.innerHTML=build(v,true);
+  $('copy').disabled=!v.genre;
+  $('copy').lastChild.textContent=v.genre?'프롬프트 복사하기':'게임 종류를 먼저 골라요';
+}
+async function copyText(t,msg){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast(msg);
+}
+$('copy').addEventListener('click',()=>{const v=vals();if(!v.genre)return;copyText(build(v,false),'복사했어요! AI에게 붙여 넣어요')});
+$('save').addEventListener('click',()=>{const v=vals();if(!v.genre){toast('게임 종류를 먼저 골라요');return}
+  const blob=new Blob([build(v,false)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=(v.name||'나의 게임')+' 기획서.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('글 파일로 저장했어요')});
+$('reset').addEventListener('click',()=>{Object.assign(S,{genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[]});
+  ['heroOwn','ruleOwn','gname'].forEach(id=>$(id).value='');buildRules();paint();document.getElementById('make').scrollIntoView();toast('처음부터 다시 해요')});
+const fx=$('fixes');FIXES.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='fx';b.innerHTML='<span>'+t+'</span><em>복사</em>';b.addEventListener('click',()=>copyText(t,'복사했어요'));fx.appendChild(b)});
+paint();
+})();
+</script>
+</body>
+</html>
