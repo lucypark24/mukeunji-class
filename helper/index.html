@@ -484,9 +484,12 @@ addEventListener('keydown',e=>{if(location.hash==='#timer'&&e.code==='Space'&&!/
 setT(total);
 
 /* ===== 노래 미션 (유튜브) ===== */
-const YT0=[['ol5JTffwfcg','Die With A Smile','Lady Gaga & Bruno Mars'],['PEM0Vs8jf1w'],['IOjK0SycgoM','Risk It All','Bruno Mars'],['q-ZFpbrokMg'],['0nFffgpjs1A','기쁨, 슬픔, 아름다운 마음','AKMU'],['AXx3pu6YQmQ'],['3kGAlp_PNUg','후라이의 꿈','AKMU']];
+const YT0=[['ol5JTffwfcg','Die With A Smile','Lady Gaga & Bruno Mars'],['PEM0Vs8jf1w'],['IOjK0SycgoM','Risk It All','Bruno Mars'],['q-ZFpbrokMg'],['0nFffgpjs1A','기쁨, 슬픔, 아름다운 마음','AKMU'],['AXx3pu6YQmQ'],['3kGAlp_PNUg','후라이의 꿈','AKMU'],['Kpu4zqwaUaA'],['F3mCR-p8pUg'],['E8MCykV8JSw']];
+const SONG_VER=2;
 const ytSong=(v,t,a)=>({id:'yt_'+v,yt:v,title:t||'',artist:a||'',auto:!t,dur:0});
-let songs=store.get('songs3',YT0.map(x=>ytSong(...x))),cur=Math.min(store.get('songCur',0),Math.max(0,songs.length-1));
+let songs=store.get('songs3',YT0.map(x=>ytSong(...x)));
+if(store.get('songVer',1)<SONG_VER){for(const x of YT0)if(!songs.some(s=>s.yt===x[0]))songs.push(ytSong(...x));store.set('songs3',songs);store.set('songVer',SONG_VER)}
+let cur=Math.min(store.get('songCur',0),Math.max(0,songs.length-1));
 let playing=false,curSrc=null,ytp=null,ytReady=false,ytFail=false;
 const fmtS=sec=>{sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
 const saveSongs=()=>store.set('songs3',songs);
