@@ -38,8 +38,6 @@ a{color:inherit}
 .hero{background:linear-gradient(120deg,#FFE3EC 0%,#EEE6FF 48%,#E3F4FF 100%);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;padding-top:56px;padding-bottom:84px;position:relative;z-index:1}
-.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:700;color:var(--lav);box-shadow:0 2px 10px rgba(138,108,207,.12)}
-.kicker i{width:8px;height:8px;border-radius:50%;background:#7BD79B;display:block;margin-left:4px}
 .hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.12;margin:18px 0 14px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--lav)}
 .hero p.lead{font-size:18px;color:var(--soft);margin:0 0 28px;max-width:30em}
@@ -57,6 +55,18 @@ a{color:inherit}
 .stage .s1{left:2%;top:10%}.stage .s2{right:0;top:22%;animation-delay:-1.6s}.stage .s3{left:6%;bottom:8%;animation-delay:-3.2s}
 .bubble{position:absolute;right:4%;bottom:14%;background:#fff;border-radius:18px;padding:10px 16px;font:400 17px/1.3 "Jua";box-shadow:0 6px 16px rgba(74,59,92,.12)}
 .bubble::before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+
+/* 오늘 카드 (날짜·날씨) */
+.today{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.88);border-radius:22px;padding:12px 18px 12px 12px;box-shadow:0 4px 16px rgba(138,108,207,.14);max-width:100%;text-align:left}
+.today .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--sky);display:grid;place-items:center}
+.today .ic svg{width:40px;height:40px}
+.today .d{font:400 20px/1.25 "Jua";color:var(--ink)}
+.today .w{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
+.today .w b{color:var(--ink);font-weight:700}
+.today .t{font:400 24px/1 "Jua";color:var(--lav);margin-left:4px}
+.today .air{padding:1px 8px;border-radius:999px;font-weight:700;font-size:13px}
+.air.g1{background:#DDF0FF;color:#2F6FB0}.air.g2{background:#DDF5E6;color:#2E8A57}.air.g3{background:#FFE9C7;color:#B26A00}.air.g4{background:#FFE0E3;color:#C0394B}
+.today button{font:inherit;font-size:13px;color:var(--lav);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.stage .s{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
 
@@ -136,7 +146,13 @@ footer .r{margin-left:auto}
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="kicker"><i></i>수업 시간에 바로 열어요</span>
+        <div class="today" id="today" aria-live="polite">
+          <div class="ic" id="wIcon" aria-hidden="true"></div>
+          <div>
+            <div class="d" id="tDate">오늘</div>
+            <div class="w" id="wLine"><span>날씨를 불러오고 있어요</span></div>
+          </div>
+        </div>
         <h1>생각을 현실로,<br><em>함께 만드는</em> 디지털 세상</h1>
         <p class="lead">묵은지 선생님이 교실에서 직접 쓰려고 만든 앱을 모았어요. 설치도 로그인도 없이, 누르면 바로 시작해요.</p>
         <div class="cta">
@@ -247,5 +263,68 @@ footer .r{margin-left:auto}
   </div>
 </footer>
 
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAYS=['일','월','화','수','목','금','토'];
+function showDate(){const n=new Date();$('tDate').textContent=`${n.getMonth()+1}월 ${n.getDate()}일 ${DAYS[n.getDay()]}요일`;}
+showDate();setInterval(showDate,60000);
+
+const C='stroke="#4A3B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const sun=(x=24,y=24,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFC93C" ${C}/>`+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return `<line x1="${x+c*(r+4)}" y1="${y+s*(r+4)}" x2="${x+c*(r+8)}" y2="${y+s*(r+8)}" ${C}/>`}).join('');
+const cloud=(f='#fff')=>`<path d="M14 36h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7.5 7.5 0 0 0-1 16z" fill="${f}" ${C}/>`;
+const ICONS={
+ clear:`<svg viewBox="0 0 48 48">${sun()}</svg>`,
+ partly:`<svg viewBox="0 0 48 48"><g transform="translate(-6,-6) scale(.85)">${sun(24,24,7)}</g><g transform="translate(3,4)">${cloud()}</g></svg>`,
+ cloudy:`<svg viewBox="0 0 48 48"><g transform="translate(0,-3)">${cloud('#EEE6FF')}</g></svg>`,
+ fog:`<svg viewBox="0 0 48 48"><g transform="translate(0,-6)">${cloud('#EEE6FF')}</g><line x1="10" y1="38" x2="38" y2="38" ${C}/><line x1="14" y1="43" x2="34" y2="43" ${C}/></svg>`,
+ rain:`<svg viewBox="0 0 48 48"><g transform="translate(0,-6)">${cloud()}</g>${[16,24,32].map(x=>`<line x1="${x}" y1="36" x2="${x-3}" y2="44" stroke="#4A90E2" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</svg>`,
+ snow:`<svg viewBox="0 0 48 48"><g transform="translate(0,-6)">${cloud()}</g>${[[16,39],[24,43],[32,39]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#8EC5FF" ${C}/>`).join('')}</svg>`,
+ storm:`<svg viewBox="0 0 48 48"><g transform="translate(0,-6)">${cloud('#EEE6FF')}</g><path d="M25 32l-5 8h6l-3 7" fill="none" stroke="#F5A623" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+function kind(c){if(c===0)return['clear','맑음'];if(c<=2)return['partly','구름 조금'];if(c===3)return['cloudy','흐림'];if(c<=48)return['fog','안개'];if(c<=57)return['rain','이슬비'];if(c<=67)return['rain','비'];if(c<=77)return['snow','눈'];if(c<=82)return['rain','소나기'];if(c<=86)return['snow','눈'];return['storm','천둥번개'];}
+function air(pm){if(pm==null)return null;if(pm<=30)return['g1','좋음'];if(pm<=80)return['g2','보통'];if(pm<=150)return['g3','나쁨'];return['g4','매우 나쁨'];}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SEOUL={lat:37.5665,lon:126.978,name:'서울'};
+async function placeName(lat,lon){
+  try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=ko`);const j=await r.json();return j.city||j.locality||j.principalSubdivision||'내 위치';}catch(e){return '내 위치';}
+}
+async function load(p,canAsk){
+  try{
+    const q=`latitude=${p.lat}&longitude=${p.lon}&timezone=auto`;
+    const [w,a]=await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`).then(r=>r.json()),
+      fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm10`).then(r=>r.json()).catch(()=>null)
+    ]);
+    const [k,label]=kind(w.current.weather_code);
+    $('wIcon').innerHTML=ICONS[k];
+    const hi=Math.round(w.daily.temperature_2m_max[0]),lo=Math.round(w.daily.temperature_2m_min[0]),rain=w.daily.precipitation_probability_max?.[0];
+    const ai=air(a?.current?.pm10);
+    $('wLine').innerHTML=`<span><b>${esc(p.name)}</b> ${label}<span class="t">${Math.round(w.current.temperature_2m)}°</span></span>`+
+      `<span>최저 ${lo}° · 최고 ${hi}°</span>`+(rain!=null?`<span>비 올 확률 ${rain}%</span>`:'')+
+      (ai?`<span>미세먼지 <span class="air ${ai[0]}">${ai[1]}</span></span>`:'')+
+      (canAsk?`<button type="button" id="locBtn">내 위치로 보기</button>`:'');
+    const b=$('locBtn');if(b)b.onclick=useMyPlace;
+  }catch(e){
+    $('wIcon').innerHTML=ICONS.partly;
+    $('wLine').innerHTML='<span>지금은 날씨를 불러올 수 없어요</span>';
+  }
+}
+function useMyPlace(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const lat=+pos.coords.latitude.toFixed(3),lon=+pos.coords.longitude.toFixed(3);
+    const name=await placeName(lat,lon);
+    try{localStorage.setItem('mkjPlace',JSON.stringify({lat,lon,name}))}catch(e){}
+    place={lat,lon,name};load(place,false);
+  },()=>{},{timeout:8000,maximumAge:3600000});
+}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('mkjPlace'))}catch(e){}
+let place=saved&&saved.lat?saved:SEOUL;
+load(place,!saved&&!!navigator.geolocation);
+setInterval(()=>load(place,false),30*60*1000);
+}
+</script>
 </body>
 </html>
