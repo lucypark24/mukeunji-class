@@ -178,6 +178,56 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font:400 17px/1.2 "Jua";transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* 색 바꾸기 (2026-12-06): 단계마다 다른 색 */
+body{background:#FFFDF8}
+.hero{background:linear-gradient(120deg,#FFF1BF 0%,#DDF6E8 50%,#DCEEFF 100%)}
+.hero::after{background:#FFFDF8}
+.hero h1 em{color:#F0647E}
+.kicker{color:#2F7FD9}
+.flow li b{background:#4C8DF0}.flow li:nth-child(2) b{background:#F0647E}.flow li:nth-child(3) b{background:#2FB383}
+.c-blue{--c:#4C8DF0;--t:#EAF3FF}.c-pink{--c:#EC6F9B;--t:#FFEEF4}.c-mint{--c:#2FB383;--t:#E5F8EE}
+.c-yel{--c:#E39B00;--t:#FFF5D6}.c-lav{--c:#8A6CCF;--t:#F1EBFF}.c-peach{--c:#F2784B;--t:#FFEEE5}.c-sky{--c:#1FA3C4;--t:#E1F5FA}
+.step{background:var(--t);border-color:transparent}
+.step.done{border-color:var(--c)}
+.step .num{background:#fff;color:var(--c)}
+.step.done .num{background:var(--c);color:#fff}
+.step .shead .opt{background:#fff;color:var(--c)}
+.step .chip{border-color:#fff}
+.step .chip:hover{border-color:var(--c)}
+.step .chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.step .empty{background:#fff;border-color:transparent}
+.step .own input,.step .name input{border-color:#fff}
+.step .own input:focus,.step .name input:focus{border-color:var(--c)}
+.gcard{background:#fff;border-color:#fff}
+.gcard:nth-child(1){--g:#F2784B;--gt:#FFEEE5}.gcard:nth-child(2){--g:#EC6F9B;--gt:#FFEEF4}.gcard:nth-child(3){--g:#E39B00;--gt:#FFF5D6}
+.gcard:nth-child(4){--g:#2FB383;--gt:#E5F8EE}.gcard:nth-child(5){--g:#8A6CCF;--gt:#F1EBFF}.gcard:nth-child(6){--g:#1FA3C4;--gt:#E1F5FA}
+.gcard svg{background:var(--gt);stroke:var(--g)}
+.gcard:hover{border-color:var(--g)}
+.gcard[aria-pressed="true"]{border-color:var(--g);background:var(--gt)}
+.gcard[aria-pressed="true"] svg{background:var(--g);stroke:#fff}
+.paper{border-color:#FFE3B3}
+.ptop{background:linear-gradient(120deg,#FFEFB0,#FFD9C9)}
+.bar .lbl b{color:#F2784B}
+.track{background:#FFF0D6}
+.track i{background:linear-gradient(90deg,#FFC93C,#F2784B,#EC6F9B)}
+.lang button[aria-pressed="true"]{background:#2F3A56;border-color:#2F3A56}
+.prompt{background:#FFFBEE;border-color:#FFE9B8}
+.btn.main{background:#F2784B;box-shadow:0 6px 18px rgba(242,120,75,.35)}
+.btn.main[disabled]{background:#F6C2AD}
+.ais a{background:#E1F5FA}.ais a:hover{background:#1FA3C4;color:#fff}
+.mission{background:#E9F8F0;border-color:#CFEEDD}
+.m{background:#fff}
+.m b{background:#4C8DF0}.m:nth-child(2) b{background:#EC6F9B}.m:nth-child(3) b{background:#2FB383}.m:nth-child(4) b{background:#E39B00}
+.fx{background:#fff;border-color:#CFEEDD}.fx:hover{border-color:#2FB383}.fx em{background:#E5F8EE;color:#1E8A60}
+.world{background:linear-gradient(180deg,#EAF3FF,#FFFDF8)}
+.gm .btn{background:#4C8DF0;box-shadow:0 6px 14px rgba(76,141,240,.3)}
+.gm dt{color:#2F7FD9}
+.gm:nth-child(2) .btn{background:#EC6F9B;box-shadow:0 6px 14px rgba(236,111,155,.3)}.gm:nth-child(2) dt{color:#D4507F}
+.gm:nth-child(3) .btn{background:#1FA3C4;box-shadow:0 6px 14px rgba(31,163,196,.3)}.gm:nth-child(3) dt{color:#1B8BA8}
+.gm:nth-child(4) .btn{background:#F2784B;box-shadow:0 6px 14px rgba(242,120,75,.3)}.gm:nth-child(4) dt{color:#D9602F}
+.gm:nth-child(5) .btn{background:#2FB383;box-shadow:0 6px 14px rgba(47,179,131,.3)}.gm:nth-child(5) dt{color:#1E8A60}
+.gm:nth-child(6) .btn{background:#8A6CCF;box-shadow:0 6px 14px rgba(138,108,207,.3)}
+
 @media(max-width:1000px){
   .main{grid-template-columns:1fr}
   .side{position:static}
@@ -237,7 +287,7 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
 <div class="wrap main" id="make">
   <div class="steps">
 
-    <article class="step" id="s1">
+    <article class="step c-blue" id="s1">
       <div class="shead"><span class="num">1</span><h2>어떤 게임을 만들까요?</h2></div>
       <p class="hint">하나를 고르면 그 게임에 어울리는 규칙이 3번에 나타나요.</p>
       <div class="genres" id="genres"></div>
@@ -266,13 +316,13 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
       <div class="chips" id="ends"></div>
     </article>
 
-    <article class="step c-sky" id="s5">
+    <article class="step c-lav" id="s5">
       <div class="shead"><span class="num">5</span><h2>게임 화면은 어떤 느낌일까요?</h2></div>
       <p class="hint">색깔과 배경 분위기를 골라요.</p>
       <div class="chips" id="looks"></div>
     </article>
 
-    <article class="step" id="s6">
+    <article class="step c-peach" id="s6">
       <div class="shead"><span class="num">6</span><h2>더 넣고 싶은 것</h2><span class="opt">안 골라도 돼요</span></div>
       <p class="hint">조작 방법과 재미있는 기능을 더해 봐요.</p>
       <div class="sub">어떻게 움직일까요?</div>
@@ -281,7 +331,7 @@ footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:non
       <div class="chips" id="extras"></div>
     </article>
 
-    <article class="step c-pink" id="s7">
+    <article class="step c-sky" id="s7">
       <div class="shead"><span class="num">7</span><h2>게임 이름 짓기</h2><span class="opt">안 써도 돼요</span></div>
       <p class="hint">이름을 비워 두면 AI가 멋진 이름을 지어 줘요.</p>
       <div class="name"><input id="gname" maxlength="20" placeholder="예: 햄스터 씨앗 모으기" aria-label="게임 이름"></div>
