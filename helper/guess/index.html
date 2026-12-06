@@ -144,7 +144,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let items=load('guess-items2',null)||DEFAULTS.map(d=>({...d}));
-let mode=load('guess-mode','fly'),level=load('guess-level',10),soundOn=load('guess-sound',true);
+let mode=load('guess-mode','fly'),level=10,soundOn=load('guess-sound',true);
 if(!LV[level])level=10;
 let deck=[],cur=null,curMode='fly',step=0,answered=false,qNo=0,timers=[],tileOrder=[],focus={x:50,y:50},rot=0,started=false;
 const stage=$('stage');
@@ -290,7 +290,7 @@ $('close').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 
 /* ---------- 버튼 ---------- */
-$('modes').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;mode=m;save('guess-mode',m);renderSeg();
+$('modes').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;mode=m;save('guess-mode',m);level=10;save('guess-level',10);renderSeg();
   if(started&&cur&&!answered&&items.includes(cur)){qNo--;deck.unshift(items.indexOf(cur))}if(started)nextQ();else updateInfo()});
 $('levels').addEventListener('click',e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;level=+l;save('guess-level',level);renderSeg();updateInfo();if(started&&!answered&&cur)play()});
 $('sound').addEventListener('click',()=>{soundOn=!soundOn;save('guess-sound',soundOn);renderSeg();if(!soundOn)stopTick();else if(started&&cur&&!answered)startTick()});
