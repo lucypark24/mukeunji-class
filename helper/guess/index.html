@@ -124,7 +124,7 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
 
 <script>
 {
-const DEFAULTS=[{name:'쌀',src:'rice.jpg'},{name:'배',src:'pear.jpg'},{name:'포도',src:'grape.jpg'},{name:'쪽파',src:'pa.jpg'}];
+const DEFAULTS=[{name:'호랑이',src:'tiger.jpg'},{name:'수달',src:'otter.jpg'},{name:'표범',src:'leopard.jpg'},{name:'북극곰',src:'polarbear.jpg'},{name:'황새',src:'stork.jpg'},{name:'고릴라',src:'gorilla.jpg'}];
 const MODES=[
   {id:'fly',label:'휙! 지나가기',tip:'눈 크게 뜨세요! 휙 지나가요'},
   {id:'tile',label:'사탕 조각 열기',tip:'사탕 조각이 하나씩 열려요'},
@@ -143,7 +143,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let items=load('guess-items',null)||DEFAULTS.map(d=>({...d}));
+let items=load('guess-items2',null)||DEFAULTS.map(d=>({...d}));
 let mode=load('guess-mode','fly'),level=load('guess-level',10),soundOn=load('guess-sound',true);
 if(!LV[level])level=10;
 let deck=[],cur=null,curMode='fly',step=0,answered=false,qNo=0,timers=[],tileOrder=[],focus={x:50,y:50},rot=0,started=false;
@@ -188,7 +188,7 @@ function renderSeg(){
 function renderList(){
   $('list').innerHTML=items.map((it,i)=>`<div class="item"><img src="${esc(it.src)}" alt=""><button class="x" data-del="${i}" aria-label="삭제">✕</button><input data-name="${i}" value="${esc(it.name)}" aria-label="정답 이름"></div>`).join('')||'<p class="note">사진이 없어요. 위에서 올려 주세요.</p>';
 }
-function saveItems(){if(!save('guess-items',items))$('dropNote').textContent='사진이 많아서 브라우저에 저장하지 못했어요. 이번 수업에는 그대로 쓸 수 있어요.'}
+function saveItems(){if(!save('guess-items2',items))$('dropNote').textContent='사진이 많아서 브라우저에 저장하지 못했어요. 이번 수업에는 그대로 쓸 수 있어요.'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function updateInfo(){
   $('qinfo').innerHTML=cur?`<b>${qNo}번 문제</b> · 남은 사진 ${deck.length}장`:'준비!';
