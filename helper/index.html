@@ -24,22 +24,22 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 h1,h2,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
 
-header{background:linear-gradient(115deg,#FFDCE8 0%,#ECE2FF 50%,#D9EEFF 100%);color:#4A3B5C;padding:14px max(4vw,16px) 0;position:relative}
-.top{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto}
-.top img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
-.top h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05}
+header{background:linear-gradient(115deg,#FFDCE8 0%,#ECE2FF 50%,#D9EEFF 100%);color:#4A3B5C;padding:10px max(3vw,16px) 0;position:relative}
+.top{display:flex;align-items:center;gap:14px;max-width:1760px;margin:0 auto}
+.top img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.top h1{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.05}
 .top p{margin:2px 0 0;font-size:15px;opacity:.92}
 .top .grow{flex:1}
 .iconbtn{border:0;background:rgba(255,255,255,.6);color:#4A3B5C;border-radius:14px;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
 .iconbtn:hover{background:#fff}
-nav{display:flex;gap:8px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
-nav a{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px 14px;border-radius:18px 18px 0 0;color:#4A3B5C;text-decoration:none;font-family:Jua,sans-serif;font-size:22px;background:rgba(255,255,255,.5)}
+nav{display:flex;gap:8px;max-width:1760px;margin:10px auto 0;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 20px 12px;border-radius:18px 18px 0 0;color:#4A3B5C;text-decoration:none;font-family:Jua,sans-serif;font-size:22px;background:rgba(255,255,255,.5)}
 nav a svg{width:24px;height:24px}
 nav a[aria-current=page]{background:var(--bg);color:#7A5BC4}
 :root[data-theme=dark] nav a[aria-current=page]{color:#D9C8FF}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:#D9C8FF}}
 
-main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+main{max-width:1760px;margin:0 auto;padding:16px max(3vw,16px) 24px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:22px;align-items:start}
 .tool{display:none;background:var(--card);border-radius:28px;padding:clamp(16px,3vw,32px);box-shadow:0 8px 24px rgba(138,108,207,.12)}
 .tool.on{display:block}
 .tool h2{margin:0 0 14px;font-size:clamp(28px,3vw,38px);line-height:1.1;color:var(--brown)}
@@ -68,7 +68,7 @@ textarea{min-height:200px;resize:vertical;line-height:1.6}
 details.edit summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--brown)}
 
 /* 돌림판 */
-.wheelbox{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto}
+.wheelbox{position:relative;width:min(100%,760px,max(320px,100vh - 420px));aspect-ratio:1;margin:0 auto}
 .wheelbox canvas{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:50%;top:-6px;width:44px;height:54px;margin-left:-22px;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 .hub{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:6px solid #CDB8F2;display:grid;place-items:center;z-index:2}
@@ -76,10 +76,10 @@ details.edit summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .result{margin-top:16px;text-align:center;font-family:Jua,sans-serif;font-size:clamp(30px,5vw,54px);line-height:1.15;min-height:1.2em;color:var(--brown)}
 
 /* 뽑기 */
-.stage{background:var(--sky);border-radius:24px;min-height:260px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:24px;margin-bottom:16px}
+.stage{background:var(--sky);border-radius:24px;min-height:clamp(260px,42vh,520px);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:24px;margin-bottom:16px}
 :root[data-theme=dark] .stage{background:#2A2F45}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stage{background:#2A2F45}}
-.stage .name{font-family:Jua,sans-serif;font-size:clamp(36px,7vw,84px);line-height:1.1;background:#fff;color:var(--black);border-radius:22px;padding:10px 30px;box-shadow:0 6px 0 #F7B8CB;animation:pop .45s}
+.stage .name{font-family:Jua,sans-serif;font-size:clamp(36px,6vw,120px);line-height:1.1;background:#fff;color:var(--black);border-radius:22px;padding:10px 30px;box-shadow:0 6px 0 #F7B8CB;animation:pop .45s}
 .stage .name.many{font-size:clamp(26px,4vw,46px);padding:8px 20px}
 .stage .ph{color:var(--soft);font-family:Jua,sans-serif;font-size:26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -93,7 +93,7 @@ details.edit summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .lad .who{border:0;border-radius:14px;min-height:52px;font-family:Jua,sans-serif;font-size:clamp(16px,2.2vw,24px);color:#3A2F48;padding:4px}
 .lad .res{border-radius:14px;min-height:52px;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:clamp(16px,2.2vw,24px);background:var(--skin);color:var(--dbrown);text-align:center;padding:4px;overflow-wrap:anywhere}
 .lad .res.hid{background:#E3D7FF;color:#7A5BC4}
-.lad svg{display:block;width:100%;height:clamp(240px,40vh,380px);margin:6px 0}
+.lad svg{display:block;width:100%;height:clamp(200px,100vh - 490px,520px);margin:6px 0}
 .lad svg .rail{stroke:#A897C4;stroke-width:6;stroke-linecap:round;fill:none}
 :root[data-theme=dark] .lad svg .rail{stroke:#8E7FA8}
 .lad svg .path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -151,7 +151,7 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 #t-guess{padding:0;overflow:hidden}
-#guessFrame{display:block;width:100%;height:max(640px,calc(100vh - 200px));border:0;border-radius:28px}
+#guessFrame{display:block;width:100%;height:max(480px,calc(100vh - 184px));border:0;border-radius:28px}
 body.wide main{grid-template-columns:minmax(0,1fr)}body.wide aside{display:none}
 
 .ladedit{margin-top:16px;background:var(--field);border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px}
@@ -159,6 +159,23 @@ body.wide main{grid-template-columns:minmax(0,1fr)}body.wide aside{display:none}
 .resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .resgrid label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
 .resgrid input{text-align:center;font-weight:700;font-size:17px}
+
+/* 전자칠판(넓은 화면) */
+.tool h2{margin-bottom:10px}
+@media (min-width:1200px){
+ .tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+ .tgrid .clock{width:min(100%,720px,max(320px,100vh - 250px))}
+ .tright .tcontrols{justify-content:flex-start}
+ .tright .btn.big{font-size:32px;min-height:76px;padding:0 48px}
+ .tright .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px}
+ .tright .presets .btn{min-height:56px;font-size:19px}
+ .mlabel{align-self:center}
+ .sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+ .sright .split{margin-top:0!important}
+ .mstage{min-height:max(340px,100vh - 470px);display:flex;flex-direction:column;justify-content:center}
+ .mbig{font-size:clamp(48px,5vw,96px)}.mtime{font-size:clamp(80px,9vw,170px)}
+ .result{font-size:clamp(40px,3.6vw,72px)}
+}
 
 /* 전체화면 */
 body.fs header .top p, body.fs aside .bubble{display:none}
@@ -284,6 +301,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
   <!-- 노래 미션 -->
   <section class="tool" id="t-song">
    <h2>노래 미션</h2>
+   <div class="sgrid"><div class="sleft">
    <div class="mstage" id="mStage">
     <span class="mlabel">노래가 끝나기 전에</span>
     <div class="mbig" id="missionBig"></div>
@@ -297,6 +315,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
     <button class="btn" id="songRestart" type="button">처음부터</button>
     <button class="btn" id="songNext" type="button">다음 곡</button>
    </div>
+   </div><div class="sright">
    <div class="split" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <div>
      <label for="songMission" class="small">미션 적기</label>
@@ -314,20 +333,23 @@ body.fs header .top p, body.fs aside .bubble{display:none}
      <p class="small">유튜브 주소만 넣으면 어느 컴퓨터에서든 바로 재생돼요. 곡 옆 '유튜브'를 누르면 유튜브에서 열려요.</p>
     </div>
    </div>
+   </div></div>
   </section>
 
   <!-- 무엇일까요 -->
   <section class="tool" id="t-guess">
-   <iframe id="guessFrame" title="GUESS! 무엇일까요?" data-src="guess/index.html"></iframe>
+   <iframe id="guessFrame" title="GUESS! 무엇일까요?" data-src="guess/index.html" allow="fullscreen; autoplay" allowfullscreen></iframe>
   </section>
 
   <!-- 타이머 -->
   <section class="tool" id="t-timer">
    <h2>수업용 타이머</h2>
+   <div class="tgrid"><div class="tleft">
    <div class="clock" id="clock">
     <svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="86"/><circle class="bar" id="ring" cx="100" cy="100" r="86"/></svg>
     <div class="digits" id="digits" aria-live="off">05:00</div>
    </div>
+   </div><div class="tright">
    <div class="row tcontrols">
     <button class="btn big" id="tStart" type="button">시작</button>
     <button class="btn" id="tReset" type="button">다시</button>
@@ -348,6 +370,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
     <button class="btn green" id="tSet" type="button">맞추기</button>
     <label class="chk"><input type="checkbox" id="tSound" checked> 끝나면 소리</label>
    </div>
+   </div></div>
   </section>
  </div>
 

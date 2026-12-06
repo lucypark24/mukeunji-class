@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GUESS! 무엇일까요?</title>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +80,18 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
 .drop label{display:inline-block;background:var(--pink);color:#fff;padding:10px 22px;border-radius:999px;cursor:pointer;font-family:"Jua";font-size:18px;margin:6px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .note{font-size:14px;color:var(--sub);margin:8px 0 0}
-@media(max-width:600px){.ctrl button{flex:1 1 40%}.stage{height:50vh}@media(prefers-reduced-motion:reduce){h1 .g span{animation:none}}
+@media(max-width:600px){.ctrl button{flex:1 1 40%}.stage{height:50vh}}@media(prefers-reduced-motion:reduce){h1 .g span{animation:none}}
+/* 수업 도우미 안에 들어갈 때: 제목 빼고 한 줄 설정, 무대는 화면 높이에 맞춤 */
+.embed .top{display:none}
+.embed .bar{max-width:none;padding:10px 14px 4px;align-items:center}
+.embed .bar .tools{margin-left:auto}
+.embed main{max-width:none;padding:8px 14px 10px}
+@media(min-width:700px){.embed body{height:100vh;display:flex;flex-direction:column;overflow:hidden}}
+.embed main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+.embed .wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+@media(min-width:700px){.embed .stage{flex:1;height:auto;min-height:200px}}
+.embed .seg button{min-height:38px;padding:4px 12px}
+.embed .keys{margin-top:8px}
 </style>
 </head>
 <body>
@@ -91,10 +103,11 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
     <button class="ghost" id="fs">크게 보기</button>
   </div>
 </div>
-<div class="bar">
+<div class="bar" id="bar">
   <div class="seg" id="modes"></div>
   <div class="seg" id="levels"></div>
 </div>
+<script>if(document.documentElement.classList.contains("embed"))document.getElementById("bar").appendChild(document.querySelector(".top .tools"))</script>
 <main>
   <section class="wrap">
     <div class="info"><span id="qinfo">준비!</span><span id="minfo"></span></div>
