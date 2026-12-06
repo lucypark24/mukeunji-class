@@ -234,6 +234,15 @@ td .bar{width:100%;min-width:70px}
 .crown{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;background:#A8322A;color:#FBE9DF;font-weight:900;font-size:13px}
 .xbtn{border:0;background:transparent;color:var(--soft);width:36px;height:36px;border-radius:4px;font-size:18px;line-height:1}
 .xbtn:hover{background:var(--badbg);color:var(--bad)}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;background:var(--field);margin:16px 0}
+.sumrow div{padding:12px 16px;border-left:1px solid var(--line)}.sumrow div:first-child{border-left:0}
+.sumrow small{display:block;font-size:12px;font-weight:700;color:var(--soft)}
+.sumrow b{font:700 26px "Gowun Batang",serif;font-variant-numeric:tabular-nums}
+.sumrow b em{font:700 13px "Noto Sans KR",sans-serif;font-style:normal;color:var(--soft);margin-left:3px}
+.up{color:var(--good);font-weight:700;font-size:13px;white-space:nowrap}.dn{color:var(--bad);font-weight:700;font-size:13px;white-space:nowrap}
+.cbar{display:flex;align-items:center;gap:8px}.cbar .bar{flex:1;min-width:60px;max-width:160px}
+.prevcmp{font-size:15px;font-weight:700}
+@media(max-width:640px){.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}.sumrow div:nth-child(3){border-left:0}.sumrow div:nth-child(n+3){border-top:1px solid var(--line)}}
 .famebar{display:flex;align-items:center;gap:10px;background:var(--warm);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-weight:700;margin-top:12px}
 
 @media(max-width:820px){.hero,.join,.wait,.tset{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:220px;order:-1}.coach{display:none}.preview{position:static}.sheet .body{grid-template-columns:minmax(0,1fr)}.sheet .coach{display:none}.stamp{right:22px;top:auto;bottom:18px;width:80px;height:80px;font-size:19px}.room{grid-template-columns:minmax(0,1fr)}}
@@ -367,13 +376,20 @@ td .bar{width:100%;min-width:70px}
     <div class="row" style="margin-top:24px"><button class="btn pri lg" type="button" id="soloStart">연습 시작</button></div>
   </section>
 
-  <!-- 명예의 전당 -->
+  <!-- 명예의 전당 · 학생별 기록 -->
   <section class="card" id="v-fame" hidden>
-    <div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h2 class="ttl">명예의 전당</h2><p class="lead" id="fLead" style="margin:0">시험이 끝나면 1등 기록이 자동으로 올라가요.</p></div><span class="sp"></span>
-      <div class="seg" id="fSort"><button type="button" data-v="date" aria-pressed="true">최근순</button><button type="button" data-v="cpm" aria-pressed="false">타수순</button></div></div>
-    <div class="champ" id="fTop"></div>
-    <div id="fList"></div>
-    <div class="row" id="fTools" style="margin-top:14px" hidden><button class="btn" type="button" id="fCopy">기록 복사</button><span class="small">명예의 전당은 이 선생님 컴퓨터에 저장되고, 방에 들어온 학생들도 볼 수 있어요.</span></div>
+    <div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h2 class="ttl" id="fTitle">명예의 전당</h2><p class="lead" id="fLead" style="margin:0"></p></div><span class="sp"></span>
+      <div class="seg" id="fTab"><button type="button" data-v="fame" aria-pressed="true">명예의 전당</button><button type="button" data-v="stu" aria-pressed="false">학생별 기록</button></div></div>
+    <div id="fFame">
+      <div class="row" style="margin-top:14px"><span class="sp"></span><div class="seg" id="fSort"><button type="button" data-v="date" aria-pressed="true">최근순</button><button type="button" data-v="cpm" aria-pressed="false">타수순</button></div></div>
+      <div class="champ" id="fTop"></div>
+      <div id="fList"></div>
+      <div class="row" id="fTools" style="margin-top:14px" hidden><button class="btn" type="button" id="fCopy">기록 복사</button><span class="small">기록은 이 선생님 컴퓨터에 저장되고, 방에 들어온 학생들도 볼 수 있어요.</span></div>
+    </div>
+    <div id="fStu" hidden>
+      <div class="row" id="stuPickRow" style="margin-top:16px"><label class="f" for="stuSel" style="margin:0">학생</label><select id="stuSel" style="width:auto;min-width:200px"></select><span class="sp"></span><button class="btn" type="button" id="stuCopy">전체 기록 복사</button></div>
+      <div id="stuBody"></div>
+    </div>
   </section>
 
   <!-- 선생님: 시험 만들기 -->
@@ -813,7 +829,11 @@ function showRank(){
   if(Room.teacher||!Room.info||$('#v-result').hidden||Room.info.status!=='end') return;
   const list=ranked(Room.players,Room.info.round); const i=list.findIndex(p=>p.id===Room.uid);
   const done=list.filter(p=>p.state==='done'); const champ=done[0]&&done[0].id===Room.uid;
-  $('#rRank').innerHTML=i<0?'시험이 끝났어요.':`<span>우리 반 순위</span><b>${list.length}명 중 ${i+1}등</b>${champ?'<span class="sp"></span><span class="crown">1</span><span>명예의 전당에 올랐어요!</span>':''}`;
+  const key=Room.code+'#'+Room.info.round, mine=(Room.info.hist&&Room.info.hist[nkey(Room.name)])||[];
+  const prev=mine.filter(r=>r.k!==key).sort((a,b)=>b.ts-a.ts)[0], me=list[i];
+  const cmp=prev&&me?`<span class="prevcmp">지난번(${esc(prev.d)}, ${+prev.r}등 ${+prev.c}타)보다 ${diffTag((+me.cpm||0)-(+prev.c||0),'타')||'같은 타수'}</span>`:'';
+  $('#rRank').innerHTML=i<0?'시험이 끝났어요.':`<span>우리 반 순위</span><b>${list.length}명 중 ${i+1}등</b>${cmp}${champ?'<span class="sp"></span><span class="crown">1</span><span>명예의 전당에 올랐어요!</span>':''}${prev?'<button class="btn" type="button" id="myHist" style="min-height:38px">나의 기록 보기</button>':''}`;
+  const mh=$('#myHist'); if(mh) mh.onclick=()=>{fameTab='stu';stuPick=Room.name;go('fame')};
 }
 
 /* ===== 선생님 ===== */
@@ -827,7 +847,7 @@ async function makeRoom(test,code){
     if(old&&old.owner!==uid){err.textContent='이 방은 다른 기기에서 만든 방이라 열 수 없어요. 새 방을 만들어 주세요.';return}
     if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,created:Net.now()});
     else if(test) await Net.update(`rooms/${code}/info`,{test,status:'wait'});
-    store.set('taja-myroom',code); TR.changing=null; openRoom(code);
+    store.set('taja-myroom',code); TR.changing=null; openRoom(code); famePublish();
   }catch(x){ err.textContent='방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.' }
   finally{ $('#makeRoom').disabled=false }
 }
@@ -904,19 +924,35 @@ $('#botBtn').onclick=()=>{
   },1000);
 };
 
-/* ===== 명예의 전당 ===== */
-let fameSort='date';
+/* ===== 명예의 전당 · 학생별 기록 ===== */
+let fameSort='date', fameTab='fame';
+const nkey=n=>String(n).trim().replace(/[.#$\[\]\/]/g,'_')||'_';
 function fameList(){ return store.get('taja-fame',[]) }
-function famePublish(){ if(TR.code) Net.update(`rooms/${TR.code}/info`,{fame:fameList().slice(0,40)}) }
+function histList(){ return store.get('taja-hist',[]) }
+function histByName(){ const m={}; histList().forEach(h=>h.res.forEach(r=>{(m[nkey(r.name)]=m[nkey(r.name)]||{name:r.name,rows:[]}).rows.push({k:h.k,d:h.date,ts:h.ts,t:h.title,n:h.n,r:r.rank,c:r.cpm,a:r.acc,o:r.typos,x:r.done?1:0})})); Object.values(m).forEach(v=>v.rows.sort((a,b)=>a.ts-b.ts)); return m }
+function famePublish(){ if(!TR.code) return; const hb=histByName(), hist={}; Object.entries(hb).forEach(([k,v])=>{hist[k]=v.rows.slice(-20)}); Net.update(`rooms/${TR.code}/info`,{fame:fameList().slice(0,40),hist}) }
+const today=()=>{const d=new Date();return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
 function recordChampion(info){
-  const key=TR.code+'#'+info.round; const list=fameList(); if(list.some(f=>f.key===key)) return;
-  const r=ranked(TR.players,info.round).filter(p=>p.state==='done'); if(!r.length) return;
-  const top=r.filter(p=>(p.cpm||0)===(r[0].cpm||0)&&(p.acc||0)===(r[0].acc||0));
-  const d=new Date(); const date=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
-  top.forEach((p,i)=>list.unshift({key:key+(i?'-'+i:''),name:p.name,cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts:Date.now()}));
-  store.set('taja-fame',list.slice(0,200)); famePublish();
+  const key=TR.code+'#'+info.round, ts=Date.now(), date=today(); let changed=false;
+  const r=ranked(TR.players,info.round);
+  const hist=histList();
+  if(r.length&&!hist.some(h=>h.k===key)){
+    hist.unshift({k:key,date,ts,title:info.test.title,kind:info.test.kind,n:r.length,res:r.map((p,i)=>({name:p.name,rank:i+1,cpm:+p.cpm||0,acc:+p.acc||0,typos:+p.typos||0,time:+p.time||0,done:p.state==='done'}))});
+    store.set('taja-hist',hist.slice(0,300)); changed=true;
+  }
+  const list=fameList(); const done=r.filter(p=>p.state==='done');
+  if(done.length&&!list.some(f=>f.key===key)){
+    const top=done.filter(p=>(p.cpm||0)===(done[0].cpm||0)&&(p.acc||0)===(done[0].acc||0));
+    top.forEach((p,i)=>list.unshift({key:key+(i?'-'+i:''),name:p.name,cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts}));
+    store.set('taja-fame',list.slice(0,200)); changed=true;
+  }
+  if(changed) famePublish();
 }
 function renderFame(){
+  document.querySelectorAll('#fTab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameTab)));
+  $('#fFame').hidden=fameTab!=='fame'; $('#fStu').hidden=fameTab!=='stu';
+  if(fameTab==='stu') return renderStu();
+  $('#fTitle').textContent='명예의 전당';
   const own=fameList(); const fromRoom=!own.length&&Room.info?.fame?Room.info.fame:null;
   const list=(fromRoom||own).slice();
   $('#fTools').hidden=!own.length;
@@ -931,6 +967,38 @@ function renderFame(){
     list.map((f,i)=>`<tr><td><span class="${fameSort==='cpm'&&i<3?'medal m'+(i+1):'crown'}">${fameSort==='cpm'?i+1:'1'}</span></td><td class="num">${esc(f.date)}</td><td><b>${esc(f.name)}</b></td><td>${esc(f.title)}</td><td class="n"><b>${+f.cpm}</b></td><td class="n">${+f.acc}%</td>${fromRoom?'':`<td><button class="xbtn" type="button" data-del="${esc(f.key)}" aria-label="${esc(f.name)} 기록 지우기">×</button></td>`}</tr>`).join('')
   }</tbody></table></div>`;
 }
+let stuPick=null;
+function diffTag(v,unit){ if(v==null||!isFinite(v)||v===0) return ''; return v>0?`<span class="up">▲${v}${unit}</span>`:`<span class="dn">▼${-v}${unit}</span>` }
+function renderStu(){
+  const own=histList().length?histByName():null;
+  const mine=!own&&Room.code&&!Room.teacher&&Room.info?.hist?Room.info.hist[nkey(Room.name)]:null;
+  $('#fTitle').textContent=own?'학생별 기록':'나의 기록';
+  $('#stuPickRow').hidden=!own;
+  let name, rows;
+  if(own){
+    const names=Object.values(own).map(v=>v.name).sort((a,b)=>a.localeCompare(b,'ko'));
+    if(!names.includes(stuPick)) stuPick=names[0];
+    $('#stuSel').innerHTML=names.map(n=>`<option${n===stuPick?' selected':''}>${esc(n)}</option>`).join('');
+    name=stuPick; rows=own[nkey(stuPick)].rows;
+    $('#fLead').textContent='시험에 참여한 학생마다 등수와 타수가 쌓여요. 지난 기록과 비교해 보세요.';
+  } else if(mine&&mine.length){ name=Room.name; rows=mine.slice().sort((a,b)=>a.ts-b.ts); $('#fLead').textContent=Room.name+' 학생의 지난 시험 기록이에요. 과거의 나와 비교해 보세요.' }
+  else { $('#fLead').textContent=''; $('#stuBody').innerHTML=`<div class="empty">${Room.code&&!Room.teacher?'아직 내 기록이 없어요. 선생님이 시험을 끝내면 여기에 쌓여요.':'아직 기록이 없어요.<br>선생님 화면에서 시험을 끝내면 참여한 학생 모두의 기록이 쌓여요. 학생은 방에 들어가면 자기 기록을 볼 수 있어요.'}</div>`; return }
+  const cs=rows.map(r=>+r.c||0), best=Math.max(...cs), last=rows[rows.length-1], first=rows[0];
+  const bestRank=Math.min(...rows.map(r=>+r.r||99));
+  $('#stuBody').innerHTML=`<div class="sumrow">
+    <div><small>참여</small><b>${rows.length}<em>회</em></b></div>
+    <div><small>최고 타수</small><b>${best}<em>타</em></b></div>
+    <div><small>최근 타수</small><b>${+last.c||0}<em>타</em></b> ${rows.length>1?diffTag((+last.c||0)-(+first.c||0),'타'):''}</div>
+    <div><small>최고 등수</small><b>${bestRank}<em>등</em></b></div></div>
+    ${rows.length>1?`<p class="small" style="margin:-6px 0 12px">최근 타수 옆 표시는 처음 기록(${esc(first.d)})과 비교한 값이에요.</p>`:''}
+    <div class="tbl"><table><thead><tr><th>날짜</th><th>시험</th><th class="n">등수</th><th>타수</th><th class="n">지난번과</th><th class="n">정확도</th></tr></thead><tbody>${
+      rows.map((r,i)=>({r,i})).reverse().map(({r,i})=>{const prev=i?rows[i-1]:null;
+        return `<tr><td class="num">${esc(r.d)} <span class="small">${r.ts?new Date(r.ts).toTimeString().slice(0,5):''}</span></td><td>${esc(r.t)}${r.x?'':' <span class="small">(미제출)</span>'}</td><td class="n"><b>${+r.r}</b> / ${+r.n}</td><td><div class="cbar"><b class="num" style="min-width:3.2em">${+r.c||0}</b><div class="bar"><i style="width:${best?Math.round((+r.c||0)/best*100):0}%"></i></div></div></td><td class="n">${prev?diffTag((+r.c||0)-(+prev.c||0),'타')||'<span class="small">같음</span>':'<span class="small">첫 기록</span>'}</td><td class="n">${+r.a||0}%</td></tr>`}).join('')
+    }</tbody></table></div>`;
+}
+$('#fTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameTab=b.dataset.v;renderFame()};
+$('#stuSel').onchange=e=>{stuPick=e.target.value;renderStu()};
+$('#stuCopy').onclick=()=>{ const rows=[['날짜','이름','시험','등수','참여 인원','타수','정확도','오타']]; histList().slice().reverse().forEach(h=>h.res.forEach(r=>rows.push([h.date,r.name,h.title,r.rank,h.n,r.cpm,r.acc+'%',r.typos]))); copyText(rows.map(x=>x.join('\t')).join('\n'),$('#stuCopy'),'전체 기록 복사') };
 $('#fSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameSort=b.dataset.v;renderFame()};
 $('#fList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=b.dataset.del;store.set('taja-fame',fameList().filter(f=>f.key!==k));famePublish();renderFame()};
 $('#fCopy').onclick=()=>copyText(['날짜\t이름\t시험\t타수\t정확도'].concat(fameList().map(f=>[f.date,f.name,f.title,f.cpm,f.acc+'%'].join('\t'))).join('\n'),$('#fCopy'),'기록 복사');
