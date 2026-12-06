@@ -154,6 +154,12 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 #guessFrame{display:block;width:100%;height:max(640px,calc(100vh - 200px));border:0;border-radius:28px}
 body.wide main{grid-template-columns:minmax(0,1fr)}body.wide aside{display:none}
 
+.ladedit{margin-top:16px;background:var(--field);border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px}
+.ladedit summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:Jua,sans-serif;font-size:22px;color:var(--brown)}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.resgrid label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.resgrid input{text-align:center;font-weight:700;font-size:17px}
+
 /* 전체화면 */
 body.fs header .top p, body.fs aside .bubble{display:none}
 .done-overlay{position:fixed;inset:0;background:rgba(58,47,72,.45);display:none;place-items:center;z-index:9;padding:20px}
@@ -260,8 +266,18 @@ body.fs header .top p, body.fs aside .bubble{display:none}
    <div class="cols" id="ladWho" style="margin-top:6px"></div>
    <svg id="ladSvg" preserveAspectRatio="none"></svg>
    <div class="cols" id="ladRes"></div>
-   <div class="cols" id="ladResIn" style="margin-top:6px"></div>
-   <p class="small">위 칸에 이름, 아래 칸에 결과를 적고 색깔 버튼을 누르면 사다리를 타고 내려가요.</p>
+   <p class="small">위 칸에 이름을 적고 색깔 버튼을 누르면 사다리를 타고 내려가요.</p>
+   <details class="ladedit" id="ladEdit" open>
+    <summary>결과 직접 정하기</summary>
+    <p class="small" style="margin:0 0 10px">칸마다 원하는 결과를 적어 주세요. 예: 발표, 청소 당번, 칭찬 스티커, 간식. 결과 가리기를 켜 두면 처음 출발할 때 이 칸은 저절로 접혀요.</p>
+    <div class="resgrid" id="ladResIn"></div>
+    <div class="row" style="margin-top:10px">
+     <button class="btn" type="button" data-rp="win">당첨 1개 + 꽝</button>
+     <button class="btn" type="button" data-rp="rank">1등, 2등, 3등…</button>
+     <button class="btn" type="button" data-rp="clear">모두 비우기</button>
+     <button class="btn purple" type="button" id="ladShuf">결과 순서 섞기</button>
+    </div>
+   </details>
    <div class="summary" id="ladSum"></div>
   </section>
 
@@ -444,12 +460,15 @@ $('#pickReset').addEventListener('click',()=>{picked=[];store.set('picked',picke
 const pcol=['#F28AA6','#A88BEB','#6FB3EC','#62C292','#F5A56E','#E6BE3E','#E58BD0','#8FA1E8','#4FC3C0','#C99A7A'];
 const LV=12;
 let L=store.get('lad',null);
-function newLadder(n,keep){n=Math.max(2,Math.min(10,n|0));const names=Array.from({length:n},(_,i)=>keep&&L&&L.names[i]||(i+1)+'번'),res=Array.from({length:n},(_,i)=>keep&&L&&L.res[i]||(i===0?'당첨':'꽝'));
+function newLadder(n,keep){n=Math.max(2,Math.min(10,n|0));const names=Array.from({length:n},(_,i)=>keep&&L&&L.names[i]||(i+1)+'번'),res=Array.from({length:n},(_,i)=>keep&&L&&i<L.res.length?L.res[i]:(i===0?'당첨':'꽝'));
  let r;do{r=Array.from({length:LV},()=>Array(n-1).fill(false));for(let l=0;l<LV;l++)for(let c=0;c<n-1;c++)if(!(c>0&&r[l][c-1])&&Math.random()<.42)r[l][c]=true}while(!Array.from({length:n-1},(_,c)=>r.some(x=>x[c])).every(Boolean));
  L={n,names,res,rungs:r,done:[]};store.set('lad',L)}
 if(!L||!L.rungs)newLadder(4);
 function trace(s){const pts=[[s,0]];let c=s;for(let l=0;l<LV;l++){const y=l+1;if(L.rungs[l][c]){pts.push([c,y],[c+1,y]);c++}else if(c>0&&L.rungs[l][c-1]){pts.push([c,y],[c-1,y]);c--}}pts.push([c,LV+1]);return{pts,end:c}}
 const X=c=>c*100+50,Y=y=>y*(1000/(LV+1));
+function renderRes(){const hide=$('#ladHide').checked,ends={};L.done.forEach(s=>ends[trace(s).end]=s);
+ $('#ladRes').innerHTML=L.res.map((x,i)=>{const shown=!hide||i in ends;return`<div class="res${shown?'':' hid'}" style="${i in ends?`box-shadow:inset 0 0 0 4px ${pcol[ends[i]]}`:''}">${shown?esc(x||'-'):'?'}</div>`}).join('');
+ $('#ladSum').innerHTML=L.done.map(s=>`<span style="box-shadow:inset 4px 0 0 ${pcol[s]}">${esc(L.names[s])} → ${esc(L.res[trace(s).end]||'-')}</span>`).join('')}
 function drawLadder(){const n=L.n,sv=$('#ladSvg');$('#t-ladder').style.setProperty('--n',n);$('#ladN').value=n;sv.setAttribute('viewBox',`0 0 ${n*100} 1000`);
  let h='';for(let c=0;c<n;c++)h+=`<line class="rail" vector-effect="non-scaling-stroke" x1="${X(c)}" y1="0" x2="${X(c)}" y2="1000"/>`;
  L.rungs.forEach((row,l)=>row.forEach((v,c)=>{if(v)h+=`<line class="rail" vector-effect="non-scaling-stroke" x1="${X(c)}" y1="${Y(l+1)}" x2="${X(c+1)}" y2="${Y(l+1)}"/>`}));
@@ -457,12 +476,12 @@ function drawLadder(){const n=L.n,sv=$('#ladSvg');$('#t-ladder').style.setProper
  $('#ladNames').innerHTML=L.names.map((x,i)=>`<input type="text" aria-label="${i+1}번째 이름" data-i="${i}" value="${esc(x)}" maxlength="8">`).join('');
  $('#ladWho').innerHTML=L.names.map((x,i)=>`<button class="who" type="button" data-s="${i}" style="background:${pcol[i]}" aria-label="${esc(x)} 출발">출발</button>`).join('');
  const hide=$('#ladHide').checked,ends={};L.done.forEach(s=>ends[trace(s).end]=s);
- $('#ladRes').innerHTML=L.res.map((x,i)=>{const shown=!hide||i in ends;return`<div class="res${shown?'':' hid'}" style="${i in ends?`box-shadow:inset 0 0 0 4px ${pcol[ends[i]]}`:''}">${shown?esc(x):'?'}</div>`}).join('');
- $('#ladResIn').innerHTML=L.res.map((x,i)=>`<input type="text" aria-label="${i+1}번째 결과" data-r="${i}" value="${esc(x)}" maxlength="8">`).join('');$('#ladResIn').style.display=hide?'none':'';
+ renderRes();
+ $('#ladResIn').innerHTML=L.res.map((x,i)=>`<label>${i+1}번 칸<input type="text" data-r="${i}" value="${esc(x)}" maxlength="12" placeholder="결과 적기"></label>`).join('');
  $('#ladSum').innerHTML=L.done.map(s=>`<span style="box-shadow:inset 4px 0 0 ${pcol[s]}">${esc(L.names[s])} → ${esc(L.res[trace(s).end])}</span>`).join('')}
 function pathEl(s,anim){const{pts}=trace(s);return`<polyline class="path" vector-effect="non-scaling-stroke" stroke="${pcol[s]}" points="${pts.map(([c,y])=>X(c)+','+Y(y)).join(' ')}"${anim?' id="anim"':''}/>`}
 let laddering=false;
-function runLadder(s){if(laddering)return;audio();if(L.done.includes(s)){L.done=L.done.filter(x=>x!==s)}
+function runLadder(s){if(laddering)return;audio();if($('#ladHide').checked)$('#ladEdit').open=false;if(L.done.includes(s)){L.done=L.done.filter(x=>x!==s)}
  laddering=true;const sv=$('#ladSvg');sv.insertAdjacentHTML('beforeend',pathEl(s,true));const p=$('#anim');
  const pts=trace(s).pts,len=pts.reduce((a,[c,y],i)=>i?a+Math.hypot((X(c)-X(pts[i-1][0]))*sv.clientWidth/(L.n*100),(Y(y)-Y(pts[i-1][1]))*sv.clientHeight/1000):0,0);
  p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${reduce?.2:2.6}s linear`;p.style.strokeDashoffset=0;
@@ -470,8 +489,11 @@ function runLadder(s){if(laddering)return;audio();if(L.done.includes(s)){L.done=
  setTimeout(()=>{clearInterval(ti);laddering=false;L.done.push(s);store.set('lad',L);const r=L.res[trace(s).end];drawLadder();fanfare();say(`${L.names[s]} → ${r}!`,'cheer')},reduce?250:2700)}
 $('#ladWho').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)runLadder(+b.dataset.s)});
 $('#ladNames').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){L.names[i]=e.target.value;store.set('lad',L);$$('#ladSum span').length&&($('#ladSum').innerHTML=L.done.map(s=>`<span style="box-shadow:inset 4px 0 0 ${pcol[s]}">${esc(L.names[s])} → ${esc(L.res[trace(s).end])}</span>`).join(''))}});
-$('#ladResIn').addEventListener('input',e=>{const i=e.target.dataset.r;if(i!=null){L.res[i]=e.target.value;store.set('lad',L)}});
-$('#ladResIn').addEventListener('change',drawLadder);
+$('#ladResIn').addEventListener('input',e=>{const i=e.target.dataset.r;if(i!=null){L.res[i]=e.target.value;store.set('lad',L);renderRes()}});
+$('#ladEdit').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!b)return;const n=L.n,k=b.dataset.rp;
+ L.res=Array.from({length:n},(_,i)=>k==='win'?(i===0?'당첨':'꽝'):k==='rank'?(i+1)+'등':'');if(k==='win')L.res=shuffle(L.res);
+ L.done=[];store.set('lad',L);drawLadder();if(k==='clear')$('#ladResIn input')?.focus()});
+$('#ladShuf').addEventListener('click',()=>{if(laddering)return;L.res=shuffle(L.res);L.done=[];store.set('lad',L);drawLadder();say('결과 순서를 섞었어요!','idea')});
 $('#ladNew').addEventListener('click',()=>{newLadder(+$('#ladN').value||4,true);drawLadder();say('새 사다리를 만들었어요!','idea')});
 $('#ladN').addEventListener('change',()=>{newLadder(+$('#ladN').value||4,true);drawLadder()});
 $('#ladHide').addEventListener('change',drawLadder);
