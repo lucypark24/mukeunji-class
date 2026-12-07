@@ -131,11 +131,16 @@ section{padding:40px 0 56px}
 .a-game .chips a:hover{background:#fff;color:#4D6BFF}
 
 /* 코딩장금이 캐릭터 수라간: 한지 + 단청 띠 */
-.a-keys{--bg:#FBF1DD;--ink2:#3B2420;--tint:rgba(122,33,53,.08);padding-top:34px}
+.a-keys{--bg:#6E1F33;--ink2:#FFF3DC;--tint:rgba(255,243,220,.14);padding-top:34px;padding-bottom:20px;background-image:radial-gradient(rgba(255,243,220,.07) 1.5px,transparent 1.6px);background-size:14px 14px}
 .a-keys::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px)}
-.a-keys h3{font-family:"Song Myung","Jua",serif;font-size:27px}
+.a-keys h3{font-family:"Song Myung","Jua",serif;font-size:26px;color:#FFE7A8;white-space:nowrap}
+.a-keys .kind{color:#FFE7A8}
+.a-keys p{position:relative;z-index:1}
+.a-keys .go{background:#F2B630;color:#4A1220}
+.a-keys .top img{width:132px;margin:-10px -12px -6px 0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.a-keys .go{position:relative;z-index:1}
 .keycaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.keycaps b{height:30px;padding:0 10px;border-radius:8px;background:#fff;display:grid;place-items:center;font:400 14px/1 "Jua";color:#7A2135;box-shadow:0 3px 0 #E3CFAE}
+.keycaps b{height:32px;padding:0 10px;border-radius:7px;background:#3B1019;display:grid;place-items:center;font:400 14px/1 "Jua";color:#FFF3DC;border:1px solid rgba(255,243,220,.25);box-shadow:0 4px 0 #24080E}
 .a-char{--bg:#F8EEDF;--ink2:#7E2639;--tint:rgba(126,38,57,.08);padding-top:34px}
 .a-char::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E7D6B 0 18px,#C8423A 18px 30px,#F2C14E 30px 38px,#2F5C9E 38px 52px)}
 .a-char h3{font-family:"Song Myung","Jua",serif;font-size:27px}
@@ -299,8 +304,8 @@ footer .r{margin-left:auto}
 
         <article class="app a-keys" data-k="class">
           <div class="top">
-            <div><span class="kind">수업 진행 · 정보</span><h3>코딩장금이의 특수키 학당</h3></div>
-            <img src="keys/assets/s-type.webp" alt="" style="width:100px">
+            <div><span class="kind">수업 진행 · 정보</span><h3>코딩장금이의<br>특수키 학당</h3></div>
+            <img src="keys/assets/hero-laptop.webp" alt="">
           </div>
           <div class="keycaps" aria-hidden="true"><b>Shift</b><b>Ctrl</b><b>한/영</b><b>Enter</b><b>Esc</b></div>
           <p>키보드 특수키를 살펴보고, 17가지 미션으로 눌러 보고, 과거 시험 10문제로 장원 급제에 도전해요.</p>
