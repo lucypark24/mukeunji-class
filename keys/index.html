@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코딩장금이의 특수키 학당</title>
+<link rel="icon" href="assets/s-hi.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 코딩장금이의 특수키 학당: 수라간 앱과 같은 크림 바탕, 자줏빛 갑사댕기, 단청 띠 */
+:root{
+  --bg:#FBF6EA;--paper:#fff;--ink:#3d2a21;--soft:#8b7266;--line:#EADCC8;--wash:#FFF6E2;
+  --br:#7A2135;--dbr:#3B2420;--pu:#23356B;--ye:#F2B630;--red:#C8402F;--blue:#2E5FA8;--green:#2E8B6E;--wood:#5B3A29;
+  --g-fix:#C8402F;--g-fix2:#FADBD3;--g-mode:#D99A0B;--g-mode2:#FCEBC0;--g-mod:#2E5FA8;--g-mod2:#DAE5F6;--g-move:#2E8B6E;--g-move2:#D3EEE4;--g-fn:#7A2135;--g-fn2:#F1DCE2;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
+h1,h2,h3,h4,button,.jua{font-family:Jua,Pretendard,sans-serif;font-weight:400}
+button{cursor:pointer;touch-action:manipulation;color:inherit}
+[hidden]{display:none!important}
+img{user-select:none;-webkit-user-drag:none}
+.ic{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em}
+
+/* ===== 틀 ===== */
+#app{height:100dvh;display:flex;flex-direction:column}
+.bar{flex:none;position:relative;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,2vw,34px) 20px;background:radial-gradient(900px 200px at 85% 0,#F7E7C6,transparent 70%),var(--bg)}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--green) 0 22px,var(--red) 22px 30px,var(--ye) 30px 36px,var(--blue) 36px 52px,#fff 52px 56px);box-shadow:0 3px 0 var(--wood)}
+.sign{display:inline-flex;align-items:center;gap:10px;background:var(--wood);color:#F6D88A;font:clamp(17px,1.35vw,22px) 'Song Myung',serif;border-radius:6px;padding:6px 18px 5px 6px;border:3px solid #3e271b;box-shadow:inset 0 0 0 2px #8a6040,0 4px 0 #2c1c13;white-space:nowrap;cursor:pointer}
+.sign img{width:36px;height:36px;object-fit:contain;background:#FBF6EA;border-radius:4px}
+.bar .sp{flex:1}
+.nav{display:flex;gap:8px}
+.nav button,.pill{min-height:46px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 18px 4px 8px;font-size:clamp(16px,1.1vw,19px);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nav button img{width:30px;height:30px;object-fit:contain}
+.nav button[aria-current=true]{border-color:var(--br);background:#F8E8EB;color:var(--br);box-shadow:0 3px 0 #e2c0c8}
+.pill{padding:4px 16px;font-family:Pretendard;font-weight:700;font-size:15px}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(14px,2.2vh,28px) clamp(14px,2.2vw,40px);overflow:auto}
+
+.btn{min-height:50px;border:0;border-radius:14px;padding:8px 24px;font-size:clamp(18px,1.2vw,22px);background:var(--br);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 #4e1422;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4e1422}
+.btn.ye{background:var(--ye);color:#5A3A2E;box-shadow:0 4px 0 #b98410}
+.btn.gh{background:var(--paper);color:var(--dbr);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.big{min-height:62px;font-size:clamp(22px,1.6vw,28px);padding:10px 34px;border-radius:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:26px;box-shadow:0 12px 30px rgba(120,80,30,.08)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+
+/* ===== 첫 화면 ===== */
+#v-home{flex-direction:row;align-items:center;gap:clamp(20px,3vw,60px)}
+.hero{flex:1.1;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero h1{font:clamp(44px,5.6vw,104px)/1.12 'Song Myung',serif;margin:0;color:var(--dbr)}
+.hero h1 b{font-weight:400;color:var(--red);background:linear-gradient(transparent 64%,#F7DDA0 64%)}
+.hero .lead{font-size:clamp(17px,1.35vw,24px);color:var(--soft);margin:18px 0 0;max-width:620px}
+.chef{display:flex;align-items:flex-end;gap:6px;margin-top:clamp(10px,2vh,24px)}
+.chef img{height:min(36vh,330px)}
+.bubble{background:var(--paper);border:2px solid var(--line);border-radius:22px 22px 22px 6px;padding:12px 18px;font:clamp(18px,1.4vw,24px)/1.35 Jua,sans-serif;color:var(--dbr);margin-bottom:min(22vh,200px);max-width:300px;box-shadow:0 6px 16px rgba(120,80,30,.08)}
+.choose{flex:.9;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px);max-width:720px}
+.opt{display:flex;align-items:center;gap:20px;text-align:left;padding:clamp(16px,2.4vh,28px) 26px;border-radius:26px;width:100%;border:2px solid var(--line);background:var(--paper);box-shadow:0 6px 0 var(--line);transition:transform .1s}
+.opt:hover{transform:translateY(-2px)}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt .pic{flex:none;width:clamp(72px,5.6vw,104px);height:clamp(72px,5.6vw,104px);border-radius:50%;display:grid;place-items:center;background:var(--c2)}
+.opt .pic img{width:88%;height:88%;object-fit:contain}
+.opt h2{font-size:clamp(25px,2vw,36px);margin:0 0 2px;color:var(--c)}
+.opt p{margin:0;font-size:clamp(15px,1.05vw,19px);color:var(--ink);opacity:.85}
+.opt .no{font:14px Jua;background:var(--c);color:#fff;border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:4px}
+.o1{--c:var(--red);--c2:var(--g-fix2)} .o2{--c:var(--green);--c2:var(--g-move2)} .o3{--c:var(--blue);--c2:var(--g-mod2)}
+
+/* ===== 키보드 ===== */
+.kbwrap{container-type:inline-size;width:100%}
+.kb{display:flex;gap:2.2cqw;background:#efe4d2;border:2px solid #d9c6a8;border-radius:2cqw;padding:1.6cqw;box-shadow:0 1.2cqw 0 #d2bd9c,0 14px 30px rgba(90,50,20,.12)}
+.kmain{flex:15.1;display:flex;flex-direction:column;gap:.55cqw}
+.knav{flex:3.05;display:flex;flex-direction:column;gap:.55cqw}
+.krow{display:flex;gap:.55cqw;height:4.45cqw}
+.krow.f{height:3.3cqw;margin-bottom:.8cqw}
+.knav .krow.blank{visibility:hidden}
+.key{flex:var(--w,1) 1 0;border:0;border-radius:.8cqw;background:#fff;color:var(--ink);padding:0 .5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 1.45cqw/1.05 Pretendard,sans-serif;box-shadow:0 .45cqw 0 #cbb79a;position:relative;transition:transform .06s,box-shadow .06s,background .15s,opacity .2s;overflow:hidden;white-space:nowrap}
+.key .m{font-size:1.75cqw;font-weight:700}
+.key .s{font-size:1.15cqw;color:var(--soft);font-weight:600}
+.key.let{align-items:flex-start;justify-content:space-between;padding:.45cqw .7cqw}
+.key.let .m{font-size:2.05cqw;color:var(--dbr)}
+.key.let .s{align-self:flex-end;font-size:1.5cqw;color:var(--br)}
+.key.num{padding:.3cqw .6cqw}
+.key.num .s{font-size:1.2cqw}
+.key.sp{font:400 1.6cqw/1.05 Jua,sans-serif}
+.key.sp small{font:600 .95cqw Pretendard,sans-serif;opacity:.8;margin-top:.25cqw}
+.key.sp.fix{background:var(--g-fix2);color:var(--g-fix)}
+.key.sp.mode{background:var(--g-mode2);color:#8a5c00}
+.key.sp.mod{background:var(--g-mod2);color:var(--g-mod)}
+.key.sp.move{background:var(--g-move2);color:var(--g-move)}
+.key.sp.fn{background:var(--g-fn2);color:var(--g-fn)}
+.krow.f .key{font-size:1.25cqw}
+.key.down,.key:active{transform:translateY(.4cqw);box-shadow:0 .05cqw 0 #cbb79a}
+.key.down{background:var(--ye)!important;color:var(--dbr)!important}
+.key.on{box-shadow:0 .45cqw 0 #cbb79a,inset 0 0 0 .3cqw var(--br)}
+.key.on.down{box-shadow:inset 0 0 0 .3cqw var(--br)}
+.key.sel{outline:.35cqw solid var(--dbr);outline-offset:.2cqw;z-index:1}
+.key.lamp:after{content:"";position:absolute;top:.5cqw;right:.6cqw;width:.8cqw;height:.8cqw;border-radius:50%;background:#d8cfc2}
+.key.lamp.lit:after{background:#3CD07A;box-shadow:0 0 .8cqw #3CD07A}
+.kb.dim .key{opacity:.25}
+.kb.dim .key.hit{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.legend button{min-height:40px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 14px 3px 8px;font-size:16px;display:inline-flex;align-items:center;gap:7px}
+.legend button i{width:18px;height:18px;border-radius:5px;background:var(--c)}
+.legend button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+.legend button[aria-pressed=true] i{background:#fff}
+.legend .note{font-size:14px;color:var(--soft);margin-left:auto}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--soft);align-items:center}
+.modes span{border:2px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--paper);font-weight:700}
+.modes span.on{border-color:var(--br);color:var(--br);background:#F8E8EB}
+
+/* ===== 살펴보기 ===== */
+.tabs2{display:flex;gap:8px;margin-bottom:12px;flex:none}
+.tabs2 button{min-height:48px;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:4px 22px;font-size:clamp(18px,1.25vw,22px)}
+.tabs2 button[aria-selected=true]{background:var(--dbr);border-color:var(--dbr);color:#fff}
+.exgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:clamp(14px,1.6vw,28px)}
+.exleft{min-height:0;display:flex;flex-direction:column}
+.pad{margin-top:clamp(12px,2vh,22px);display:flex;flex-direction:column;gap:6px;flex:1;min-height:120px}
+.pad label{font:clamp(17px,1.15vw,20px) Jua;color:var(--dbr);display:flex;align-items:center;gap:8px}
+.pad label small{font:500 14px Pretendard;color:var(--soft)}
+textarea.f{flex:1;width:100%;min-height:90px;resize:none;border:2px solid var(--line);border-radius:18px;padding:14px 18px;font:500 clamp(20px,1.5vw,28px)/1.55 Pretendard,sans-serif;color:var(--ink);background:#fff;outline:none;tab-size:4;
+  background-image:linear-gradient(transparent calc(100% - 1.5px),#F1E6D8 0);background-size:100% 1.55em;background-attachment:local;background-position:0 14px}
+textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
+.info{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.info .ih{background:var(--c,var(--br));color:#fff;padding:18px 22px 16px;position:relative;min-height:120px}
+.info .ih .grp{font:14px Jua;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px}
+.info .ih h3{font-size:clamp(30px,2.6vw,46px);margin:6px 0 0;line-height:1.1;padding-right:110px}
+.info .ih .nick{font-size:clamp(15px,1.05vw,18px);opacity:.95;padding-right:110px}
+.info .ih img{position:absolute;right:12px;bottom:-16px;width:clamp(96px,7vw,128px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.info .ib{padding:22px 22px 20px;overflow:auto;flex:1}
+.cap{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;height:1.9em;padding:0 .55em;border-radius:.4em;background:#fff;border:2px solid #d9c6a8;box-shadow:0 .18em 0 #cbb79a;font:700 1em Pretendard,system-ui,sans-serif;color:var(--dbr);white-space:nowrap;vertical-align:middle}
+.combo{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;font-size:clamp(22px,1.8vw,32px);margin:0 0 14px}
+.combo .plus{font:1em Jua;color:var(--soft)}
+.what{font-size:clamp(19px,1.4vw,24px);line-height:1.5;margin:0 0 14px;color:var(--dbr);font-weight:700}
+.info h4{font-size:19px;margin:16px 0 6px;color:var(--br);display:flex;align-items:center;gap:6px}
+.info ul{margin:0;padding-left:1.2em;font-size:clamp(16px,1.1vw,19px)}
+.info li{margin:3px 0}
+.tryit{margin-top:14px;background:var(--wash);border-radius:16px;padding:12px 16px;font-size:clamp(15px,1.05vw,18px);display:flex;gap:10px;align-items:flex-start}
+.tryit img{width:26px;flex:none}
+.empty-info{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;color:var(--soft);font-size:clamp(17px,1.2vw,21px)}
+.empty-info img{height:min(30vh,240px)}
+.empty-info b{font:clamp(24px,1.9vw,32px) Jua;color:var(--dbr)}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;padding:2px 2px 14px;flex:none}
+.sh{padding:10px 12px!important}
+.sh{border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 var(--line)}
+.sh[aria-pressed=true]{border-color:var(--br);box-shadow:0 4px 0 #e2c0c8;background:#FFF8F9}
+.sh .t{display:flex;align-items:center;gap:8px;font-size:clamp(19px,1.3vw,23px);color:var(--dbr)}
+.sh .t img{width:30px;height:30px}
+.sh .combo{font-size:17px;margin:0}
+
+/* ===== 수련 ===== */
+#v-practice{gap:clamp(10px,1.6vh,18px)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;flex:none;align-items:center}
+.dots button{width:clamp(34px,2.4vw,42px);height:clamp(34px,2.4vw,42px);border-radius:50%;border:2px solid var(--line);background:var(--paper);font:16px Jua;color:var(--soft);padding:0}
+.dots button.done{background:var(--green);border-color:var(--green);color:#fff}
+.dots button[aria-current=true]{border-color:var(--br);color:var(--br);box-shadow:0 0 0 3px #F1DCE2}
+.dots button.done[aria-current=true]{color:#fff}
+.dots .lab{font:18px Jua;color:var(--dbr);margin-right:6px}
+.mission{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.6vw,26px);padding:clamp(14px,2vh,22px) clamp(16px,1.8vw,30px)}
+.mission .who{height:clamp(90px,14vh,150px)}
+.mission .no{font:15px Jua;color:#fff;background:var(--c,var(--br));border-radius:999px;padding:2px 12px}
+.mission h2{font-size:clamp(26px,2.3vw,42px);margin:6px 0 4px;color:var(--dbr);line-height:1.2}
+.mission p{margin:0;font-size:clamp(16px,1.2vw,21px);color:var(--soft)}
+.mission .goal{margin-top:8px;font-size:clamp(17px,1.2vw,21px)}
+.mission .goal b{background:#FCEBC0;border-radius:8px;padding:1px 8px;white-space:pre-wrap}
+.mission .side{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hintbox{font-size:clamp(16px,1.15vw,20px);color:var(--dbr);background:var(--wash);border-radius:12px;padding:8px 12px;margin-top:8px}
+.stage2{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1vh,12px);align-items:center;justify-content:flex-start}
+.stage2 .kbwrap{max-width:max(560px,min(1500px,calc((100dvh - 440px) * 2.9)))}
+.mission.edit .who{height:clamp(110px,18vh,190px)}
+.mission textarea.f{flex:none;margin-top:10px;height:clamp(64px,9vh,110px);min-height:0;font-size:clamp(20px,1.6vw,30px)}
+.pressed{font:clamp(18px,1.3vw,22px) Jua;color:var(--soft);min-height:1.6em;display:flex;align-items:center;gap:6px}
+.pressed .cap{font-size:.85em}
+.okbanner{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(59,36,32,.35);animation:fade .2s}
+.okbanner .card{text-align:center;padding:clamp(22px,3.4vh,38px) clamp(26px,3vw,56px);animation:pop .3s;max-width:min(760px,94vw)}
+.okbanner img{height:min(26vh,230px)}
+.okbanner h2{font:clamp(34px,3.4vw,60px) 'Song Myung',serif;color:var(--green);margin:4px 0}
+.okbanner p{font-size:clamp(17px,1.3vw,22px);margin:0 0 18px}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+/* ===== 과거 시험 ===== */
+.qtop{flex:none;display:flex;align-items:center;gap:14px;margin-bottom:clamp(10px,1.6vh,18px)}
+.qtop .prog{flex:1;height:16px;border-radius:99px;background:#efe4d2;overflow:hidden}
+.qtop .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ye),var(--red));border-radius:99px;transition:width .3s}
+.qtop .sc{font:clamp(20px,1.4vw,26px) Jua;color:var(--dbr);white-space:nowrap}
+.qbody{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,40px);align-items:center}
+.qbody .who{height:min(46vh,420px);align-self:end}
+.qcard{padding:clamp(20px,3vh,36px) clamp(20px,2.4vw,44px)}
+.qcard .qn{font:16px Jua;color:#fff;background:var(--br);border-radius:999px;padding:2px 12px}
+.qcard h2{font:clamp(28px,2.6vw,48px)/1.3 'Song Myung',serif;color:var(--dbr);margin:12px 0 6px}
+.qcard .bigcap{font-size:clamp(34px,3.4vw,64px);margin:10px 0}
+.qcard .tip{color:var(--soft);font-size:clamp(15px,1.05vw,18px);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
+.op{min-height:clamp(70px,10vh,108px);border:2px solid var(--line);background:var(--paper);border-radius:20px;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px;text-align:left;font:600 clamp(18px,1.4vw,25px)/1.3 Pretendard;color:var(--dbr)}
+.op .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font:18px Jua;color:var(--br)}
+.op .combo{margin:0;font-size:clamp(20px,1.6vw,28px)}
+.op:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.op.right{border-color:var(--green);background:#E6F6EF;box-shadow:0 5px 0 #9fd6bf}
+.op.wrong{border-color:var(--red);background:#FCE6E1;box-shadow:0 5px 0 #f0b3a6}
+.op:disabled{cursor:default}
+.feedback{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:58px}
+.feedback .msg{flex:1;font-size:clamp(17px,1.25vw,22px);font-weight:700}
+.feedback .msg.ok{color:var(--green)} .feedback .msg.no{color:var(--red)}
+.result{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,70px);flex-wrap:wrap}
+.result img{height:min(52vh,460px)}
+.scroll{position:relative;background:#FFFDF6;padding:clamp(26px,4vh,44px) clamp(30px,3vw,56px);text-align:center;box-shadow:0 14px 34px rgba(90,50,20,.12);border-left:1px solid var(--line);border-right:1px solid var(--line);max-width:620px}
+.scroll:before,.scroll:after{content:"";position:absolute;left:-14px;right:-14px;height:20px;border-radius:10px;background:linear-gradient(180deg,#8a5a3c,#5B3A29 60%,#3e271b)}
+.scroll:before{top:-12px}.scroll:after{bottom:-12px}
+.scroll .k{font:18px Jua;color:var(--soft)}
+.scroll h2{font:clamp(48px,5vw,92px)/1.1 'Song Myung',serif;color:var(--red);margin:6px 0}
+.scroll .pt{font:clamp(26px,2vw,36px) Jua;color:var(--dbr)}
+.scroll p{font-size:clamp(17px,1.2vw,21px);color:var(--soft);margin:10px 0 18px}
+.scroll .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stamp{display:inline-block;border:4px solid var(--red);color:var(--red);font:clamp(20px,1.6vw,28px) 'Song Myung',serif;padding:2px 14px;border-radius:8px;transform:rotate(-8deg);margin-bottom:6px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dbr);color:#fff;border-radius:99px;padding:12px 26px;font-weight:700;font-size:18px;z-index:9;animation:pop .2s;max-width:92vw;text-align:center}
+
+/* ===== 작은 화면(학생 기기) ===== */
+@media (max-width:1100px){
+  .exgrid{grid-template-columns:1fr;grid-template-rows:auto auto}
+  #v-explore{overflow:auto}
+  .info{order:-1;min-height:0;max-height:min(46vh,420px)}
+  .empty-info{flex-direction:row;padding:12px 18px;text-align:left}.empty-info img{height:120px}
+  .info .ih{min-height:96px;padding:12px 18px}.info .ih img{width:84px;bottom:-8px}.info .ib{padding:14px 18px}
+  .pad{flex:none}
+  textarea.f{min-height:110px}
+}
+@media (max-width:900px){
+  body{overflow:auto}
+  #app{height:auto;min-height:100dvh}
+  .view{position:static;min-height:calc(100dvh - 90px)}
+  .bar{flex-wrap:wrap;gap:8px}
+  .nav{order:3;width:100%;overflow-x:auto}
+  .nav button{flex:1;justify-content:center;padding:4px 10px}
+  #v-home{flex-direction:column}
+  .chef img{height:200px}.bubble{margin-bottom:120px}
+  .mission{grid-template-columns:auto minmax(0,1fr)}
+  .mission .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .qbody{grid-template-columns:1fr}.qbody .who{display:none}
+  .opts{grid-template-columns:1fr}
+  .info .ih h3,.info .ih .nick{padding-right:90px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <button class="sign" type="button" data-go="home"><img src="assets/s-hi.webp" alt="">코딩장금이의 특수키 학당</button>
+    <div class="sp"></div>
+    <nav class="nav" aria-label="메뉴">
+      <button type="button" data-go="explore"><img src="assets/s-search.webp" alt="">키 살펴보기</button>
+      <button type="button" data-go="practice"><img src="assets/s-type.webp" alt="">눌러 보기 수련</button>
+      <button type="button" data-go="quiz"><img src="assets/s-check.webp" alt="">과거 시험</button>
+    </nav>
+    <button class="pill" type="button" id="soundBtn" aria-pressed="true"><img class="ic" src="../assets/icons/ui/sound.webp" alt="">소리 켬</button>
+  </header>
+  <main>
+
+  <!-- 첫 화면 -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <h1>딸깍! 특수키,<br><b>하나씩</b> 익혀요</h1>
+      <p class="lead">키보드에는 글자 말고도 특별한 일을 하는 키가 많아요. 코딩장금이와 함께 살펴보고, 직접 눌러 보고, 과거 시험으로 확인해요.</p>
+      <div class="chef"><img src="assets/hello.webp" alt="손을 흔들며 인사하는 코딩장금이"><div class="bubble">어서 오세요!<br>오늘은 특수키를 배워요.</div></div>
+    </div>
+    <div class="choose">
+      <button class="opt o1" type="button" data-go="explore">
+        <span class="pic"><img src="assets/s-search.webp" alt=""></span>
+        <span><h2><span class="no">하나</span>키 살펴보기</h2><p>키보드 그림에서 키를 누르면 이름과 하는 일을 알려 줘요. 연습장에서 바로 써 볼 수 있어요.</p></span>
+      </button>
+      <button class="opt o2" type="button" data-go="practice">
+        <span class="pic"><img src="assets/s-type.webp" alt=""></span>
+        <span><h2><span class="no">둘</span>눌러 보기 수련</h2><p>띄어쓰기, 지우기, 줄 바꾸기부터 복사·붙여넣기까지. 16가지 미션을 하나씩 해결해요.</p></span>
+      </button>
+      <button class="opt o3" type="button" data-go="quiz">
+        <span class="pic"><img src="assets/s-trophy.webp" alt=""></span>
+        <span><h2><span class="no">셋</span>특수키 과거 시험</h2><p>10문제를 풀고 장원 급제에 도전해요. 답을 고르거나 진짜 키를 눌러서 답해요.</p></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 살펴보기 -->
+  <section class="view" id="v-explore" hidden>
+    <div class="tabs2" role="tablist">
+      <button type="button" role="tab" data-tab="keys" aria-selected="true">특수키</button>
+      <button type="button" role="tab" data-tab="short" aria-selected="false">단축키</button>
+    </div>
+    <div class="exgrid">
+      <div class="exleft">
+        <div id="exKeysTop">
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="exShort" class="shgrid" hidden></div>
+        <div id="exKb" class="kbwrap"></div>
+        <div class="modes" id="modes"></div>
+        <div class="pad">
+          <label for="pad"><img class="ic" src="../assets/icons/ui/pencil.webp" alt="">연습장 <small>진짜 키보드로 써도 되고, 위 키보드 그림을 눌러도 글자가 써져요.</small></label>
+          <textarea class="f" id="pad" spellcheck="false" autocomplete="off">안녕하세요 코딩장금이예요</textarea>
+        </div>
+      </div>
+      <div class="card info" id="info"></div>
+    </div>
+  </section>
+
+  <!-- 수련 -->
+  <section class="view" id="v-practice" hidden>
+    <div class="dots" id="dots"></div>
+    <div class="card mission" id="mission"></div>
+    <div class="stage2">
+      <div class="pressed" id="pressed"></div>
+      <div id="prKb" class="kbwrap"></div>
+    </div>
+    <div class="okbanner" id="okBanner" hidden></div>
+    <textarea class="f" id="mpad" spellcheck="false" autocomplete="off" hidden></textarea>
+  </section>
+
+  <!-- 과거 시험 -->
+  <section class="view" id="v-quiz" hidden></section>
+
+  </main>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 키 무리 ---------- */
+const GROUPS={
+  fix:{name:'글자 고치기',c:'var(--g-fix)'},
+  mode:{name:'글자 바꾸기',c:'var(--g-mode)'},
+  mod:{name:'함께 누르기',c:'var(--g-mod)'},
+  move:{name:'움직이기',c:'var(--g-move)'},
+  fn:{name:'특별 기능',c:'var(--g-fn)'}
+};
+
+/* ---------- 특수키 설명 ---------- */
+const INFO={
+  Escape:{cap:'Esc',name:'Esc 키',nick:'이스케이프 · "그만할래요!" 탈출 키',g:'fn',short:'하던 일을 취소하거나 빠져나가기',
+    what:'하던 일을 그만두거나, 열린 창이나 전체 화면에서 빠져나와요.',when:['전체 화면 영상에서 나오고 싶을 때','잘못 연 메뉴나 알림 창을 닫을 때','게임에서 일시 정지 메뉴를 열 때'],tryit:'연습장에서 글자를 길게 고른 다음 Esc를 눌러 보세요. 고르기가 풀려요.'},
+  Tab:{cap:'Tab',name:'Tab 키',nick:'탭 · 다음 칸으로 휙!',g:'move',short:'다음 입력 칸으로 이동하기',
+    what:'웹사이트에서는 다음 입력 칸이나 버튼으로 옮겨 가요. 글을 쓸 때는 앞을 넓게 띄어 줘요(들여쓰기).',when:['이름 칸을 다 쓰고 다음 칸으로 갈 때','문단 첫머리를 띄울 때'],tip:'Shift와 함께 누르면 거꾸로 앞 칸으로 가요.',tryit:'연습장에서 눌러 보면 넓은 칸이 띄어져요.'},
+  CapsLock:{cap:'Caps Lock',name:'Caps Lock 키',nick:'캡스 록 · 영어 대문자 고정',g:'mode',short:'영어 대문자로 계속 쓰기',
+    what:'한 번 누르면 영어가 계속 대문자(A, B, C)로 써져요. 다시 누르면 소문자로 돌아와요.',when:['OK, USB처럼 대문자만 쓸 때'],tip:'켜져 있으면 키 위의 작은 불이 켜져요. 비밀번호가 자꾸 틀리면 Caps Lock이 켜졌는지 살펴봐요.',tryit:'영어 모드에서 Caps Lock을 누르고 글자를 눌러 보세요. 키보드 그림 글자도 대문자로 바뀌어요.'},
+  Shift:{cap:'Shift',name:'Shift 키',nick:'시프트 · 윗글자 꺼내기',g:'mode',short:'누른 채로 윗글자·쌍자음 쓰기',
+    what:'누른 채로 다른 키를 누르면 키 위쪽 글자가 나와요. 숫자 키의 !, @, ? 같은 기호, 영어 대문자, 한글 쌍자음(ㄲ ㄸ ㅃ ㅆ ㅉ)과 ㅒ, ㅖ를 쓸 수 있어요.',when:['느낌표(!)나 물음표(?)를 쓸 때','"빵", "씨앗"처럼 쌍자음을 쓸 때','영어 첫 글자만 대문자로 쓸 때'],tip:'왼쪽과 오른쪽에 하나씩 있어요. 어느 쪽을 써도 같아요.',tryit:'Shift를 누르면 키보드 그림의 글자가 윗글자로 바뀌어요. 눌러서 확인해 보세요.'},
+  Control:{cap:'Ctrl',name:'Ctrl 키',nick:'컨트롤 · 단축키 대장',g:'mod',short:'다른 키와 함께 눌러 단축키 쓰기',
+    what:'혼자서는 아무 일도 하지 않아요. 다른 키와 함께 누르면 복사, 붙여넣기, 되돌리기 같은 일을 한 번에 해요.',when:['Ctrl + C 복사하기','Ctrl + V 붙여넣기','Ctrl + Z 되돌리기'],tip:'맥에서는 Ctrl 대신 ⌘ Command 키를 써요. 단축키 탭에서 더 많이 볼 수 있어요.',tryit:'연습장 글을 Ctrl + A로 모두 고르고 Ctrl + C, 그다음 Ctrl + V를 눌러 보세요.'},
+  Fn:{cap:'Fn',name:'Fn 키',nick:'펑션 · 노트북의 숨은 기능',g:'mod',short:'노트북에서 밝기·소리 같은 숨은 기능 쓰기',
+    what:'노트북에만 있는 키예요. 누른 채로 F키를 누르면 화면 밝기, 소리 크기 같은 키 위의 작은 그림 기능을 써요.',when:['노트북 소리를 키우거나 줄일 때','화면 밝기를 바꿀 때'],tip:'Fn은 컴퓨터 안에서만 쓰여서 웹 페이지가 알아채지 못해요.'},
+  Meta:{cap:'⊞ Win',name:'윈도우 키',nick:'시작 메뉴 열기',g:'mod',short:'시작 메뉴 열기',
+    what:'누르면 윈도우의 시작 메뉴가 열려요. 다른 키와 함께 누르면 바탕 화면 보기, 화면 캡처 같은 일을 해요.',when:['프로그램을 찾아 열 때','⊞ + D 바탕 화면 바로 보기','⊞ + Shift + S 화면 일부 캡처하기'],tip:'맥의 ⌘ Command 키도 이 자리에 있어요.'},
+  Alt:{cap:'Alt',name:'Alt 키',nick:'알트 · 또 하나의 도우미',g:'mod',short:'다른 키와 함께 눌러 창 바꾸기 등',
+    what:'Ctrl처럼 다른 키와 함께 눌러요. Alt + Tab을 누르면 열려 있는 창 사이를 오갈 수 있어요.',when:['Alt + Tab 다른 창으로 바꾸기','Alt + F4 지금 창 닫기(조심!)'],tip:'Alt + F4는 창을 바로 닫으니 쓰기 전에 꼭 저장해요.'},
+  HanjaMode:{cap:'한자',name:'한자 키',nick:'한글을 한자로',g:'mode',short:'한글을 한자로 바꾸기',
+    what:'한글을 쓴 뒤 누르면 같은 소리의 한자 목록이 나와요. 골라서 한자로 바꿀 수 있어요.',when:['"학교"를 "學校"로 바꿀 때'],tip:'키보드에 따라 오른쪽 Ctrl 자리에 있기도 해요.'},
+  Space:{cap:'Space',name:'스페이스 바',nick:'띄어쓰기 · 가장 긴 키',g:'fix',short:'한 칸 띄어 쓰기',
+    what:'낱말과 낱말 사이를 한 칸 띄어요. 키보드에서 가장 긴 키예요.',when:['"나는 학교에 가요"처럼 띄어 쓸 때','영상을 멈추거나 다시 틀 때'],tip:'엄지손가락으로 눌러요.',tryit:'연습장에서 낱말 사이를 띄어 보세요.'},
+  HangulMode:{cap:'한/영',name:'한/영 키',nick:'한글 ↔ 영어 바꾸기',g:'mode',short:'한글과 영어 입력 바꾸기',
+    what:'한글로 쓰다가 누르면 영어로, 다시 누르면 한글로 바뀌어요.',when:['한글 글 속에 영어 낱말을 쓸 때','"dkssud"처럼 이상하게 써질 때 (한글이어야 하는데 영어로 써진 것!)'],tip:'키보드에 따라 오른쪽 Alt 자리에 있어요. 맥에서는 Caps Lock이나 Control + Space로 바꿔요.',tryit:'키보드 그림의 한/영을 눌러 보세요. 키 위 글자가 한글과 영어로 바뀌어요.'},
+  Enter:{cap:'Enter ↵',name:'Enter 키',nick:'엔터 · 줄 바꾸기, 좋아요!',g:'fix',short:'줄 바꾸기, 확인하기',
+    what:'글을 쓸 때는 다음 줄로 내려가요. 검색이나 로그인 칸에서는 "확인", "보내기" 버튼을 누른 것과 같아요.',when:['새 줄에서 글을 시작할 때','검색어를 쓰고 찾기를 할 때'],tryit:'연습장에서 Enter로 줄을 바꿔 보세요.'},
+  Backspace:{cap:'Backspace ←',name:'Backspace 키',nick:'백스페이스 · 뒤로 지우개',g:'fix',short:'커서 왼쪽(앞) 글자 지우기',
+    what:'깜빡이는 커서의 왼쪽(앞) 글자를 하나씩 지워요.',when:['방금 쓴 글자가 틀렸을 때'],tip:'꾹 누르고 있으면 여러 글자가 계속 지워져요.',tryit:'연습장 글 끝에서 눌러 보세요. 한글은 자음·모음 하나씩 지워지기도 해요.'},
+  Delete:{cap:'Delete',name:'Delete 키',nick:'딜리트 · 앞으로 지우개',g:'fix',short:'커서 오른쪽(뒤) 글자 지우기',
+    what:'커서의 오른쪽(뒤) 글자를 지워요. 파일이나 사진을 고른 다음 누르면 휴지통으로 보내요.',when:['커서 뒤에 있는 글자를 지울 때','필요 없는 파일을 지울 때'],tip:'Backspace는 왼쪽, Delete는 오른쪽! 방향이 달라요.',tryit:'연습장 글 맨 앞에 커서를 두고 눌러 보세요.'},
+  Insert:{cap:'Insert',name:'Insert 키',nick:'인서트 · 덮어쓰기 켜고 끄기',g:'move',short:'덮어쓰기 켜고 끄기',
+    what:'한글 같은 문서 프로그램에서 누르면 "덮어쓰기"가 돼요. 새 글자가 원래 글자를 덮어서 지우며 써져요.',when:['글자가 자꾸 지워지며 써지면 Insert를 한 번 눌러 원래대로 돌려요'],tip:'웹 페이지에서는 거의 쓰지 않아요.'},
+  Home:{cap:'Home',name:'Home 키',nick:'홈 · 줄의 맨 앞으로',g:'move',short:'커서를 줄 맨 앞으로 보내기',
+    what:'커서를 지금 줄의 맨 앞으로 한 번에 보내요. 웹 페이지에서는 맨 위로 올라가요.',when:['긴 줄의 첫 글자를 고칠 때'],tryit:'연습장 글 끝에서 Home을 눌러 보세요.'},
+  End:{cap:'End',name:'End 키',nick:'엔드 · 줄의 맨 끝으로',g:'move',short:'커서를 줄 맨 끝으로 보내기',
+    what:'커서를 지금 줄의 맨 끝으로 한 번에 보내요. 웹 페이지에서는 맨 아래로 내려가요.',when:['글 끝에 이어서 쓰고 싶을 때'],tryit:'연습장 글 가운데를 누른 뒤 End를 눌러 보세요.'},
+  PageUp:{cap:'PgUp',name:'Page Up 키',nick:'페이지 업 · 한 화면 위로',g:'move',short:'한 화면만큼 위로',
+    what:'한 화면만큼 위로 훌쩍 올라가요.',when:['긴 글이나 웹 페이지를 빨리 넘길 때']},
+  PageDown:{cap:'PgDn',name:'Page Down 키',nick:'페이지 다운 · 한 화면 아래로',g:'move',short:'한 화면만큼 아래로',
+    what:'한 화면만큼 아래로 훌쩍 내려가요.',when:['긴 글이나 웹 페이지를 빨리 넘길 때']},
+  Arrow:{cap:'← ↑ → ↓',name:'방향키',nick:'커서·캐릭터 움직이기',g:'move',short:'커서를 위아래 왼쪽 오른쪽으로 움직이기',
+    what:'커서를 한 칸씩 위, 아래, 왼쪽, 오른쪽으로 움직여요. 게임에서는 캐릭터를 움직여요.',when:['글 가운데 있는 틀린 글자로 갈 때','게임 캐릭터를 움직일 때'],tip:'Shift를 누른 채 방향키를 누르면 글자가 골라져요.',tryit:'연습장에서 방향키로 커서를 움직여 보세요.'},
+  F5:{cap:'F5',name:'F5 키',nick:'새로 고침',g:'fn',short:'웹 페이지 새로 고침',
+    what:'웹 페이지를 처음부터 다시 불러와요(새로 고침).',when:['화면이 멈췄거나 이상할 때','새 내용이 올라왔는지 볼 때'],tip:'쓰던 글이 사라질 수 있으니 조심해요. 이 학당에서는 눌러도 새로 고침되지 않게 막아 두었어요.'},
+  F1:{cap:'F1',name:'F1 키',nick:'도움말',g:'fn',short:'도움말 열기',what:'많은 프로그램에서 도움말을 열어요.',when:['사용법이 궁금할 때']},
+  F2:{cap:'F2',name:'F2 키',nick:'이름 바꾸기',g:'fn',short:'파일 이름 바꾸기',what:'파일이나 폴더를 고른 뒤 누르면 이름을 바꿀 수 있어요.',when:['내 파일 이름을 바꿀 때']},
+  F11:{cap:'F11',name:'F11 키',nick:'전체 화면',g:'fn',short:'전체 화면 켜고 끄기',what:'웹 브라우저를 전체 화면으로 크게 봐요. 다시 누르면 돌아와요.',when:['발표하거나 영상을 크게 볼 때'],tip:'Esc를 눌러도 빠져나올 수 있어요.'},
+  Fkey:{cap:'F1 ~ F12',name:'펑션 키',nick:'F키 · 맨 윗줄 특별 기능',g:'fn',short:'프로그램마다 정해진 특별 기능',
+    what:'맨 윗줄의 F1부터 F12까지예요. 프로그램마다 정해진 특별한 일을 해요.',when:['F1 도움말','F2 이름 바꾸기','F5 새로 고침','F11 전체 화면']},
+  PrintScreen:{cap:'PrtSc',name:'Print Screen 키',nick:'프린트 스크린 · 화면 찰칵',g:'fn',short:'지금 화면을 사진으로 찍기',
+    what:'지금 보이는 화면을 사진처럼 찍어서 복사해 둬요. 그림판이나 문서에 Ctrl + V로 붙여 넣을 수 있어요.',when:['화면을 친구나 선생님께 보여 주고 싶을 때'],tip:'⊞ + Shift + S를 누르면 원하는 부분만 찍을 수 있어요.'},
+};
+const KEYINFO=id=>INFO[id]||null;
+
+/* ---------- 단축키 ---------- */
+const SHORT=[
+  {id:'Ctrl+C',k:['Ctrl','C'],code:'KeyC',m:'ctrl',name:'복사하기',ic:'ui/document',what:'고른 글자나 그림을 기억해 둬요(복사). 원래 것은 그대로 있어요.',tryit:'연습장에서 글자를 고르고 Ctrl + C를 눌러요.'},
+  {id:'Ctrl+V',k:['Ctrl','V'],code:'KeyV',m:'ctrl',name:'붙여넣기',ic:'ui/download',what:'복사하거나 잘라 둔 것을 커서 자리에 붙여 넣어요.',tryit:'복사한 다음 커서를 옮기고 Ctrl + V!'},
+  {id:'Ctrl+X',k:['Ctrl','X'],code:'KeyX',m:'ctrl',name:'잘라내기',ic:'ui/scissors',what:'고른 것을 오려 내요. 원래 자리에서 사라지고, Ctrl + V로 다른 곳에 붙일 수 있어요.',tryit:'낱말을 고르고 Ctrl + X, 다른 자리에서 Ctrl + V로 옮겨 보세요.'},
+  {id:'Ctrl+Z',k:['Ctrl','Z'],code:'KeyZ',m:'ctrl',name:'되돌리기',ic:'ui/undo',what:'방금 한 일을 취소하고 그 전으로 돌아가요. 실수했을 때 가장 고마운 단축키!',tryit:'연습장 글을 지운 다음 Ctrl + Z를 눌러 보세요.'},
+  {id:'Ctrl+Y',k:['Ctrl','Y'],code:'KeyY',m:'ctrl',name:'다시 하기',ic:'ui/redo',what:'되돌리기로 취소한 일을 다시 해요.',tryit:'Ctrl + Z로 되돌린 다음 Ctrl + Y를 눌러 보세요.'},
+  {id:'Ctrl+A',k:['Ctrl','A'],code:'KeyA',m:'ctrl',name:'모두 고르기',ic:'ui/ok',what:'글이나 파일을 한꺼번에 모두 골라요.',tryit:'연습장에서 Ctrl + A를 누르면 글 전체가 파랗게 골라져요.'},
+  {id:'Ctrl+S',k:['Ctrl','S'],code:'KeyS',m:'ctrl',name:'저장하기',ic:'ui/save',what:'지금까지 한 것을 저장해요. 문서를 쓰다가 자주 눌러 주면 든든해요.'},
+  {id:'Ctrl+F',k:['Ctrl','F'],code:'KeyF',m:'ctrl',name:'찾기',ic:'ui/search',what:'긴 글이나 웹 페이지에서 원하는 낱말을 찾아 줘요.'},
+  {id:'Ctrl+P',k:['Ctrl','P'],code:'KeyP',m:'ctrl',name:'인쇄하기',ic:'ui/print',what:'지금 보는 화면이나 문서를 종이로 뽑는 창을 열어요.'},
+  {id:'Shift+Arrow',k:['Shift','→'],code:'ArrowRight',m:'shift',name:'글자 고르기',ic:'ui/pencil',what:'Shift를 누른 채 방향키를 누르면 커서가 지나간 글자가 골라져요.',tryit:'연습장에서 Shift를 누른 채 ←를 여러 번 눌러 보세요.'},
+  {id:'Alt+Tab',k:['Alt','Tab'],code:'Tab',m:'alt',name:'창 바꾸기',ic:'ui/refresh',what:'열려 있는 다른 창으로 바꿔요. Alt를 누른 채 Tab을 여러 번 누르면 차례로 넘어가요.'},
+  {id:'Ctrl+Plus',k:['Ctrl','+'],code:'Equal',m:'ctrl',name:'화면 크게',ic:'ui/plus',what:'웹 페이지 글자와 그림을 크게 해요. Ctrl + - 는 작게, Ctrl + 0은 원래대로.'},
+  {id:'Win+D',k:['⊞','D'],code:'KeyD',m:'meta',name:'바탕 화면',ic:'ui/home',what:'열린 창을 모두 내리고 바탕 화면을 보여 줘요. 한 번 더 누르면 돌아와요.'},
+  {id:'Win+Shift+S',k:['⊞','Shift','S'],code:'KeyS',m:'meta+shift',name:'부분 캡처',ic:'ui/crop',what:'화면에서 원하는 부분만 골라 사진으로 찍어요. Ctrl + V로 붙여 넣을 수 있어요.'},
+];
+
+/* ---------- 키보드 배치 (한국어 두벌식) ---------- */
+const HAN={KeyQ:'ㅂ',KeyW:'ㅈ',KeyE:'ㄷ',KeyR:'ㄱ',KeyT:'ㅅ',KeyY:'ㅛ',KeyU:'ㅕ',KeyI:'ㅑ',KeyO:'ㅐ',KeyP:'ㅔ',KeyA:'ㅁ',KeyS:'ㄴ',KeyD:'ㅇ',KeyF:'ㄹ',KeyG:'ㅎ',KeyH:'ㅗ',KeyJ:'ㅓ',KeyK:'ㅏ',KeyL:'ㅣ',KeyZ:'ㅋ',KeyX:'ㅌ',KeyC:'ㅊ',KeyV:'ㅍ',KeyB:'ㅠ',KeyN:'ㅜ',KeyM:'ㅡ'};
+const HAN_SHIFT={ㅂ:'ㅃ',ㅈ:'ㅉ',ㄷ:'ㄸ',ㄱ:'ㄲ',ㅅ:'ㅆ',ㅐ:'ㅒ',ㅔ:'ㅖ'};
+const NUMS={Backquote:['`','~'],Digit1:['1','!'],Digit2:['2','@'],Digit3:['3','#'],Digit4:['4','$'],Digit5:['5','%'],Digit6:['6','^'],Digit7:['7','&'],Digit8:['8','*'],Digit9:['9','('],Digit0:['0',')'],Minus:['-','_'],Equal:['=','+'],BracketLeft:['[','{'],BracketRight:[']','}'],Backslash:['\\','|'],Semicolon:[';',':'],Quote:["'",'"'],Comma:[',','<'],Period:['.','>'],Slash:['/','?']};
+const L=c=>({code:'Key'+c});
+const SP=(code,label,g,w,info,extra)=>Object.assign({code,label,g,w,info:info||code,sp:1},extra||{});
+const ROWS=[
+  [SP('Escape','Esc','fn',1.5),...[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>SP('F'+n,'F'+n,'fn',1,INFO['F'+n]?'F'+n:'Fkey')),SP('PrintScreen','PrtSc','fn',1.5)],
+  [...['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'].map(c=>({code:c})),SP('Backspace','Backspace','fix',2,0,{sub:'←'})],
+  [SP('Tab','Tab','move',1.5),...'QWERTYUIOP'.split('').map(L),{code:'BracketLeft'},{code:'BracketRight'},Object.assign({code:'Backslash'},{w:1.5})],
+  [SP('CapsLock','Caps Lock','mode',1.8,0,{lamp:'caps'}),...'ASDFGHJKL'.split('').map(L),{code:'Semicolon'},{code:'Quote'},SP('Enter','Enter','fix',2.2,0,{sub:'↵'})],
+  [SP('ShiftLeft','Shift','mode',2.3,'Shift'),...'ZXCVBNM'.split('').map(L),{code:'Comma'},{code:'Period'},{code:'Slash'},SP('ShiftRight','Shift','mode',2.7,'Shift')],
+  [SP('ControlLeft','Ctrl','mod',1.3,'Control'),SP('Fn','Fn','mod',1.1),SP('MetaLeft','⊞','mod',1.2,'Meta',{sub:'Win'}),SP('AltLeft','Alt','mod',1.2,'Alt'),SP('HanjaMode','한자','mode',1.2),SP('Space','','fix',5.6,0,{sub:'Space'}),SP('HangulMode','한/영','mode',1.3,0,{lamp:'han'}),SP('ControlRight','Ctrl','mod',1.3,'Control')],
+];
+const NAVROWS=[
+  [SP('Insert','Insert','move',1),SP('Home','Home','move',1),SP('PageUp','PgUp','move',1)],
+  [SP('Delete','Delete','fix',1),SP('End','End','move',1),SP('PageDown','PgDn','move',1)],
+  null,
+  [{blank:1},SP('ArrowUp','↑','move',1,'Arrow'),{blank:1}],
+  [SP('ArrowLeft','←','move',1,'Arrow'),SP('ArrowDown','↓','move',1,'Arrow'),SP('ArrowRight','→','move',1,'Arrow')],
+];
+const MODCODES={ShiftLeft:'shift',ShiftRight:'shift',ControlLeft:'ctrl',ControlRight:'ctrl',AltLeft:'alt',MetaLeft:'meta',Fn:'fn'};
+
+/* ---------- 상태 ---------- */
+const K={shift:false,caps:false,han:true,sticky:{shift:false,ctrl:false,alt:false,meta:false,fn:false},held:new Set()};
+let view='home', sel=null, groupFilter=null, exTab='keys';
+let sound=true, actx=null;
+
+/* ---------- 소리 ---------- */
+function beep(freqs,dur=.09,type='triangle',vol=.12){
+  if(!sound)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  let t=actx.currentTime;
+  for(const f of freqs){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur);t+=dur*.8}
+}
+const sfx={tick:()=>beep([1400],.03,'square',.04),ok:()=>beep([660,880,1320],.11),no:()=>beep([220,180],.14,'sawtooth',.06),done:()=>beep([523,659,784,1047,1319],.12)};
+$('#soundBtn').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.lastChild.textContent=sound?'소리 켬':'소리 끔'};
+
+let toastT;
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.append(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2200)}
+
+/* ---------- 키보드 그리기 ---------- */
+function keyHTML(k){
+  if(k.blank)return '<span class="key" style="--w:1;visibility:hidden"></span>';
+  const w=k.w||1;
+  if(k.sp){
+    const lamp=k.lamp?' lamp':'';
+    return `<button type="button" class="key sp ${k.g}${lamp}" style="--w:${w}" data-code="${k.code}" data-info="${k.info}" data-g="${k.g}" aria-label="${esc((INFO[k.info]||{}).name||k.label)}">${esc(k.label)}${k.sub?`<small>${esc(k.sub)}</small>`:''}</button>`;
+  }
+  const isLet=k.code.startsWith('Key');
+  return `<button type="button" class="key ${isLet?'let':'num'}" style="--w:${w}" data-code="${k.code}" aria-label="${k.code}"></button>`;
+}
+function renderKb(box){
+  box.innerHTML=`<div class="kb"><div class="kmain">${ROWS.map((r,i)=>`<div class="krow${i===0?' f':''}">${r.map(keyHTML).join('')}</div>`).join('')}</div>
+  <div class="knav"><div class="krow f" style="visibility:hidden"><span class="key"></span></div>${NAVROWS.map(r=>r?`<div class="krow">${r.map(keyHTML).join('')}</div>`:'<div class="krow blank"><span class="key"></span></div>').join('')}</div></div>`;
+  box.querySelectorAll('.key[data-code]').forEach(b=>{
+    b.addEventListener('pointerdown',e=>{e.preventDefault();screenKey(b.dataset.code,b)});
+  });
+  paintKb();
+}
+function curKbs(){return $$('#'+(view==='explore'?'exKb':'prKb')+' .kb')}
+function paintKb(){
+  const shiftOn=K.shift||K.sticky.shift;
+  $$('.key[data-code]').forEach(b=>{
+    const c=b.dataset.code;
+    if(c.startsWith('Key')){
+      const en=c.slice(3), up=shiftOn!==K.caps;
+      let h=HAN[c]; if(shiftOn&&HAN_SHIFT[h])h=HAN_SHIFT[h];
+      b.innerHTML=K.han?`<span class="m">${h}</span><span class="s" style="color:var(--soft)">${up?en:en.toLowerCase()}</span>`:`<span class="m">${up?en:en.toLowerCase()}</span><span class="s">${h}</span>`;
+    }else if(NUMS[c]){
+      const [a,s]=NUMS[c];
+      b.innerHTML=`<span class="s"${shiftOn?' style="color:var(--dbr);font-size:1.7cqw;font-weight:800"':''}>${esc(s)}</span><span class="m"${shiftOn?' style="opacity:.35"':''}>${esc(a)}</span>`;
+    }
+    const m=MODCODES[c];
+    b.classList.toggle('on',!!(m&&K.sticky[m])||(c==='CapsLock'&&K.caps));
+    if(c==='CapsLock')b.classList.toggle('lit',K.caps);
+    if(c==='HangulMode')b.classList.toggle('lit',K.han);
+    b.classList.toggle('sel',!!sel&&!sel.short&&b.dataset.info===sel.id);
+    b.classList.toggle('hit',!!groupFilter&&b.dataset.g===groupFilter);
+  });
+  $$('.kb').forEach(kb=>kb.classList.toggle('dim',!!groupFilter));
+  const md=$('#modes');
+  if(md)md.innerHTML=`<span class="${K.han?'on':''}">${K.han?'한글 입력':'영어 입력'}</span><span class="${K.caps?'on':''}">Caps Lock ${K.caps?'켬':'끔'}</span>${(K.shift||K.sticky.shift)?'<span class="on">Shift 누름</span>':''}${K.sticky.ctrl?'<span class="on">Ctrl 누름</span>':''}${K.sticky.alt?'<span class="on">Alt 누름</span>':''}${K.sticky.meta?'<span class="on">⊞ 누름</span>':''}`;
+}
+function flash(code,hold){
+  const c=normCode(code);
+  $$(`.key[data-code="${c}"]`).forEach(b=>{b.classList.add('down');if(!hold)setTimeout(()=>b.classList.remove('down'),170)});
+}
+function unflash(code){$$(`.key[data-code="${normCode(code)}"]`).forEach(b=>b.classList.remove('down'))}
+function normCode(c){return ({AltRight:'AltLeft',MetaRight:'MetaLeft',NumpadEnter:'Enter',Lang1:'HangulMode',Lang2:'HanjaMode',OSLeft:'MetaLeft',OSRight:'MetaLeft'})[c]||c}
+
+/* ---------- 한글 조합 (화면 키보드용) ---------- */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const JUNG_C={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'};
+const JONG_C={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+let H=null; // 조합 중인 글자 {cho,jung,jong,st:[]}
+const syl=h=>h.cho&&h.jung?String.fromCharCode(0xAC00+(CHO.indexOf(h.cho)*21+JUNG.indexOf(h.jung))*28+JONG.indexOf(h.jong)):(h.cho||h.jung);
+
+/* ---------- 글 상자 다루기 ---------- */
+let TA=null; // 지금 화면 키보드가 쓰는 글 상자
+function taFocus(){if(!TA)return false;if(document.activeElement!==TA){TA.focus({preventScroll:true});}return true}
+function ins(text){
+  if(!taFocus())return;
+  if(!document.execCommand('insertText',false,text)){TA.setRangeText(text,TA.selectionStart,TA.selectionEnd,'end');TA.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+function replacePrev(text){TA.setSelectionRange(TA.selectionStart-1,TA.selectionStart);ins(text)}
+function hStart(j){H={cho:JUNG.includes(j)?'':j,jung:JUNG.includes(j)?j:'',jong:'',st:[]};ins(syl(H))}
+function hPush(){H.st.push({cho:H.cho,jung:H.jung,jong:H.jong})}
+function hInput(j){
+  const V=JUNG.includes(j);
+  if(!H||TA.selectionStart!==TA.selectionEnd)return hStart(j);
+  if(!V){
+    if(!H.jung||!H.cho)return hStart(j);
+    if(!H.jong){if(JONG.includes(j)){hPush();H.jong=j;return replacePrev(syl(H))}return hStart(j)}
+    const c=JONG_C[H.jong+j]; if(c){hPush();H.jong=c;return replacePrev(syl(H))}
+    return hStart(j);
+  }
+  if(H.cho&&!H.jung){hPush();H.jung=j;return replacePrev(syl(H))}
+  if(!H.jong){const c=JUNG_C[H.jung+j];if(c){hPush();H.jung=c;return replacePrev(syl(H))}return hStart(j)}
+  let keep='',move=H.jong; const sp=Object.entries(JONG_C).find(([k,v])=>v===H.jong); if(sp){keep=sp[0][0];move=sp[0][1]}
+  H.jong=keep; replacePrev(syl(H));
+  H={cho:move,jung:j,jong:'',st:[{cho:move,jung:'',jong:''}]}; ins(syl(H));
+}
+function lineStart(v,p){return v.lastIndexOf('\n',p-1)+1}
+function lineEnd(v,p){const i=v.indexOf('\n',p);return i<0?v.length:i}
+function moveCaret(code,extend){
+  if(!taFocus())return;
+  const v=TA.value; let a=TA.selectionStart,b=TA.selectionEnd;
+  const dir=TA.selectionDirection==='backward';
+  let p=extend?(dir?a:b):(code==='ArrowLeft'?a:code==='ArrowRight'?b:(dir?a:b));
+  const anchor=extend?(dir?b:a):null;
+  if(code==='ArrowLeft')p=(!extend&&a!==b)?a:Math.max(0,p-1);
+  else if(code==='ArrowRight')p=(!extend&&a!==b)?b:Math.min(v.length,p+1);
+  else if(code==='Home')p=lineStart(v,p);
+  else if(code==='End')p=lineEnd(v,p);
+  else if(code==='ArrowUp'||code==='ArrowDown'){
+    const ls=lineStart(v,p),col=p-ls;
+    if(code==='ArrowUp'){if(ls===0)p=0;else{const ps=lineStart(v,ls-1);p=Math.min(ps+col,ls-1)}}
+    else{const le=lineEnd(v,p);if(le===v.length)p=v.length;else{const ns=le+1;p=Math.min(ns+col,lineEnd(v,ns))}}
+  }
+  if(extend){TA.setSelectionRange(Math.min(anchor,p),Math.max(anchor,p),p<anchor?'backward':'forward')}
+  else TA.setSelectionRange(p,p);
+}
+let clip='';
+function selText(){return TA?TA.value.slice(TA.selectionStart,TA.selectionEnd):''}
+document.addEventListener('copy',()=>{const s=String(getSelection());if(s)clip=s;else if(document.activeElement&&document.activeElement.tagName==='TEXTAREA'){const t=document.activeElement;clip=t.value.slice(t.selectionStart,t.selectionEnd)||clip}});
+document.addEventListener('cut',()=>{const t=document.activeElement;if(t&&t.tagName==='TEXTAREA')clip=t.value.slice(t.selectionStart,t.selectionEnd)||clip});
+
+/* 화면 키보드로 글 상자에 하는 일 */
+function screenEdit(code,mods){
+  if(!TA)return;
+  if(mods.ctrl||mods.meta){
+    H=null;
+    if(code==='KeyA'){taFocus();TA.select();return 'Ctrl+A'}
+    if(code==='KeyC'){const s=selText();if(s){clip=s;try{navigator.clipboard&&navigator.clipboard.writeText(s)}catch(e){}toast('복사했어요: '+s.slice(0,20)+(s.length>20?'…':''))}else toast('먼저 글자를 골라야 복사돼요');return 'Ctrl+C'}
+    if(code==='KeyX'){const s=selText();if(s){clip=s;ins('')}else toast('먼저 글자를 골라야 잘라져요');return 'Ctrl+X'}
+    if(code==='KeyV'){if(clip)ins(clip);else toast('복사한 것이 아직 없어요');return 'Ctrl+V'}
+    if(code==='KeyZ'){taFocus();document.execCommand('undo');return 'Ctrl+Z'}
+    if(code==='KeyY'){taFocus();document.execCommand('redo');return 'Ctrl+Y'}
+    if(code==='KeyS'){toast('저장했어요! (연습이라 진짜 파일은 만들지 않아요)');return 'Ctrl+S'}
+    if(code==='KeyF'){toast('찾기 창이 열리는 단축키예요');return 'Ctrl+F'}
+    if(code==='KeyP'){toast('인쇄 창이 열리는 단축키예요');return 'Ctrl+P'}
+    if(code==='KeyD'&&mods.meta){toast('바탕 화면을 보여 주는 단축키예요');return 'Win+D'}
+    if(code==='KeyS'&&mods.meta&&mods.shift){toast('화면 일부를 캡처하는 단축키예요');return 'Win+Shift+S'}
+    if(code==='Equal'){toast('화면을 크게 하는 단축키예요');return 'Ctrl+Plus'}
+    return;
+  }
+  if(mods.alt){if(code==='Tab')toast('다른 창으로 바꾸는 단축키예요');if(code==='F4')toast('창을 닫는 단축키예요. 연습장에서는 닫지 않을게요!');return}
+  if(code.startsWith('Key')){
+    if(K.han){let j=HAN[code];if(mods.shift&&HAN_SHIFT[j])j=HAN_SHIFT[j];hInput(j)}
+    else{H=null;const up=mods.shift!==K.caps;ins(up?code.slice(3):code.slice(3).toLowerCase())}
+    return;
+  }
+  if(NUMS[code]){H=null;ins(NUMS[code][mods.shift?1:0]);return}
+  if(code==='Space'){H=null;ins(' ');return}
+  if(code==='Enter'){H=null;ins('\n');return}
+  if(code==='Tab'){H=null;ins('\t');return}
+  if(code==='Backspace'){
+    taFocus();
+    if(H&&H.st.length&&TA.selectionStart===TA.selectionEnd){H=Object.assign(H.st.pop(),{st:H.st});replacePrev(syl(H));return}
+    H=null;if(!document.execCommand('delete')){const a=TA.selectionStart,b=TA.selectionEnd;TA.setRangeText('',a===b?Math.max(0,a-1):a,b,'end')}return;
+  }
+  if(code==='Delete'){H=null;taFocus();if(!document.execCommand('forwardDelete')){const a=TA.selectionStart,b=TA.selectionEnd;TA.setRangeText('',a,a===b?b+1:b,'end')}return}
+  if(/^Arrow|^Home$|^End$/.test(code)){H=null;moveCaret(code,mods.shift);return}
+  if(code==='Escape'){H=null;taFocus();const p=TA.selectionEnd;TA.setSelectionRange(p,p);return}
+}
+
+/* ---------- 화면 키 누름 ---------- */
+function screenKey(code,btn){
+  sfx.tick();flash(code);
+  if(code==='CapsLock'){K.caps=!K.caps;paintKb();handleKey({code,src:'screen'});return}
+  if(code==='HangulMode'){K.han=!K.han;H=null;paintKb();handleKey({code,src:'screen'});return}
+  const m=MODCODES[code];
+  if(m){K.sticky[m]=!K.sticky[m];paintKb();handleKey({code,src:'screen',modOnly:true});return}
+  const mods={...K.sticky};
+  handleKey({code,src:'screen',ctrl:mods.ctrl,shift:mods.shift,alt:mods.alt,meta:mods.meta});
+  if(TA&&!(view==='practice'&&M().edit===undefined))screenEdit(code,mods);
+  K.sticky={shift:false,ctrl:false,alt:false,meta:false,fn:false};paintKb();
+}
+
+/* ---------- 진짜 키보드 ---------- */
+function physCode(e){
+  if(e.key==='HangulMode'||e.code==='Lang1'||e.keyCode===21)return 'HangulMode';
+  if(e.key==='HanjaMode'||e.code==='Lang2'||e.keyCode===25)return 'HanjaMode';
+  return normCode(e.code||'');
+}
+const BLOCK_CTRL=new Set(['KeyS','KeyP','KeyF','KeyO','KeyD','KeyU','KeyH','KeyG','KeyJ','KeyK','KeyE','KeyL','KeyR']);
+document.addEventListener('keydown',e=>{
+  if(view==='home')return;
+  const code=physCode(e);
+  const inTA=e.target&&e.target.tagName==='TEXTAREA';
+  H=null;
+  if(TA&&inTA&&TA.getAttribute('inputmode')==='none')TA.removeAttribute('inputmode');
+  if(e.getModifierState)K.caps=e.getModifierState('CapsLock');
+  if(code==='CapsLock'&&e.getModifierState)K.caps=e.getModifierState('CapsLock');
+  if(code==='HangulMode'&&!e.repeat)K.han=!K.han;
+  if(code.startsWith('Shift'))K.shift=true;
+  flash(code,true);K.held.add(code);
+  // 막아 둘 것
+  const ctrl=e.ctrlKey||e.metaKey;
+  if(/^F([1-9]|10)$/.test(code))e.preventDefault();
+  if(ctrl&&BLOCK_CTRL.has(code))e.preventDefault();
+  if(code==='AltLeft')e.preventDefault();
+  if(code==='Tab'&&!e.altKey){e.preventDefault();if(inTA&&view==='explore')document.execCommand('insertText',false,'\t')}
+  if(!inTA&&(code==='Space'||code.startsWith('Arrow')||code==='PageUp'||code==='PageDown'||code==='Home'||code==='End'||code==='Backspace'))e.preventDefault();
+  if(!inTA&&ctrl&&code==='KeyA')e.preventDefault();
+  if(e.repeat){paintKb();return}
+  const isMod=!!MODCODES[code]||code==='MetaLeft';
+  handleKey({code,src:'phys',ctrl,shift:e.shiftKey,alt:e.altKey,meta:e.metaKey,modOnly:isMod,ev:e});
+  paintKb();
+},true);
+document.addEventListener('keyup',e=>{
+  const code=physCode(e);
+  if(code.startsWith('Shift'))K.shift=false;
+  unflash(code);K.held.delete(code);
+  if(code==='PrintScreen'&&view!=='home'){flash(code);handleKey({code,src:'phys'})}
+  if(view==='quiz')quizKeyUp(code);
+  if(e.getModifierState)K.caps=e.getModifierState('CapsLock');
+  paintKb();
+},true);
+window.addEventListener('blur',()=>{K.shift=false;K.held.clear();$$('.key.down').forEach(b=>b.classList.remove('down'));paintKb()});
+
+/* 키 → 설명 id */
+function infoIdOf(code){
+  const n=normCode(code);
+  const k=[...ROWS.flat(),...NAVROWS.filter(Boolean).flat()].find(k=>k.code===n);
+  return k&&k.sp?k.info:null;
+}
+function shortOf(ev){
+  if(!ev||!ev.code)return null;
+  const c=ev.code;
+  if(ev.meta&&ev.shift&&c==='KeyS')return 'Win+Shift+S';
+  if(ev.meta&&!ev.ctrl&&c==='KeyD')return 'Win+D';
+  if(ev.alt&&c==='Tab')return 'Alt+Tab';
+  if(ev.shift&&!ev.ctrl&&/^Arrow/.test(c))return 'Shift+Arrow';
+  if(ev.ctrl||(ev.meta&&ev.src==='phys')){
+    const s=SHORT.find(s=>s.m==='ctrl'&&s.code===c);return s?s.id:null;
+  }
+  return null;
+}
+
+/* 모든 키 입력이 모이는 곳 */
+function handleKey(ev){
+  if(view==='explore')exploreKey(ev);
+  else if(view==='practice')practiceKey(ev);
+  else if(view==='quiz')quizKey(ev);
+}
+
+/* ===================== 살펴보기 ===================== */
+function legendHTML(){
+  return Object.entries(GROUPS).map(([g,o])=>`<button type="button" data-g="${g}" style="--c:${o.c}" aria-pressed="${groupFilter===g}"><i></i>${o.name}</button>`).join('')+'<span class="note">색깔을 누르면 그 무리만 보여요</span>';
+}
+function renderLegend(){
+  $('#legend').innerHTML=legendHTML();
+  $$('#legend button').forEach(b=>b.onclick=()=>{groupFilter=groupFilter===b.dataset.g?null:b.dataset.g;renderLegend();paintKb()});
+}
+function renderShortGrid(){
+  $('#exShort').innerHTML=SHORT.map(s=>`<button type="button" class="sh" data-id="${s.id}" aria-pressed="${!!sel&&sel.id===s.id}"><span class="t"><img src="../assets/icons/${s.ic}.webp" alt="">${s.name}</span>${comboHTML(s.k)}</button>`).join('');
+  $$('#exShort .sh').forEach(b=>b.onclick=()=>{showShort(b.dataset.id)});
+}
+const comboHTML=ks=>`<div class="combo">${ks.map(k=>`<span class="cap">${esc(k)}</span>`).join('<span class="plus">+</span>')}</div>`;
+const INFO_PIC={fix:'s-thumb',mode:'s-think',mod:'s-announce',move:'s-search',fn:'s-welcome'};
+function showInfo(id){
+  const d=INFO[id];if(!d)return;
+  sel={id};const g=GROUPS[d.g];
+  const caps=id==='Arrow'?['←','↑','→','↓']:id==='Fkey'?['F1','…','F12']:[d.cap];
+  $('#info').innerHTML=`<div class="ih" style="--c:${g.c}"><span class="grp">${g.name}</span><h3>${esc(d.name)}</h3><div class="nick">${esc(d.nick)}</div><img src="assets/${INFO_PIC[d.g]}.webp" alt=""></div>
+  <div class="ib"><div class="combo">${caps.map(c=>`<span class="cap">${esc(c)}</span>`).join(' ')}</div>
+  <p class="what">${esc(d.what)}</p>
+  ${d.when?`<h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">이럴 때 써요</h4><ul>${d.when.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+  ${d.tip?`<h4><img class="ic" src="../assets/icons/exclamation.webp" alt="">알아 두면 좋아요</h4><ul><li>${esc(d.tip)}</li></ul>`:''}
+  ${d.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${esc(d.tryit)}</span></div>`:''}</div>`;
+  paintKb();
+}
+function showShort(id){
+  const s=SHORT.find(s=>s.id===id);if(!s)return;
+  sel={id,short:1};
+  $('#info').innerHTML=`<div class="ih" style="--c:var(--br)"><span class="grp">단축키</span><h3>${esc(s.name)}</h3><div class="nick">${s.k.map(esc).join(' + ')}</div><img src="assets/s-announce.webp" alt=""></div>
+  <div class="ib">${comboHTML(s.k)}<p class="what">${esc(s.what)}</p>
+  <h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">누르는 방법</h4><ul><li>${esc(s.k[0])} 키를 <b>누른 채로</b> ${s.k.slice(1).map(esc).join(', ')} 키를 눌러요.</li><li>화면 키보드에서는 ${esc(s.k[0])}를 먼저 한 번 누르고, 다음 키를 눌러요.</li>${s.m==='ctrl'?'<li>맥에서는 Ctrl 대신 ⌘ Command 키를 써요.</li>':''}</ul>
+  ${s.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${esc(s.tryit)}</span></div>`:''}</div>`;
+  if(exTab==='short')renderShortGrid();
+  paintKb();
+}
+function emptyInfo(){
+  sel=null;
+  $('#info').innerHTML=`<div class="empty-info"><img src="assets/teach.webp" alt="설명하는 코딩장금이"><b>궁금한 키를 눌러 보세요</b><span>색깔 있는 키가 특수키예요.<br>키보드 그림을 누르거나, 진짜 키보드에서 눌러도 돼요.</span></div>`;
+}
+function exploreKey(ev){
+  const sh=shortOf(ev);
+  if(sh){showShort(sh);return}
+  if(ev.modOnly&&ev.src==='screen'){const id=infoIdOf(ev.code);if(id)showInfo(id);return}
+  const id=infoIdOf(ev.code);
+  if(id&&!(ev.src==='phys'&&ev.modOnly&&(ev.shift||ev.ctrl||ev.alt)&&sel&&sel.short))showInfo(id);
+}
+$$('.tabs2 button').forEach(b=>b.onclick=()=>{
+  exTab=b.dataset.tab;$$('.tabs2 button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('#exShort').hidden=exTab!=='short';$('#exKeysTop').hidden=exTab!=='keys';
+  if(exTab==='short'){groupFilter=null;renderShortGrid();if(!sel||!sel.short)showShort('Ctrl+C')}else{renderLegend();if(sel&&sel.short)emptyInfo()}
+  paintKb();
+});
+
+/* ===================== 눌러 보기 수련 ===================== */
+const MISSIONS=[
+  {t:'띄어 쓰기',d:'"나는"과 "학교에" 사이를 한 칸 띄어 주세요.',edit:'나는학교에 가요',caret:2,goal:'나는 학교에 가요',keys:['Space'],hint:'커서가 "는" 뒤에 있어요. 가장 긴 키를 눌러요.',g:'fix'},
+  {t:'틀린 글자 지우기',d:'"요"가 하나 더 써졌어요. 맨 끝 글자를 지워 주세요.',edit:'사과가 맛있어요요',caret:'end',goal:'사과가 맛있어요',keys:['Backspace'],hint:'커서 왼쪽 글자를 지우는 키, Backspace!',g:'fix'},
+  {t:'줄 바꾸기',d:'"반가워요"를 다음 줄로 내려 주세요.',edit:'안녕하세요 반가워요',caret:5,goal:'안녕하세요\n반가워요',lines:true,keys:['Enter'],hint:'줄을 바꾸는 키는 Enter예요. 남은 빈칸은 그대로 둬도 괜찮아요.',g:'fix'},
+  {t:'오른쪽 글자 지우기',d:'"양"이 두 번 써졌어요. 커서 오른쪽 글자를 지워 주세요.',edit:'고양양이',caret:2,goal:'고양이',keys:['Delete'],hint:'커서 오른쪽 글자를 지우는 키, Delete! (Backspace로 지워도 정답이에요)',g:'fix'},
+  {t:'느낌표 쓰기',d:'"우와" 뒤에 느낌표(!)를 붙여 주세요.',edit:'우와',caret:'end',goal:'우와!',keys:['ShiftLeft','Digit1'],hint:'Shift를 누른 채로 숫자 1 키를 눌러요.',g:'mode'},
+  {t:'쌍자음 쓰기',d:'"맛있는" 뒤에 한 칸 띄고 "빵"을 써 주세요.',edit:'맛있는',caret:'end',goal:'맛있는 빵',keys:['Space','ShiftLeft','KeyQ','KeyK','KeyD'],hint:'Space로 띄고, Shift를 누른 채 ㅂ을 누르면 ㅃ! 그다음 ㅏ, ㅇ.',g:'mode'},
+  {t:'영어 대문자',d:'영어 대문자로 OK를 써 주세요.',edit:'',caret:'end',goal:'OK',keys:['HangulMode','CapsLock','KeyO','KeyK'],hint:'한/영 키로 영어로 바꾸고, Caps Lock을 켠 다음 O, K를 눌러요.',g:'mode'},
+  {t:'한/영 바꾸기',d:'한글과 영어를 바꾸는 키를 눌러 보세요.',press:'HangulMode',keys:['HangulMode'],hint:'Space 오른쪽에 있는 "한/영" 키예요. 맥에서는 Caps Lock으로 바꾸니, 화면 키보드를 눌러도 돼요.',g:'mode'},
+  {t:'다음 칸으로',d:'이름을 다 썼어요. 다음 입력 칸으로 가는 키를 눌러 보세요.',press:'Tab',keys:['Tab'],hint:'Q 왼쪽에 있는 Tab 키예요.',g:'move'},
+  {t:'그만! 빠져나가기',d:'전체 화면 영상에서 나가고 싶어요. 어떤 키를 누를까요?',press:'Escape',keys:['Escape'],hint:'키보드 맨 왼쪽 위 Esc 키예요.',g:'fn'},
+  {t:'커서를 왼쪽으로',d:'커서를 왼쪽으로 한 칸 옮기는 키를 눌러 보세요.',press:'ArrowLeft',keys:['ArrowLeft'],hint:'오른쪽 아래에 있는 ← 방향키예요.',g:'move'},
+  {t:'모두 고르기',d:'글 전체를 한꺼번에 고르는 단축키를 눌러 보세요.',press:'KeyA',mod:'ctrl',keys:['ControlLeft','KeyA'],hint:'Ctrl을 누른 채로 A를 눌러요. 화면 키보드는 Ctrl을 먼저 한 번 누르고 A!',g:'mod'},
+  {t:'복사하기',d:'고른 글을 복사하는 단축키를 눌러 보세요.',press:'KeyC',mod:'ctrl',keys:['ControlLeft','KeyC'],hint:'Ctrl을 누른 채로 C! "Copy"의 C예요.',g:'mod'},
+  {t:'붙여넣기',d:'복사한 글을 붙여 넣는 단축키를 눌러 보세요.',press:'KeyV',mod:'ctrl',keys:['ControlLeft','KeyV'],hint:'Ctrl을 누른 채로 V! C 바로 옆에 있어요.',g:'mod'},
+  {t:'되돌리기',d:'앗, 실수했어요! 방금 한 일을 되돌리는 단축키를 눌러 보세요.',press:'KeyZ',mod:'ctrl',keys:['ControlLeft','KeyZ'],hint:'Ctrl을 누른 채로 Z!',g:'mod'},
+  {t:'도전! 복사해서 붙이기',d:'"딸기"를 복사해서 "딸기딸기"로 만들어 주세요.',edit:'딸기',caret:'end',goal:'딸기딸기',keys:['ControlLeft','KeyA','KeyC','End','KeyV'],hint:'Ctrl + A로 모두 고르고 Ctrl + C로 복사! End나 →로 커서를 끝으로 옮긴 다음 Ctrl + V.',g:'mod',final:1},
+];
+let mi=0, mdone=new Set(), mtries=0;
+const M=()=>MISSIONS[mi];
+function renderDots(){
+  $('#dots').innerHTML='<span class="lab">수련</span>'+MISSIONS.map((m,i)=>`<button type="button" class="${mdone.has(i)?'done':''}" aria-current="${i===mi}" data-i="${i}" title="${esc(m.t)}">${i+1}</button>`).join('');
+  $$('#dots button').forEach(b=>b.onclick=()=>startMission(+b.dataset.i));
+}
+function startMission(i){
+  mi=i;mtries=0;H=null;K.han=true;$('#okBanner').hidden=true;
+  K.sticky={shift:false,ctrl:false,alt:false,meta:false,fn:false};
+  const m=M(),g=GROUPS[m.g];
+  $('#v-practice').append($('#mpad'));
+  $('#mission').innerHTML=`<img class="who" src="assets/${m.final?'fight':'laptop'}.webp" alt="">
+  <div><span class="no" style="--c:${g.c}">수련 ${i+1} · ${g.name}</span><h2>${esc(m.t)}</h2><p>${esc(m.d)}</p>
+  ${m.edit!==undefined?`<div class="goal">목표: <b>${esc(m.goal)}</b></div>`:''}<div class="hintbox" id="hint" hidden></div></div>
+  <div class="side"><button class="btn gh" type="button" id="mHint"><img class="ic" src="../assets/icons/lightbulb.webp" alt="">힌트</button>
+  ${m.edit!==undefined?'<button class="btn gh" type="button" id="mReset"><img class="ic" src="../assets/icons/ui/refresh.webp" alt="">처음부터</button>':''}
+  <button class="btn gh" type="button" id="mSkip">건너뛰기</button></div>`;
+  $('#mHint').onclick=showHint;
+  $('#mSkip').onclick=()=>startMission((mi+1)%MISSIONS.length);
+  if($('#mReset'))$('#mReset').onclick=()=>startMission(mi);
+  const pad=$('#mpad');
+  $('#mission').classList.toggle('edit',m.edit!==undefined);
+  $('#mission > div').append(pad);
+  if(m.edit!==undefined){
+    pad.hidden=false;pad.value=m.edit;TA=pad;
+    if(m.goal==='OK'){K.caps=false}
+    const p=m.caret==='end'?m.edit.length:m.caret;
+    setTimeout(()=>{pad.focus({preventScroll:true});pad.setSelectionRange(p,p)},30);
+  }else{pad.hidden=true;TA=null;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+  $('#pressed').innerHTML='';
+  groupFilter=null;sel=null;
+  renderDots();paintKb();
+  $$('#prKb .key').forEach(b=>b.classList.remove('hit'));
+}
+function showHint(){
+  const m=M();$('#hint').hidden=false;$('#hint').textContent='힌트: '+m.hint;
+  groupFilter='__';$$('#prKb .key[data-code]').forEach(b=>b.classList.toggle('hit',m.keys.includes(b.dataset.code)||(m.keys.includes('ShiftLeft')&&b.dataset.code==='ShiftRight')||(m.keys.includes('ControlLeft')&&b.dataset.code==='ControlRight')));
+  $$('#prKb .kb').forEach(kb=>kb.classList.add('dim'));
+}
+function capName(code){
+  const id=infoIdOf(code);if(id&&INFO[id])return id==='Arrow'?{ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'}[normCode(code)]:id==='Fkey'?code:INFO[id].cap;
+  if(code.startsWith('Key'))return code.slice(3);
+  if(NUMS[code])return NUMS[code][0];
+  return code;
+}
+function practiceKey(ev){
+  const m=M();if(!$('#okBanner').hidden)return;
+  // 누른 키 보여 주기
+  if(!ev.modOnly||ev.code==='CapsLock'||ev.code==='HangulMode'){
+    const parts=[];if(ev.ctrl)parts.push(ev.meta&&!ev.ctrl?'⌘':'Ctrl');else if(ev.meta)parts.push('⌘');if(ev.alt)parts.push('Alt');if(ev.shift&&!ev.code.startsWith('Shift'))parts.push('Shift');parts.push(capName(ev.code));
+    $('#pressed').innerHTML='방금 누른 키: '+parts.map(p=>`<span class="cap">${esc(p)}</span>`).join(' + ');
+  }else if(ev.src==='screen'){const n=capName(ev.code);$('#pressed').innerHTML=`<span class="cap">${esc(n)}</span> 를 눌렀어요. 이어서 다음 키를 누르세요.`}
+  if(m.press){
+    if(ev.modOnly&&ev.code!=='CapsLock'&&ev.code!=='HangulMode')return;
+    const code=normCode(ev.code);
+    const modOk=m.mod==='ctrl'?(ev.ctrl||ev.meta):!(ev.ctrl||ev.alt||ev.meta);
+    if(code===m.press&&modOk){missionOk();if(ev.ev)ev.ev.preventDefault()}
+    else{mtries++;sfx.no();if(mtries>=2)showHint()}
+  }else if(ev.src==='screen'){setTimeout(checkEdit,0)}
+}
+function norm(s,lines){s=s.replace(/\r/g,'').replace(/\t/g,' ');return lines?s.split('\n').map(x=>x.trim()).filter(Boolean).join('\n'):s.trim()}
+function checkEdit(){
+  const m=M();if(m.edit===undefined||!$('#okBanner').hidden)return;
+  if(norm($('#mpad').value,m.lines)===norm(m.goal,m.lines))missionOk();
+}
+$('#mpad').addEventListener('input',()=>{if(view==='practice')setTimeout(checkEdit,0)});
+$('#mpad').addEventListener('compositionend',()=>setTimeout(checkEdit,0));
+function missionOk(){
+  mdone.add(mi);sfx.ok();renderDots();
+  const all=mdone.size===MISSIONS.length;
+  const last=mi===MISSIONS.length-1;
+  $('#okBanner').hidden=false;
+  $('#okBanner').innerHTML=`<div class="card"><img src="assets/${all?'grad':'fight'}.webp" alt=""><h2>${all?'수련 완료!':'잘했어요!'}</h2><p>${all?'16가지 수련을 모두 마쳤어요. 이제 과거 시험에 도전해 볼까요?':esc(M().t)+' 성공! '+(mdone.size)+' / '+MISSIONS.length}</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">${all?'<button class="btn big ye" type="button" data-go="quiz">과거 시험 보러 가기</button>':''}<button class="btn big" type="button" id="mNext">${last?'처음 수련으로':'다음 수련'}</button></div></div>`;
+  if(all)sfx.done();
+  bindGo($('#okBanner'));
+  const nx=$('#mNext');nx.onclick=()=>{const n=MISSIONS.findIndex((m,i)=>i>mi&&!mdone.has(i));startMission(n>=0?n:(mi+1)%MISSIONS.length)};
+  setTimeout(()=>nx.focus(),50);
+}
+
+/* ===================== 과거 시험 ===================== */
+const ANS={ // 답 이름표
+  Backspace:{k:['Backspace'],code:'Backspace'},Delete:{k:['Delete'],code:'Delete'},Space:{k:['Space'],code:'Space'},Enter:{k:['Enter'],code:'Enter'},
+  CapsLock:{k:['Caps Lock'],code:'CapsLock'},HangulMode:{k:['한/영'],code:'HangulMode'},Shift:{k:['Shift'],code:'Shift',mod:1},Escape:{k:['Esc'],code:'Escape'},
+  Tab:{k:['Tab'],code:'Tab'},Home:{k:['Home'],code:'Home'},End:{k:['End'],code:'End'},F5:{k:['F5'],code:'F5'},Meta:{k:['⊞ Win'],code:'Meta',mod:1},
+  'Ctrl+C':{k:['Ctrl','C']},'Ctrl+V':{k:['Ctrl','V']},'Ctrl+X':{k:['Ctrl','X']},'Ctrl+Z':{k:['Ctrl','Z']},'Ctrl+Y':{k:['Ctrl','Y']},'Ctrl+A':{k:['Ctrl','A']},'Ctrl+S':{k:['Ctrl','S']},'Ctrl+F':{k:['Ctrl','F']},'Ctrl+P':{k:['Ctrl','P']},'Alt+Tab':{k:['Alt','Tab']},
+};
+const QS=[
+  {q:'글자를 잘못 썼어요. 커서 왼쪽 글자를 지우려면?',a:'Backspace'},
+  {q:'커서 오른쪽에 있는 글자를 지우려면?',a:'Delete'},
+  {q:'"나는학교에" 사이를 한 칸 띄어 쓰려면?',a:'Space'},
+  {q:'글을 쓰다가 다음 줄로 내려가려면?',a:'Enter'},
+  {q:'검색 칸에 낱말을 쓰고 바로 찾기를 하려면?',a:'Enter'},
+  {q:'영어를 계속 대문자로만 쓰고 싶어요.',a:'CapsLock'},
+  {q:'한글을 쓰려는데 "dkssud"처럼 영어로 써져요!',a:'HangulMode'},
+  {q:'느낌표(!)를 쓰려면 숫자 1과 함께 무엇을 눌러야 할까요?',a:'Shift'},
+  {q:'"빵"의 ㅃ 같은 쌍자음을 쓰려면 누른 채로 쓰는 키는?',a:'Shift'},
+  {q:'전체 화면으로 보던 영상에서 빠져나오려면?',a:'Escape'},
+  {q:'이름 칸을 다 쓰고 다음 입력 칸으로 가려면?',a:'Tab'},
+  {q:'커서를 지금 줄의 맨 앞으로 한 번에 보내려면?',a:'Home'},
+  {q:'커서를 지금 줄의 맨 끝으로 한 번에 보내려면?',a:'End'},
+  {q:'웹 페이지가 멈췄어요. 새로 고침하는 키는?',a:'F5'},
+  {q:'윈도우의 시작 메뉴를 여는 키는?',a:'Meta'},
+  {q:'고른 글을 복사하는 단축키는?',a:'Ctrl+C'},
+  {q:'복사한 글을 붙여 넣는 단축키는?',a:'Ctrl+V'},
+  {q:'고른 글을 오려 내는(잘라내기) 단축키는?',a:'Ctrl+X'},
+  {q:'앗, 실수! 방금 한 일을 되돌리는 단축키는?',a:'Ctrl+Z'},
+  {q:'되돌린 일을 다시 하는 단축키는?',a:'Ctrl+Y'},
+  {q:'글 전체를 한꺼번에 고르는 단축키는?',a:'Ctrl+A'},
+  {q:'쓰던 문서를 저장하는 단축키는?',a:'Ctrl+S'},
+  {q:'긴 웹 페이지에서 낱말을 찾는 단축키는?',a:'Ctrl+F'},
+  {q:'열려 있는 다른 창으로 바꾸는 단축키는?',a:'Alt+Tab'},
+  {q:'지금 화면을 종이로 뽑는 인쇄 창을 여는 단축키는?',a:'Ctrl+P'},
+];
+const REV=['Backspace','Delete','Space','Enter','CapsLock','HangulMode','Shift','Escape','Tab','Home','End','Ctrl+C','Ctrl+V','Ctrl+Z','Ctrl+A','Ctrl+S'];
+const ansMeaning=id=>{const s=SHORT.find(s=>s.id===id);if(s)return s.name;const i=INFO[{Shift:'Shift',Meta:'Meta'}[id]||id];return i?i.short:id};
+let Q=null; // {list,i,score,answered}
+function makeQuiz(){
+  const sit=shuffle(QS);const picked=[],usedA=new Set();
+  for(const q of sit){if(picked.length>=7)break;if(usedA.has(q.a))continue;usedA.add(q.a);picked.push({type:'k',q:q.q,a:q.a})}
+  const rev=shuffle(REV.filter(a=>!usedA.has(a))).slice(0,3).map(a=>({type:'r',a}));
+  const list=shuffle([...picked,...rev]).map(it=>{
+    const combo=it.a.includes('+');
+    const pool=Object.keys(ANS).filter(x=>x!==it.a&&(it.type==='r'||x.includes('+')===combo)&&ansMeaning(x)!==ansMeaning(it.a));
+    it.opts=shuffle([it.a,...shuffle(pool).slice(0,3)]);return it;
+  });
+  Q={list,i:0,score:0,answered:false};
+}
+function startQuiz(){makeQuiz();renderQ()}
+function quizIntro(){
+  $('#v-quiz').innerHTML=`<div class="result"><img src="assets/think.webp" alt="고민하는 코딩장금이" style="height:min(46vh,400px)"><div class="scroll"><div class="k">코딩장금이의 특수키 학당</div><h2 style="color:var(--dbr)">특수키 과거 시험</h2><p>모두 10문제예요. 답을 누르거나,<br>진짜 키보드에서 정답 키를 눌러도 돼요.<br>10문제를 다 맞히면 <b style="color:var(--red)">장원 급제</b>!</p><div class="row"><button class="btn big ye" type="button" id="qStart">시험 시작</button></div></div></div>`;
+  $('#qStart').onclick=startQuiz;
+}
+function renderQ(){
+  const it=Q.list[Q.i];Q.answered=false;
+  const pic=['s-think','s-search','s-hi'][Q.i%3];
+  $('#v-quiz').innerHTML=`<div class="qtop"><span class="sc">${Q.i+1} / ${Q.list.length}</span><div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div><span class="sc"><img class="ic" src="../assets/icons/star.webp" alt=""> ${Q.score}점</span></div>
+  <div class="qbody"><img class="who" src="assets/${Q.i%2?'think':'teach'}.webp" alt="">
+  <div class="card qcard"><span class="qn">제 ${Q.i+1} 문</span>
+  ${it.type==='k'?`<h2>${esc(it.q)}</h2><p class="tip">진짜 키보드로 눌러서 답해도 돼요.</p>`:`<h2>이 키는 무슨 일을 할까요?</h2><div class="combo bigcap">${ANS[it.a].k.map(k=>`<span class="cap">${esc(k)}</span>`).join('<span class="plus">+</span>')}</div>`}
+  <div class="opts">${it.opts.map((o,j)=>`<button type="button" class="op" data-o="${esc(o)}"><span class="n">${j+1}</span>${it.type==='k'?comboHTML(ANS[o].k):esc(ansMeaning(o))}</button>`).join('')}</div>
+  <div class="feedback" id="fb"></div></div></div>`;
+  $$('.op').forEach(b=>b.onclick=()=>answer(b.dataset.o));
+}
+function answer(o){
+  if(!Q||Q.answered)return;Q.answered=true;
+  const it=Q.list[Q.i],ok=o===it.a;if(ok)Q.score++;
+  $$('.op').forEach(b=>{b.disabled=true;if(b.dataset.o===it.a)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')});
+  ok?sfx.ok():sfx.no();
+  const right=ANS[it.a].k.join(' + ');
+  $('#fb').innerHTML=`<span class="msg ${ok?'ok':'no'}">${ok?'맞았어요! '+esc(right)+': '+esc(ansMeaning(it.a)):'아쉬워요! 정답은 '+esc(right)+'예요. ('+esc(ansMeaning(it.a))+')'}</span><button class="btn" type="button" id="qNext">${Q.i+1<Q.list.length?'다음 문제':'결과 보기'}</button>`;
+  $('.qtop .sc:last-child').innerHTML=`<img class="ic" src="../assets/icons/star.webp" alt=""> ${Q.score}점`;
+  $('#qNext').onclick=nextQ;setTimeout(()=>$('#qNext')&&$('#qNext').focus(),30);
+}
+function nextQ(){Q.i++;if(Q.i<Q.list.length)renderQ();else quizResult()}
+function quizResult(){
+  const s=Q.score,n=Q.list.length;
+  const [title,msg,pic]=s===n?['장원 급제','모든 문제를 맞혔어요! 특수키 박사 코딩장금이도 깜짝 놀랐어요.','grad']:s>=8?['급제','아주 잘했어요! 틀린 키만 한 번 더 살펴보면 장원 급제예요.','fight']:s>=5?['조금만 더!','절반 넘게 맞혔어요. 키 살펴보기에서 헷갈린 키를 다시 봐요.','teach']:['다시 수련','괜찮아요! 눌러 보기 수련부터 하나씩 해 보면 금방 늘어요.','think'];
+  Q.answered=true;
+  $('#v-quiz').innerHTML=`<div class="result"><img src="assets/${pic}.webp" alt=""><div class="scroll"><div class="k">특수키 과거 시험 결과</div>${s===n?'<div class="stamp">합격</div>':''}<h2>${title}</h2><div class="pt">${n}문제 중 ${s}문제</div><p>${msg}</p>
+  <div class="row"><button class="btn big ye" type="button" id="qAgain">다시 보기</button><button class="btn big gh" type="button" data-go="explore">키 살펴보기</button><button class="btn big gh" type="button" data-go="practice">수련하기</button></div></div></div>`;
+  s>=8?sfx.done():sfx.ok();
+  $('#qAgain').onclick=startQuiz;bindGo($('#v-quiz'));
+}
+// 진짜 키로 답하기
+let qModArmed=null;
+function evToAns(ev){
+  const sh=shortOf(ev);if(sh&&ANS[sh])return sh;
+  const c=normCode(ev.code);
+  if(c==='MetaLeft')return 'Meta';
+  for(const [id,a] of Object.entries(ANS))if(a.code===c&&!a.mod)return id;
+  return null;
+}
+function quizKey(ev){
+  if(!Q||Q.answered){if(ev.src==='phys'&&ev.code==='Enter'&&$('#qNext')){ev.ev&&ev.ev.preventDefault();nextQ()}return}
+  if(ev.src!=='phys')return;
+  const it=Q.list[Q.i];
+  if(/^Digit[1-4]$/.test(ev.code)&&!ev.shift&&!ev.ctrl&&it.type==='r'){ans(it.opts[+ev.code.slice(5)-1]);return}
+  if(it.type!=='k')return;
+  if(ev.code.startsWith('Shift')||ev.code==='MetaLeft'){qModArmed=ev.code;return}
+  qModArmed=null;
+  const a=evToAns(ev);
+  if(a&&it.opts.includes(a)){ev.ev&&ev.ev.preventDefault();answer(a)}
+  else if(/^Digit[1-4]$/.test(ev.code)&&!ev.shift&&!ev.ctrl){answer(it.opts[+ev.code.slice(5)-1])}
+}
+function ans(o){if(o)answer(o)}
+function quizKeyUp(code){
+  if(!Q||Q.answered||!qModArmed)return;
+  const it=Q.list[Q.i];if(it.type!=='k'){qModArmed=null;return}
+  if(normCode(code)===qModArmed){const a=qModArmed.startsWith('Shift')?'Shift':'Meta';qModArmed=null;if(it.opts.includes(a))answer(a)}
+}
+
+/* ===================== 화면 바꾸기 ===================== */
+function go(v){
+  view=v;H=null;K.sticky={shift:false,ctrl:false,alt:false,meta:false,fn:false};
+  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  $$('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
+  $('#okBanner').hidden=true;
+  $('#exKb').innerHTML='';$('#prKb').innerHTML='';
+  if(v==='explore'){renderKb($('#exKb'));TA=$('#pad');groupFilter=null;if(exTab==='keys')renderLegend();else renderShortGrid();if(!sel)emptyInfo();else if(sel.short)showShort(sel.id);else showInfo(sel.id)}
+  else if(v==='practice'){renderKb($('#prKb'));startMission(mi)}
+  else if(v==='quiz'){TA=null;quizIntro()}
+  else TA=null;
+  if(TA&&matchMedia('(pointer:coarse)').matches)TA.setAttribute('inputmode','none');
+  history.replaceState(null,'',v==='home'?location.pathname:'#'+v);
+  paintKb();
+}
+function bindGo(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+bindGo(document);
+['pad','mpad'].forEach(id=>{const t=$('#'+id);t.addEventListener('pointerdown',()=>{H=null});t.addEventListener('focus',()=>{TA=t})});
+const start=location.hash.slice(1);
+go(['explore','practice','quiz'].includes(start)?start:'home');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&['explore','practice','quiz'].includes(h))go(h)});
+</script>
+</body>
+</html>
