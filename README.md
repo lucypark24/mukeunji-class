@@ -16,6 +16,16 @@
 | (외부 링크) | 그림 맞히기 퀴즈 | https://catchmind-classroom.vercel.app/ |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 
+## 공용 장식 아이콘 (`assets/icons/`)
+
+모든 앱에서 같이 쓰는 MUKEUNJI 장식 아이콘 30종이에요. 256×256 투명 WebP예요. 앱 폴더 안에서는 `../assets/icons/이름.webp`, 메인화면에서는 `assets/icons/이름.webp`로 불러요. 원본(512px PNG)은 프로젝트 파일 `아이콘/` 폴더에 있어요.
+
+heart, double-heart, star, rainbow-star, sparkles, crown, exclamation, double-exclamation, question, question-exclamation, lightbulb, lightning, chat-bubble, heart-bubble, thought-bubble, burst-bubble, check, cross, thumbs-up, clap, trophy, medal, calendar, checklist, open-book, coding-laptop, gear, rainbow, flower, bow
+
+```html
+<img src="../assets/icons/star.webp" alt="" width="40" height="40">
+```
+
 ## 새 앱 추가 방법
 
 1. 앱마다 폴더를 하나 만들고 그 안에 `index.html`과 그림 파일을 넣어요.
