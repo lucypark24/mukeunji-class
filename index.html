@@ -153,8 +153,13 @@ section{padding:40px 0 56px}
 .a-song .staff i{position:absolute;top:50%;width:10px;height:8px;border-radius:50%;background:#5B3FA8;transform:translateY(-50%) rotate(-20deg)}
 
 /* 그림 맞히기 퀴즈: 노랑 + 낙서 */
-.a-quiz{--bg:#FFE27A;--ink2:#5E3B00;--tint:rgba(255,255,255,.55)}
-.a-quiz .scribble{position:absolute;right:18px;bottom:16px;width:96px;height:60px;opacity:.55}
+/* 쓱쓱 그림 퀴즈: 모눈 공책 + 마스킹테이프 */
+.a-draw{--bg:#FFF4EC;--ink2:#9A3B22;--tint:rgba(255,122,92,.1);border:3px solid #2E2A4F;background-image:linear-gradient(rgba(90,168,240,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(90,168,240,.13) 1px,transparent 1px);background-size:22px 22px;padding-top:30px}
+.a-draw::before{content:"";position:absolute;top:-4px;left:22px;width:84px;height:22px;transform:rotate(-5deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(183,160,240,.8)}
+.a-draw .top img{width:104px;margin:-14px -8px -10px 0}
+.a-draw .go{background:#FF7A5C;color:#fff}
+.a-draw .chips a{background:#fff;color:#9A3B22}
+.a-draw .chips a:hover{background:#FF7A5C;color:#fff}
 
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
@@ -345,14 +350,18 @@ footer .r{margin-left:auto}
           <a class="go" href="character/index.html">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
-        <article class="app a-quiz" data-k="play">
+        <article class="app a-draw" data-k="play">
           <div class="top">
-            <div><span class="kind">함께 놀이 · 모둠</span><h3>그림 맞히기 퀴즈</h3></div>
-            <img src="assets/st-v.png" alt="">
+            <div><span class="kind">함께 놀이 · 방 번호</span><h3>쓱쓱 그림 퀴즈</h3></div>
+            <img src="draw/assets/paint.webp" alt="">
           </div>
-          <p>한 사람이 그림을 그리면 나머지가 맞혀요. 수업 시작이나 마무리에 다 함께 즐겨요.</p>
-          <a class="go" href="https://catchmind-classroom.vercel.app/" target="_blank" rel="noopener">새 창에서 열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <svg class="scribble" viewBox="0 0 96 60" aria-hidden="true"><path d="M6 44c10-22 22-30 30-18s-6 24 6 22 14-34 26-32 6 26 22 20" fill="none" stroke="#5E3B00" stroke-width="3" stroke-linecap="round"/></svg>
+          <p>방 번호·QR로 학생 기기에서 돌아가며 그리고 맞혀요. 기기가 없으면 칠판 하나로 팀 점수전을 해요.</p>
+          <div class="chips">
+            <a href="draw/index.html#room">학생 기기로 함께</a>
+            <a href="draw/index.html#board">칠판 하나로</a>
+            <a href="draw/index.html#join">학생 입장</a>
+          </div>
+          <a class="go" href="draw/index.html">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
         <article class="app a-song" data-k="make">

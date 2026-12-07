@@ -992,6 +992,7 @@ $('#botBtn').onclick=async()=>{
     if(join&&(!room||room===join.code)){ $('#jCode').value=join.code; await joinRoom(join.code,join.name); if(S.role) return }
   }catch(e){ console.error(e) }
   if(room){ $('#jCode').value=room; show('join'); setTimeout(()=>$('#jName').focus(),50); return }
+  const h=location.hash.slice(1); if(h==='room'||h==='board'||h==='join'){ history.replaceState(null,'',location.pathname+location.search); show('home'); const b=$(`[data-go="${h}"]`); if(b) b.click(); return }
   show('home');
 })();
 }
