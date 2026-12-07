@@ -319,7 +319,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
       </button>
       <button class="opt o2" type="button" data-go="practice">
         <span class="pic"><img src="assets/s-type.webp" alt=""></span>
-        <span><h2><span class="no">둘</span>눌러 보기 수련</h2><p>띄어쓰기, 지우기, 줄 바꾸기부터 복사·붙여넣기까지. 16가지 미션을 하나씩 해결해요.</p></span>
+        <span><h2><span class="no">둘</span>눌러 보기 수련</h2><p>띄어쓰기, 지우기, 줄 바꾸기부터 복사·붙여넣기까지. 17가지 미션을 하나씩 해결해요.</p></span>
       </button>
       <button class="opt o3" type="button" data-go="quiz">
         <span class="pic"><img src="assets/s-trophy.webp" alt=""></span>
@@ -447,6 +447,7 @@ const SHORT=[
   {id:'Ctrl+V',k:['Ctrl','V'],code:'KeyV',m:'ctrl',name:'붙여넣기',ic:'ui/download',what:'복사하거나 잘라 둔 것을 커서 자리에 붙여 넣어요.',tryit:'복사한 다음 커서를 옮기고 Ctrl + V!'},
   {id:'Ctrl+X',k:['Ctrl','X'],code:'KeyX',m:'ctrl',name:'잘라내기',ic:'ui/scissors',what:'고른 것을 오려 내요. 원래 자리에서 사라지고, Ctrl + V로 다른 곳에 붙일 수 있어요.',tryit:'낱말을 고르고 Ctrl + X, 다른 자리에서 Ctrl + V로 옮겨 보세요.'},
   {id:'Ctrl+Z',k:['Ctrl','Z'],code:'KeyZ',m:'ctrl',name:'되돌리기',ic:'ui/undo',what:'방금 한 일을 취소하고 그 전으로 돌아가요. 실수했을 때 가장 고마운 단축키!',tryit:'연습장 글을 지운 다음 Ctrl + Z를 눌러 보세요.'},
+  {id:'Win+Shift+S',k:['⊞','Shift','S'],code:'KeyS',m:'meta+shift',name:'화면 캡처',ic:'ui/crop',what:'화면에서 원하는 부분만 네모로 골라 사진으로 찍어요. 찍은 그림은 Ctrl + V로 한글, 파워포인트, 패들렛 같은 곳에 바로 붙여 넣을 수 있어요.',tryit:'진짜 키보드로 ⊞ Win과 Shift를 누른 채 S! 캡처 도구가 열리면 성공이에요. 그만두려면 Esc.'},
   {id:'Ctrl+Y',k:['Ctrl','Y'],code:'KeyY',m:'ctrl',name:'다시 하기',ic:'ui/redo',what:'되돌리기로 취소한 일을 다시 해요.',tryit:'Ctrl + Z로 되돌린 다음 Ctrl + Y를 눌러 보세요.'},
   {id:'Ctrl+A',k:['Ctrl','A'],code:'KeyA',m:'ctrl',name:'모두 고르기',ic:'ui/ok',what:'글이나 파일을 한꺼번에 모두 골라요.',tryit:'연습장에서 Ctrl + A를 누르면 글 전체가 파랗게 골라져요.'},
   {id:'Ctrl+S',k:['Ctrl','S'],code:'KeyS',m:'ctrl',name:'저장하기',ic:'ui/save',what:'지금까지 한 것을 저장해요. 문서를 쓰다가 자주 눌러 주면 든든해요.'},
@@ -456,7 +457,6 @@ const SHORT=[
   {id:'Alt+Tab',k:['Alt','Tab'],code:'Tab',m:'alt',name:'창 바꾸기',ic:'ui/refresh',what:'열려 있는 다른 창으로 바꿔요. Alt를 누른 채 Tab을 여러 번 누르면 차례로 넘어가요.'},
   {id:'Ctrl+Plus',k:['Ctrl','+'],code:'Equal',m:'ctrl',name:'화면 크게',ic:'ui/plus',what:'웹 페이지 글자와 그림을 크게 해요. Ctrl + - 는 작게, Ctrl + 0은 원래대로.'},
   {id:'Win+D',k:['⊞','D'],code:'KeyD',m:'meta',name:'바탕 화면',ic:'ui/home',what:'열린 창을 모두 내리고 바탕 화면을 보여 줘요. 한 번 더 누르면 돌아와요.'},
-  {id:'Win+Shift+S',k:['⊞','Shift','S'],code:'KeyS',m:'meta+shift',name:'부분 캡처',ic:'ui/crop',what:'화면에서 원하는 부분만 골라 사진으로 찍어요. Ctrl + V로 붙여 넣을 수 있어요.'},
 ];
 
 /* ---------- 한글 읽는 법 ---------- */
@@ -739,7 +739,10 @@ document.addEventListener('keyup',e=>{
   if(e.getModifierState)K.caps=e.getModifierState('CapsLock');
   paintKb();
 },true);
-window.addEventListener('blur',()=>{K.shift=false;K.held.clear();$$('.key.down').forEach(b=>b.classList.remove('down'));paintKb()});
+window.addEventListener('blur',()=>{
+  // 윈도우는 Win+Shift+S를 먼저 가져가서 S 신호가 안 와요. Win과 Shift를 누른 채 창이 캡처 도구로 넘어가면 누른 걸로 쳐요.
+  const h=[...K.held];if(view!=='home'&&h.some(c=>/^(Meta|OS)/.test(c))&&h.some(c=>c.startsWith('Shift'))){K.held.clear();handleKey({code:'KeyS',src:'phys',ctrl:false,shift:true,alt:false,meta:true,modOnly:false,viaBlur:1})}
+  K.shift=false;K.held.clear();$$('.key.down').forEach(b=>b.classList.remove('down'));paintKb()});
 
 /* 키 → 설명 id */
 function infoIdOf(code){
@@ -928,6 +931,7 @@ const MISSIONS=[
   {t:'복사하기',d:'고른 글을 복사하는 단축키를 눌러 보세요.',press:'KeyC',mod:'ctrl',keys:['ControlLeft','KeyC'],hint:'Ctrl을 누른 채로 C! "Copy"의 C예요.',g:'mod'},
   {t:'붙여넣기',d:'복사한 글을 붙여 넣는 단축키를 눌러 보세요.',press:'KeyV',mod:'ctrl',keys:['ControlLeft','KeyV'],hint:'Ctrl을 누른 채로 V! C 바로 옆에 있어요.',g:'mod'},
   {t:'되돌리기',d:'앗, 실수했어요! 방금 한 일을 되돌리는 단축키를 눌러 보세요.',press:'KeyZ',mod:'ctrl',keys:['ControlLeft','KeyZ'],hint:'Ctrl을 누른 채로 Z!',g:'mod'},
+  {t:'화면 캡처하기',d:'발표 자료에 넣으려고 화면 일부만 사진으로 찍고 싶어요. 어떤 단축키를 누를까요?',press:'KeyS',mod:'win+shift',keys:['MetaLeft','ShiftLeft','KeyS'],hint:'⊞ Win 키와 Shift를 누른 채로 S! 진짜 키보드로 누르면 캡처 도구가 열려요. 그만두려면 Esc를 눌러요.',g:'mod'},
   {t:'도전! 복사해서 붙이기',d:'"딸기"를 복사해서 "딸기딸기"로 만들어 주세요.',edit:'딸기',caret:'end',goal:'딸기딸기',keys:['ControlLeft','KeyA','KeyC','End','KeyV'],hint:'Ctrl + A로 모두 고르고 Ctrl + C로 복사! End나 →로 커서를 끝으로 옮긴 다음 Ctrl + V.',g:'mod',final:1},
 ];
 let mi=0, mdone=new Set(), mtries=0;
@@ -985,7 +989,7 @@ function practiceKey(ev){
   if(m.press){
     if(ev.modOnly&&ev.code!=='CapsLock'&&ev.code!=='HangulMode')return;
     const code=normCode(ev.code);
-    const modOk=m.mod==='ctrl'?(ev.ctrl||ev.meta):!(ev.ctrl||ev.alt||ev.meta);
+    const modOk=m.mod==='ctrl'?(ev.ctrl||ev.meta):m.mod==='win+shift'?(ev.meta&&ev.shift):!(ev.ctrl||ev.alt||ev.meta);
     if(code===m.press&&modOk){missionOk();if(ev.ev)ev.ev.preventDefault()}
     else{mtries++;sfx.no();if(mtries>=2)showHint()}
   }else if(ev.src==='screen'){setTimeout(checkEdit,0)}
@@ -1015,7 +1019,7 @@ const ANS={ // 답 이름표
   Backspace:{k:['Backspace'],code:'Backspace'},Delete:{k:['Delete'],code:'Delete'},Space:{k:['Space'],code:'Space'},Enter:{k:['Enter'],code:'Enter'},
   CapsLock:{k:['Caps Lock'],code:'CapsLock'},HangulMode:{k:['한/영'],code:'HangulMode'},Shift:{k:['Shift'],code:'Shift',mod:1},Escape:{k:['Esc'],code:'Escape'},
   Tab:{k:['Tab'],code:'Tab'},Home:{k:['Home'],code:'Home'},End:{k:['End'],code:'End'},F5:{k:['F5'],code:'F5'},Meta:{k:['⊞ Win'],code:'Meta',mod:1},
-  'Ctrl+C':{k:['Ctrl','C']},'Ctrl+V':{k:['Ctrl','V']},'Ctrl+X':{k:['Ctrl','X']},'Ctrl+Z':{k:['Ctrl','Z']},'Ctrl+Y':{k:['Ctrl','Y']},'Ctrl+A':{k:['Ctrl','A']},'Ctrl+S':{k:['Ctrl','S']},'Ctrl+F':{k:['Ctrl','F']},'Ctrl+P':{k:['Ctrl','P']},'Alt+Tab':{k:['Alt','Tab']},
+  'Win+Shift+S':{k:['⊞','Shift','S']},'Ctrl+C':{k:['Ctrl','C']},'Ctrl+V':{k:['Ctrl','V']},'Ctrl+X':{k:['Ctrl','X']},'Ctrl+Z':{k:['Ctrl','Z']},'Ctrl+Y':{k:['Ctrl','Y']},'Ctrl+A':{k:['Ctrl','A']},'Ctrl+S':{k:['Ctrl','S']},'Ctrl+F':{k:['Ctrl','F']},'Ctrl+P':{k:['Ctrl','P']},'Alt+Tab':{k:['Alt','Tab']},
 };
 const QS=[
   {q:'글자를 잘못 썼어요. 커서 왼쪽 글자를 지우려면?',a:'Backspace'},
@@ -1043,6 +1047,7 @@ const QS=[
   {q:'긴 웹 페이지에서 낱말을 찾는 단축키는?',a:'Ctrl+F'},
   {q:'열려 있는 다른 창으로 바꾸는 단축키는?',a:'Alt+Tab'},
   {q:'지금 화면을 종이로 뽑는 인쇄 창을 여는 단축키는?',a:'Ctrl+P'},
+  {q:'화면의 원하는 부분만 사진으로 찍는(캡처) 단축키는?',a:'Win+Shift+S'},
 ];
 const REV=['Backspace','Delete','Space','Enter','CapsLock','HangulMode','Shift','Escape','Tab','Home','End','Ctrl+C','Ctrl+V','Ctrl+Z','Ctrl+A','Ctrl+S'];
 const ansMeaning=id=>{const s=SHORT.find(s=>s.id===id);if(s)return s.name;const i=INFO[{Shift:'Shift',Meta:'Meta'}[id]||id];return i?i.short:id};
