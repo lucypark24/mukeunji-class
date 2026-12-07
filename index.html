@@ -131,12 +131,17 @@ section{padding:40px 0 56px}
 .a-game .chips a:hover{background:#fff;color:#4D6BFF}
 
 /* 코딩장금이 캐릭터 수라간: 한지 + 단청 띠 */
+.a-keys{--bg:#FBF1DD;--ink2:#3B2420;--tint:rgba(122,33,53,.08);padding-top:34px}
+.a-keys::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px)}
+.a-keys h3{font-family:"Song Myung","Jua",serif;font-size:27px}
+.keycaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.keycaps b{height:30px;padding:0 10px;border-radius:8px;background:#fff;display:grid;place-items:center;font:400 14px/1 "Jua";color:#7A2135;box-shadow:0 3px 0 #E3CFAE}
 .a-char{--bg:#F8EEDF;--ink2:#7E2639;--tint:rgba(126,38,57,.08);padding-top:34px}
 .a-char::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E7D6B 0 18px,#C8423A 18px 30px,#F2C14E 30px 38px,#2F5C9E 38px 52px)}
 .a-char h3{font-family:"Song Myung","Jua",serif;font-size:27px}
 
 /* 디지털 안전 캠페인송: 라벤더 + 오선지 */
-.a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7);grid-column:span 6}
+.a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7);grid-column:span 4}
 .a-song p{max-width:40em}
 .a-song .staff{max-width:none}
 .a-song .staff{height:22px;background:repeating-linear-gradient(180deg,rgba(91,63,168,.28) 0 1.5px,transparent 1.5px 5px);border-radius:2px;position:relative;margin:2px 0}
@@ -178,7 +183,7 @@ footer .r{margin-left:auto}
   section{padding:20px 0 40px}
   .head{margin-bottom:16px}
   .bento{grid-template-columns:repeat(8,minmax(0,1fr));gap:18px}
-  .a-song{grid-column:span 6}
+  .a-song{grid-column:span 4}
   .app h3{font-size:30px}
   .app p{font-size:16px}
   .tool{font-size:21px}
@@ -192,7 +197,7 @@ footer .r{margin-left:auto}
 
 @media(max-width:960px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .app{grid-column:span 1}.a-helper{grid-column:span 2;grid-row:auto}
+  .app{grid-column:span 1}.a-helper,.a-song{grid-column:span 2;grid-row:auto}
 }
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;padding-top:36px;text-align:center}
@@ -202,7 +207,7 @@ footer .r{margin-left:auto}
   .steps{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .bento{grid-template-columns:1fr}.a-helper{grid-column:auto;padding:22px}
+  .bento{grid-template-columns:1fr}.a-helper{grid-column:auto;padding:22px}.a-song{grid-column:auto}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .a-helper .top img{width:110px}.a-helper h3{font-size:30px}
   .tool{font-size:17px;padding:14px;gap:8px}.tool i{width:40px;height:40px}
@@ -290,6 +295,16 @@ footer .r{margin-left:auto}
           <div class="keys" aria-hidden="true"><b>ㄱ</b><b>ㅏ</b><b>ㄴ</b><b>ㅏ</b><b>ㄷ</b></div>
           <p>방 번호로 입장해서 긴 글·낱말 시험을 보고, 반 순위를 실시간으로 확인해요.</p>
           <a class="go" href="taja/index.html">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="app a-keys" data-k="class">
+          <div class="top">
+            <div><span class="kind">수업 진행 · 정보</span><h3>코딩장금이의 특수키 학당</h3></div>
+            <img src="keys/assets/s-type.webp" alt="" style="width:100px">
+          </div>
+          <div class="keycaps" aria-hidden="true"><b>Shift</b><b>Ctrl</b><b>한/영</b><b>Enter</b><b>Esc</b></div>
+          <p>키보드 특수키를 살펴보고, 16가지 미션으로 눌러 보고, 과거 시험 10문제로 장원 급제에 도전해요.</p>
+          <a class="go" href="keys/index.html">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
         <article class="app a-chalk" data-k="play">
