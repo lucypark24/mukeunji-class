@@ -151,6 +151,31 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
 .sh .t img{width:30px;height:30px}
 .sh .combo{font-size:17px;margin:0}
 
+/* ===== 키보드 맞추기 ===== */
+.tray{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;min-height:70px;margin-bottom:14px;padding:12px;border:2px dashed var(--line);border-radius:18px;background:var(--wash)}
+.tray .done-note{font:clamp(18px,1.3vw,22px) Jua;color:var(--green);align-self:center;padding:6px}
+.tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;min-height:clamp(46px,3.6vw,60px);min-width:clamp(56px,4vw,72px);padding:4px 16px;border:0;border-radius:12px;font:400 clamp(17px,1.35vw,24px)/1 Jua,sans-serif;box-shadow:0 5px 0 #cbb79a;display:inline-flex;align-items:center;justify-content:center;transition:box-shadow .1s}
+.tile.fix{background:var(--g-fix2);color:var(--g-fix)}.tile.mode{background:var(--g-mode2);color:#8a5c00}.tile.mod{background:var(--g-mod2);color:var(--g-mod)}.tile.move{background:var(--g-move2);color:var(--g-move)}.tile.fn{background:var(--g-fn2);color:var(--g-fn)}
+.tile.picked{outline:4px solid var(--br);outline-offset:3px}
+.tile.drag{position:relative;z-index:20;cursor:grabbing;box-shadow:0 14px 24px rgba(59,36,32,.3);transition:none}
+.tile.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.key.slot{background:repeating-linear-gradient(45deg,#f7efe2 0 .6cqw,#ece0cc .6cqw 1.2cqw)!important;box-shadow:inset 0 0 0 .2cqw #c9b08c!important;transform:none!important}
+.key.slot>*,.key.slot{color:transparent!important}
+.key.slot.lamp:after{display:none}
+.key.slot.over{box-shadow:inset 0 0 0 .45cqw var(--br)!important;background:#F8E8EB!important}
+.key.slot.target{box-shadow:inset 0 0 0 .3cqw var(--ye)!important}
+.key.placed{animation:pop .4s}
+.pzseg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.pzseg button{flex:1;min-height:48px;border:2px solid var(--line);background:var(--paper);border-radius:14px;font-size:clamp(17px,1.2vw,21px)}
+.pzseg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pzbar{height:16px;border-radius:99px;background:#efe4d2;overflow:hidden;margin:6px 0 4px}
+.pzbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ye),var(--green));transition:width .3s}
+.pzstat{display:flex;justify-content:space-between;font:clamp(17px,1.2vw,21px) Jua;color:var(--dbr)}
+.pzmsg{margin-top:14px;min-height:64px;background:var(--wash);border-radius:16px;padding:12px 16px;font-size:clamp(16px,1.15vw,20px);color:var(--dbr)}
+.pzmsg b{color:var(--green)}.pzmsg.no b{color:var(--red)}
+.pzdone{text-align:center}.pzdone img{height:min(22vh,190px)}.pzdone h4{justify-content:center;font:clamp(28px,2.4vw,40px) 'Song Myung',serif!important;color:var(--green)!important}
+
 /* ===== 수련 ===== */
 #v-practice{gap:clamp(10px,1.6vh,18px)}
 .dots{display:flex;gap:6px;flex-wrap:wrap;flex:none;align-items:center}
@@ -221,7 +246,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
 
 /* ===== 작은 화면(학생 기기) ===== */
 @media (max-width:1100px){
-  .exgrid{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .exgrid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;flex:none}
   #v-explore{overflow:auto}
   .info{order:-1;min-height:0;max-height:min(46vh,420px)}
   .empty-info{flex-direction:row;padding:12px 18px;text-align:left}.empty-info img{height:120px}
@@ -270,7 +295,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
     <div class="choose">
       <button class="opt o1" type="button" data-go="explore">
         <span class="pic"><img src="assets/s-search.webp" alt=""></span>
-        <span><h2><span class="no">하나</span>키 살펴보기</h2><p>키보드 그림에서 키를 누르면 이름과 하는 일을 알려 줘요. 연습장에서 바로 써 볼 수 있어요.</p></span>
+        <span><h2><span class="no">하나</span>키 살펴보기</h2><p>키를 누르면 이름과 하는 일을 알려 줘요. 연습장에서 써 보고, 특수키를 끌어다 맞추는 키보드 퍼즐도 해요.</p></span>
       </button>
       <button class="opt o2" type="button" data-go="practice">
         <span class="pic"><img src="assets/s-type.webp" alt=""></span>
@@ -288,6 +313,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
     <div class="tabs2" role="tablist">
       <button type="button" role="tab" data-tab="keys" aria-selected="true">특수키</button>
       <button type="button" role="tab" data-tab="short" aria-selected="false">단축키</button>
+      <button type="button" role="tab" data-tab="puzzle" aria-selected="false">키보드 맞추기</button>
     </div>
     <div class="exgrid">
       <div class="exleft">
@@ -295,9 +321,10 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
           <div class="legend" id="legend"></div>
         </div>
         <div id="exShort" class="shgrid" hidden></div>
+        <div id="exPuzzle" class="tray" hidden></div>
         <div id="exKb" class="kbwrap"></div>
         <div class="modes" id="modes"></div>
-        <div class="pad">
+        <div class="pad" id="padBox">
           <label for="pad"><img class="ic" src="../assets/icons/ui/pencil.webp" alt="">연습장 <small>진짜 키보드로 써도 되고, 위 키보드 그림을 눌러도 글자가 써져요.</small></label>
           <textarea class="f" id="pad" spellcheck="false" autocomplete="off">안녕하세요 코딩장금이예요</textarea>
         </div>
@@ -491,6 +518,8 @@ function paintKb(){
     b.classList.toggle('hit',!!groupFilter&&b.dataset.g===groupFilter);
   });
   $$('.kb').forEach(kb=>kb.classList.toggle('dim',!!groupFilter));
+  const pz=view==='explore'&&exTab==='puzzle'&&P&&P.on;
+  $$('#exKb .key[data-code]').forEach(b=>b.classList.toggle('slot',!!pz&&P.slots.has(b.dataset.code)));
   const md=$('#modes');
   if(md)md.innerHTML=`<span class="${K.han?'on':''}">${K.han?'한글 입력':'영어 입력'}</span><span class="${K.caps?'on':''}">Caps Lock ${K.caps?'켬':'끔'}</span>${(K.shift||K.sticky.shift)?'<span class="on">Shift 누름</span>':''}${K.sticky.ctrl?'<span class="on">Ctrl 누름</span>':''}${K.sticky.alt?'<span class="on">Alt 누름</span>':''}${K.sticky.meta?'<span class="on">⊞ 누름</span>':''}`;
 }
@@ -600,6 +629,7 @@ function screenEdit(code,mods){
 
 /* ---------- 화면 키 누름 ---------- */
 function screenKey(code,btn){
+  if(view==='explore'&&exTab==='puzzle'&&P&&P.on){puzzleSlotTap(code);return}
   sfx.tick();flash(code);
   if(code==='CapsLock'){K.caps=!K.caps;paintKb();handleKey({code,src:'screen'});return}
   if(code==='HangulMode'){K.han=!K.han;H=null;paintKb();handleKey({code,src:'screen'});return}
@@ -720,18 +750,104 @@ function emptyInfo(){
   $('#info').innerHTML=`<div class="empty-info"><img src="assets/teach.webp" alt="설명하는 코딩장금이"><b>궁금한 키를 눌러 보세요</b><span>색깔 있는 키가 특수키예요.<br>키보드 그림을 누르거나, 진짜 키보드에서 눌러도 돼요.</span></div>`;
 }
 function exploreKey(ev){
+  if(exTab==='puzzle')return;
   const sh=shortOf(ev);
   if(sh){showShort(sh);return}
   if(ev.modOnly&&ev.src==='screen'){const id=infoIdOf(ev.code);if(id)showInfo(id);return}
   const id=infoIdOf(ev.code);
   if(id&&!(ev.src==='phys'&&ev.modOnly&&(ev.shift||ev.ctrl||ev.alt)&&sel&&sel.short))showInfo(id);
 }
-$$('.tabs2 button').forEach(b=>b.onclick=()=>{
-  exTab=b.dataset.tab;$$('.tabs2 button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  $('#exShort').hidden=exTab!=='short';$('#exKeysTop').hidden=exTab!=='keys';
-  if(exTab==='short'){groupFilter=null;renderShortGrid();if(!sel||!sel.short)showShort('Ctrl+C')}else{renderLegend();if(sel&&sel.short)emptyInfo()}
+function setExTab(t){
+  exTab=t;$$('.tabs2 button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===t));
+  $('#exShort').hidden=t!=='short';$('#exKeysTop').hidden=t!=='keys';$('#exPuzzle').hidden=t!=='puzzle';
+  $('#padBox').hidden=$('#modes').hidden=t==='puzzle';
+  groupFilter=null;
+  if(t==='puzzle'){sel=null;startPuzzle(P?P.level:0);return}
+  P&&(P.on=false);
+  if(t==='short'){renderShortGrid();if(!sel||!sel.short)showShort('Ctrl+C')}else{renderLegend();if(!sel||sel.short)emptyInfo()}
   paintKb();
-});
+}
+$$('.tabs2 button').forEach(b=>b.onclick=()=>setExTab(b.dataset.tab));
+
+/* ===================== 키보드 맞추기 ===================== */
+const PZ_LEVELS=[
+  {name:'쉬움',codes:['Escape','Tab','CapsLock','ShiftLeft','ControlLeft','Space','Enter','Backspace']},
+  {name:'보통',codes:['Escape','Tab','CapsLock','ShiftLeft','ShiftRight','ControlLeft','ControlRight','MetaLeft','AltLeft','HanjaMode','Space','HangulMode','Enter','Backspace','Delete','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']},
+  {name:'어려움',codes:null},
+];
+const ALLKEYS=()=>[...ROWS.flat(),...NAVROWS.filter(Boolean).flat()].filter(k=>k.sp);
+const tileLabel=k=>k.code==='Space'?'Space':k.code==='MetaLeft'?'⊞ Win':k.label;
+let P=null;
+function startPuzzle(level){
+  const ks=ALLKEYS().filter(k=>PZ_LEVELS[level].codes?PZ_LEVELS[level].codes.includes(k.code):!/^F\d/.test(k.code));
+  P={on:true,level,total:ks.length,slots:new Set(ks.map(k=>k.code)),tiles:shuffle(ks.map((k,i)=>({id:i,label:tileLabel(k),g:k.g,info:k.info}))),miss:0,t0:Date.now(),picked:null};
+  renderTray();renderPuzzleInfo();paintKb();
+}
+function renderTray(){
+  const tr=$('#exPuzzle');
+  tr.innerHTML=P.tiles.length?P.tiles.map(t=>`<button type="button" class="tile ${t.g}${P.picked===t.id?' picked':''}" data-id="${t.id}">${esc(t.label)}</button>`).join(''):'<span class="done-note">모든 키를 제자리에 놓았어요!</span>';
+  tr.querySelectorAll('.tile').forEach(bindTile);
+}
+function renderPuzzleInfo(msg,bad){
+  const n=P.total-P.slots.size;
+  if(!P.slots.size){
+    const sec=Math.round((Date.now()-P.t0)/1000);
+    $('#info').innerHTML=`<div class="ih" style="--c:var(--green)"><span class="grp">키보드 맞추기 · ${PZ_LEVELS[P.level].name}</span><h3>다 맞췄어요!</h3><div class="nick">${P.total}개 특수키를 모두 제자리에</div><img src="assets/s-trophy.webp" alt=""></div>
+    <div class="ib pzdone"><img src="assets/grad.webp" alt=""><h4>${P.miss===0?'한 번도 안 틀렸어요!':'참 잘했어요!'}</h4><p class="what">걸린 시간 ${Math.floor(sec/60)}분 ${sec%60}초 · 틀린 횟수 ${P.miss}번</p>
+    <div class="pzseg">${P.level<2?`<button type="button" id="pzNext" aria-pressed="true">다음 단계 (${PZ_LEVELS[P.level+1].name})</button>`:''}<button type="button" id="pzAgain">다시 하기</button></div></div>`;
+    if($('#pzNext'))$('#pzNext').onclick=()=>startPuzzle(P.level+1);
+    $('#pzAgain').onclick=()=>startPuzzle(P.level);
+    return;
+  }
+  $('#info').innerHTML=`<div class="ih" style="--c:var(--green)"><span class="grp">키보드 맞추기</span><h3>제자리 찾아 주기</h3><div class="nick">특수키를 끌어다 키보드 빈자리에 놓아요</div><img src="assets/s-search.webp" alt=""></div>
+  <div class="ib"><div class="pzseg">${PZ_LEVELS.map((l,i)=>`<button type="button" data-lv="${i}" aria-pressed="${i===P.level}">${l.name}</button>`).join('')}</div>
+  <div class="pzstat"><span>${n} / ${P.total}개</span><span>틀린 횟수 ${P.miss}</span></div><div class="pzbar"><i style="width:${n/P.total*100}%"></i></div>
+  <div class="pzmsg${bad?' no':''}" id="pzMsg">${msg||'위 키 조각을 손가락이나 마우스로 끌어서 빗금 친 빈자리에 놓아 보세요.<br>조각을 한 번 누르고 빈자리를 눌러도 돼요.'}</div>
+  <div class="pzseg" style="margin-top:14px"><button type="button" id="pzShuffle">처음부터 다시</button></div></div>`;
+  $$('#info [data-lv]').forEach(b=>b.onclick=()=>startPuzzle(+b.dataset.lv));
+  $('#pzShuffle').onclick=()=>startPuzzle(P.level);
+}
+function slotAt(x,y){return document.elementsFromPoint(x,y).find(el=>el.classList&&el.classList.contains('slot'))||null}
+function bindTile(el){
+  let sx,sy,drag=false,over=null;
+  el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();sx=e.clientX;sy=e.clientY;drag=false;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{
+    if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!drag&&Math.hypot(dx,dy)>6){drag=true;el.classList.add('drag');P.picked=null;$$('.tile.picked').forEach(t=>t.classList.remove('picked'))}
+    if(!drag)return;
+    el.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;
+    const s=slotAt(e.clientX,e.clientY);if(s!==over){over&&over.classList.remove('over');over=s;s&&s.classList.add('over')}
+  });
+  const end=e=>{
+    if(sx==null)return;sx=null;
+    over&&over.classList.remove('over');
+    el.classList.remove('drag');el.style.transform='';
+    if(drag){const s=over||slotAt(e.clientX,e.clientY);over=null;if(s)tryPlace(+el.dataset.id,s.dataset.code);}
+    else{P.picked=P.picked===+el.dataset.id?null:+el.dataset.id;sfx.tick();$$('.tile').forEach(t=>t.classList.toggle('picked',+t.dataset.id===P.picked))}
+  };
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',e=>{sx=null;over&&over.classList.remove('over');el.classList.remove('drag');el.style.transform=''});
+}
+function tryPlace(tid,code){
+  const t=P.tiles.find(t=>t.id===tid);if(!t||!P.slots.has(code))return;
+  const k=ALLKEYS().find(k=>k.code===code);
+  if(tileLabel(k)===t.label){
+    P.slots.delete(code);P.tiles=P.tiles.filter(x=>x!==t);P.picked=null;
+    sfx.ok();renderTray();paintKb();
+    $$(`#exKb .key[data-code="${code}"]`).forEach(b=>{b.classList.add('placed');setTimeout(()=>b.classList.remove('placed'),450)});
+    const d=INFO[k.info];
+    if(!P.slots.size){sfx.done();renderPuzzleInfo()}
+    else renderPuzzleInfo(`<b>딩동! ${esc(t.label)}</b> 자리를 찾았어요.${d?'<br>'+esc(d.name)+': '+esc(d.short):''}`);
+  }else{
+    P.miss++;sfx.no();
+    const el=$(`#exPuzzle .tile[data-id="${tid}"]`);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+    renderPuzzleInfo(`<b>앗, 여기가 아니에요.</b> ${esc(t.label)} 키는 어디에 있을까요? 진짜 키보드를 살펴봐도 좋아요.`,true);
+  }
+}
+function puzzleSlotTap(code){
+  if(!P.slots.has(code))return;
+  if(P.picked==null){renderPuzzleInfo('먼저 위에서 키 조각을 하나 골라 주세요.');return}
+  tryPlace(P.picked,code);
+}
 
 /* ===================== 눌러 보기 수련 ===================== */
 const MISSIONS=[
@@ -951,7 +1067,7 @@ function go(v){
   $$('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
   $('#okBanner').hidden=true;
   $('#exKb').innerHTML='';$('#prKb').innerHTML='';
-  if(v==='explore'){renderKb($('#exKb'));TA=$('#pad');groupFilter=null;if(exTab==='keys')renderLegend();else renderShortGrid();if(!sel)emptyInfo();else if(sel.short)showShort(sel.id);else showInfo(sel.id)}
+  if(v==='explore'){renderKb($('#exKb'));TA=$('#pad');groupFilter=null;if(exTab==='puzzle'){setExTab('puzzle')}else if(exTab==='keys')renderLegend();else renderShortGrid();if(exTab!=='puzzle'){if(!sel)emptyInfo();else if(sel.short)showShort(sel.id);else showInfo(sel.id)}}
   else if(v==='practice'){renderKb($('#prKb'));startMission(mi)}
   else if(v==='quiz'){TA=null;quizIntro()}
   else TA=null;
@@ -962,7 +1078,8 @@ function go(v){
 function bindGo(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 bindGo(document);
 ['pad','mpad'].forEach(id=>{const t=$('#'+id);t.addEventListener('pointerdown',()=>{H=null});t.addEventListener('focus',()=>{TA=t})});
-const start=location.hash.slice(1);
+let start=location.hash.slice(1);
+if(start==='puzzle'){exTab='puzzle';start='explore'}
 go(['explore','practice','quiz'].includes(start)?start:'home');
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&['explore','practice','quiz'].includes(h))go(h)});
 </script>
