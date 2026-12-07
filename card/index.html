@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>묵은지 선생님 · MUKEUNJI 온라인 명함</title>
+<meta name="description" content="SW·AI 교육 강사 묵은지 선생님(MUKEUNJI)의 온라인 명함. 강의 분야, 자격, 활동 경력, 연락처.">
+<meta property="og:title" content="묵은지 선생님 · MUKEUNJI">
+<meta property="og:description" content="SW·AI 교육 강사 · 구글 공인 트레이너">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/assets/logo.png">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 단정하고 다정한 강사 명함. 메인화면과 같은 라벤더 교실 톤.
+   IDEA: 한 장의 명함을 펼치면 이력이 차례로 이어짐.
+   COLOUR: 바탕 #FBF7FF, 글자 #4A3B5C, 라벤더 #8A6CCF, 파스텔 핑크·노랑·민트·하늘
+   TYPE: Jua 제목 + Noto Sans KR 본문 */
+:root{color-scheme:light;--bg:#FBF7FF;--ink:#4A3B5C;--soft:#7A6B8C;--lav:#8A6CCF;--lav2:#EEE6FF;--pink:#FFE3EC;--yel:#FFF1C2;--mint:#DDF5E6;--sky:#E3F4FF;--line:#EBE2F7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;height:60px}
+.top a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px}
+.top a:hover{background:var(--lav2)}
+.top svg{width:16px;height:16px}
+
+/* 명함 */
+.card{position:relative;margin:8px 0 40px;border-radius:32px;background:linear-gradient(120deg,#FFE3EC 0%,#EEE6FF 50%,#E3F4FF 100%);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center;box-shadow:0 18px 40px rgba(138,108,207,.18);overflow:hidden}
+.card::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.45)}
+.card .who{position:relative}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:16px;padding:4px}
+.logo b{font:400 22px/1 "Jua";color:var(--lav);letter-spacing:.03em}
+.card h1{font-size:clamp(34px,6vw,52px);line-height:1.1}
+.card .role{font:400 clamp(18px,2.6vw,22px)/1.4 "Jua";color:var(--lav);margin:8px 0 14px}
+.card .role span{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{background:rgba(255,255,255,.8);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.card .pic{position:relative;width:200px;display:grid;place-items:center}
+.card .pic::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 72%)}
+.card .pic img{position:relative;width:185px;height:auto;filter:drop-shadow(0 10px 14px rgba(74,59,92,.18))}
+.card .pic .st{position:absolute;width:40px;right:0;top:4px;filter:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font:400 18px/1 "Jua";text-decoration:none;border:0;cursor:pointer;color:var(--ink);background:#fff;box-shadow:0 2px 0 rgba(138,108,207,.12);transition:transform .15s}
+.btn.main{background:var(--lav);color:#fff;box-shadow:0 6px 16px rgba(138,108,207,.35)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+
+/* 섹션 */
+section{margin:0 0 44px}
+.h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.h img{width:38px;height:38px}
+.h h2{font-size:30px;line-height:1.2}
+.about{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px 26px}
+.about p{margin:0 0 12px}
+.about p:last-child{margin:0}
+blockquote{margin:16px 0 0;padding:14px 18px;background:var(--yel);border-radius:18px;font:400 19px/1.5 "Jua"}
+blockquote small{display:block;font:400 13px/1.4 "Noto Sans KR";color:var(--soft);margin-top:4px}
+
+.sub{margin:-8px 0 16px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:flex;gap:14px;align-items:center;border-radius:24px;padding:18px 18px 18px 12px;background:var(--k)}
+.fields .f:last-child:nth-child(odd){grid-column:1/-1}
+.f img{width:92px;height:auto;flex:none}
+.f h3{font-size:22px;line-height:1.25}
+.f p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:#5d4f6e}
+
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.certs li{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 16px}
+.certs img{width:34px;height:34px;flex:none}
+.certs b{display:block;font-weight:700;line-height:1.4}
+.certs span{font-size:13.5px;color:var(--soft)}
+.awards li{background:var(--yel);border-color:#F6E3A1}
+.awards time{display:block;font-size:13px;font-weight:700;color:#A07A00}
+
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px dotted #CDBDF0}
+.tl li{position:relative;padding:0 0 18px 4px}
+.tl li::before{content:"";position:absolute;left:-31px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--lav);border:3px solid #fff;box-shadow:0 0 0 2px var(--lav2)}
+.tl b{display:block;font:400 20px/1.35 "Jua"}
+.tl span{font-size:15px;color:var(--soft)}
+.tl time{display:inline-block;font-size:13px;font-weight:700;color:var(--lav);background:var(--lav2);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.apps a{display:block;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;transition:transform .15s}
+.apps a:hover{transform:translateY(-2px);border-color:var(--lav)}
+.apps b{display:block;font:400 19px/1.3 "Jua";color:var(--lav)}
+.apps span{font-size:13.5px;color:var(--soft)}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--lav2);border-radius:28px;padding:24px 28px}
+.contact h2{font-size:28px}
+.contact p{margin:6px 0 14px;color:var(--soft)}
+.contact .mail{font:400 22px/1.3 "Jua";color:var(--ink);text-decoration:none;word-break:break-all}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qr{width:150px;text-align:center;font-size:13px;color:var(--soft)}
+.qr div{background:#fff;border-radius:16px;padding:8px;aspect-ratio:1}
+.qr svg{display:block;width:100%;height:100%}
+.contact .hello{display:none}
+
+footer{padding:10px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:720px){
+  .card{grid-template-columns:1fr;text-align:left}
+  .card .pic{grid-row:1;justify-self:center;width:170px}
+  .card .pic img{width:150px}
+  .acts{display:grid;grid-template-columns:1fr 1fr}
+  .acts .btn{justify-content:center;padding:0 10px;gap:6px;font-size:16px;white-space:nowrap}
+  .acts .btn.main{grid-column:1/-1}
+  .fields,.certs{grid-template-columns:1fr}
+  .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact{grid-template-columns:1fr}
+  .qr{justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.apps a{transition:none}}
+@media print{
+  body{background:#fff}.top,.acts,.contact .row,.toast{display:none!important}
+  .card{box-shadow:none}section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>수업 앱 모음</a>
+  </div>
+
+  <header class="card">
+    <div class="who">
+      <div class="logo"><img src="../assets/logo.png" alt=""><b>MUKEUNJI</b></div>
+      <h1>묵은지 선생님</h1>
+      <p class="role"><span>SW·AI 교육 강사</span> · <span>구글 공인 트레이너</span></p>
+      <ul class="tags">
+        <li>초·중·고·성인 강의</li><li>2020년부터 교육 현장</li><li>코딩교육</li><li>바이브코딩</li><li>AI 활용 교육</li><li>캔바</li><li>디지털·게임 리터러시</li><li>강사 연수</li>
+      </ul>
+    </div>
+    <div class="pic"><img src="assets/hero.webp" alt="엄지를 든 묵은지 선생님 캐릭터"></div>
+    <div class="acts">
+      <a class="btn main" href="mailto:hey4123@naver.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>메일 보내기</a>
+      <button class="btn" type="button" data-copy="hey4123@naver.com" data-msg="메일 주소를 복사했어요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>메일 주소 복사</button>
+      <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>명함 공유</button>
+    </div>
+  </header>
+
+  <section>
+    <div class="h"><img src="../assets/icons/heart-bubble.webp" alt=""><h2>안녕하세요</h2></div>
+    <div class="about">
+      <p>초등학생부터 중·고등학생, 성인까지 함께 기술을 배우며 성장해 온 SW·AI 교육 강사예요. 컴퓨터공학을 전공하고 아동·가족 분야를 공부하며 기술과 사람을 함께 이해하는 바탕을 쌓았고, 2020년부터 교육 현장에서 학생들을 만나고 있어요.</p>
+      <p>같은 수업도 학년과 학교, 학생의 배경에 따라 다르게 준비해요. 정답을 찾는 법보다 문제를 해결하는 법을 배우는 수업, 어떤 학생도 소외되지 않는 수업을 만들고 있어요.</p>
+      <blockquote>“옳음과 친절함 중 하나를 선택해야 할 때는 친절함을 선택하라.”<small>수업에서 가장 소중히 여기는 말 · 영화 〈원더〉</small></blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="h"><img src="../assets/icons/coding-laptop.webp" alt=""><h2>강의 분야</h2></div>
+    <p class="sub">초등학생부터 중·고등학생, 교사·강사, 시니어까지 대상에 맞춰 수업을 준비해요.</p>
+    <div class="fields">
+      <div class="f" style="--k:var(--mint)"><img src="assets/coding.webp" alt=""><div><h3>코딩교육</h3><p>블록 코딩, 피지컬 코딩 교구, 프로젝트 기반 수업. 학교가 가진 교구에 맞춰 수업을 설계해요.</p></div></div>
+      <div class="f" style="--k:var(--yel)"><img src="assets/idea.webp" alt=""><div><h3>바이브코딩</h3><p>AI와 대화하며 나만의 웹·앱·게임을 만들어요. 코딩을 몰라도 아이디어를 바로 작품으로 만들 수 있어요.</p></div></div>
+      <div class="f" style="--k:var(--lav2)"><img src="assets/ai.webp" alt=""><div><h3>AI 활용 교육</h3><p>생성형 AI와 프롬프트, AI 웹툰(투닝). 학생부터 시니어까지 눈높이에 맞춰 AI를 안전하게 쓰는 법을 알려 드려요.</p></div></div>
+      <div class="f" style="--k:var(--sky)"><img src="assets/robot.webp" alt=""><div><h3>디지털 활용 · 캔바</h3><p>캔바로 포스터·카드뉴스·발표 자료·영상을 만들며 다양한 디지털 경험을 해요.</p></div></div>
+      <div class="f" style="--k:var(--mint)"><img src="assets/search.webp" alt=""><div><h3>디지털·게임 리터러시</h3><p>정보를 가려 읽고, 개인정보와 저작권을 지키고, 게임을 건강하게 즐기는 힘을 길러요. 디지털 안전 교육도 함께해요.</p></div></div>
+      <div class="f" style="--k:var(--pink)"><img src="assets/lecture.webp" alt=""><div><h3>교사·강사 연수</h3><p>늘봄학교 강사 연수, 구글 교육 연수 등 동료 선생님들과 배움을 나눠요.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h"><img src="../assets/icons/trophy.webp" alt=""><h2>수상</h2></div>
+    <ul class="certs awards">
+      <li><img src="../assets/icons/medal.webp" alt=""><div><time>2025</time><b>충남 미래채움 교안 개발 공모전 장려상</b><span>‘에듀테크와 함께 우리고장 특산물을 지키는 출동! 꿀벌지킴이’</span></div></li>
+      <li><img src="../assets/icons/trophy.webp" alt=""><div><time>2023.12.13</time><b>충남 SW미래채움 공로상</b></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="h"><img src="../assets/icons/medal.webp" alt=""><h2>자격·인증</h2></div>
+    <ul class="certs">
+      <li><img src="../assets/icons/crown.webp" alt=""><div><b>구글 공인 트레이너</b><span>공인 교육전문가 Level 1·2, TSA</span></div></li>
+      <li><img src="../assets/icons/coding-laptop.webp" alt=""><div><b>코딩활용능력 1급</b><span>코딩 교육 역량</span></div></li>
+      <li><img src="../assets/icons/lightbulb.webp" alt=""><div><b>앱창의개발능력(ADT)</b><span>앱 개발 교육</span></div></li>
+      <li><img src="../assets/icons/rainbow-star.webp" alt=""><div><b>인공지능 웹툰 투닝교육지도자</b><span>AI 창작 교육</span></div></li>
+      <li><img src="../assets/icons/trophy.webp" alt=""><div><b>디지털튜터 양성과정 우수 이수</b><span>한국과학창의재단</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="h"><img src="../assets/icons/checklist.webp" alt=""><h2>활동 경력</h2></div>
+    <ul class="tl">
+      <li><time>2025.07 ~ 현재</time><b>찾아가는 학교 컨설팅 주강사</b><span>한국과학창의재단 · 충남대학교 / 초·중·특수학교 10회 출강, 학생 디지털 문해력 교육, 학부모·교원 대상 연수</span></li>
+      <li><time>2025.03 ~ 현재</time><b>공주교대 늘봄 강사</b><span>공주교육대학교</span></li>
+      <li><time>2025.03 ~ 2025.12</time><b>예산교육지원청 대학연계프로그램</b><span>공주교육대학교</span></li>
+      <li><time>2024.03 ~ 2024.12</time><b>남서울대 에듀테크 강사</b><span>피지컬코딩교육</span></li>
+      <li><time>2024.03 ~ 2024.12</time><b>공주교대 에듀테크 강사</b><span>피지컬코딩교육</span></li>
+      <li><time>2020.10 ~ 현재</time><b>공주대 나우누리 미래채움 SW교육</b><span>SW교육 강사, 고급강사 위촉</span></li>
+      <li><b>SW미래채움 교육강사 대상 강사교육</b><span>미래채움 강사들을 위한 연수 진행</span></li>
+      <li><b>미래채움 공통교안 개발</b><span>인공지능, 디지털 안전교육</span></li>
+      <li><b>늘봄학교 강사 연수 ‘창의과학실습’ 심화 과정 강의</b><span>동료 강사 대상 연수</span></li>
+      <li><b>디지털새싹 주강사·보조강사</b><span>호서대 · 공주교대 · KAIST 프로그램, 코딩 교구와 프로젝트 기반 수업</span></li>
+      <li><b>디지털튜터</b><span>학교 교육과정과 코딩을 융합한 수업 지원</span></li>
+      <li><b>학교 · 방과후 · 지역아동센터 및 도서관 출강</b><span>다문화 학생 피지컬 코딩 등 대상에 맞춘 SW교육</span></li>
+      <li><b>시니어 디지털·AI 교육</b><span>‘프롬프트란?’ 등 어르신 눈높이 AI 수업</span></li>
+      <li><b>‘나는야 게임 개발자’ 교안 개발</b><span>AI와 함께 게임을 만드는 수업안</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="h"><img src="../assets/icons/sparkles.webp" alt=""><h2>직접 만든 수업 앱</h2></div>
+    <div class="apps">
+      <a href="../helper/"><b>수업 도우미</b><span>돌림판·뽑기·타이머</span></a>
+      <a href="../taja/"><b>타자 검정</b><span>방 번호로 함께하는 타자 시험</span></a>
+      <a href="../keys/"><b>특수키 학당</b><span>코딩장금이와 키보드 익히기</span></a>
+      <a href="../draw/"><b>쓱쓱 그림 퀴즈</b><span>그리고 맞히는 교실 게임</span></a>
+      <a href="../game/"><b>나는야 게임개발자</b><span>게임 만들기 프롬프트</span></a>
+      <a href="../campaign/"><b>디지털 안전 캠페인송</b><span>가사 쓰고 노래 만들기</span></a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>수업·연수 문의</h2>
+      <p>학교 수업, 방과후, 강사·교사 연수 문의는 메일로 편하게 보내 주세요.</p>
+      <a class="mail" href="mailto:hey4123@naver.com">hey4123@naver.com</a>
+      <div class="row">
+        <a class="btn main" href="mailto:hey4123@naver.com">메일 보내기</a>
+        <button class="btn" type="button" data-copy="hey4123@naver.com" data-msg="메일 주소를 복사했어요">주소 복사</button>
+      </div>
+    </div>
+    <div class="qr"><div id="qr" aria-label="이 명함 페이지 QR 코드"></div>휴대폰으로 찍으면 이 명함이 열려요</div>
+  </section>
+</div>
+<footer>© 묵은지 선생님 · MUKEUNJI</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../draw/qrcode.js"></script>
+<script>
+{
+const URL_='https://mukeunji-class.vercel.app/card/';
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800);};
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();}toast(msg);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b.dataset.msg)));
+document.getElementById('share').addEventListener('click',async()=>{
+  if(navigator.share){try{await navigator.share({title:'묵은지 선생님 · MUKEUNJI',text:'SW·AI 교육 강사 묵은지 선생님의 온라인 명함',url:URL_});}catch(e){}}
+  else copy(URL_,'명함 주소를 복사했어요');
+});
+try{const q=qrcode(0,'M');q.addData(URL_);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:5,margin:1,scalable:true});}catch(e){document.querySelector('.qr').hidden=true;}
+}
+</script>
+</body>
+</html>
