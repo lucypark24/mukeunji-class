@@ -86,7 +86,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--pu);outline-
 .key.num{padding:.3cqw .6cqw}
 .key.num .s{font-size:1.2cqw}
 .key.sp{font:400 1.6cqw/1.05 Jua,sans-serif}
-.key.sp small{font:600 .95cqw Pretendard,sans-serif;opacity:.8;margin-top:.25cqw}
+.key.sp small{font:700 1cqw/1.05 Pretendard,sans-serif;opacity:.85;margin-top:.3cqw;white-space:nowrap;letter-spacing:-.03em}
 .key.sp.fix{background:var(--g-fix2);color:var(--g-fix)}
 .key.sp.mode{background:var(--g-mode2);color:#8a5c00}
 .key.sp.mod{background:var(--g-mod2);color:var(--g-mod)}
@@ -131,7 +131,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
 .info .ih .nick{font-size:clamp(15px,1.05vw,18px);opacity:.95;padding-right:110px}
 .info .ih img{position:absolute;right:12px;bottom:-16px;width:clamp(96px,7vw,128px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
 .info .ib{padding:22px 22px 20px;overflow:auto;flex:1}
-.cap{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;height:1.9em;padding:0 .55em;border-radius:.4em;background:#fff;border:2px solid #d9c6a8;box-shadow:0 .18em 0 #cbb79a;font:700 1em Pretendard,system-ui,sans-serif;color:var(--dbr);white-space:nowrap;vertical-align:middle}
+.cap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;min-width:2.2em;min-height:1.9em;padding:.2em .55em;border-radius:.4em;background:#fff;border:2px solid #d9c6a8;box-shadow:0 .18em 0 #cbb79a;font:700 1em Pretendard,system-ui,sans-serif;color:var(--dbr);white-space:nowrap;vertical-align:middle}
 .combo{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;font-size:clamp(22px,1.8vw,32px);margin:0 0 14px}
 .combo .plus{font:1em Jua;color:var(--soft)}
 .what{font-size:clamp(19px,1.4vw,24px);line-height:1.5;margin:0 0 14px;color:var(--dbr);font-weight:700}
@@ -143,14 +143,19 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
 .empty-info{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;color:var(--soft);font-size:clamp(17px,1.2vw,21px)}
 .empty-info img{height:min(30vh,240px)}
 .empty-info b{font:clamp(24px,1.9vw,32px) Jua;color:var(--dbr)}
-.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;padding:2px 2px 14px;flex:none}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;align-content:start;padding:2px 2px 14px;flex:none}
 .sh{padding:10px 12px!important}
 .sh{border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 var(--line)}
 .sh[aria-pressed=true]{border-color:var(--br);box-shadow:0 4px 0 #e2c0c8;background:#FFF8F9}
 .sh .t{display:flex;align-items:center;gap:8px;font-size:clamp(19px,1.3vw,23px);color:var(--dbr)}
 .sh .t img{width:30px;height:30px}
-.sh .combo{font-size:17px;margin:0}
+.sh .combo{font-size:17px;margin:0;flex-wrap:nowrap}
+.sh .t{white-space:nowrap}
 
+/* ===== 한글 읽는 법 ===== */
+.cap small{font:600 max(.5em,10px)/1.1 Pretendard,system-ui,sans-serif;color:var(--br);margin-top:.15em;letter-spacing:-.02em}
+.tile{flex-direction:column;gap:3px}
+.tile small{font:700 clamp(12px,.85vw,15px)/1 Pretendard,system-ui,sans-serif;opacity:.85}
 /* ===== 키보드 맞추기 ===== */
 .tray{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;min-height:70px;margin-bottom:14px;padding:12px;border:2px dashed var(--line);border-radius:18px;background:var(--wash)}
 .tray .done-note{font:clamp(18px,1.3vw,22px) Jua;color:var(--green);align-self:center;padding:6px}
@@ -437,6 +442,19 @@ const SHORT=[
   {id:'Win+Shift+S',k:['⊞','Shift','S'],code:'KeyS',m:'meta+shift',name:'부분 캡처',ic:'ui/crop',what:'화면에서 원하는 부분만 골라 사진으로 찍어요. Ctrl + V로 붙여 넣을 수 있어요.'},
 ];
 
+/* ---------- 한글 읽는 법 ---------- */
+const KO={'Esc':'이에스씨','Tab':'탭','Caps Lock':'캡스 록','Shift':'시프트','Ctrl':'컨트롤','Fn':'펑션','⊞':'윈도우','⊞ Win':'윈도우','Win':'윈도우','Alt':'알트','Space':'스페이스','Enter':'엔터','Enter ↵':'엔터','Backspace':'백스페이스','Backspace ←':'백스페이스','Delete':'딜리트','Insert':'인서트','Home':'홈','End':'엔드','PgUp':'페이지 업','PgDn':'페이지 다운','PrtSc':'프린트 스크린','←':'왼쪽','→':'오른쪽','↑':'위','↓':'아래','F1 ~ F12':'에프 키','Command':'커맨드'};
+for(let n=1;n<=12;n++)KO['F'+n]='에프 '+n;
+const capHTML=c=>`<span class="cap">${esc(c)}${KO[c]?`<small>${esc(KO[c])}</small>`:''}</span>`;
+const withKo=c=>KO[c]&&!/[가-힣]/.test(c)?`${c}(${KO[c]})`:c;
+const KO_TERMS=[['Caps Lock','캡스 록'],['Backspace','백스페이스'],['Page Up','페이지 업'],['Page Down','페이지 다운'],['Print Screen','프린트 스크린'],['Delete','딜리트'],['Insert','인서트'],['Enter','엔터'],['Shift','시프트'],['Space','스페이스'],['Ctrl','컨트롤'],['Alt','알트'],['Tab','탭'],['Esc','이에스씨'],['Home','홈'],['End','엔드'],['Fn','펑션'],['Command','커맨드']];
+function koText(str){ // 글 속 영어 키 이름 첫 번째에 (읽는 법)을 붙여요
+  if(!str)return str;let out=String(str);
+  for(const [t,k] of KO_TERMS){const re=new RegExp('(^|[^A-Za-z])('+t+')(?![A-Za-z(])');if(out.includes(k))continue;out=out.replace(re,(m,a,b)=>a+b+'('+k+')')}
+  return out;
+}
+const etext=s=>esc(koText(s));
+
 /* ---------- 키보드 배치 (한국어 두벌식) ---------- */
 const HAN={KeyQ:'ㅂ',KeyW:'ㅈ',KeyE:'ㄷ',KeyR:'ㄱ',KeyT:'ㅅ',KeyY:'ㅛ',KeyU:'ㅕ',KeyI:'ㅑ',KeyO:'ㅐ',KeyP:'ㅔ',KeyA:'ㅁ',KeyS:'ㄴ',KeyD:'ㅇ',KeyF:'ㄹ',KeyG:'ㅎ',KeyH:'ㅗ',KeyJ:'ㅓ',KeyK:'ㅏ',KeyL:'ㅣ',KeyZ:'ㅋ',KeyX:'ㅌ',KeyC:'ㅊ',KeyV:'ㅍ',KeyB:'ㅠ',KeyN:'ㅜ',KeyM:'ㅡ'};
 const HAN_SHIFT={ㅂ:'ㅃ',ㅈ:'ㅉ',ㄷ:'ㄸ',ㄱ:'ㄲ',ㅅ:'ㅆ',ㅐ:'ㅒ',ㅔ:'ㅖ'};
@@ -445,11 +463,11 @@ const L=c=>({code:'Key'+c});
 const SP=(code,label,g,w,info,extra)=>Object.assign({code,label,g,w,info:info||code,sp:1},extra||{});
 const ROWS=[
   [SP('Escape','Esc','fn',1.5),...[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>SP('F'+n,'F'+n,'fn',1,INFO['F'+n]?'F'+n:'Fkey')),SP('PrintScreen','PrtSc','fn',1.5)],
-  [...['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'].map(c=>({code:c})),SP('Backspace','Backspace','fix',2,0,{sub:'←'})],
+  [...['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'].map(c=>({code:c})),SP('Backspace','Backspace','fix',2)],
   [SP('Tab','Tab','move',1.5),...'QWERTYUIOP'.split('').map(L),{code:'BracketLeft'},{code:'BracketRight'},Object.assign({code:'Backslash'},{w:1.5})],
-  [SP('CapsLock','Caps Lock','mode',1.8,0,{lamp:'caps'}),...'ASDFGHJKL'.split('').map(L),{code:'Semicolon'},{code:'Quote'},SP('Enter','Enter','fix',2.2,0,{sub:'↵'})],
+  [SP('CapsLock','Caps Lock','mode',1.8,0,{lamp:'caps'}),...'ASDFGHJKL'.split('').map(L),{code:'Semicolon'},{code:'Quote'},SP('Enter','Enter ↵','fix',2.2)],
   [SP('ShiftLeft','Shift','mode',2.3,'Shift'),...'ZXCVBNM'.split('').map(L),{code:'Comma'},{code:'Period'},{code:'Slash'},SP('ShiftRight','Shift','mode',2.7,'Shift')],
-  [SP('ControlLeft','Ctrl','mod',1.3,'Control'),SP('Fn','Fn','mod',1.1),SP('MetaLeft','⊞','mod',1.2,'Meta',{sub:'Win'}),SP('AltLeft','Alt','mod',1.2,'Alt'),SP('HanjaMode','한자','mode',1.2),SP('Space','','fix',5.6,0,{sub:'Space'}),SP('HangulMode','한/영','mode',1.3,0,{lamp:'han'}),SP('ControlRight','Ctrl','mod',1.3,'Control')],
+  [SP('ControlLeft','Ctrl','mod',1.3,'Control'),SP('Fn','Fn','mod',1.1),SP('MetaLeft','⊞ Win','mod',1.2,'Meta'),SP('AltLeft','Alt','mod',1.2,'Alt'),SP('HanjaMode','한자','mode',1.2),SP('Space','Space','fix',5.6),SP('HangulMode','한/영','mode',1.3,0,{lamp:'han'}),SP('ControlRight','Ctrl','mod',1.3,'Control')],
 ];
 const NAVROWS=[
   [SP('Insert','Insert','move',1),SP('Home','Home','move',1),SP('PageUp','PgUp','move',1)],
@@ -484,7 +502,7 @@ function keyHTML(k){
   const w=k.w||1;
   if(k.sp){
     const lamp=k.lamp?' lamp':'';
-    return `<button type="button" class="key sp ${k.g}${lamp}" style="--w:${w}" data-code="${k.code}" data-info="${k.info}" data-g="${k.g}" aria-label="${esc((INFO[k.info]||{}).name||k.label)}">${esc(k.label)}${k.sub?`<small>${esc(k.sub)}</small>`:''}</button>`;
+    return `<button type="button" class="key sp ${k.g}${lamp}" style="--w:${w}" data-code="${k.code}" data-info="${k.info}" data-g="${k.g}" aria-label="${esc((INFO[k.info]||{}).name||k.label)}">${esc(k.label)}${KO[k.label]?`<small>${esc(KO[k.label])}</small>`:''}</button>`;
   }
   const isLet=k.code.startsWith('Key');
   return `<button type="button" class="key ${isLet?'let':'num'}" style="--w:${w}" data-code="${k.code}" aria-label="${k.code}"></button>`;
@@ -721,27 +739,27 @@ function renderShortGrid(){
   $('#exShort').innerHTML=SHORT.map(s=>`<button type="button" class="sh" data-id="${s.id}" aria-pressed="${!!sel&&sel.id===s.id}"><span class="t"><img src="../assets/icons/${s.ic}.webp" alt="">${s.name}</span>${comboHTML(s.k)}</button>`).join('');
   $$('#exShort .sh').forEach(b=>b.onclick=()=>{showShort(b.dataset.id)});
 }
-const comboHTML=ks=>`<div class="combo">${ks.map(k=>`<span class="cap">${esc(k)}</span>`).join('<span class="plus">+</span>')}</div>`;
+const comboHTML=ks=>`<div class="combo">${ks.map(capHTML).join('<span class="plus">+</span>')}</div>`;
 const INFO_PIC={fix:'s-thumb',mode:'s-think',mod:'s-announce',move:'s-search',fn:'s-welcome'};
 function showInfo(id){
   const d=INFO[id];if(!d)return;
   sel={id};const g=GROUPS[d.g];
   const caps=id==='Arrow'?['←','↑','→','↓']:id==='Fkey'?['F1','…','F12']:[d.cap];
   $('#info').innerHTML=`<div class="ih" style="--c:${g.c}"><span class="grp">${g.name}</span><h3>${esc(d.name)}</h3><div class="nick">${esc(d.nick)}</div><img src="assets/${INFO_PIC[d.g]}.webp" alt=""></div>
-  <div class="ib"><div class="combo">${caps.map(c=>`<span class="cap">${esc(c)}</span>`).join(' ')}</div>
-  <p class="what">${esc(d.what)}</p>
-  ${d.when?`<h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">이럴 때 써요</h4><ul>${d.when.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-  ${d.tip?`<h4><img class="ic" src="../assets/icons/exclamation.webp" alt="">알아 두면 좋아요</h4><ul><li>${esc(d.tip)}</li></ul>`:''}
-  ${d.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${esc(d.tryit)}</span></div>`:''}</div>`;
+  <div class="ib"><div class="combo">${caps.map(capHTML).join(' ')}</div>
+  <p class="what">${etext(d.what)}</p>
+  ${d.when?`<h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">이럴 때 써요</h4><ul>${d.when.map(w=>`<li>${etext(w)}</li>`).join('')}</ul>`:''}
+  ${d.tip?`<h4><img class="ic" src="../assets/icons/exclamation.webp" alt="">알아 두면 좋아요</h4><ul><li>${etext(d.tip)}</li></ul>`:''}
+  ${d.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${etext(d.tryit)}</span></div>`:''}</div>`;
   paintKb();
 }
 function showShort(id){
   const s=SHORT.find(s=>s.id===id);if(!s)return;
   sel={id,short:1};
-  $('#info').innerHTML=`<div class="ih" style="--c:var(--br)"><span class="grp">단축키</span><h3>${esc(s.name)}</h3><div class="nick">${s.k.map(esc).join(' + ')}</div><img src="assets/s-announce.webp" alt=""></div>
-  <div class="ib">${comboHTML(s.k)}<p class="what">${esc(s.what)}</p>
-  <h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">누르는 방법</h4><ul><li>${esc(s.k[0])} 키를 <b>누른 채로</b> ${s.k.slice(1).map(esc).join(', ')} 키를 눌러요.</li><li>화면 키보드에서는 ${esc(s.k[0])}를 먼저 한 번 누르고, 다음 키를 눌러요.</li>${s.m==='ctrl'?'<li>맥에서는 Ctrl 대신 ⌘ Command 키를 써요.</li>':''}</ul>
-  ${s.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${esc(s.tryit)}</span></div>`:''}</div>`;
+  $('#info').innerHTML=`<div class="ih" style="--c:var(--br)"><span class="grp">단축키</span><h3>${esc(s.name)}</h3><div class="nick">${s.k.map(k=>esc(withKo(k))).join(' + ')}</div><img src="assets/s-announce.webp" alt=""></div>
+  <div class="ib">${comboHTML(s.k)}<p class="what">${etext(s.what)}</p>
+  <h4><img class="ic" src="../assets/icons/lightbulb.webp" alt="">누르는 방법</h4><ul><li>${esc(withKo(s.k[0]))} 키를 <b>누른 채로</b> ${s.k.slice(1).map(k=>esc(withKo(k))).join(', ')} 키를 눌러요.</li><li>화면 키보드에서는 ${esc(s.k[0])}를 먼저 한 번 누르고, 다음 키를 눌러요.</li>${s.m==='ctrl'?'<li>맥에서는 Ctrl(컨트롤) 대신 ⌘ Command(커맨드) 키를 써요.</li>':''}</ul>
+  ${s.tryit?`<div class="tryit"><img src="../assets/icons/ui/pencil.webp" alt=""><span><b>해 보기</b> ${etext(s.tryit)}</span></div>`:''}</div>`;
   if(exTab==='short')renderShortGrid();
   paintKb();
 }
@@ -776,7 +794,7 @@ const PZ_LEVELS=[
   {name:'어려움',codes:null},
 ];
 const ALLKEYS=()=>[...ROWS.flat(),...NAVROWS.filter(Boolean).flat()].filter(k=>k.sp);
-const tileLabel=k=>k.code==='Space'?'Space':k.code==='MetaLeft'?'⊞ Win':k.label;
+const tileLabel=k=>k.label;
 let P=null;
 function startPuzzle(level){
   const ks=ALLKEYS().filter(k=>PZ_LEVELS[level].codes?PZ_LEVELS[level].codes.includes(k.code):!/^F\d/.test(k.code));
@@ -785,7 +803,7 @@ function startPuzzle(level){
 }
 function renderTray(){
   const tr=$('#exPuzzle');
-  tr.innerHTML=P.tiles.length?P.tiles.map(t=>`<button type="button" class="tile ${t.g}${P.picked===t.id?' picked':''}" data-id="${t.id}">${esc(t.label)}</button>`).join(''):'<span class="done-note">모든 키를 제자리에 놓았어요!</span>';
+  tr.innerHTML=P.tiles.length?P.tiles.map(t=>`<button type="button" class="tile ${t.g}${P.picked===t.id?' picked':''}" data-id="${t.id}">${esc(t.label)}${KO[t.label]?`<small>${esc(KO[t.label])}</small>`:''}</button>`).join(''):'<span class="done-note">모든 키를 제자리에 놓았어요!</span>';
   tr.querySelectorAll('.tile').forEach(bindTile);
 }
 function renderPuzzleInfo(msg,bad){
@@ -880,7 +898,7 @@ function startMission(i){
   const m=M(),g=GROUPS[m.g];
   $('#v-practice').append($('#mpad'));
   $('#mission').innerHTML=`<img class="who" src="assets/${m.final?'fight':'laptop'}.webp" alt="">
-  <div><span class="no" style="--c:${g.c}">수련 ${i+1} · ${g.name}</span><h2>${esc(m.t)}</h2><p>${esc(m.d)}</p>
+  <div><span class="no" style="--c:${g.c}">수련 ${i+1} · ${g.name}</span><h2>${esc(m.t)}</h2><p>${etext(m.d)}</p>
   ${m.edit!==undefined?`<div class="goal">목표: <b>${esc(m.goal)}</b></div>`:''}<div class="hintbox" id="hint" hidden></div></div>
   <div class="side"><button class="btn gh" type="button" id="mHint"><img class="ic" src="../assets/icons/lightbulb.webp" alt="">힌트</button>
   ${m.edit!==undefined?'<button class="btn gh" type="button" id="mReset"><img class="ic" src="../assets/icons/ui/refresh.webp" alt="">처음부터</button>':''}
@@ -903,7 +921,7 @@ function startMission(i){
   $$('#prKb .key').forEach(b=>b.classList.remove('hit'));
 }
 function showHint(){
-  const m=M();$('#hint').hidden=false;$('#hint').textContent='힌트: '+m.hint;
+  const m=M();$('#hint').hidden=false;$('#hint').textContent='힌트: '+koText(m.hint);
   groupFilter='__';$$('#prKb .key[data-code]').forEach(b=>b.classList.toggle('hit',m.keys.includes(b.dataset.code)||(m.keys.includes('ShiftLeft')&&b.dataset.code==='ShiftRight')||(m.keys.includes('ControlLeft')&&b.dataset.code==='ControlRight')));
   $$('#prKb .kb').forEach(kb=>kb.classList.add('dim'));
 }
@@ -918,8 +936,8 @@ function practiceKey(ev){
   // 누른 키 보여 주기
   if(!ev.modOnly||ev.code==='CapsLock'||ev.code==='HangulMode'){
     const parts=[];if(ev.ctrl)parts.push(ev.meta&&!ev.ctrl?'⌘':'Ctrl');else if(ev.meta)parts.push('⌘');if(ev.alt)parts.push('Alt');if(ev.shift&&!ev.code.startsWith('Shift'))parts.push('Shift');parts.push(capName(ev.code));
-    $('#pressed').innerHTML='방금 누른 키: '+parts.map(p=>`<span class="cap">${esc(p)}</span>`).join(' + ');
-  }else if(ev.src==='screen'){const n=capName(ev.code);$('#pressed').innerHTML=`<span class="cap">${esc(n)}</span> 를 눌렀어요. 이어서 다음 키를 누르세요.`}
+    $('#pressed').innerHTML='방금 누른 키: '+parts.map(capHTML).join(' + ');
+  }else if(ev.src==='screen'){const n=capName(ev.code);$('#pressed').innerHTML=`${capHTML(n)} 를 눌렀어요. 이어서 다음 키를 누르세요.`}
   if(m.press){
     if(ev.modOnly&&ev.code!=='CapsLock'&&ev.code!=='HangulMode')return;
     const code=normCode(ev.code);
@@ -1007,8 +1025,8 @@ function renderQ(){
   $('#v-quiz').innerHTML=`<div class="qtop"><span class="sc">${Q.i+1} / ${Q.list.length}</span><div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div><span class="sc"><img class="ic" src="../assets/icons/star.webp" alt=""> ${Q.score}점</span></div>
   <div class="qbody"><img class="who" src="assets/${Q.i%2?'think':'teach'}.webp" alt="">
   <div class="card qcard"><span class="qn">제 ${Q.i+1} 문</span>
-  ${it.type==='k'?`<h2>${esc(it.q)}</h2><p class="tip">진짜 키보드로 눌러서 답해도 돼요.</p>`:`<h2>이 키는 무슨 일을 할까요?</h2><div class="combo bigcap">${ANS[it.a].k.map(k=>`<span class="cap">${esc(k)}</span>`).join('<span class="plus">+</span>')}</div>`}
-  <div class="opts">${it.opts.map((o,j)=>`<button type="button" class="op" data-o="${esc(o)}"><span class="n">${j+1}</span>${it.type==='k'?comboHTML(ANS[o].k):esc(ansMeaning(o))}</button>`).join('')}</div>
+  ${it.type==='k'?`<h2>${etext(it.q)}</h2><p class="tip">진짜 키보드로 눌러서 답해도 돼요.</p>`:`<h2>이 키는 무슨 일을 할까요?</h2><div class="combo bigcap">${ANS[it.a].k.map(capHTML).join('<span class="plus">+</span>')}</div>`}
+  <div class="opts">${it.opts.map((o,j)=>`<button type="button" class="op" data-o="${esc(o)}"><span class="n">${j+1}</span>${it.type==='k'?comboHTML(ANS[o].k):etext(ansMeaning(o))}</button>`).join('')}</div>
   <div class="feedback" id="fb"></div></div></div>`;
   $$('.op').forEach(b=>b.onclick=()=>answer(b.dataset.o));
 }
@@ -1017,7 +1035,7 @@ function answer(o){
   const it=Q.list[Q.i],ok=o===it.a;if(ok)Q.score++;
   $$('.op').forEach(b=>{b.disabled=true;if(b.dataset.o===it.a)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')});
   ok?sfx.ok():sfx.no();
-  const right=ANS[it.a].k.join(' + ');
+  const right=ANS[it.a].k.map(withKo).join(' + ');
   $('#fb').innerHTML=`<span class="msg ${ok?'ok':'no'}">${ok?'맞았어요! '+esc(right)+': '+esc(ansMeaning(it.a)):'아쉬워요! 정답은 '+esc(right)+'예요. ('+esc(ansMeaning(it.a))+')'}</span><button class="btn" type="button" id="qNext">${Q.i+1<Q.list.length?'다음 문제':'결과 보기'}</button>`;
   $('.qtop .sc:last-child').innerHTML=`<img class="ic" src="../assets/icons/star.webp" alt=""> ${Q.score}점`;
   $('#qNext').onclick=nextQ;setTimeout(()=>$('#qNext')&&$('#qNext').focus(),30);
