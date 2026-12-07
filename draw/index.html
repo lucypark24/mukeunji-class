@@ -64,9 +64,11 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 .hero p{font-size:clamp(18px,1.4vw,26px);color:var(--soft);margin:18px 0 0;line-height:1.55}
 .hero .pic{position:absolute;right:2%;bottom:2%;height:min(52vh,440px)}
 @media (max-width:1180px){.hero .pic{height:min(38vh,290px);right:0;bottom:0}}
-.hero .deco{display:flex;align-items:flex-end;gap:clamp(40px,8vw,160px);margin:0 0 clamp(8px,1.6vh,20px) clamp(0px,1vw,16px)}
-.hero .scrib{width:clamp(56px,6.4vw,110px);height:auto}
-.hero .scrib+.scrib{width:clamp(48px,5.4vw,92px);transform:rotate(8deg)}
+.hero h1{padding-top:.5em}
+.hero .dk{position:relative;display:inline-block}
+.hero .scrib{position:absolute;pointer-events:none;height:auto}
+.hero .s1{width:.78em;left:-.06em;bottom:.86em;transform:rotate(-14deg)}
+.hero .s2{width:.62em;left:.22em;bottom:.8em;transform:rotate(12deg)}
 .choose{flex:.95;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,26px);max-width:760px}
 .opt{display:flex;align-items:center;gap:22px;text-align:left;padding:clamp(18px,2.6vh,30px) 28px;border-radius:26px;width:100%}
 .opt .num{flex:none;width:clamp(64px,4.6vw,86px);height:clamp(64px,4.6vw,86px);border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:#fff}
@@ -244,7 +246,7 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
   .view{position:static;min-height:calc(100dvh - 70px)}
   .bar{gap:8px}.bar .name{font-size:19px} .bar .logo{height:32px} .bar .pill{padding:5px 10px;font-size:13px} #roomPill{display:none!important}
   #v-home{flex-direction:column}
-  .hero{padding:0}.hero .pic{position:static;height:180px;align-self:flex-end;margin-top:-40px}.hero .deco{display:none}
+  .hero{padding:0}.hero .pic{position:static;height:180px;align-self:flex-end;margin-top:-40px}.hero h1{padding-top:.45em}
   #v-setup .cols,#v-lobby .cols,#v-result .cols{grid-template-columns:1fr}
   .playgrid{grid-template-columns:1fr;grid-template-rows:auto auto}
   #v-play{overflow:visible}
@@ -272,8 +274,7 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
   <!-- 첫 화면 -->
   <section class="view" id="v-home">
     <div class="hero">
-      <div class="deco" aria-hidden="true"><img class="scrib" src="../assets/icons/rainbow-star.webp" alt=""><img class="scrib" src="../assets/icons/double-heart.webp" alt=""></div>
-      <h1>쓱쓱 그리고<br><span class="u">척척</span> <span class="c">맞혀요</span></h1>
+      <h1>쓱<span class="dk">쓱<img class="scrib s1" src="../assets/icons/rainbow-star.webp" alt=""></span> 그리<span class="dk">고<img class="scrib s2" src="../assets/icons/double-heart.webp" alt=""></span><br><span class="u">척척</span> <span class="c">맞혀요</span></h1>
       <p>한 사람이 그림으로 설명하면<br>모두가 맞히는 그림 퀴즈예요.<br>말 대신 그림으로 이야기해요.</p>
       <img class="pic" src="assets/paint.webp" alt="베레모를 쓰고 붓을 든 묵은지 선생님">
     </div>
