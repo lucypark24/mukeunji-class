@@ -153,10 +153,11 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 .playgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr clamp(300px,22vw,420px);gap:clamp(10px,1.2vw,20px)}
 .left{min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px)}
 .stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
-.paper{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
-.paper canvas{display:block;width:100%;height:100%;touch-action:none}
+.paper{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:var(--sh)}
+.paper canvas{display:block;width:100%;height:100%;touch-action:none;border-radius:15px}
 .paper.can canvas{cursor:crosshair}
-.paper .tape{position:absolute;top:-8px;width:clamp(44px,7%,110px);opacity:.9;pointer-events:none}
+.paper .tape{position:absolute;top:-14px;width:clamp(70px,11%,140px);height:clamp(22px,3.2%,32px);pointer-events:none;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(183,160,240,.78);box-shadow:0 2px 4px rgba(46,42,79,.12);clip-path:polygon(3% 0,97% 0,100% 18%,97% 36%,100% 54%,97% 72%,100% 90%,97% 100%,3% 100%,0 82%,3% 64%,0 46%,3% 28%,0 10%)}
+.paper .tape.t2{background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(255,170,190,.8)}
 .paper .wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--soft);font-size:clamp(18px,1.3vw,24px);pointer-events:none;text-align:center}
 .paper .wm img{height:34%;opacity:.95}
 .tools{flex:none;display:flex;align-items:center;gap:clamp(6px,.6vw,12px);flex-wrap:wrap}
@@ -399,8 +400,8 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
         <div class="stage" id="stage">
           <div class="paper" id="paper">
             <canvas id="cv" width="1600" height="1000"></canvas>
-            <img class="tape" src="assets/d-tape.webp" alt="" style="left:30px;transform:rotate(-8deg)">
-            <img class="tape" src="assets/d-tape.webp" alt="" style="right:30px;transform:rotate(7deg) scaleX(-1)">
+            <span class="tape" style="left:4%;transform:rotate(-6deg)"></span>
+            <span class="tape t2" style="right:4%;transform:rotate(5deg)"></span>
             <div class="wm" id="wm" hidden><img src="assets/think.webp" alt=""><span id="wmText">그림을 기다리는 중이에요</span></div>
           </div>
         </div>
