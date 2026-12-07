@@ -91,7 +91,16 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
 .embed .wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 @media(min-width:700px){.embed .stage{flex:1;height:auto;min-height:200px}}
 .embed .seg button{min-height:38px;padding:4px 12px}
-.embed .keys{margin-top:8px}
+.embed .keys{display:none}
+.embed .info{align-items:center;padding:0 4px 8px;font-size:17px}
+.embed .info .tools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.embed .info .tools button{min-height:38px;padding:4px 14px;font-size:15px}
+.embed .bar{padding:4px 14px 2px;gap:6px 10px}
+.embed .seg{padding:4px 6px}
+.embed .seg button{min-height:36px;padding:3px 11px}
+.embed.hideset .bar{display:none}
+.embed main{padding:6px 10px 8px}.embed .wrap{padding:10px;border-radius:24px}
+.embed .ctrl{padding-top:8px}
 </style>
 </head>
 <body>
@@ -107,7 +116,7 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
   <div class="seg" id="modes"></div>
   <div class="seg" id="levels"></div>
 </div>
-<script>if(document.documentElement.classList.contains("embed"))document.getElementById("bar").appendChild(document.querySelector(".top .tools"))</script>
+
 <main>
   <section class="wrap">
     <div class="info"><span id="qinfo">준비!</span><span id="minfo"></span></div>
@@ -120,6 +129,7 @@ background:radial-gradient(circle at 20% 25%,#fff8 1.5px,transparent 2px) 0 0/90
     <p class="keys">스페이스 = 한 번 더 보기 · 엔터 = 정답 공개 · → = 다음 문제</p>
   </section>
 </main>
+<script>if(document.documentElement.classList.contains("embed"))(function(){var t=document.querySelector(".top .tools"),b=document.createElement("button");b.className="ghost";b.id="setBtn";b.textContent="설정 숨기기";t.insertBefore(b,t.firstChild);document.querySelector(".info").appendChild(t);b.addEventListener("click",function(){var h=document.documentElement;h.classList.toggle("hideset");b.textContent=h.classList.contains("hideset")?"설정 보기":"설정 숨기기"})})()</script>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box">
@@ -203,7 +213,9 @@ function renderList(){
 }
 function saveItems(){if(!save('guess-items2',items))$('dropNote').textContent='사진이 많아서 브라우저에 저장하지 못했어요. 이번 수업에는 그대로 쓸 수 있어요.'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let autoHid=false;
 function updateInfo(){
+  if(cur&&!autoHid&&document.documentElement.classList.contains('embed')){autoHid=true;document.documentElement.classList.add('hideset');var sb=document.getElementById('setBtn');if(sb)sb.textContent='설정 보기'}
   $('qinfo').innerHTML=cur?`<b>${qNo}번 문제</b> · 남은 사진 ${deck.length}장`:'준비!';
   $('minfo').textContent=`${MODES.find(m=>m.id===(cur?curMode:mode)).label} · ${level}단계`;
 }

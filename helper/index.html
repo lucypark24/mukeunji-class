@@ -153,6 +153,10 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 #t-guess{padding:0;overflow:hidden}
 #guessFrame{display:block;width:100%;height:max(480px,calc(100vh - 184px));border:0;border-radius:28px}
 body.wide main{grid-template-columns:minmax(0,1fr)}body.wide aside{display:none}
+body.wide .top p{display:none}body.wide .top img{width:40px;height:40px}body.wide .top h1{font-size:28px}
+body.wide header{padding-top:6px}body.wide nav{margin-top:6px}body.wide nav a{padding:7px 18px 9px;font-size:20px}
+body.wide main{padding-top:8px;padding-bottom:6px}
+body.wide #t-guess{padding:0;background:none;box-shadow:none;border-radius:0}
 
 .ladedit{margin-top:16px;background:var(--field);border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px}
 .ladedit summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:Jua,sans-serif;font-size:22px;color:var(--brown)}
@@ -412,8 +416,10 @@ function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.sli
  $$('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
  $$('#tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(!(t==='timer'&&running)&&!(t==='song'&&playing))say(greet[t],{song:'fight',guess:'idea'}[t]||t);
- document.body.classList.toggle('wide',t==='guess');if(t==='guess'){const f=$('#guessFrame');if(!f.src)f.src=f.dataset.src}
+ document.body.classList.toggle('wide',t==='guess');if(t==='guess'){const f=$('#guessFrame');if(!f.src)f.src=f.dataset.src;fitGuess()}
  if(t==='wheel')drawWheel();if(t==='ladder')drawLadder()}
+function fitGuess(){const f=$('#guessFrame');if(!document.body.classList.contains('wide'))return;const top=f.getBoundingClientRect().top+scrollY;f.style.height=Math.max(380,innerHeight-top-8)+'px'}
+addEventListener('resize',fitGuess);
 addEventListener('hashchange',route);
 
 $('#fsBtn').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
