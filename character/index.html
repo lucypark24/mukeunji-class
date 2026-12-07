@@ -155,6 +155,32 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{
 .board a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:14px;background:#fff;color:#7A2135;text-decoration:none;font:18px Jua,sans-serif}
 @media(max-width:800px){.brag{grid-template-columns:minmax(0,1fr)}}
 footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-top:2px dashed var(--line)}
+/* 전자칠판(넓은 화면): 머리 부분을 낮게, 차림표·주문서가 한 화면에 */
+@media(min-width:1200px){
+  .wrap{max-width:1760px;padding:0 max(3vw,16px)}
+  .roof{height:64px;background-size:36px 34px,100% 28px}
+  .roof:before{top:40px}.roof:after{top:52px}
+  .hero{padding-top:16px;gap:12px}
+  h1{font-size:clamp(42px,3.3vw,58px);margin:12px 0 8px}
+  h1 br{display:none}
+  .lead{margin-bottom:16px;max-width:760px}
+  .chef img{width:clamp(130px,15vh,170px)}
+  .bubble{margin-bottom:60px}
+  main{padding-top:0}
+  .secttl{margin:14px 0 10px}
+  .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
+  .chip{min-height:52px;font-size:19px}
+  .receipt{padding:20px 22px 22px}
+  .rtop{padding-bottom:10px}.rtop img{width:58px}
+  .rows{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px 14px;margin:10px 0;padding-bottom:10px}
+  .prompt{min-height:max(110px,calc(100vh - 970px))}
+  .toast{margin:4px 0}
+}
+@media(min-width:1200px) and (max-height:820px){
+  .lead{display:none}
+  h1{font-size:40px;margin-bottom:14px}
+  .chef img{width:118px}.bubble{margin-bottom:30px;font-size:16px}
+}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.receipt{position:static}}
 @media(max-width:600px){.bubble{display:none}.chef img{width:110px}.hero{padding-top:36px}.lead{margin-bottom:24px;font-size:16px}.how{grid-template-columns:minmax(0,1fr)}.mhead img{width:78px}.mhead p{padding-right:80px}.mbody{padding:22px 16px}.chip{font-size:17px;padding:6px 14px}.cus{flex-direction:column;align-items:stretch;padding:12px}.nav{display:grid;grid-template-columns:1fr 1fr}.nav .mid{grid-column:1/-1;order:-1}.nav .mid button{flex:1}.sign{font-size:15px;padding:5px 12px 4px 6px;gap:6px}.sign i{font-size:13px;padding:1px 6px}h1{font-size:34px}.hero{grid-template-columns:minmax(0,1fr) 110px}.awning{height:44px}}
 @media(prefers-reduced-motion:no-preference){.chef img{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
@@ -165,7 +191,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
 <header><div class="wrap hero">
   <div>
     <span class="sign"><i>영업 중</i>MUKEUNJI 캐릭터 수라간</span>
-    <h1>나만의 캐릭터를<br><b>지어 올리옵니다</b></h1>
+    <h1>나만의 캐릭터를 <br><b>지어 올리옵니다</b></h1>
     <p class="lead">수라상 차림표에서 원하는 재료를 고르면, 코딩장금이가 AI에게 올릴 주문서를 정성껏 써 드려요.</p>
     <nav class="qnav" aria-label="바로 가기"><a href="#menu-board">차림표</a><a href="#orders">올린 주문서</a><a href="#brag" class="hot">자랑하기</a><a href="#tips">장금이 비법서</a><a href="#howto">이용 방법</a></nav>
   </div>
