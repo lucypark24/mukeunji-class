@@ -206,7 +206,7 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 .ovc .mid{font-family:'Jua';font-size:clamp(24px,2vw,36px);margin:4px 0}
 .ovc .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .ovc .word{display:inline-block;background:var(--yellow);border:3px solid var(--ink);border-radius:18px;padding:4px 30px;margin:8px 0}
-.peek{user-select:none;-webkit-user-select:none}
+.peek{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .peekword{min-height:1.3em}
 .count{font-family:'Jua';font-size:clamp(80px,9vw,160px);line-height:1;color:var(--coral)}
 
@@ -548,9 +548,11 @@ function ready(){ if(!netReady) netReady=Net.init().then(u=>{$('#demoBox').hidde
 const S={role:null,code:null,uid:null,name:null,info:null,players:{},offs:[],strokes:[],mode:null,board:null};
 function leaveRoom(){ S.offs.forEach(f=>f&&f()); S.offs=[]; S.info=null; S.players={}; S.code=null; S.role=null; S.lastRk=null; S.viewStrokes=null; $('#roomPill').hidden=true; ss.del('draw-host'); ss.del('draw-join'); stopBots(); hideOv() }
 function goHome(){
-  if(S.role==='host'&&S.code){ const c=S.code; Net.remove(`rooms/${c}`) }
+  if(S.role==='host'&&S.code){ const c=S.code; closeRoom(c) }
   leaveRoom(); S.board=null; show('home');
 }
+// 방 닫기: 규칙상 방 전체는 못 지우고, 선생님이 info 와 players 를 따로 지워요
+async function closeRoom(c){ try{ await Net.remove(`rooms/${c}/players`) }catch(e){} try{ await Net.remove(`rooms/${c}/info`) }catch(e){} }
 const rk=info=>info?`${info.game||0}_${info.round||0}`:'';
 
 /* ===== 첫 화면 ===== */
@@ -597,11 +599,11 @@ async function createRoom(words){
   for(let i=0;i<30&&!code;i++){
     const c=String(1000+Math.floor(Math.random()*9000));
     const old=await Net.get(`rooms/${c}/info`);
-    if(!old||(old.app==='draw'&&Net.now()-(old.created||0)>6*3600e3)) code=c;
+    if(!old||old.owner===uid) code=c;
   }
   if(!code) throw new Error('nocode');
-  await Net.remove(`rooms/${code}`);
   await Net.set(`rooms/${code}/info`,{app:'draw',owner:uid,status:'lobby',created:Net.now(),game:1,round:0,total:words.length,words,time:CFG.time,order:CFG.order,scores:{},turns:[]});
+  if(await Net.get(`rooms/${code}/players`)) await Net.remove(`rooms/${code}/players`);
   hostRoom(code,uid);
 }
 function hostRoom(code,uid){
@@ -675,9 +677,17 @@ $('#bHint').onclick=()=>{
 $('#bSkip').onclick=()=>{ if(S.role==='board') return boardReveal('skip'); reveal('skip') };
 $('#bEnd').onclick=()=>{ if(!window.confirm('게임을 끝내고 점수를 볼까요?')) return; if(S.role==='board') return boardEnd(); endGame() };
 // 제시어 몰래 보기: 누르고 있는 동안만 보여요
-(function(){ const b=$('#bPeek'); const word=()=>S.role==='board'?S.board?.words[S.board.i]:S.info?.word;
-  const on=e=>{e.preventDefault();b.textContent=word()||'-';b.classList.add('y')}, off=()=>{b.textContent='제시어 몰래 보기';b.classList.remove('y')};
-  b.addEventListener('pointerdown',on); ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off)); b.addEventListener('contextmenu',e=>e.preventDefault()) })();
+// 꾹 누르면 누르는 동안, 짧게 누르면 3초 동안 보여요 (터치 칠판에서도)
+function bindPeek(b,getWord,label){
+  let t0=0,timer=null,on=false;
+  const show=()=>{on=true;b.textContent=getWord()||'-';b.classList.add('y')}, hide=()=>{on=false;clearTimeout(timer);b.textContent=label;b.classList.remove('y')};
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); try{b.setPointerCapture(e.pointerId)}catch(x){} if(on&&Date.now()-t0>400){hide();return} t0=Date.now(); clearTimeout(timer); show() });
+  const up=()=>{ if(!on) return; if(Date.now()-t0<400){ clearTimeout(timer); timer=setTimeout(hide,3000) } else hide() };
+  b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.peekHide=hide;
+}
+bindPeek($('#bPeek'),()=>S.role==='board'?S.board?.words[S.board.i]:S.info?.word,'제시어 몰래 보기');
 
 /* ===== 학생 입장 ===== */
 $('#jCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
@@ -911,12 +921,11 @@ function boardCover(){
   const B=S.board; B.state='cover'; B.hint=0; renderBoard();
   ov(`<img class="pic" src="assets/paint.webp" alt=""><div class="k">${B.i+1}번째 문제 · ${esc(B.teams[B.turn].name)} 차례</div>
      <div class="mid">그릴 사람만 앞으로 나와요</div>
-     <div class="row"><button class="btn big peek" type="button" id="peekBig" style="min-width:min(520px,80vw)">꾹 누르고 제시어 보기</button></div>
+     <div class="row"><button class="btn big peek" type="button" id="peekBig" style="min-width:min(520px,80vw)">눌러서 제시어 보기</button></div>
      <div class="row"><button class="btn big c" type="button" data-ov="go">그리기 시작 (${fmtT(CFG.time)})</button></div>`,'bc'+B.i);
-  const b=$('#peekBig'); const on=e=>{e.preventDefault();b.textContent=B.words[B.i];b.classList.add('y')}, off=()=>{b.textContent='꾹 누르고 제시어 보기';b.classList.remove('y')};
-  b.addEventListener('pointerdown',on); ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off)); b.addEventListener('contextmenu',e=>e.preventDefault());
+  bindPeek($('#peekBig'),()=>B.words[B.i],'눌러서 제시어 보기');
 }
-OVACT.go=()=>{ const B=S.board; hideOv(); B.state='draw'; B.endAt=Date.now()+CFG.time*1000; S.strokes=[]; renderStrokes([]); SND.start(); renderBoard() };
+OVACT.go=()=>{ const B=S.board; hideOv(); $('#bPeek').peekHide?.(); B.state='draw'; B.endAt=Date.now()+CFG.time*1000; S.strokes=[]; renderStrokes([]); SND.start(); renderBoard() };
 $('#bRight').onclick=()=>{
   const B=S.board; if(!B||B.state!=='draw') return;
   ov(`<img class="pic" src="assets/yay.webp" alt=""><div class="mid">어느 팀이 맞혔나요?</div><div class="row">${B.teams.map((t,i)=>`<button class="btn big" type="button" data-ov="win" data-t="${i}" style="background:${TEAM_COLORS[i]};color:#fff">${esc(t.name)}</button>`).join('')}</div><div class="row"><button class="btn ghost" type="button" data-ov="back">계속 그리기</button></div>`,'pick'+B.i);
