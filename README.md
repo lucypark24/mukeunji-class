@@ -12,6 +12,7 @@
 | `game/` | 나는야 게임개발자 (게임 만들기 프롬프트) | `/game/` |
 | `campaign/` | 디지털 안전 캠페인송 만들기 (가사 프롬프트 → 다듬기 → Suno) | `/campaign/` |
 | `taja/` | 타자 검정 (방 번호 입장, 긴 글·낱말 시험, 반 순위) | `/taja/` |
+| `draw/` | 쓱쓱 그림 퀴즈 (학생 기기로 함께: 방 번호·QR 입장, 돌아가며 그리고 맞히기 / 칠판 하나로: 팀 점수) | `/draw/` |
 | (외부 링크) | 그림 맞히기 퀴즈 | https://catchmind-classroom.vercel.app/ |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 
