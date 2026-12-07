@@ -26,6 +26,12 @@ heart, double-heart, star, rainbow-star, sparkles, crown, exclamation, double-ex
 <img src="../assets/icons/star.webp" alt="" width="40" height="40">
 ```
 
+### 웹 기능 아이콘 35종 (`assets/icons/ui/`)
+
+버튼·도구에 쓰는 아이콘이에요. 앱 폴더 안에서는 `../assets/icons/ui/이름.webp`로 불러요. 원본(512px PNG)은 프로젝트 파일 `아이콘/` 폴더에 있어요.
+
+clock, pencil, eraser, brush, scissors, crop, image, undo, redo, play, pause, stop, record, refresh, folder, document, save, trash, settings, search, home, plus, minus, ok, cancel, star, heart, bell, calendar, download, upload, share, link, print, sound
+
 ## 새 앱 추가 방법
 
 1. 앱마다 폴더를 하나 만들고 그 안에 `index.html`과 그림 파일을 넣어요.
