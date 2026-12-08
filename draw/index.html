@@ -808,8 +808,8 @@ function renderPlay(){
   $('#hDrawerK').textContent='그리는 사람';
   $('#hDrawer').textContent=isDrawer?'나!':(I.drawerName||'-');
   const cb=$('#hClueBox');
-  if(isDrawer){ if(S.peekK!==key){S.peekK=key;S.peekOn=false} cb.classList.add('me'); cb.classList.toggle('hid',!S.peekOn); cb.setAttribute('role','button'); cb.tabIndex=0; cb.onclick=togglePeek; $('#hClueK').textContent=S.peekOn?'나만 보는 제시어 · 누르면 가려요':'나만 보는 제시어'; $('#hClue').textContent=S.peekOn?I.word:'눌러서 보기 👀' }
-  else { cb.classList.remove('hid'); cb.removeAttribute('role'); cb.removeAttribute('tabindex'); cb.onclick=null }
+  if(isDrawer){ if(S.peekK!==key){S.peekK=key;S.peekOn=false} cb.classList.add('me'); cb.classList.toggle('hid',!S.peekOn); cb.setAttribute('role','button'); cb.tabIndex=0; holdPeek(cb); $('#hClueK').textContent='나만 보는 제시어'; $('#hClue').textContent=S.peekOn?I.word:'꾹 누르고 보기 👀' }
+  else { cb.classList.remove('hid'); cb.removeAttribute('role'); cb.removeAttribute('tabindex'); unholdPeek(cb) }
   if(!isDrawer){ cb.classList.remove('me'); $('#hClueK').textContent=I.hint?(I.hint>=2?'힌트: 첫 글자 + 초성':'힌트: 초성'):`제시어 (${[...I.word.replace(/\s/g,'')].length}글자)`; $('#hClue').textContent=I.status==='reveal'?I.word:clueText(I.word,I.hint) }
   canDraw=isDrawer&&I.status==='play'&&!pre;
   $('#paper').classList.toggle('can',canDraw);
@@ -860,16 +860,24 @@ $('#guessForm').onsubmit=e=>{
 /* ===== 덮개 창 ===== */
 function ov(html,key){ if($('#ov').dataset.k===key&&!$('#ov').hidden) return false; $('#ov').dataset.k=key; $('#ovc').innerHTML=html; $('#ov').hidden=false; return true }
 function hideOv(){ $('#ov').hidden=true; $('#ov').dataset.k='' }
-// 그리는 학생의 제시어: 처음엔 가려져 있고, 누를 때마다 보였다 가려져요
-function togglePeek(){ const I=S.info; if(!I) return; S.peekK=rk(I); S.peekOn=!S.peekOn; const ip=$('#introPeek'); if(ip){ ip.textContent=S.peekOn?I.word:'눌러서 보기 👀'; ip.classList.toggle('hid',!S.peekOn) } render() }
+// 그리는 학생의 제시어: 누르고 있는 동안만 보이고, 손을 떼면 가려져요
+function setPeek(on){ const I=S.info; if(!I||S.peekOn===on) return; S.peekK=rk(I); S.peekOn=on; const ip=$('#introPeek'); if(ip){ ip.textContent=on?I.word:'꾹 누르고 보기 👀'; ip.classList.toggle('hid',!on) } render() }
+function holdPeek(el){
+  el.onpointerdown=e=>{ e.preventDefault(); try{el.setPointerCapture(e.pointerId)}catch(x){} setPeek(true) };
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>setPeek(false);
+  el.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); setPeek(true) } };
+  el.onkeyup=e=>{ if(e.key===' '||e.key==='Enter') setPeek(false) };
+  el.onblur=()=>setPeek(false); el.oncontextmenu=e=>e.preventDefault(); el.style.touchAction='none';
+}
+function unholdPeek(el){ el.onpointerdown=el.onpointerup=el.onpointercancel=el.onlostpointercapture=el.onkeydown=el.onkeyup=el.onblur=el.oncontextmenu=null; el.style.touchAction='' }
 function showIntro(isDrawer){
   const I=S.info, key='i'+rk(I);
   ov(`<img class="pic" src="assets/${isDrawer?'paint':'think'}.webp" alt="">
      <div class="k">${I.round+1}번째 문제</div>
-     ${isDrawer?`<div class="mid">내가 그릴 차례예요! 제시어는</div><div class="huge"><button type="button" class="word${S.peekOn?'':' hid'}" id="introPeek">${S.peekOn?esc(I.word):'눌러서 보기 👀'}</button></div><div class="k">옆 친구가 보지 않게 가리고 눌러요. 다시 누르면 가려져요</div><div class="k">글자나 숫자는 쓰지 않고 그림으로만 설명해요</div>`
+     ${isDrawer?`<div class="mid">내가 그릴 차례예요! 제시어는</div><div class="huge"><button type="button" class="word${S.peekOn?'':' hid'}" id="introPeek">${S.peekOn?esc(I.word):'꾹 누르고 보기 👀'}</button></div><div class="k">누르고 있는 동안만 보여요. 손을 떼면 가려져요</div><div class="k">글자나 숫자는 쓰지 않고 그림으로만 설명해요</div>`
        :`<div class="huge">${esc(I.drawerName)} 학생 차례</div><div class="k">그림을 보고 정답을 맞혀요</div>`}
      <div class="count" id="cd"></div>`,key);
-  const ip=$('#introPeek'); if(ip) ip.onclick=togglePeek;
+  const ip=$('#introPeek'); if(ip) holdPeek(ip);
   const c=Math.max(0,Math.ceil((I.startAt-Net.now())/1000)); const el=$('#cd'); if(el) el.textContent=c||'시작!';
 }
 function showReveal(){
@@ -918,7 +926,7 @@ function renderBoard(){
   const B=S.board; if(!B) return; const w=B.words[B.i];
   $('#hRound').textContent=`${B.i+1} / ${B.words.length}`;
   $('#hDrawerK').textContent='그리는 차례'; $('#hDrawer').textContent=B.teams[B.turn].name;
-  $('#hClueBox').classList.remove('me','hid'); $('#hClueBox').onclick=null; $('#hClueK').textContent=B.hint?(B.hint>=2?'힌트: 첫 글자 + 초성':'힌트: 초성'):`제시어 (${[...w.replace(/\s/g,'')].length}글자)`;
+  $('#hClueBox').classList.remove('me','hid'); unholdPeek($('#hClueBox')); $('#hClueK').textContent=B.hint?(B.hint>=2?'힌트: 첫 글자 + 초성':'힌트: 초성'):`제시어 (${[...w.replace(/\s/g,'')].length}글자)`;
   $('#hClue').textContent=B.state==='reveal'?w:clueText(w,B.hint);
   canDraw=B.state==='draw'; $('#paper').classList.toggle('can',canDraw);
   $('#tools').hidden=false; $('#hostbar').hidden=false; $('#bRight').hidden=false; $('#bPeek').hidden=false;
