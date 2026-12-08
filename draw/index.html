@@ -32,6 +32,7 @@ img{user-select:none;-webkit-user-drag:none}
 #app{height:100dvh;display:flex;flex-direction:column}
 .bar{flex:none;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,2vw,34px);background:#fff;border-bottom:3px solid var(--ink);position:relative;z-index:3}
 .bar .logo{height:44px}
+.bar .logolink{display:flex;line-height:0}
 .bar .name{white-space:nowrap;font-family:'Jua';font-size:26px;letter-spacing:-.5px}
 .bar .name b{font-weight:400;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
 .bar .sp{flex:1}
@@ -264,7 +265,7 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 <body>
 <div id="app">
   <header class="bar">
-    <img class="logo" src="assets/logo.webp" alt="MUKEUNJI">
+    <a class="logolink" href="../" id="logoLink" title="MUKEUNJI 수업 앱 처음으로"><img class="logo" src="assets/logo.webp" alt="MUKEUNJI"></a>
     <div class="name"><b>쓱쓱 그림 퀴즈</b></div>
     <div class="sp"></div>
     <span class="pill" id="roomPill" hidden><img class="ic" src="../assets/icons/checklist.webp" alt="">방 <span id="roomPillCode"></span></span>
@@ -510,6 +511,7 @@ let cur='home';
 function show(v){ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v); cur=v; $('#homeBtn').hidden=(v==='home'); if(v==='play') requestAnimationFrame(fitPaper) }
 $$('[data-back]').forEach(b=>b.onclick=()=>goHome());
 $('#homeBtn').onclick=()=>{ if(S.role==='host'&&S.code){ if(!confirmLeave()) return } goHome() };
+$('#logoLink').onclick=e=>{ if(S.role==='host'&&S.code){ if(!confirmLeave()){e.preventDefault();return} const c0=S.code; e.preventDefault(); Promise.resolve(closeRoom(c0)).finally(()=>{location.href='../'}) } };
 function confirmLeave(){ return window.confirm('방을 닫고 처음으로 갈까요?') }
 
 /* ===== 연결 (타자 검정과 같은 Firebase, rooms/{번호}) ===== */
