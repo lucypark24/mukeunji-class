@@ -59,6 +59,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--pu);outline-
 .chef img{height:min(42vh,400px)}
 .bubble{background:var(--paper);border:2px solid var(--line);border-radius:22px 22px 22px 6px;padding:12px 18px;font:clamp(18px,1.4vw,24px)/1.35 Jua,sans-serif;color:var(--dbr);margin-bottom:min(22vh,200px);max-width:300px;box-shadow:0 6px 16px rgba(120,80,30,.08)}
 .choose{flex:.9;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px);max-width:720px}
+.choose{position:relative}.choose .mk-home{position:absolute;right:14px;top:calc(100% + 48px);width:28px;opacity:.5;cursor:default;line-height:0;-webkit-tap-highlight-color:transparent}.choose .mk-home img{width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
 .opt{display:flex;align-items:center;gap:20px;text-align:left;padding:clamp(16px,2.4vh,28px) 26px;border-radius:26px;width:100%;border:2px solid var(--line);background:var(--paper);box-shadow:0 6px 0 var(--line);transition:transform .1s}
 .opt:hover{transform:translateY(-2px)}
 .opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
@@ -282,6 +283,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
   .nav{order:3;width:100%;overflow-x:auto}
   .nav button{flex:1;justify-content:center;padding:4px 10px}
   #v-home{flex-direction:column}
+  .choose .mk-home{position:static;align-self:flex-end;margin:28px 14px 0 0}
   .chef img{height:200px}.bubble{margin-bottom:120px}
   .mission{grid-template-columns:auto minmax(0,1fr)}
   .mission .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
@@ -325,6 +327,7 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
         <span class="pic"><img src="assets/s-trophy.webp" alt=""></span>
         <span><h2><span class="no">셋</span>특수키 과거 시험</h2><p>10문제를 풀고 장원 급제에 도전해요. 답을 고르거나 진짜 키를 눌러서 답해요.</p></span>
       </button>
+      <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
     </div>
   </section>
 

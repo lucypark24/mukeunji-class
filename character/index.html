@@ -28,6 +28,7 @@ radial-gradient(circle at 18px 34px,#4a5568 15px,#3a4352 16px,transparent 17px) 
 repeating-linear-gradient(90deg,#4a5568 0 15px,#3a4352 15px 18px,#4a5568 18px 36px) 0 0/100% 34px no-repeat;}
 .roof:before{content:"";position:absolute;left:0;right:0;top:50px;height:12px;background:repeating-linear-gradient(90deg,var(--green) 0 22px,var(--red) 22px 30px,var(--ye) 30px 36px,var(--blue) 36px 52px,#fff 52px 56px)}
 .roof:after{content:"";position:absolute;left:0;right:0;top:62px;height:12px;background:var(--wood);box-shadow:0 6px 10px rgba(60,30,10,.18)}
+.mk-home{position:absolute;left:12px;top:7px;z-index:3;height:38px;opacity:.6;cursor:default;line-height:0;-webkit-tap-highlight-color:transparent}.mk-home img{height:100%;width:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
 header{background:radial-gradient(1200px 380px at 80% 0,light-dark(#F7E7C6,#2c261c),transparent 70%),var(--bg)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-top:46px}
 .sign{display:inline-flex;align-items:center;gap:10px;background:var(--wood);color:#F6D88A;font:19px 'Song Myung',serif;border-radius:6px;padding:7px 18px 6px 8px;border:3px solid #3e271b;box-shadow:inset 0 0 0 2px #8a6040,0 4px 0 #2c1c13}
@@ -177,6 +178,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
   .wrap{max-width:1760px;padding:0 max(3vw,16px)}
   .roof{height:64px;background-size:36px 34px,100% 28px}
   .roof:before{top:40px}.roof:after{top:52px}
+  .mk-home{top:5px;height:30px;left:8px}
   .hero{padding-top:16px;gap:12px}
   h1{font-size:clamp(42px,3.3vw,58px);margin:12px 0 8px}
   h1 br{display:none}
@@ -205,6 +207,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
 </head>
 <body>
 <div class="roof" aria-hidden="true"></div>
+<a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
 <header><div class="wrap hero">
   <div>
     <span class="sign"><i>영업 중</i>MUKEUNJI 캐릭터 수라간</span>
