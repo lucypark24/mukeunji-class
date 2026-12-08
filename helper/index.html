@@ -26,6 +26,7 @@ h1,h2,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
 
 header{background:linear-gradient(115deg,#FFDCE8 0%,#ECE2FF 50%,#D9EEFF 100%);color:#4A3B5C;padding:10px max(3vw,16px) 0;position:relative}
 .top{display:flex;align-items:center;gap:14px;max-width:1760px;margin:0 auto}
+.top .logolink{display:flex;line-height:0;flex:none;border-radius:12px}.top .logolink:focus-visible{outline:3px solid #7B5CD6;outline-offset:3px}
 .top img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
 .top h1{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.05}
 .top p{margin:2px 0 0;font-size:15px;opacity:.92}
@@ -209,7 +210,7 @@ body.fs header .top p, body.fs aside .bubble{display:none}
 <body>
 <header>
  <div class="top">
-  <img src="assets2/logo.png" alt="MUKEUNJI 로고">
+  <a class="logolink" href="../" title="MUKEUNJI 수업 앱 처음으로"><img src="assets2/logo.png" alt="MUKEUNJI 로고"></a>
   <div class="grow"><h1>수업 도우미</h1><p>묵은지 선생님과 함께하는 교실 도구 상자</p></div>
   <button class="iconbtn" id="fsBtn" type="button" aria-label="전체 화면"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체 화면</span></button>
  </div>
