@@ -68,8 +68,8 @@ main{max-width:1080px;margin:0 auto;padding:28px max(3vw,16px) 56px}
 
 /* 폼 */
 label.f{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
-input[type=text],textarea,select{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:11px 13px;font-size:16px;width:100%;transition:border-color .15s,box-shadow .15s}
-input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--frame);box-shadow:0 0 0 3px color-mix(in srgb,var(--frame) 16%,transparent)}
+input[type=text],input[type=password],textarea,select{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:11px 13px;font-size:16px;width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=password]:focus,textarea:focus,select:focus{outline:0;border-color:var(--frame);box-shadow:0 0 0 3px color-mix(in srgb,var(--frame) 16%,transparent)}
 textarea{min-height:150px;resize:vertical;line-height:1.7}
 .seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--line2);border:1px solid var(--line);border-radius:8px;padding:3px}
 .seg button{border:0;background:transparent;border-radius:5px;min-height:40px;padding:0 16px;font-weight:700;font-size:15px;color:var(--soft)}
@@ -236,7 +236,6 @@ td .bar{width:100%;min-width:70px}
 .bookbar .btn{min-height:38px;padding:0 14px}
 .bookbar .bid{font:700 20px "Gowun Batang",serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .bookbar .bnm{width:auto;min-width:150px;max-width:220px;padding:7px 10px;font-size:15px}
-.bookbar .bin{width:150px;padding:7px 10px;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
 .bookbar .msg{flex-basis:100%;font-size:14px;color:var(--soft)}
 .bookbar.bad{border-color:var(--bad)}
 .xbtn{border:0;background:transparent;color:var(--soft);width:36px;height:36px;border-radius:4px;font-size:18px;line-height:1}
@@ -964,8 +963,11 @@ function recordChampion(info){
    인터넷에 아직 못 올린 기록은 이 브라우저의 taja-pending 에 두었다가 연결되면 올림 */
 const BOOK_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const fbKey=k=>String(k).replace(/[.#$\[\]\/]/g,'_');
-const showBook=id=>id?id.slice(0,4)+'-'+id.slice(4):'';
-const cleanBook=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function bookIdOf(nm,pw){
+  const t=new TextEncoder().encode('taja-book|'+nm.replace(/\s+/g,'').toLowerCase()+'|'+pw);
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',t));
+  return [...h.slice(0,8)].map(v=>BOOK_ABC[v%BOOK_ABC.length]).join('');
+}
 const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',err:'',
   path(p){return 'books/'+this.id+(p?'/'+p:'')},
   pend(){return store.get('taja-pending',{fame:{},hist:{}})},
@@ -976,7 +978,7 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
       await ready();
       if(!this.id){ /* 처음: 새 기록장을 만들고, 이 컴퓨터에 있던 예전 기록도 함께 올림 */
         let id; for(let k=0;k<10;k++){ const a=crypto.getRandomValues(new Uint32Array(8)); id=[...a].map(v=>BOOK_ABC[v%BOOK_ABC.length]).join(''); if(!(await Net.get('books/'+id+'/meta'))) break }
-        await Net.set('books/'+id+'/meta',{created:Net.now(),name:''});
+        await Net.set('books/'+id+'/meta',{created:Net.now(),name:'',auto:true});
         this.id=id; store.set('taja-book',id);
         if(!store.get('taja-moved',false)){ fameList().forEach(f=>this.queue('fame',f.key,f)); histList().forEach(h=>this.queue('hist',h.k,h)); store.set('taja-moved',true) }
       }
@@ -1007,47 +1009,56 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
       const q=this.pend(); Object.keys(p.fame||{}).forEach(k=>delete q.fame[k]); Object.keys(p.hist||{}).forEach(k=>delete q.hist[k]); store.set('taja-pending',q);
     }catch(e){ if(force) throw e; this.state='err'; drawBook() }
   },
-  async open(raw){
-    const id=cleanBook(raw); this.err='';
-    if(id.length!==8){ this.err='기록장 번호 8자리를 넣어 주세요.'; return drawBook() }
-    try{ await ready(); if(!(await Net.get('books/'+id+'/meta'))){ this.err='그런 기록장이 없어요. 번호를 다시 확인해 주세요.'; return drawBook() } }
-    catch(e){ this.err='연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.'; return drawBook() }
+  /* 선생님이 정한 이름 + 비밀번호로 기록장 열기 (없으면 새로 만듦). 같은 이름·비밀번호면 어느 컴퓨터에서든 같은 기록장 */
+  async open(nm,pw){
+    nm=String(nm||'').trim(); pw=String(pw||'').trim(); this.err='';
+    if(!nm){ this.err='기록장 이름을 넣어 주세요.'; return drawBook() }
+    if(pw.length<4){ this.err='비밀번호는 4글자 이상으로 정해 주세요.'; return drawBook() }
+    const id=await bookIdOf(nm,pw);
+    if(id===this.id&&this.state==='on'){ this.ui=''; return drawBook() }
+    try{
+      await ready();
+      const meta=await Net.get('books/'+id+'/meta');
+      if(!meta) await Net.set('books/'+id+'/meta',{created:Net.now(),name:nm});
+      /* 자동으로 생긴 기록장에 쌓인 기록은 새 기록장으로 옮겨 줌 */
+      if(this.state==='on'&&this.meta&&this.meta.auto){ const up={};
+        fameList().forEach(f=>up['fame/'+fbKey(f.key)]=f); histList().forEach(h=>up['hist/'+fbKey(h.k)]=h);
+        if(Object.keys(up).length) await Net.update('books/'+id,up) }
+      this.notice=meta?'기록장을 열었어요.':'새 기록장을 만들었어요. 다른 컴퓨터에서도 같은 이름과 비밀번호를 넣으면 이어서 쓸 수 있어요. (예전 기록장을 열려던 거라면 비밀번호를 다시 확인해 주세요.)';
+    }catch(e){ this.err='연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.'; return drawBook() }
     this.use(id);
   },
-  use(id){ this.off&&this.off(); this.off=null; this.id=id; this.meta=null; this.ui=''; store.set('taja-book',id); if(id===null){store.set('taja-book',null)} store.set('taja-fame',[]); store.set('taja-hist',[]); store.set('taja-moved',true); this.state='off'; refreshFame(); this.start().then(famePublish) },
-  rename(n){ if(this.state!=='on') return; n=String(n||'').trim().slice(0,30); this.meta={...this.meta,name:n}; Net.update(this.path('meta'),{name:n}).catch(()=>{}); drawBookLine() },
+  use(id){ this.off&&this.off(); this.off=null; this.id=id; this.meta=null; this.ui=''; store.set('taja-book',id); store.set('taja-fame',[]); store.set('taja-hist',[]); store.set('taja-moved',true); this.state='off'; refreshFame(); this.start().then(famePublish) },
   del(key){ const k=fbKey(key); store.set('taja-fame',fameList().filter(f=>f.key!==key)); this.queue('fame',k,null); this.flush(); famePublish(); refreshFame() }
 };
-function bookLabel(){ const n=Book.meta&&Book.meta.name; return '<b>'+esc(showBook(Book.id))+'</b>'+(n?' ('+esc(n)+')':'') }
+function bookLabel(){ const m=Book.meta||{}; return m.auto||!m.name?'<b>이 컴퓨터의 기록장</b>':'<b>'+esc(m.name)+'</b>' }
 function drawBookLine(){ const el=$('#trBook'); if(!el) return;
-  el.innerHTML=Book.state==='on'?'명예의 전당·학생별 기록은 기록장 '+bookLabel()+'에 계속 쌓여요.':Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
+  el.innerHTML=Book.state==='on'?(Book.meta&&Book.meta.auto?'기록은 이 컴퓨터의 기록장에 쌓여요. 명예의 전당에서 기록장 이름과 비밀번호를 정하면 다른 컴퓨터에서도 볼 수 있어요.':'명예의 전당·학생별 기록은 기록장 '+bookLabel()+'에 계속 쌓여요.'):Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
 function drawBook(){
   drawBookLine();
   const bar=$('#bookBar'); if(!bar) return;
   const student=Room.code&&!Room.teacher; bar.hidden=!!student; if(student) return;
   bar.classList.toggle('bad',Book.state==='err');
-  const openForm=`<input type="text" class="bin" id="bkIn" maxlength="9" placeholder="ABCD-1234" aria-label="기록장 번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.id?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
+  const auto=Book.state==='on'&&Book.meta&&Book.meta.auto;
+  const form=`<input type="text" class="bnm" id="bkName" maxlength="30" placeholder="기록장 이름 (예: 묵은지)" aria-label="기록장 이름" autocomplete="off"><input type="password" class="bnm bpw" id="bkPw" maxlength="30" placeholder="비밀번호 (4글자 이상)" aria-label="기록장 비밀번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.ui==='open'?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
   const err=Book.err?`<span class="msg" style="color:var(--bad);font-weight:700">${esc(Book.err)}</span>`:'';
+  const note=Book.notice?`<span class="msg" style="color:var(--ink);font-weight:700">${esc(Book.notice)}</span>`:'';
+  const demo=Net.demo?'<span class="msg">미리보기 모드라 이 브라우저 안에만 저장돼요. 사이트 주소에서는 인터넷에 저장돼요.</span>':'';
   let h;
-  if(Book.ui==='open') h=`<span>다른 컴퓨터에서 쓰던 기록장 번호를 넣어 주세요.</span>${openForm}${err}`;
-  else if(Book.ui==='new') h=`<span>새 기록장을 만들까요? 지금 기록장(${bookLabel()})은 그대로 남고, 번호를 넣으면 언제든 다시 열 수 있어요.</span><button class="btn pri" type="button" data-bk="newok">새로 만들기</button><button class="btn" type="button" data-bk="cancel">취소</button>`;
-  else if(Book.state==='on') h=`<span>기록장</span><span class="bid">${esc(showBook(Book.id))}</span><input type="text" class="bnm" id="bkName" maxlength="30" placeholder="이름 붙이기 (예: 3반)" value="${esc(Book.meta?.name||'')}" aria-label="기록장 이름"><span class="sp"></span><button class="btn" type="button" data-bk="copy">번호 복사</button><button class="btn" type="button" data-bk="open">다른 기록장 열기</button><button class="btn" type="button" data-bk="new">새 기록장</button>
-    <span class="msg">${Net.demo?'미리보기 모드라 이 브라우저 안에만 저장돼요. 사이트 주소에서는 인터넷에 저장돼요.':'기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 번호만 넣으면 이어서 쓸 수 있어요.'}</span>`;
+  if(Book.ui==='open') h=`<span>기록장 이름과 비밀번호를 넣어 주세요. 처음 쓰는 이름이면 새로 만들어져요.</span>${form}${err}`;
+  else if(auto) h=`<span>기록장 이름과 비밀번호를 정해 두면 다른 컴퓨터에서도 그대로 이어서 볼 수 있어요. 지금까지 기록도 함께 옮겨져요.</span>${form}${err}${demo}`;
+  else if(Book.state==='on') h=`<span>기록장</span><span class="bid">${esc(Book.meta?.name||'')}</span><span class="sp"></span><button class="btn" type="button" data-bk="open">다른 기록장 열기</button>${note}<span class="msg">기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 이름과 비밀번호만 넣으면 돼요.</span>${demo}`;
   else if(Book.state==='wait') h='<span>기록장에 연결하는 중...</span>';
   else if(Book.state==='err') h=`<span>기록장에 연결하지 못했어요. 지금 기록은 이 컴퓨터에만 저장되고, 연결되면 자동으로 올라가요.</span><span class="sp"></span><button class="btn" type="button" data-bk="retry">다시 연결</button>`;
-  else h=`<span>이 컴퓨터에는 아직 기록장이 없어요. 다른 컴퓨터에서 쓰던 기록장이 있으면 번호를 넣어 주세요.</span>${openForm}${err}<span class="msg">처음이라면 그냥 방을 만들어 시험을 보면 새 기록장이 자동으로 생겨요.</span>`;
+  else h=`<span>기록장 이름과 비밀번호를 정해 주세요. 어느 컴퓨터에서든 같은 이름과 비밀번호를 넣으면 기록이 이어져요.</span>${form}${err}`;
   bar.innerHTML=h;
 }
 $('#bookBar').addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(!b) return; const a=b.dataset.bk;
-  if(a==='copy') return copyText(showBook(Book.id),b,'번호 복사');
-  if(a==='open'){Book.ui='open';Book.err='';drawBook();$('#bkIn')?.focus();return}
-  if(a==='new'){Book.ui='new';drawBook();return}
+  if(a==='open'){Book.ui='open';Book.err='';Book.notice='';drawBook();$('#bkName')?.focus();return}
   if(a==='cancel'){Book.ui='';Book.err='';drawBook();return}
-  if(a==='newok'){Book.use(null);return}
-  if(a==='go') return Book.open($('#bkIn').value);
+  if(a==='go') return Book.open($('#bkName').value,$('#bkPw').value);
   if(a==='retry'){Book.state='off';Book.start()} });
-$('#bookBar').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='bkIn') Book.open(e.target.value) });
-$('#bookBar').addEventListener('change',e=>{ if(e.target.id==='bkName') Book.rename(e.target.value) });
+$('#bookBar').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='bkName'||e.target.id==='bkPw')) Book.open($('#bkName').value,$('#bkPw').value) });
 function refreshFame(){ drawBook(); if(!$('#v-fame').hidden) renderFame(); if(TR.code&&!$('#v-troom').hidden) drawRoom() }
 function renderFame(){
   document.querySelectorAll('#fTab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameTab)));
