@@ -16,7 +16,7 @@
    TYPE: Jua 제목 + Noto Sans KR 본문 */
 :root{color-scheme:light;--bg:#FBF7FF;--ink:#4A3B5C;--soft:#7A6B8C;--lav:#8A6CCF;--lav-d:#6E52B8;--lav2:#EEE6FF;--pink:#FFE3EC;--pink-d:#E2779E;--yel:#FFF1C2;--yel-d:#D9A21B;--mint:#DDF5E6;--mint-d:#4FA97A;--sky:#E3F4FF;--sky-d:#4A90C8;--line:#EBE2F7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
 button{font:inherit;color:inherit}
@@ -30,9 +30,6 @@ button{font:inherit;color:inherit}
 .brand img{width:40px;height:40px;object-fit:contain}
 .brand b{font:400 22px/1 "Jua";color:var(--lav)}
 .brand span{font-size:13px;color:var(--soft);display:block;margin-top:3px}
-.brand img{width:46px;height:46px}
-.brand .appname{margin:0;font:400 28px/1 "Jua";letter-spacing:-.5px;color:var(--ink,#2E2A4F);white-space:nowrap}
-.brand .appname em{font-style:normal;color:#F0647E;background:linear-gradient(transparent 60%,#FFE27A 60%)}
 .nav nav{margin-left:auto;display:flex;gap:4px}
 .nav nav a{text-decoration:none;color:inherit;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px}
 .nav nav a:hover{background:var(--lav2)}
@@ -44,6 +41,9 @@ button{font:inherit;color:inherit}
 .kicker{display:inline-block;background:rgba(255,255,255,.85);color:var(--lav-d);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
 .hero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.12;margin:16px 0 12px}
 .hero h1 em{font-style:normal;color:var(--lav)}
+.hero h1{display:flex;align-items:center;flex-wrap:wrap;gap:0 .25em}
+.hero h1 .hlogo{display:inline-flex;margin-right:.1em}
+.hero h1 .hlogo img{height:1.35em;width:auto}
 .hero p{font-size:18px;color:var(--soft);margin:0 0 22px;max-width:30em}
 .flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
 .flow li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;font-weight:500;font-size:15px;box-shadow:0 3px 10px rgba(138,108,207,.1)}
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
 @keyframes float{50%{transform:translateY(-10px)}}
 
 /* 본문 두 칸 */
-.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:28px;padding-bottom:56px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:12px;padding-bottom:56px}
 .steps{display:flex;flex-direction:column;gap:20px}
 .step{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 24px 26px}
 .step.done{border-color:#D5C6F5}
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit}
 .name{display:flex;gap:8px}
 
 /* 오른쪽 기획서 */
-.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
 .paper{background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(74,59,92,.07)}
 .ptop{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#EEE6FF,#E3F4FF)}
 .ptop img{width:64px;height:auto;flex:none}
@@ -242,8 +242,8 @@ body{background:#FFFDF8}
   .stage .disc{width:clamp(190px,22vh,250px);height:clamp(190px,22vh,250px)}
   .stage .big{width:clamp(170px,21vh,230px)}
   .stage .s1,.stage .s2{width:clamp(80px,10vh,110px)}
-  .main{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px;padding-top:24px}
-  .side,.box{top:76px}
+  .main{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px;padding-top:4px}
+  .side,.box{top:16px}
   .prompt{max-height:max(160px,calc(100vh - 470px));font-size:16px}
   .shead h2{font-size:28px}
   .hint{font-size:16px}
@@ -283,21 +283,27 @@ body{background:#FFFDF8}
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="../" title="MUKEUNJI 수업 앱 처음으로">
-      <img src="assets/logo.png" alt="MUKEUNJI">
-      <h1 class="appname">나는야 <em>게임개발자</em></h1>
-    </a>
-    <nav aria-label="바로 가기">
-      <a href="#make">기획하기</a>
-      <a href="#paper">기획서</a>
-      <a href="#mission">게임 개발자 미션</a>
-      <a href="#world">게임세상 속으로</a>
-    </nav>
-  </div>
-</header>
 
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">AI GAME MAKER</span>
+      <h1><a class="hlogo" href="../" title="MUKEUNJI 수업 앱 처음으로"><img src="assets/logo.png" alt="MUKEUNJI"></a>나는야 <em>게임개발자</em></h1>
+      <p>카드를 골라 게임을 기획하면 AI에게 부탁할 문장이 저절로 완성돼요. 복사해서 AI에게 붙여 넣으면 나만의 게임이 생겨요!</p>
+      <ol class="flow">
+        <li><b>1</b>카드 고르기</li>
+        <li><b>2</b>기획서 복사하기</li>
+        <li><b>3</b>AI에게 붙여 넣기</li>
+      </ol>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="disc"></div>
+      <img class="big" src="assets/coding.png" alt="">
+      <img class="s1" src="assets/ai.png" alt="">
+      <img class="s2" src="assets/robot.png" alt="">
+    </div>
+  </div>
+</section>
 
 <div class="wrap main" id="make">
   <div class="steps">
