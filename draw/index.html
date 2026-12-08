@@ -623,7 +623,7 @@ function hostRoom(code,uid){
   drawQr(url);
 }
 // 지금 열린 주소(vercel·pages.dev·내 도메인)를 그대로 써서, 학교에서 막힌 주소로 QR이 가지 않게 함
-function studentBase(){ const h=location.hostname; if(h==='localhost'||h==='127.0.0.1'||Net.demo) return location.href.split(/[?#]/)[0]; return /^https?:$/.test(location.protocol)&&location.pathname.includes('/draw/')?location.origin+'/draw/':SITE_URL }
+function studentBase(){ const h=location.hostname; if(h==='localhost'||h==='127.0.0.1'||Net.demo) return location.href.split(/[?#]/)[0]; return /^https?:$/.test(location.protocol)&&location.pathname.includes('/draw/')?location.href.split(/[?#]/)[0].replace(/\/draw\/.*$/,'/draw/'):SITE_URL }
 const joinUrl=code=>studentBase()+'?room='+code;
 function drawQr(url){ const box=$('#lQr'); try{ const q=qrcode(0,'M'); q.addData(url); q.make(); box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true}); box.hidden=false }catch(e){ box.hidden=true } }
 $('#copyCode').onclick=()=>copy(S.code||'');
