@@ -93,6 +93,22 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{
 .prompt{width:100%;min-height:230px;font:inherit;font-size:15px;line-height:1.7;border-radius:14px;border:2px solid var(--line);padding:12px 14px;background:var(--wash);color:var(--ink);resize:vertical}
 .toast{min-height:22px;font-size:14px;color:#2f8a47;margin:8px 0}
 .receipt .btns button{flex:1}
+/* 이미지 AI 바로가기 */
+.go{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.go .gotl{display:flex;align-items:center;gap:6px;margin:0 0 10px;font:17px Jua,sans-serif;color:var(--dbr)}
+.go .gotl img{width:28px;height:28px}
+.golinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.golinks a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);border-bottom:4px solid var(--gc);background:var(--paper);color:var(--dbr);text-decoration:none;font:16px Jua,sans-serif;line-height:1.15;text-align:center;transition:transform .1s,border-color .12s}
+.golinks a small{font:12px Pretendard,sans-serif;color:var(--soft)}
+.golinks a:hover{border-color:var(--gc);transform:translateY(-1px)}
+.golinks a:active{transform:translateY(2px)}
+.golinks a:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.godel{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#FDECEA,#3a2623);border:2px solid var(--red);color:var(--ink);font-size:14px;line-height:1.55}
+.godel img{width:34px;height:34px;flex:none}
+.godel b{display:block;font:17px Jua,sans-serif;color:var(--red);margin-bottom:2px}
+.how div.del{border-color:var(--red);background:light-dark(#FDECEA,#3a2623)}
+.how div.del i{background:var(--red);color:#fff}
+.gonote{font-size:12.5px;color:var(--soft);margin:8px 0 0;line-height:1.5}
 /* 주문 내역 */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:6px}
@@ -105,10 +121,11 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{
 .ticket .btns{margin-top:auto}.ticket button{min-height:40px;font-size:15px;padding:4px 12px;flex:1}
 .empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;border:2px dashed var(--line);border-radius:22px;padding:22px;color:var(--soft)}
 .empty img{width:96px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .how div{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px;font-size:15px}
 .how b{display:flex;align-items:center;gap:8px;font:20px Jua,sans-serif;color:var(--dbr);margin-bottom:6px}
 .how b i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ye);display:grid;place-items:center;font-size:16px}
+@media(max-width:980px) and (min-width:601px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{color:var(--soft);font-size:14px;margin-top:14px}
 .qnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .qnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--paper);border:2px solid var(--line);color:var(--dbr);text-decoration:none;font:17px Jua,sans-serif}
@@ -218,6 +235,16 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
         <button id="copy" type="button">주문서 복사</button>
         <button class="ye" id="save" type="button">주문서 올리기</button>
       </div>
+      <div class="go">
+        <p class="gotl"><img src="../assets/icons/sparkles.webp" alt="">복사했으면 이미지 AI로 출발!</p>
+        <div class="golinks">
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener" style="--gc:#4A7BE0">제미나이<small>Gemini</small></a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" style="--gc:#2E8B6E">챗GPT<small>ChatGPT</small></a>
+          <a href="https://www.bing.com/images/create" target="_blank" rel="noopener" style="--gc:#2BA3B8">빙 이미지<small>Bing</small></a>
+        </div>
+        <p class="gonote">새 창으로 열려요. 로그인한 뒤 내 사진을 올리고 주문서를 붙여 넣어요.</p>
+        <div class="godel" role="note"><img src="../assets/icons/double-exclamation.webp" alt=""><div><b>다 만들었으면 사진은 꼭 지워요!</b>AI에 올린 내 사진과 대화는 삭제하고, 휴대폰, 태블릿, 컴퓨터에 찍어 둔 사진도 함께 지워요.</div></div>
+      </div>
     </aside>
   </div>
 
@@ -244,7 +271,8 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
   <div class="how">
     <div><b><i>1</i>메뉴 고르기</b>수라상 차림표에서 마음에 드는 재료를 골라요. 원하는 게 없으면 직접 써도 돼요.</div>
     <div><b><i>2</i>주문서 복사</b>완성된 주문서의 '주문서 복사' 버튼을 눌러요.</div>
-    <div><b><i>3</i>AI에 주문하기</b>선생님이 알려 준 이미지 AI에 내 사진을 올리고 주문서를 붙여 넣어요.</div>
+    <div><b><i>3</i>AI에 주문하기</b>주문서 아래 제미나이·챗GPT·빙 바로가기로 이미지 AI를 열고, 내 사진을 올린 뒤 주문서를 붙여 넣어요.</div>
+    <div class="del"><b><i>4</i>사진 꼭 지우기</b>캐릭터를 다 만들었으면 AI에 올린 내 사진과 대화를 삭제하고, 기기에 찍어 둔 사진도 지워요.</div>
   </div>
   <p class="note">그림이 마음에 안 들면 재료를 바꿔 다시 주문해 봐요. 더 잘 주문하는 방법은 아래 장금이 비법서에 있어요.</p>
   <div class="secttl" id="tips"><h2>장금이 비법서</h2><span></span></div>
@@ -277,6 +305,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
         <li><i>2</i><span>이름, 학교, 주소, 전화번호는 주문서에 넣지 않아요.</span></li>
         <li><i>3</i><span>이상한 그림이 나오면 바로 선생님께 알려요.</span></li>
         <li><i>4</i><span>만든 캐릭터로 친구를 놀리지 않아요.</span></li>
+        <li><i>5</i><span>다 만들었으면 AI에 올린 사진과 대화, 기기에 찍어 둔 사진을 꼭 지워요.</span></li>
       </ol>
     </div>
   </div>
