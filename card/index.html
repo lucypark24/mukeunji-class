@@ -245,7 +245,7 @@ footer{padding:10px 0 40px;color:var(--soft);font-size:14px;text-align:center}
 <script src="../draw/qrcode.js"></script>
 <script>
 {
-const URL_=(/^https?:$/.test(location.protocol)&&location.pathname.includes('/card/'))?location.origin+'/card/':'https://mukeunji-class.vercel.app/card/';
+const URL_=(/^https?:$/.test(location.protocol)&&location.pathname.includes('/card/'))?location.href.split(/[?#]/)[0].replace(/\/card\/.*$/,'/card/'):'https://mukeunji-class.vercel.app/card/';
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800);};
 async function copy(text,msg){try{await navigator.clipboard.writeText(text);}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();}toast(msg);}
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b.dataset.msg)));

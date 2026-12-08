@@ -874,7 +874,7 @@ function openRoom(code){
 /* 학생 링크는 언제나 진짜 사이트 주소로 (Vercel 시험용 주소·미리보기 창에서 열어도) */
 const SITE_URL='https://mukeunji-class.vercel.app/taja/';
 // 지금 열린 주소(vercel·pages.dev·내 도메인)를 그대로 써서, 학교에서 막힌 주소로 QR이 가지 않게 함
-function studentBase(){ const h=location.hostname; if(h==='localhost'||h==='127.0.0.1') return location.href.split(/[?#]/)[0]; return /^https?:$/.test(location.protocol)&&location.pathname.includes('/taja/')?location.origin+'/taja/':SITE_URL }
+function studentBase(){ const h=location.hostname; if(h==='localhost'||h==='127.0.0.1') return location.href.split(/[?#]/)[0]; return /^https?:$/.test(location.protocol)&&location.pathname.includes('/taja/')?location.href.split(/[?#]/)[0].replace(/\/taja\/.*$/,'/taja/'):SITE_URL }
 const STATE={wait:['대기','wait'],typing:['입력 중','typing'],done:['제출','done']};
 function drawRoom(){
   const info=TR.info; if(!info||$('#v-troom').hidden) return;
