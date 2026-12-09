@@ -54,3 +54,5 @@ footer .myung{font-size:18px;color:var(--ink)}
 
 @media(max-width:760px){.nav nav{display:none}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+footer .fdeco{margin-left:auto;display:flex;gap:8px;align-items:flex-end}
+footer .fdeco img{height:40px;width:auto}

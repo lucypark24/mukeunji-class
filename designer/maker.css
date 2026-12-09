@@ -13,8 +13,11 @@
 .flow li:nth-child(2) b{background:var(--red)}.flow li:nth-child(3) b{background:var(--green)}.flow li:nth-child(4) b{background:var(--yel)}
 .mstage{position:relative;height:210px}
 .mstage .moon{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFF6DF 0%,#F8E6BD 62%,#EFD39B 100%)}
-.mstage img{position:absolute;left:50%;bottom:0;height:200px;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(43,35,32,.18))}
-.mstage .cloud{width:120px;left:0;top:14px}
+.mstage img.who{position:absolute;left:50%;bottom:0;height:200px;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(43,35,32,.18))}
+.mstage .dk{position:absolute;height:auto;filter:drop-shadow(0 3px 5px rgba(43,35,32,.12))}
+.mstage .crane{width:110px;left:4%;top:0}
+.mstage .swirl{width:96px;left:10%;bottom:16px}
+.mstage .branch{width:92px;right:2%;top:24px}
 
 /* 본문 */
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:24px;padding-bottom:50px}
@@ -211,7 +214,7 @@ dialog.exdlg::backdrop{background:rgba(30,22,18,.78)}
   .prompt{max-height:max(160px,calc(100vh - 470px))}
 }
 @media(min-width:1200px) and (max-height:820px){
-  .mhero p{display:none}.mstage{height:160px}.mstage img{height:156px}.mstage .moon{width:150px;height:150px}
+  .mhero p{display:none}.mstage{height:160px}.mstage img.who{height:156px}.mstage .moon{width:150px;height:150px}
 }
 @media(max-width:1000px){
   .tipgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -225,3 +228,19 @@ dialog.exdlg::backdrop{background:rgba(30,22,18,.78)}
   .fixes{grid-template-columns:1fr}
   .tipgrid{grid-template-columns:1fr}
 }
+
+/* 코딩장금이 전통 아이콘 */
+.hic{width:40px;height:40px;vertical-align:-8px;margin-left:4px}
+.tip{position:relative}
+.tip .tic{position:absolute;right:14px;top:10px;width:44px;height:44px}
+.tip .th{padding-right:48px}
+.tip .tw{margin-left:8px}
+.tip .th{padding-right:0}
+.ais h3,.upcard h3{display:flex;align-items:center;gap:8px}
+.ais h3 img{width:28px;height:28px}
+.order{position:relative}
+.odeco{position:absolute;right:16px;top:56px;width:54px;opacity:.9;display:none}
+.fx{position:relative;padding-right:64px}
+.fx .fic{position:absolute;right:12px;top:12px;width:44px;height:44px}
+.knotline{display:flex;justify-content:center;align-items:center;gap:18px;margin:6px 0 22px}.knotline img{width:38px}.knotline img:nth-child(2){width:52px}
+.knotline::before,.knotline::after{content:'';flex:0 1 220px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A77A)}.knotline::after{transform:scaleX(-1)}
