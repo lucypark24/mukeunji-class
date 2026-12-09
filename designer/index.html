@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는야 캐릭터 디자이너!</title>
+<meta name="description" content="코딩장금이의 화방에서 주제에 맞는 캐릭터를 설계하고, AI로 그려서 패들렛에 걸어요.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="designer.css">
+<style>
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:34px;padding-bottom:40px;position:relative;z-index:1}
+.hero .top{display:flex;align-items:center;gap:12px}
+.hero .kick{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.12;margin:18px 0 14px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:18px;color:var(--soft);margin:0 0 22px;max-width:30em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px 7px 7px;font-weight:500;font-size:15px}
+.flow li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 15px/1 "Song Myung",serif;background:var(--blue)}
+.flow li:nth-child(2) b{background:var(--red)}.flow li:nth-child(3) b{background:var(--green)}
+.stage{position:relative;height:360px}
+.moon{position:absolute;left:50%;bottom:20px;width:300px;height:300px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFF6DF 0%,#F8E6BD 62%,#EFD39B 100%);box-shadow:0 0 0 10px rgba(255,246,223,.45)}
+.stage .jg{position:absolute;left:50%;bottom:6px;width:280px;transform:translateX(-50%);filter:drop-shadow(0 10px 14px rgba(43,35,32,.18))}
+.peony{position:absolute;width:86px;filter:drop-shadow(0 4px 6px rgba(43,35,32,.12))}
+.deco3{position:absolute;width:70px;left:18%;top:8px;transform:rotate(-14deg)}
+.hic{width:44px;height:44px;vertical-align:-9px;margin-right:8px}
+.fdeco{margin-left:auto;display:flex;gap:8px;align-items:flex-end}.fdeco img{height:40px;width:auto}
+.bird{position:absolute;width:72px;right:4%;bottom:4px;transform:scaleX(-1)}
+.knotline{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0 26px}.knotline img{width:40px}.knotline img:nth-child(2){width:54px}.knotline::before,.knotline::after{content:'';flex:0 1 220px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A77A)}.knotline::after{transform:scaleX(-1)}
+.scroll .pic .mic{position:absolute;right:4px;bottom:0;width:62px;filter:drop-shadow(0 3px 5px rgba(43,35,32,.15))}
+.hs > img{width:52px;height:52px;flex:none}
+.peony.p1{left:4%;bottom:10px}.peony.p2{right:6%;top:8px;width:74px;transform:rotate(18deg)}
+.stage .cloud.c1{left:-6px;top:30px;width:130px;opacity:.9}
+.stage .cloud.c2{right:-10px;bottom:70px;width:110px;opacity:.9}
+.hero .cloud.c3{left:39%;top:10px;width:110px;opacity:.95}
+.hero .hidelogo{position:absolute;right:max(1.5vw,12px);top:14px;z-index:2}
+
+/* 메뉴: 족자 */
+.menu{padding:12px 0 46px}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.mhead h2{font-size:34px;line-height:1.2}
+.mhead p{margin:4px 0 0;color:var(--soft)}
+.scrolls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+.scroll{--c:var(--blue);position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;padding:14px 0 16px;transition:transform .2s}
+.scroll::before,.scroll::after{content:"";position:absolute;left:-10px;right:-10px;height:14px;border-radius:7px;background:linear-gradient(180deg,#7B5236,#4A2F1F);box-shadow:0 3px 6px rgba(43,35,32,.25)}
+.scroll::before{top:4px}.scroll::after{bottom:6px}
+.scroll .silk{flex:1;display:flex;flex-direction:column;background:var(--c);padding:16px 14px 18px;border-radius:2px;box-shadow:0 12px 26px rgba(43,35,32,.16)}
+.scroll .inner{flex:1;display:flex;flex-direction:column;gap:10px;background:var(--paper);padding:20px 20px 22px;position:relative;box-shadow:inset 0 0 0 1px rgba(43,35,32,.08)}
+.scroll .pic{height:180px;display:flex;justify-content:center;position:relative}
+.scroll .pic img.who{height:100%;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(43,35,32,.15))}
+.scroll .pic .cloud{width:72px;left:0;top:4px;opacity:.8}
+.scroll .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:999px;padding:3px 11px}
+.scroll h3{font-size:27px;line-height:1.2}
+.scroll p{margin:0;font-size:15px;color:var(--soft)}
+.scroll .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--c);color:#fff;font-weight:700}
+.scroll .go svg{width:16px;height:16px}
+.scroll .stamp{position:absolute;right:16px;bottom:18px}
+a.scroll:hover{transform:translateY(-5px)}
+.scroll.soon{cursor:default}
+.scroll.soon .silk{filter:saturate(.35);opacity:.85}
+.scroll.soon .pic img.who{filter:grayscale(.6) opacity(.6)}
+.scroll.soon .go{background:#BBAE9B}
+
+/* 화방 이용 방법 */
+.how{padding:34px 0 46px;background:rgba(255,251,242,.6);border-top:1.5px solid var(--line)}
+.how h2{font-size:30px;margin-bottom:16px}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hs{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.hs b{display:none;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 20px/1 "Song Myung",serif;background:var(--blue)}
+.hs:nth-child(2) b{background:var(--red)}.hs:nth-child(3) b{background:var(--green)}
+.hs h3{font-size:21px;margin-bottom:2px}
+.hs p{margin:0;font-size:15px;color:var(--soft)}
+
+@media(min-width:1200px){
+  .wrap{max-width:1500px}
+  .hero .wrap{padding-top:24px;padding-bottom:30px}
+  .stage{height:clamp(260px,32vh,360px)}
+}
+@media(max-width:960px){.scrolls{grid-template-columns:repeat(2,minmax(0,1fr))}.hsteps{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:300px;max-width:400px;width:100%;margin:0 auto}
+  .moon{width:240px;height:240px;bottom:16px}.stage .jg{width:230px}
+  .scrolls{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="obang"></div>
+
+<section class="hero">
+  <a class="hidelogo" href="../" aria-label="MUKEUNJI 수업 앱"><img src="../assets/logo-mini.webp" alt=""></a>
+  <img class="cloud c3" src="../assets/icons/deco/crane.webp" alt="">
+  <div class="wrap">
+    <div>
+      <div class="top"><span class="seal">화방</span><span class="kick">CHARACTER DESIGN STUDIO</span></div>
+      <h1>나는야<br><em>캐릭터 디자이너!</em></h1>
+      <p>코딩장금이의 화방에 어서 와요. 주제를 고르고, 닮은 모습과 성격, 색과 그림 스타일을 정해 나만의 캐릭터를 설계해요. 설계도는 AI 그림 주문서가 되어 캐릭터 그림으로 태어나요.</p>
+      <ol class="flow">
+        <li><b>1</b>캐릭터 설계하기</li>
+        <li><b>2</b>AI로 그리기</li>
+        <li><b>3</b>패들렛에 걸기</li>
+      </ol>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="cloud c1" src="../assets/icons/hanok/cloud.webp" alt="">
+      <img class="cloud c2" src="../assets/icons/hanok/cloud-pattern.webp" alt="">
+      <div class="moon"></div>
+      <img class="peony p1" src="../assets/icons/deco/lotus.webp" alt=""><img class="bird" src="../assets/icons/deco/bluebird.webp" alt="">
+      <img class="peony p2" src="../assets/icons/hanok/plum.webp" alt=""><img class="deco3" src="../assets/icons/hanok/brush.webp" alt="">
+      <img class="jg" src="assets/paint.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="mhead">
+      <div><h2><img class="hic" src="../assets/icons/hanok/fan.webp" alt="">오늘은 어떤 캐릭터를 그려 볼까요?</h2><p>족자를 하나 골라 들어가요. 화방의 족자는 차차 늘어나요.</p></div>
+    </div>
+    <div class="scrolls" id="scrolls"></div>
+  </div>
+</section>
+
+<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/flower-knot.webp" alt=""><img src="../assets/icons/deco/obang-flower.webp" alt=""><img src="../assets/icons/deco/flower-knot.webp" alt=""></div>
+<section class="how">
+  <div class="wrap">
+    <h2><img class="hic" src="../assets/icons/hanok/open-book.webp" alt="">화방 이용 방법</h2>
+    <div class="hsteps">
+      <div class="hs"><img src="../assets/icons/hanok/inkstone.webp" alt=""><b>1</b><div><h3>캐릭터 설계하기</h3><p>단계마다 예시를 고르거나 직접 써요. 고르는 대로 그림 주문서가 써져요.</p></div></div>
+      <div class="hs"><img src="../assets/icons/hanok/brush.webp" alt=""><b>2</b><div><h3>AI로 그리기</h3><p>주문서를 복사해서 선생님이 알려 준 그림 AI에 붙여 넣어요. 마음에 안 들면 고치는 말을 이어서 보내요.</p></div></div>
+      <div class="hs"><img src="../assets/icons/hanok/scroll.webp" alt=""><b>3</b><div><h3>패들렛에 걸기</h3><p>완성한 그림을 내려받아 캐릭터 소개 글과 함께 우리 반 패들렛에 올려요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 캐릭터 디자이너!</span><span>코딩장금이의 화방 · MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
+</footer>
+
+<!-- 그림 조각 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="cloud" fill="none" stroke="#2F5C9E" stroke-width="3" stroke-linecap="round">
+      <path d="M8 40c-6-10 6-20 14-12 0-12 18-16 22-4 6-12 26-10 26 4 8-8 22-2 18 8 10-4 20 6 12 14" fill="#DCE6F2"/>
+      <path d="M22 28c4 0 6 4 3 6M44 24c5 0 7 6 3 8M70 28c4 0 6 4 2 6"/>
+      <path d="M100 40c6 0 10 4 8 8"/>
+    </g>
+    <g id="peony">
+      <circle cx="50" cy="52" r="34" fill="#E9849A"/>
+      <path d="M50 22c-14 4-22 16-18 30 8-8 28-8 36 0 4-14-4-26-18-30z" fill="#F4A9B8"/>
+      <path d="M26 56c4 14 14 22 24 22s20-8 24-22c-10 6-38 6-48 0z" fill="#D46A7E"/>
+      <circle cx="50" cy="50" r="8" fill="#F2C14E"/>
+      <path d="M14 78c10-6 20-6 28 0-10 8-20 8-28 0zM86 78c-10-6-20-6-28 0 10 8 20 8 28 0z" fill="#2E7D6B"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+/* ===== 메뉴 목록: 새 메뉴는 여기에 한 줄 더 넣으면 족자가 생겨요 =====
+   href가 있으면 열리고, 없으면 '곧 열려요'로 보여요. color는 족자 비단 색. */
+const MENUS=[
+  {href:'safety.html',tag:'디지털 안전',title:'디지털 안전 캐릭터 만들기',desc:'사이버 폭력, 개인정보, 가짜뉴스… 디지털 안전 약속을 지켜 줄 캠페인 캐릭터를 만들어요. 캠페인송의 마스코트로도 좋아요.',img:'assets/fight.webp',icon:'lantern',color:'#2F5C9E'},
+  {tag:'우리 지역',title:'우리 지역 캐릭터 만들기',desc:'우리 동네의 자랑거리, 특산물, 이야기를 담은 지역 캐릭터를 만들어요.',img:'assets/hi.webp',icon:'hanok',color:'#2E7D6B'},
+];
+
+const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const box=document.getElementById('scrolls');
+MENUS.forEach(m=>{
+  const el=document.createElement(m.href?'a':'div');
+  el.className='scroll'+(m.href?'':' soon');el.style.setProperty('--c',m.color);
+  if(m.href)el.href=m.href;else el.setAttribute('aria-disabled','true');
+  el.innerHTML='<div class="silk"><div class="inner">'
+    +'<div class="pic"><img class="cloud" src="../assets/icons/hanok/cloud.webp" alt="">'+(m.icon?'<img class="mic" src="../assets/icons/hanok/'+m.icon+'.webp" alt="">':'')+'<img class="who" src="'+m.img+'" alt=""></div>'
+    +'<span class="tag">'+m.tag+'</span><h3>'+m.title+'</h3><p>'+m.desc+'</p>'
+    +'<span class="go">'+(m.href?'그리러 가기 '+arrow:'곧 열려요')+'</span>'
+    +(m.href?'':'<span class="stamp seal">준비중</span>')
+    +'</div></div>';
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>
