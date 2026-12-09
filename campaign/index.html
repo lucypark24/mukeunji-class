@@ -331,8 +331,9 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
 .btn.or{background:#F2784B;color:#fff}
 .terr.ok{color:#1E8A60}
 .terr{color:#D9602F;font-size:14px;font-weight:700;min-height:1.4em;margin:6px 0 0}
-.tshare{display:none;gap:16px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:#FFF8F3;border:1.5px solid #FFE0D0}
-.tshare.on{display:flex}
+.tshare{display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:#FFF8F3;border:1.5px solid #FFE0D0}
+.tshare.on{display:block}
+.tdlg .tb .tshare p{margin:0 0 8px}
 .tshare .qr{width:150px;height:150px;flex:none;background:#fff;border-radius:12px;padding:6px}
 .tshare .qr svg{width:100%;height:100%;display:block}
 .tshare b{font:400 18px/1.3 "Jua";display:block;margin-bottom:4px}
@@ -545,13 +546,8 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
     <p class="terr" id="tErr"></p>
     <div class="trow"><button class="btn or" type="button" id="tSave">저장하기</button><button class="btn sub" type="button" id="tClear">주소 지우기</button></div>
     <div class="tshare" id="tShare">
-      <div class="qr" id="tQr"></div>
-      <div style="flex:1">
-        <b>학생에게 이 링크를 보내요</b>
-        <p style="margin:0">학생이 이 링크나 QR로 들어오면 학생 노트북에서도 버튼이 오늘 패들렛으로 열려요.</p>
-        <code id="tLink"></code>
-        <button class="btn sub" type="button" id="tCopy">학생용 링크 복사</button>
-      </div>
+      <p>학생 노트북에서도 버튼이 열리게 하려면, 학생에게 앱 주소를 줄 때 아래 버튼으로 복사한 주소를 주세요.</p>
+      <button class="btn sub" type="button" id="tCopy">학생용 앱 주소 복사</button>
     </div>
   </div>
 </dialog>
@@ -811,18 +807,17 @@ function paintPad(){const u=getPad(),a=$('padGo');
   else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 오늘의 패들렛 주소가 없어요. 선생님이 알려 준 링크로 다시 들어와요.'}}
 $('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('선생님이 알려 준 링크로 들어오면 열려요')}});
 function showShare(u){const box=$('tShare');if(!u){box.classList.remove('on');return}
-  const link=studentLink(u);$('tLink').textContent=link;box.classList.add('on');
-  try{const q=qrcode(0,'M');q.addData(link);q.make();$('tQr').innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}catch(e){$('tQr').innerHTML=''}}
+  box.classList.add('on')}
 $('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';showShare(u);$('tDlg').showModal();if(!u)$('tUrl').focus()});
 $('tClose').addEventListener('click',()=>$('tDlg').close());
 $('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
 $('tSave').addEventListener('click',()=>{const u=cleanUrl($('tUrl').value);
   if(!u){$('tErr').textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';return}
-  const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이제 아래 학생용 링크를 보내 주세요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
+  const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이 노트북에서는 버튼이 바로 열려요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
   $('tUrl').value=u;setPad(u);showShare(u)});
 $('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tSave').click()});
 $('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');showShare('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
-$('tCopy').addEventListener('click',()=>copyText(studentLink(getPad()),'학생용 링크를 복사했어요'));
+$('tCopy').addEventListener('click',()=>copyText(studentLink(getPad()),'학생용 앱 주소를 복사했어요'));
 {const q=cleanUrl(new URLSearchParams(location.search).get('pad'));if(q)setPad(q)}
 paintPad();
 
@@ -830,6 +825,5 @@ const had=loadWork();buildMsgs();
 paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
 })();
 </script>
-<script src="qrcode.js"></script>
 </body>
 </html>
