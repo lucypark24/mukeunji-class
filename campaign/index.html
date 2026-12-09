@@ -175,7 +175,8 @@ button,textarea,input{font:inherit;color:inherit}
 .ocard{background:#fff;border-radius:24px;padding:20px 22px;border:1.5px solid #E3D8FA}
 .ocard .oh{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
 .ocard h3{font-size:21px}
-.ocard .oh a{margin-left:auto;font-size:14px;font-weight:700;color:#6E52B8;text-decoration:none;background:#F1EBFF;border-radius:999px;padding:6px 12px}
+.ocard .oh .apps{margin-left:auto;display:flex;gap:6px}
+.ocard .oh a{font-size:14px;font-weight:700;color:#6E52B8;text-decoration:none;background:#F1EBFF;border-radius:999px;padding:6px 12px}
 .ocard .oh a:hover{background:#8A6CCF;color:#fff}
 .ocard > p{margin:0 0 10px;color:var(--soft);font-size:14px}
 .slot{border-radius:16px;background:#FBF9FF;border:1.5px solid #EEE6FF;padding:12px 14px;margin-top:10px}
@@ -208,7 +209,9 @@ button,textarea,input{font:inherit;color:inherit}
 .mis label input{width:22px;height:22px;min-height:0;accent-color:#2FB383;flex:none;margin:0}
 .mstate{margin:8px 0 0;font-size:14px;font-weight:700;color:#D9602F}
 .mstate.ok{color:#1E8A60}
-.warn{margin:14px 0 0;font-size:13px;color:var(--soft);line-height:1.6}
+#lyOut{max-height:180px}
+.tips .warn{border-top:1.5px dashed #E3D8FA;padding-top:10px}
+.warn{margin:12px 0 0;font-size:13px;color:var(--soft);line-height:1.6}
 
 footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -328,16 +331,9 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
 .btn.or{background:#F2784B;color:#fff}
 .terr.ok{color:#1E8A60}
 .terr{color:#D9602F;font-size:14px;font-weight:700;min-height:1.4em;margin:6px 0 0}
-.tshare{display:none;gap:16px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:#FFF8F3;border:1.5px solid #FFE0D0}
-.tshare.on{display:flex}
-.tshare .qr{width:150px;height:150px;flex:none;background:#fff;border-radius:12px;padding:6px}
-.tshare .qr svg{width:100%;height:100%;display:block}
-.tshare b{font:400 18px/1.3 "Jua";display:block;margin-bottom:4px}
-.tshare code{display:block;font-size:12px;word-break:break-all;color:var(--soft);background:#fff;border-radius:8px;padding:6px 8px;margin:6px 0 8px;max-height:64px;overflow:auto}
-.tshare .btn{min-height:40px;font-size:15px;width:100%}
 
 @media(max-width:1000px){.upgrid{grid-template-columns:1fr}}
-@media(max-width:760px){.tshare.on{flex-direction:column}.shead .opt{display:none}.actions .btn.sub{font-size:15px;padding:0 10px}}
+@media(max-width:760px){.shead .opt{display:none}.actions .btn.sub{font-size:15px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -445,11 +441,12 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
       </div>
     </div>
     <div class="ais">
-      <h3>복사한 다음, Gemini에 붙여 넣어요</h3>
+      <h3>연결 앱</h3>
       <div class="row">
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a href="https://suno.com/create" target="_blank" rel="noopener">Suno</a>
       </div>
-      <p>새 탭에서 열려요. '음악 만들기' 도구는 켜지 말고 보통 대화창에 붙여 넣어요.</p>
+      <p>새 탭에서 열려요. 선생님이 알려 준 앱을 써요.</p>
     </div>
   </aside>
 </div>
@@ -458,7 +455,7 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
   <div class="wrap">
     <div class="phead">
       <img src="assets/ai.png" alt="">
-      <div><h2>내 손으로 다듬고 노래 만들기</h2><p>AI 가사를 그대로 쓰지 않아요. 내 말로 다듬어 우리 노래로 만든 다음, Suno로 노래를 만들어요.</p></div>
+      <div><h2>내 손으로 다듬고 노래 만들기</h2><p>AI 가사를 그대로 쓰지 않아요. 내 말로 다듬어 우리 노래로 만든 다음, 노래를 만들어요.</p></div>
     </div>
     <div class="mk">
       <div class="box">
@@ -478,38 +475,28 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
           <label><input type="checkbox" id="m1"> 소리 내어 끝까지 불러 봤어요</label>
           <label><input type="checkbox" id="m2"> 부르기 어려운 곳을 짧게 고쳤어요</label>
           <label><input type="checkbox" id="m3"> 짝이나 모둠에게 들려주고 의견을 들었어요</label>
-          <p class="mstate" id="mstate">미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.</p>
-          <div class="cheer" id="cheer"><img src="assets/mk-hooray.webp" alt=""><div><b>다듬기 미션 완료!</b><span>이제 오른쪽 순서대로 Suno에서 노래를 만들어요.</span></div></div>
+          <p class="mstate" id="mstate">미션을 모두 마치면 노래 만들 때 넣을 가사를 복사할 수 있어요.</p>
+          <div class="cheer" id="cheer"><img src="assets/mk-hooray.webp" alt=""><div><b>다듬기 미션 완료!</b><span>이제 오른쪽 글을 복사해서 노래를 만들어요.</span></div></div>
         </div>
       </div>
       <div class="out">
         <div class="ocard">
-          <div class="oh"><h3>Suno로 노래 만드는 방법</h3><a href="https://suno.com/create" target="_blank" rel="noopener">Suno 열기</a></div>
-          <p>순서대로 따라 하면 돼요. 복사 버튼을 누르고 Suno의 같은 이름 칸에 붙여 넣어요.</p>
-          <ol class="howto">
-            <li><b>Suno 열고 로그인하기</b><span>위의 'Suno 열기'를 누르고, 선생님이 알려 준 계정으로 들어가요.</span></li>
-            <li><b>만들기 화면 열기</b><span>왼쪽 메뉴에서 <em>Create</em>를 누르고, 위쪽에서 <em>Advanced</em>(또는 <em>Custom</em>)를 골라요. 가사와 스타일을 따로 넣는 칸이 나타나요.</span></li>
-            <li><b>Instrumental은 꺼 두기</b><span><em>Instrumental</em>이 켜져 있으면 노래 없이 반주만 나와요. 꺼져 있는지 확인해요.</span></li>
-            <li><b>Lyrics 칸에 가사 넣기</b><span>[Verse], [Chorus] 표시까지 그대로 넣어요. 이 표시를 보고 Suno가 1절과 후렴을 나눠 불러요.</span>
-              <div class="slot"><div class="sl"><b>Lyrics (가사)</b><button type="button" id="cpLyrics" disabled>복사</button></div><pre id="lyOut"></pre></div></li>
-            <li><b>Styles 칸에 음악 스타일 넣기</b><span>장르·분위기·목소리가 영어로 들어 있어요. 영어로 넣어야 Suno가 더 잘 알아들어요.</span>
-              <div class="slot"><div class="sl"><b>Styles (음악 스타일)</b><button type="button" id="cpStyle" disabled>복사</button></div><pre id="style"></pre></div></li>
-            <li><b>Title 칸에 제목 넣기</b><span>노래 목록에 이 이름으로 저장돼요.</span>
-              <div class="slot"><div class="sl"><b>Title (제목)</b><button type="button" id="cpTitle" disabled>복사</button></div><pre id="tiOut"></pre></div></li>
-            <li><b>Create 누르고 기다리기</b><span>보통 노래가 2곡 만들어져요. 1~2분쯤 기다리면 오른쪽 목록에 나타나요.</span></li>
-            <li><b>들어 보고 고르기</b><span>두 곡을 끝까지 들어 보고, 가사가 또렷하고 메시지가 잘 들리는 곡을 골라요.</span></li>
-          </ol>
+          <div class="oh"><h3>노래 만들 때 넣을 글</h3><span class="apps"><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://suno.com/create" target="_blank" rel="noopener">Suno</a></span></div>
+          <p>노래를 만드는 앱에 복사 버튼으로 하나씩 붙여 넣어요.</p>
+          <div class="slot"><div class="sl"><b>가사</b><button type="button" id="cpLyrics" disabled>복사</button></div><pre id="lyOut"></pre></div>
+          <div class="slot"><div class="sl"><b>음악 스타일</b><button type="button" id="cpStyle" disabled>복사</button></div><pre id="style"></pre></div>
+          <div class="slot"><div class="sl"><b>제목</b><button type="button" id="cpTitle" disabled>복사</button></div><pre id="tiOut"></pre></div>
         </div>
         <div class="ocard tips">
           <h3>마음에 안 들 때</h3>
           <ul>
             <li><b>발음이 뭉개져요</b> → 가사에서 긴 줄을 짧게 나누고 다시 만들어요.</li>
-            <li><b>분위기가 달라요</b> → 위에서 장르나 분위기를 바꾸면 Styles 문장이 바뀌어요. 새로 복사해서 넣어요.</li>
+            <li><b>분위기가 달라요</b> → 위에서 장르나 분위기를 바꾸면 음악 스타일 글이 바뀌어요. 새로 복사해서 넣어요.</li>
             <li><b>후렴이 약해요</b> → 가사의 [Chorus]를 한 번 더 넣어 끝부분에서 다시 부르게 해요.</li>
             <li><b>노래가 너무 길어요</b> → [Verse 2]와 두 번째 [Chorus]를 지우고 다시 만들어요.</li>
           </ul>
+          <p class="warn">음악 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 곡 수가 정해져 있으니 꼭 필요할 때만 만들어요. 다 만든 노래는 친구들 앞에서 함께 들어 봐요.</p>
         </div>
-        <p class="warn">음악 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 곡 수가 정해져 있으니 Create는 꼭 필요할 때만 눌러요. 다 만든 노래는 친구들 앞에서 함께 들어 봐요.</p>
       </div>
     </div>
   </div>
@@ -526,18 +513,18 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
         <h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3>
         <p>노래를 다 만들었으면 아래 순서대로 올려요.</p>
         <ol class="howto">
-          <li><b>Suno에서 노래 링크 복사하기</b><span>고른 노래 옆 <em>⋮</em> 또는 <em>Share</em>를 누르고 <em>Copy Link</em>를 눌러요.</span></li>
+          <li><b>만든 노래 챙기기</b><span>노래를 만든 앱(Gemini, Suno 등)에서 <em>공유</em>를 눌러 <em>링크를 복사</em>하거나, <em>다운로드</em>로 노래 파일을 내려받아요.</span></li>
           <li><b>올릴 글 복사하기</b><span>아래 버튼을 누르면 노래 제목, 주제, 가사가 한 번에 복사돼요.</span>
             <div class="slot up2"><div class="sl"><b>패들렛에 올릴 글</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>
           <li><b>패들렛 열고 <em>+</em> 누르기</b><span>제목 칸에 <em>노래 제목과 내 이름</em>을 쓰고, 본문에 복사한 글을 붙여 넣어요.</span></li>
-          <li><b>노래 링크 붙이고 게시하기</b><span>본문 맨 아래에 Suno 노래 링크를 붙여 넣고 <em>게시</em>를 눌러요.</span></li>
+          <li><b>노래 넣고 게시하기</b><span>링크는 본문 맨 아래에 붙여 넣고, 파일은 패들렛의 <em>업로드</em> 버튼으로 올려요. 다 되면 <em>게시</em>를 눌러요.</span></li>
         </ol>
       </div>
       <div class="upcard upgo">
         <div class="upface"><img src="assets/mk-checklist.webp" alt=""><div><b>우리 반 작품 게시판</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 탭에서 열려요.</span></div></div>
         <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true"><img src="../assets/icons/ui/upload.webp" alt="">패들렛에 작품 올리기</a>
         <p class="upstate" id="padState"></p>
-        <button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">선생님: 오늘의 패들렛 주소 넣기</button>
+        <button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">오늘의 패들렛 주소 넣기</button>
       </div>
     </div>
   </div>
@@ -550,15 +537,6 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
     <input id="tUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="패들렛 주소">
     <p class="terr" id="tErr"></p>
     <div class="trow"><button class="btn or" type="button" id="tSave">저장하기</button><button class="btn sub" type="button" id="tClear">주소 지우기</button></div>
-    <div class="tshare" id="tShare">
-      <div class="qr" id="tQr"></div>
-      <div style="flex:1">
-        <b>학생에게 이 링크를 보내요</b>
-        <p style="margin:0">학생이 이 링크나 QR로 들어오면 학생 노트북에서도 버튼이 오늘 패들렛으로 열려요.</p>
-        <code id="tLink"></code>
-        <button class="btn sub" type="button" id="tCopy">학생용 링크 복사</button>
-      </div>
-    </div>
   </div>
 </dialog>
 
@@ -734,7 +712,7 @@ function mission(ly){
   const nl=norm(ly);
   $('mHook').classList.toggle('off',!v.hook);const hOk=!v.hook||nl.includes(norm(v.hook));$('mHook').classList.toggle('on',!!v.hook&&hOk);
   const all=!!ly&&changed>=2&&hOk&&['m1','m2','m3'].every(id=>$(id).checked);
-  $('mstate').textContent=all?'미션 완료! 이제 Suno에 넣을 가사를 복사해요.':(!ly?'미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.':'아직 남은 미션이 있어요. 다 마치면 가사를 복사할 수 있어요.');
+  $('mstate').textContent=all?'미션 완료! 이제 가사를 복사해요.':(!ly?'미션을 모두 마치면 노래 만들 때 넣을 가사를 복사할 수 있어요.':'아직 남은 미션이 있어요. 다 마치면 가사를 복사할 수 있어요.');
   $('mstate').classList.toggle('ok',all);$('cheer').classList.toggle('on',all);
   return all;
 }
@@ -763,7 +741,7 @@ function postText(){
   const info=[v.topic&&('주제: '+v.topic),v.genre&&('장르: '+v.genre),v.mood&&('분위기: '+v.mood)].filter(Boolean);
   if(info.length)t+=info.join(' / ')+'\n';
   if(v.hook)t+='우리 후렴 구호: '+v.hook+'\n';
-  return t+'\n'+ly+'\n\n🔗 노래 링크: ';
+  return t+'\n'+ly+'\n\n🔗 노래 링크(파일로 올리면 지워요): ';
 }
 ['lyrics','songTitle'].forEach(id=>$(id).addEventListener('input',paintSong));
 ['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',paintSong));
@@ -811,24 +789,19 @@ function cleanUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u
   try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch(e){return ''}}
 function getPad(){try{return localStorage.getItem(PAD_KEY)||''}catch(e){return ''}}
 function setPad(u){try{u?localStorage.setItem(PAD_KEY,u):localStorage.removeItem(PAD_KEY)}catch(e){}paintPad()}
-function studentLink(u){return location.href.split(/[?#]/)[0]+'?pad='+encodeURIComponent(u)+'#upload'}
 function paintPad(){const u=getPad(),a=$('padGo');
   if(u){a.href=u;a.setAttribute('aria-disabled','false');$('padState').innerHTML='오늘의 패들렛: <b>'+esc(new URL(u).hostname+new URL(u).pathname).slice(0,60)+'</b>'}
-  else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 오늘의 패들렛 주소가 없어요. 선생님이 알려 준 링크로 다시 들어와요.'}}
-$('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('선생님이 알려 준 링크로 들어오면 열려요')}});
-function showShare(u){const box=$('tShare');if(!u){box.classList.remove('on');return}
-  const link=studentLink(u);$('tLink').textContent=link;box.classList.add('on');
-  try{const q=qrcode(0,'M');q.addData(link);q.make();$('tQr').innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}catch(e){$('tQr').innerHTML=''}}
-$('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';showShare(u);$('tDlg').showModal();if(!u)$('tUrl').focus()});
+  else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 패들렛 주소가 없어요. 선생님이 알려 준 패들렛 주소를 아래 \'오늘의 패들렛 주소 넣기\'에 넣으면 열려요.'}}
+$('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('아래 \'오늘의 패들렛 주소 넣기\'에 주소를 넣어 주세요')}});
+$('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';$('tDlg').showModal();if(!u)$('tUrl').focus()});
 $('tClose').addEventListener('click',()=>$('tDlg').close());
 $('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
 $('tSave').addEventListener('click',()=>{const u=cleanUrl($('tUrl').value);
   if(!u){$('tErr').textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';return}
-  const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이제 아래 학생용 링크를 보내 주세요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
-  $('tUrl').value=u;setPad(u);showShare(u)});
+  const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이 노트북에서는 버튼이 바로 열려요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
+  $('tUrl').value=u;setPad(u)});
 $('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tSave').click()});
-$('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');showShare('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
-$('tCopy').addEventListener('click',()=>copyText(studentLink(getPad()),'학생용 링크를 복사했어요'));
+$('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
 {const q=cleanUrl(new URLSearchParams(location.search).get('pad'));if(q)setPad(q)}
 paintPad();
 
@@ -836,6 +809,5 @@ const had=loadWork();buildMsgs();
 paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
 })();
 </script>
-<script src="qrcode.js"></script>
 </body>
 </html>
