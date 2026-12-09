@@ -15,6 +15,7 @@ const LOOKS=[
   {g:'상상 동물·전통',items:['용','해태','도깨비','봉황','유니콘','요정']},
 ];
 const PERS=['씩씩한','다정한','똑똑한','꼼꼼한','용감한','장난꾸러기','차분한','수줍은','정의로운','부지런한','유쾌한','의리 있는'];
+const PROPS=['망토','왕관','리본','모자','안경','헤드폰','목도리','가방','방패','지팡이','확성기','깃발','돋보기','열쇠','우산','날개','별 목걸이','붓'];
 const COLORS=[['빨강','#D9443A'],['주황','#F08A2E'],['노랑','#F5C935'],['연두','#9ACD4C'],['초록','#2E9E6B'],['하늘','#6CC3EE'],['파랑','#2F6BC4'],['보라','#8A5CC7'],['분홍','#F08BB0'],['갈색','#946543'],['검정·흰색','linear-gradient(90deg,#222 50%,#fff 50%)'],['무지개','conic-gradient(#D9443A,#F5C935,#2E9E6B,#2F6BC4,#8A5CC7,#D9443A)']];
 const TONES=['파스텔톤','선명하게'];
 const STYLES=[
@@ -52,7 +53,7 @@ $('maker').innerHTML=
  +step(1,'s1',M.topicTitle,'thought-bubble','','하나를 고르면 그 주제에 어울리는 구호와 능력이 아래에 나타나요.','<div class="topics" id="topics"></div>'+own('topicOwn',M.topicOwnPh,30,true))
  +step(2,'s2','캐릭터가 외칠 구호','burst-bubble','꼭 골라요','그림 속 말풍선에 들어갈 말이에요. 캠페인송 후렴 구호를 그대로 써도 좋아요.','<div id="slogans"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('sloganOwn','예: 비밀번호는 나만 알기',20,true)+'<p class="lenwarn" id="lenwarn">짧을수록 AI가 글씨를 또렷하게 써요. 12글자 안쪽이 좋아요.</p>')
  +step(3,'s3','무엇을 닮았나요?','rainbow-star','2개까지','묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn','예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
- +step(4,'s4','성격과 특별한 능력','lightning','','성격은 표정과 자세로, 능력은 소품이나 몸의 특징으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>주제에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('powerOwn','예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true))
+ +step(4,'s4','성격, 능력, 소품','lightning','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>주제에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('powerOwn','예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
  +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일</div><div class="chips" id="styles"></div>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,true))
  +step(6,'s6','이름과 그림 구성','lightbulb','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
@@ -81,8 +82,8 @@ $('maker').innerHTML=
  +'<div class="trow"><button class="btn red" type="button" id="tSave">저장하기</button><button class="btn line" type="button" id="tClear">주소 지우기</button></div></div></dialog>';
 
 /* ===== 상태 ===== */
-const S={topic:null,slogan:null,looks:[],tab:0,pers:[],power:null,colors:[],tone:null,style:null,layout:0};
-const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','colorOwn','styleOwn','layoutOwn','cname','idea'];
+const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,layout:0};
+const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','propOwn','colorOwn','styleOwn','layoutOwn','cname','idea'];
 const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);let tt;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1700)}
 
@@ -132,6 +133,7 @@ function buildLooks(){const el=$('looks');el.innerHTML='';
     el.appendChild(b)});}
 const lookName=id=>{const [g,i]=id.split('-').map(Number);return LOOKS[g]&&LOOKS[g].items[i]};
 chipSet($('pers'),PERS,'pers',{multi:true,max:2});
+chipSet($('props'),PROPS,'props',{multi:true,max:2});
 chipSet($('colors'),COLORS,'colors',{multi:true,max:2,color:true});
 chipSet($('tones'),TONES,'tone');
 chipSet($('styles'),STYLES,'style',{own:'styleOwn'});
@@ -145,12 +147,13 @@ function vals(){
   const t=typeof S.topic==='number'?M.topics[S.topic]:null;
   const looks=S.looks.map(lookName).filter(Boolean);if(txt('lookOwn'))looks.push(txt('lookOwn'));
   const pers=S.pers.map(i=>PERS[i]);if(txt('persOwn'))pers.push(txt('persOwn'));
+  const props=S.props.map(i=>PROPS[i]);if(txt('propOwn'))props.push(txt('propOwn'));
   const colors=S.colors.map(i=>COLORS[i][0]);if(txt('colorOwn'))colors.push(txt('colorOwn'));
   const st=S.style==='own'?(txt('styleOwn')?[txt('styleOwn'),'']:null):S.style!==null?STYLES[S.style]:null;
   const lay=S.layout==='own'?(txt('layoutOwn')?[txt('layoutOwn'),txt('layoutOwn')]:null):LAYOUTS[S.layout]||null;
   return{topic:S.topic==='own'?txt('topicOwn'):t?t.ko:'',
     slogan:pickOwn('slogan',t?t.slogans:[],'sloganOwn'),looks,pers,
-    power:pickOwn('power',t?t.powers:[],'powerOwn'),colors,tone:S.tone!==null?TONES[S.tone]:'',
+    power:pickOwn('power',t?t.powers:[],'powerOwn'),props,colors,tone:S.tone!==null?TONES[S.tone]:'',
     style:st,layout:lay,name:txt('cname'),idea:txt('idea')};
 }
 const doneOf=v=>[!!v.topic,!!v.slogan,v.looks.length>0,v.pers.length>0&&!!v.power,v.colors.length>0&&!!v.style,!!(v.name||v.idea)];
@@ -162,6 +165,7 @@ function build(v,html){
   if(v.looks.length)t+='[닮은 모습] '+v.looks.map(m).join(' + ')+(v.looks.length>1?' (자연스럽게 섞은 모습)':'')+'\n';
   if(v.pers.length)t+='[성격] '+v.pers.map(m).join(', ')+'\n';
   if(v.power)t+='[특별한 능력] '+m(v.power)+'\n';
+  if(v.props.length)t+='[소품] '+v.props.map(m).join(', ')+'\n';
   if(v.colors.length||v.tone)t+='[대표 색] '+v.colors.map(m).join(', ')+(v.tone?(v.colors.length?', ':'')+m(v.tone):'')+'\n';
   if(v.style)t+='[그림 스타일] '+m(v.style[0])+(v.style[1]?' ('+v.style[1]+')':'')+'\n';
   if(v.layout)t+='[그림 구성] '+(S.layout==='own'?m(v.layout[1]):m(v.layout[0])+' - '+v.layout[1])+'\n';
@@ -170,6 +174,7 @@ function build(v,html){
   t+='\n꼭 지켜 줘\n'
    +(v.slogan?'- 구호 "'+v.slogan+'"는 한글 그대로, 글자와 띄어쓰기를 하나도 바꾸지 말고 크고 또렷한 글씨로 넣어 줘. 구호 말고 다른 글자는 넣지 마.\n':'')
    +'- 성격은 표정과 자세로, 특별한 능력은 소품이나 몸의 특징으로 한눈에 보이게 그려 줘.\n'
+   +(v.props.length?'- 소품은 캐릭터가 손에 들거나 몸에 단 모습으로 꼭 넣어 줘.\n':'')
    +(v.idea?'- 나의 아이디어를 그림에 꼭 넣어 줘.\n':'')
    +'- 캐릭터가 화면 가운데에 크게 보이게 하고, 배경은 단순하게 해 줘.\n'
    +'- 무섭거나 폭력적인 모습 없이 밝고 친근하게, 따라 그릴 수 있을 만큼 단순한 모양으로 그려 줘.\n'
@@ -183,6 +188,7 @@ function shortText(v){
   if(v.looks.length)p.push(v.looks.join('와 ')+'을 닮은 모습');
   if(v.pers.length)p.push(v.pers.join(', ')+' 표정');
   if(v.power)p.push(v.power);
+  if(v.props.length)p.push(v.props.join(', ')+' 소품');
   if(v.colors.length||v.tone)p.push([...v.colors,v.tone].filter(Boolean).join(', ')+' 색');
   if(v.slogan)p.push('말풍선 안에 한글로 "'+v.slogan+'"');
   p.push('흰 배경, 가운데에 크게');
@@ -208,6 +214,7 @@ function postText(v){
   if(v.looks.length)L.push('닮은 모습: '+v.looks.join(' + '));
   if(v.pers.length)L.push('성격: '+v.pers.join(', '));
   if(v.power)L.push('특별한 능력: '+v.power);
+  if(v.props.length)L.push('소품: '+v.props.join(', '));
   if(v.style)L.push('그림 스타일: '+v.style[0]);
   L.push('','한 줄 소개: ');
   return L.join('\n');
@@ -224,7 +231,7 @@ function paint(){
   const pk=$('picked');pk.innerHTML='';
   if(S.looks.length){pk.append('고른 것:');S.looks.forEach(id=>{const b=document.createElement('b');b.textContent=lookName(id);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',lookName(id)+' 빼기');
     x.addEventListener('click',()=>{S.looks.splice(S.looks.indexOf(id),1);paint();saveSoon()});b.appendChild(x);pk.appendChild(b)})}
-  paintChips($('pers'),'pers',true,2);paintChips($('colors'),'colors',true,2);paintChips($('tones'),'tone');
+  paintChips($('pers'),'pers',true,2);paintChips($('props'),'props',true,2);paintChips($('colors'),'colors',true,2);paintChips($('tones'),'tone');
   paintChips($('styles'),'style');$('styleOwnBox').hidden=S.style!=='own';
   paintChips($('layouts'),'layout');$('layoutOwnBox').hidden=S.layout!=='own';
   const v=vals(),d=doneOf(v),n=d.filter(Boolean).length;
@@ -259,7 +266,7 @@ let resetArm=0;
 $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.querySelector('span');
   if(Date.now()-resetArm>3000){resetArm=Date.now();lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='var(--red)';
     setTimeout(()=>{lbl.textContent='처음부터 다시';rb.style.borderColor=''},3000);return}
-  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],power:null,colors:[],tone:null,style:null,layout:0});
+  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,layout:0});
   FIELDS.forEach(id=>$(id).value='');buildTopic();buildLooks();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 
 /* ===== 자동 저장 (이 노트북에만) ===== */
@@ -273,7 +280,7 @@ function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   one('tone',TONES.length);one('style',STYLES.length,true);one('layout',LAYOUTS.length,true);if(S.layout===null)S.layout=0;
   if(Number.isInteger(d.S.tab)&&LOOKS[d.S.tab])S.tab=d.S.tab;
   const arr=(k,ok,max)=>{if(Array.isArray(d.S[k]))S[k]=d.S[k].filter(ok).slice(0,max)};
-  arr('looks',x=>typeof x==='string'&&!!lookName(x),2);arr('pers',x=>Number.isInteger(x)&&PERS[x],2);arr('colors',x=>Number.isInteger(x)&&COLORS[x],2);
+  arr('looks',x=>typeof x==='string'&&!!lookName(x),2);arr('pers',x=>Number.isInteger(x)&&PERS[x],2);arr('props',x=>Number.isInteger(x)&&PROPS[x],2);arr('colors',x=>Number.isInteger(x)&&COLORS[x],2);
   FIELDS.forEach(id=>{if(d.f&&typeof d.f[id]==='string')$(id).value=d.f[id]});
   return S.topic!==null||FIELDS.some(id=>$(id).value)}catch(e){return false}}
 
