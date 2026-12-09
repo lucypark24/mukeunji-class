@@ -14,10 +14,7 @@
 .mstage{position:relative;height:210px}
 .mstage .moon{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFF6DF 0%,#F8E6BD 62%,#EFD39B 100%)}
 .mstage img.who{position:absolute;left:50%;bottom:0;height:200px;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(43,35,32,.18))}
-.mstage .dk{position:absolute;height:auto;filter:drop-shadow(0 3px 5px rgba(43,35,32,.12))}
-.mstage .crane{width:110px;left:4%;top:0}
-.mstage .swirl{width:96px;left:10%;bottom:16px}
-.mstage .branch{width:92px;right:2%;top:24px}
+.mstage .cloud{width:120px;left:0;top:14px}
 
 /* 본문 */
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:24px;padding-bottom:50px}

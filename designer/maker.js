@@ -65,9 +65,6 @@ const LAYOUTS=[
   ['앞·옆·뒤 설정화','같은 캐릭터의 앞모습, 옆모습, 뒷모습을 나란히 그린 캐릭터 설정화. 구호는 그림 위쪽에 제목처럼 한 줄로 넣어 줘.','sheet'],
   ['표정 스티커 4개','같은 캐릭터의 표정이 다른 스티커 4개(기쁨, 놀람, 응원, 단호함)를 2×2로. 구호는 응원 스티커 하나에만 말풍선으로 넣어 줘.','sticker'],
 ];
-const DK='../assets/icons/deco/';
-const FIX_IC=['scroll-brush','window','banner','crane','flower-pattern','mountain-cloud'];
-const TIP_IC=['janggu','plum','fan','lucky-bag','brush','scroll'];
 const TIPS=[
   ['글씨는 짧게, 따옴표로','AI는 한글을 자주 틀려요. 짧게 쓰고 따옴표로 묶어 정확히 알려 줘요.','안전을 지키자는 말을 넣어 줘','"내 정보는 내가 지켜요" (12자 안쪽)','2'],
   ['무엇을 닮았는지 분명하게','AI는 "귀엽게"보다 "무엇을 닮았는지"를 들어야 그려요.','귀여운 캐릭터','자물쇠를 닮은 고양이','3'],
@@ -87,8 +84,8 @@ const step=(n,id,title,deco,opt,hint,body)=>'<article class="step" id="'+id+'"><
 const own=(id,ph,max,hidden,label)=>'<div class="own"'+(hidden?' hidden':'')+' id="'+id+'Box">'+(label?'<label for="'+id+'">직접 쓰기</label>':'')+'<input id="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'" aria-label="직접 쓰기"></div>';
 
 $('maker').innerHTML=
-'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>캐릭터 주문서 잘 쓰는 비법 <img class="hic" src="../assets/icons/hanok/open-book.webp" alt=""></h2><p>AI는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
- +'<div class="tipgrid">'+TIPS.map((t,i)=>'<div class="tip"><img class="tic" src="../assets/icons/hanok/'+TIP_IC[i]+'.webp" alt=""><div class="th"><span class="tn">비법 '+(i+1)+'</span><span class="tw">'+(t[4]==='고치기'?'고치기에서 써요':t[4]+'번 단계에서 써요')+'</span></div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex"><div class="bad"><b>✕</b>'+esc(t[2])+'</div><div class="good"><b>○</b>'+esc(t[3])+'</div></div></div>').join('')+'</div>'
+'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>캐릭터 주문서 잘 쓰는 비법</h2><p>AI는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
+ +'<div class="tipgrid">'+TIPS.map((t,i)=>'<div class="tip"><div class="th"><span class="tn">비법 '+(i+1)+'</span><span class="tw">'+(t[4]==='고치기'?'고치기에서 써요':t[4]+'번 단계에서 써요')+'</span></div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex"><div class="bad"><b>✕</b>'+esc(t[2])+'</div><div class="good"><b>○</b>'+esc(t[3])+'</div></div></div>').join('')+'</div>'
  +'<div class="tipgo"><a class="btn red" href="#make">비법 알았어요, 설계 시작! <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>'
  +'</div></section>'
 +'<div class="wrap main" id="make"><div class="steps">'
@@ -100,18 +97,18 @@ $('maker').innerHTML=
  +step(6,'s6','이름과 그림 구성','hanok/inkstone','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
- +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>캐릭터 그림 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div><img class="odeco" src="../assets/icons/hanok/desk.webp" alt="">'
+ +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>캐릭터 그림 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
  +'<div class="bar"><div class="lbl"><span>나의 캐릭터 설계</span><b id="cnt">0 / 6</b></div><div class="track"><i id="fill"></i></div></div>'
  +'<div class="prompt" id="prompt" aria-live="polite"></div>'
  +'<div class="actions"><button class="btn red big" id="copy" type="button" disabled>'+IC_COPY+'<span>주문서 복사하기</span></button>'
  +'<button class="btn line" id="save" type="button">'+IC_SAVE+'글 파일로 저장</button><button class="btn line" id="reset" type="button">'+IC_RESET+'<span>처음부터 다시</span></button></div></div>'
- +'<div class="ais"><h3><img src="../assets/icons/hanok/square-lantern.webp" alt="">그림 AI 열기</h3><div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">빙 이미지</a></div>'
+ +'<div class="ais"><h3>그림 AI 열기</h3><div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">빙 이미지</a></div>'
  +'<p>새 창에서 열려요. 선생님이 알려 준 앱을 써요. 빙 이미지는 긴 글이 다 안 들어가서 <button type="button" id="copyShort" style="border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer">짧은 주문서 복사</button>를 써요.</p></div>'
 +'</aside></div>'
-+'<div class="knotline" aria-hidden="true"><img src="'+DK+'flower-knot.webp" alt=""><img src="'+DK+'obang-flower.webp" alt=""><img src="'+DK+'flower-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>그림이 마음에 안 들 때 <img class="hic" src="../assets/icons/hanok/inkstone.webp" alt=""></h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
++'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/flower-knot.webp" alt=""><img src="../assets/icons/deco/obang-flower.webp" alt=""><img src="../assets/icons/deco/flower-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
-+'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/done.webp" alt=""><div><h2>패들렛에 캐릭터 걸기 <img class="hic" src="../assets/icons/hanok/scroll.webp" alt=""></h2><p>완성한 캐릭터를 우리 반 패들렛에 걸어요. 친구들 캐릭터에 댓글로 응원해 줘요.</p></div></div>'
- +'<div class="upgrid"><div class="upcard"><h3><img src="../assets/icons/hanok/knot.webp" alt="">올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
++'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/done.webp" alt=""><div><h2>패들렛에 캐릭터 걸기</h2><p>완성한 캐릭터를 우리 반 패들렛에 걸어요. 친구들 캐릭터에 댓글로 응원해 줘요.</p></div></div>'
+ +'<div class="upgrid"><div class="upcard"><h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
   +'<li><b>그림 내려받기</b><span>그림 AI에서 그림을 누르고 <em>다운로드</em> 버튼으로 노트북에 저장해요.</span></li>'
   +'<li><b>캐릭터 소개 글 복사하기</b><span>아래 버튼을 누르면 이름, 주제, 구호, 모습이 한 번에 복사돼요.</span><div class="slot"><div class="sl"><b>패들렛에 올릴 글</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>'
   +'<li><b>패들렛 열고 <em>+</em> 누르기</b><span>제목 칸에 <em>캐릭터 이름과 내 이름</em>을 쓰고, 본문에 복사한 글을 붙여 넣어요.</span></li>'
@@ -267,7 +264,7 @@ const FIXES=[
   ['배경을 깨끗하게','캐릭터만 남기고 배경을 흰색으로 바꿔요.',()=>'캐릭터와 구호는 그대로 두고 배경만 깨끗한 흰색으로 바꿔 줘.'],
 ];
 const fxEl=$('fixes');
-FIXES.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='fx';b.innerHTML='<img class="fic" src="'+DK+FIX_IC[i]+'.webp" alt=""><b>'+f[0]+'</b>'+f[1]+'<em>고치는 말 복사</em>';
+FIXES.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='fx';b.innerHTML='<b>'+f[0]+'</b>'+f[1]+'<em>고치는 말 복사</em>';
   b.addEventListener('click',()=>copyText(f[2](vals()),'복사했어요! 같은 대화창에 붙여 넣어요'));fxEl.appendChild(b)});
 
 function postText(v){
