@@ -118,6 +118,12 @@ section{padding:40px 0 56px}
 .keys{display:flex;gap:5px;margin-top:2px}
 .keys b{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center;font:400 14px/1 "Jua";color:#1D6A48;box-shadow:0 3px 0 #A9DCC2}
 
+/* 아이디 쏙쏙: 하늘 + 복사 버튼 */
+.a-acct{--bg:#E3F4FF;--ink2:#245E94;--tint:rgba(255,255,255,.7)}
+.credmini{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.credmini span{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:12px;padding:6px 6px 6px 12px;font:600 14px/1 ui-monospace,monospace;color:#245E94}
+.credmini b{font:400 13px/1 "Jua";background:#5AA9F5;color:#fff;border-radius:8px;padding:6px 10px}
+
 /* 칠판 게임: 진짜 칠판 */
 .a-chalk{--bg:#2F5148;--ink2:#F6F3E8;--tint:rgba(255,255,255,.12);border:0;box-shadow:inset 0 0 0 8px #B98A5E,inset 0 0 0 10px #8E6440;padding:30px}
 .a-chalk h3{font-family:"Gaegu","Jua",sans-serif;font-weight:700;font-size:32px;letter-spacing:.01em}
@@ -146,7 +152,7 @@ section{padding:40px 0 56px}
 .a-char h3{font-family:"Song Myung","Jua",serif;font-size:27px}
 
 /* 디지털 안전 캠페인송: 라벤더 + 오선지 */
-.a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7);grid-column:span 4}
+.a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7)}
 .a-song p{max-width:40em}
 .a-song .staff{max-width:none}
 .a-song .staff{height:22px;background:repeating-linear-gradient(180deg,rgba(91,63,168,.28) 0 1.5px,transparent 1.5px 5px);border-radius:2px;position:relative;margin:2px 0}
@@ -198,7 +204,6 @@ footer .r{margin-left:auto}
   section{padding:20px 0 40px}
   .head{margin-bottom:16px}
   .bento{grid-template-columns:repeat(8,minmax(0,1fr));gap:18px}
-  .a-song{grid-column:span 4}
   .app h3{font-size:30px}
   .app p{font-size:16px}
   .tool{font-size:21px}
@@ -212,7 +217,7 @@ footer .r{margin-left:auto}
 
 @media(max-width:960px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .app{grid-column:span 1}.a-helper,.a-song{grid-column:span 2;grid-row:auto}
+  .app{grid-column:span 1}.a-helper{grid-column:span 2;grid-row:auto}
 }
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;padding-top:36px;text-align:center}
@@ -320,6 +325,16 @@ footer .r{margin-left:auto}
           <div class="keycaps" aria-hidden="true"><b>Shift</b><b>Ctrl</b><b>한/영</b><b>Enter</b><b>Esc</b></div>
           <p>키보드 특수키를 살펴보고, 17가지 미션으로 눌러 보고, 과거 시험 10문제로 장원 급제에 도전해요.</p>
           <a class="go" href="keys/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="app a-acct" data-k="class">
+          <div class="top">
+            <div><span class="kind">수업 진행 · 로그인</span><h3>아이디 쏙쏙</h3></div>
+            <img src="assets/st-v.png" alt="">
+          </div>
+          <div class="credmini" aria-hidden="true"><span>class3_05<b>복사</b></span><span>abcd1234<b>복사</b></span></div>
+          <p>엑셀 명단을 넣으면 학생이 자기 번호를 눌러 아이디·비밀번호를 복사해요. 전자칠판에서도, 방 번호로 학생 기기에서도 써요.</p>
+          <a class="go" href="account/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
         <article class="app a-chalk" data-k="play">
