@@ -144,8 +144,6 @@ td.del img{width:20px;height:20px;display:block}
 .cred.copied{border-color:#7FD3A2;background:#F2FBF5}
 .cred .lab{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
 .cred .val{font:600 clamp(20px,4vw,26px)/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;overflow-wrap:anywhere;user-select:all}
-.cred .val.mask{letter-spacing:.18em;color:var(--soft);user-select:none}
-.cred .peek{border:0;background:none;color:var(--lav);font-weight:700;font-size:13.5px;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
 .copy{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 22px;border-radius:18px;border:0;background:var(--lav);color:#fff;font:400 20px/1 "Jua";box-shadow:0 5px 0 #6A4FB0;transition:transform .08s,box-shadow .08s,background .2s}
 .copy:active{transform:translateY(3px);box-shadow:0 2px 0 #6A4FB0}
 .copy img{width:24px;height:24px;filter:brightness(0) invert(1)}
@@ -258,7 +256,6 @@ td.del img{width:20px;height:20px;display:block}
         <div class="opts">
           <div class="field"><label for="title">화면 제목 (선택)</label><input id="title" maxlength="40" placeholder="예: 3반 엔트리 계정"></div>
           <div class="field"><label for="site">로그인할 사이트 주소 (선택)</label><input id="site" maxlength="300" inputmode="url" placeholder="예: playentry.org"></div>
-          <label class="check"><input type="checkbox" id="optHide" checked><span>비밀번호는 처음에 가리기<small>복사는 가린 채로도 돼요. ‘보기’를 누르면 보여요.</small></span></label>
           <label class="check"><input type="checkbox" id="optKeep"><span>이 컴퓨터에 명단 기억하기<small>끄면 창을 닫을 때 명단이 사라져요. 교실 공용 컴퓨터라면 끄는 게 안전해요.</small></span></label>
         </div>
       </div>
@@ -317,7 +314,7 @@ td.del img{width:20px;height:20px;display:block}
   <div class="box">
     <div class="who"><div class="no" id="sNo"></div><div><h2 id="sName"></h2><p>내 이름이 맞는지 확인해요.</p></div><button class="x" type="button" id="sClose" aria-label="닫기"><img src="../assets/icons/ui/cancel.webp" alt=""></button></div>
     <div class="cred" id="cId"><div class="lab">아이디</div><div class="val" id="sId"></div><button class="copy" type="button" data-copy="id"><img src="../assets/icons/ui/document.webp" alt=""><span>복사</span></button></div>
-    <div class="cred" id="cPw"><div class="lab">비밀번호 <button class="peek" type="button" id="peek">보기</button></div><div class="val" id="sPw"></div><button class="copy" type="button" data-copy="pw"><img src="../assets/icons/ui/document.webp" alt=""><span>복사</span></button></div>
+    <div class="cred" id="cPw"><div class="lab">비밀번호</div><div class="val" id="sPw"></div><button class="copy" type="button" data-copy="pw"><img src="../assets/icons/ui/document.webp" alt=""><span>복사</span></button></div>
     <div class="how"><img src="../assets/icons/lightbulb.webp" alt=""><span>복사를 누른 뒤 로그인 칸을 누르고 <kbd>Ctrl</kbd> + <kbd>V</kbd> 로 붙여 넣어요. 휴대폰·태블릿은 칸을 꾹 눌러 ‘붙여넣기’를 골라요.</span></div>
     <a class="btn ghost sitebtn" id="siteBtn" target="_blank" rel="noopener" hidden><img class="ic" src="../assets/icons/ui/link.webp" alt=""><span id="siteTxt">로그인 사이트 열기</span></a>
   </div>
@@ -352,14 +349,14 @@ const COLORS=[['#FFE3EC','#C0396B'],['#FFF1C2','#A86A00'],['#DDF5E6','#1D6A48'],
 let toastT; function toast(t){ const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,2600) }
 
 /* ===== 상태 ===== */
-const S={rows:[],title:'',site:'',hide:true,keep:false, mode:'setup', role:'teacher', code:null, done:new Set(), offs:[], closing:false};
+const S={rows:[],title:'',site:'',keep:false, mode:'setup', role:'teacher', code:null, done:new Set(), offs:[], closing:false};
 
 function loadSaved(){
   const d=store.get('acct-list')||store.get('acct-list',localStorage);
-  if(d&&Array.isArray(d.rows)){ Object.assign(S,{rows:d.rows,title:d.title||'',site:d.site||'',hide:d.hide!==false,keep:!!d.keep}) }
+  if(d&&Array.isArray(d.rows)){ Object.assign(S,{rows:d.rows,title:d.title||'',site:d.site||'',keep:!!d.keep}) }
 }
 function save(){
-  const d={rows:S.rows,title:S.title,site:S.site,hide:S.hide,keep:S.keep};
+  const d={rows:S.rows,title:S.title,site:S.site,keep:S.keep};
   store.set('acct-list',d);
   if(S.keep) store.set('acct-list',d,localStorage); else store.del('acct-list',localStorage);
 }
@@ -484,7 +481,6 @@ $('#file').onchange=e=>{ const f=e.target.files[0]; if(f) readFile(f); e.target.
 drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) readFile(f) });
 $('#title').oninput=e=>{S.title=e.target.value;save()};
 $('#site').oninput=e=>{S.site=e.target.value.trim();save()};
-$('#optHide').onchange=e=>{S.hide=e.target.checked;save()};
 $('#optKeep').onchange=e=>{S.keep=e.target.checked;save()};
 
 /* ===== 화면 바꾸기 ===== */
@@ -503,7 +499,7 @@ $('#toEdit').onclick=()=>{ if(S.code){ show('room'); return } show('setup'); fil
 $('#startBoard').onclick=()=>{ S.done.clear(); renderPick(); show('pick') };
 $('#showBoard').onclick=()=>{ renderPick(); show('pick') };
 $('#goJoin').onclick=()=>{ S.role='student'; show('join'); $('#jCode').focus() };
-function fillSetup(){ $('#title').value=S.title; $('#site').value=S.site; $('#optHide').checked=S.hide; $('#optKeep').checked=S.keep; renderTable() }
+function fillSetup(){ $('#title').value=S.title; $('#site').value=S.site; $('#optKeep').checked=S.keep; renderTable() }
 
 /* ===== 번호판 ===== */
 const sorted=()=>S.rows.map((r,i)=>({...r,i})).sort((a,b)=>{ const x=parseFloat(a.n),y=parseFloat(b.n); return (isNaN(x)||isNaN(y))?String(a.n).localeCompare(b.n,'ko',{numeric:true}):x-y });
@@ -519,22 +515,20 @@ $('#q').oninput=renderPick;
 $('#kids').onclick=e=>{ const b=e.target.closest('.kid'); if(b) openSheet(+b.dataset.i) };
 
 /* ===== 아이디·비번 창 ===== */
-let cur=-1, idleT, peekOn=false;
+let cur=-1, idleT;
 function openSheet(i){
-  const r=S.rows[i]; if(!r) return; cur=i; peekOn=!S.hide;
+  const r=S.rows[i]; if(!r) return; cur=i;
   const [c,k]=COLORS[i%COLORS.length]; const no=$('#sNo'); no.style.setProperty('--c',c); no.style.setProperty('--k',k); no.textContent=r.n;
   $('#sName').textContent=r.name||`${r.n}번`;
   $('#sId').textContent=r.id||'(없음)';
   $('#cId').hidden=!r.id; $('#cPw').hidden=!r.pw;
-  paintPw(); $$('.cred').forEach(x=>x.classList.remove('copied')); $$('.copy span').forEach(s=>s.textContent='복사');
+  $('#sPw').textContent=r.pw; $$('.cred').forEach(x=>x.classList.remove('copied')); $$('.copy span').forEach(s=>s.textContent='복사');
   const site=normUrl(S.site); $('#siteBtn').hidden=!site; if(site){ $('#siteBtn').href=site; $('#siteTxt').textContent=`로그인 사이트 열기 (${site.replace(/^https?:\/\//,'').replace(/\/$/,'')})` }
   $('#sheet').hidden=false; $('#sheet .copy:not([hidden])')?.focus(); bump();
 }
-function paintPw(){ const r=S.rows[cur]; if(!r) return; const v=$('#sPw'); v.textContent=peekOn?r.pw:'●'.repeat(Math.min(Math.max(r.pw.length,4),10)); v.classList.toggle('mask',!peekOn); $('#peek').textContent=peekOn?'가리기':'보기' }
 function closeSheet(){ $('#sheet').hidden=true; cur=-1; clearTimeout(idleT) }
 // 교실 화면에 남아 있지 않게, 1분 동안 아무것도 안 하면 저절로 닫혀요
 function bump(){ clearTimeout(idleT); idleT=setTimeout(closeSheet,60000) }
-$('#peek').onclick=()=>{ peekOn=!peekOn; paintPw(); bump() };
 $('#sClose').onclick=closeSheet;
 $('#sheet').onclick=e=>{ if(e.target.id==='sheet') closeSheet() };
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#sheet').hidden) closeSheet() });
@@ -627,7 +621,7 @@ const roomUrl=code=>location.href.split(/[?#]/)[0]+'?r='+code; // 지금 열린 
 
 async function publish(){
   const uid=await ready(), code=S.code;
-  const sealed=await seal(code,{rows:S.rows.map(r=>({n:r.n,name:r.name,id:r.id,pw:r.pw})),title:S.title,site:S.site,hide:S.hide});
+  const sealed=await seal(code,{rows:S.rows.map(r=>({n:r.n,name:r.name,id:r.id,pw:r.pw})),title:S.title,site:S.site});
   await Net.set(`rooms/${code}/info`,{app:'account',owner:uid,status:'open',created:Net.now(),exp:Net.now()+ROOM_HOURS*3600e3,...sealed});
   await Net.onDisconnectRemove(`rooms/${code}/info`);
 }
@@ -687,7 +681,7 @@ async function joinRoom(code){
     $('#connMsg').textContent='선생님 화면과 잠깐 끊겼어요. 이미 받은 명단은 그대로 쓸 수 있어요.'; $('#connMsg').hidden=false;
   }));
 }
-async function take(code,info){ const d=await unseal(code,info); S.rows=d.rows||[]; S.title=d.title||''; S.site=d.site||''; S.hide=d.hide!==false; S.lastBox=info.box; S.exp=info.exp||0 }
+async function take(code,info){ const d=await unseal(code,info); S.rows=d.rows||[]; S.title=d.title||''; S.site=d.site||''; S.lastBox=info.box; S.exp=info.exp||0 }
 function leaveStudent(msg){
   S.offs.forEach(f=>f&&f()); S.offs=[]; S.code=null; S.rows=[]; S.title=''; S.site=''; S.done.clear(); store.del('acct-join');
   $('#connMsg').hidden=true; $('#jCode').value=''; show('join'); $('#jErr').textContent=msg||'';
