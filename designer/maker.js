@@ -18,20 +18,47 @@ const PERS=['씩씩한','다정한','똑똑한','꼼꼼한','용감한','장난�
 const PROPS=['망토','왕관','리본','모자','안경','헤드폰','목도리','가방','방패','지팡이','확성기','깃발','돋보기','열쇠','우산','날개','별 목걸이','붓'];
 const COLORS=[['빨강','#D9443A'],['주황','#F08A2E'],['노랑','#F5C935'],['연두','#9ACD4C'],['초록','#2E9E6B'],['하늘','#6CC3EE'],['파랑','#2F6BC4'],['보라','#8A5CC7'],['분홍','#F08BB0'],['갈색','#946543'],['검정·흰색','linear-gradient(90deg,#222 50%,#fff 50%)'],['무지개','conic-gradient(#D9443A,#F5C935,#2E9E6B,#2F6BC4,#8A5CC7,#D9443A)']];
 const TONES=['파스텔톤','선명하게'];
-const STYLES=[
-  ['귀여운 스티커','굵은 외곽선과 하얀 테두리가 있는 귀여운 스티커 그림'],
-  ['민화','한국 전통 민화 느낌, 한지 바탕, 오방색, 부드러운 먹선'],
-  ['수묵화','먹의 번짐과 붓 터치가 살아 있는 수묵 담채화'],
-  ['수채화','맑고 부드럽게 번지는 수채화'],
-  ['크레파스','크레파스로 그린 듯한 거친 질감의 따뜻한 그림'],
-  ['클레이','말랑말랑한 점토 인형 느낌의 클레이 아트'],
-  ['3D 애니메이션','애니메이션 영화 같은 귀여운 3D 그림'],
-  ['웹툰','깔끔한 선과 밝은 채색의 웹툰 그림'],
-  ['픽셀아트','옛날 게임 같은 픽셀 아트'],
-  ['종이 오리기','색종이를 오려 겹친 듯한 페이퍼컷 아트'],
-  ['이모티콘','메신저 이모티콘처럼 단순하고 표정이 큰 그림'],
-  ['마스코트 로고','단순한 도형과 굵은 선의 마스코트 로고 디자인'],
+const STYLE_GROUPS=[
+  {g:'귀엽게',items:[
+    ['귀여운 스티커','굵은 외곽선과 하얀 테두리가 있는 귀여운 스티커 그림'],
+    ['이모티콘','메신저 이모티콘처럼 단순하고 표정이 큰 그림'],
+    ['2등신 캐릭터','머리가 크고 몸이 작은 2등신 귀여운 캐릭터'],
+    ['마스코트 로고','단순한 도형과 굵은 선의 마스코트 로고 디자인'],
+    ['동글동글 플랫','동그란 모양과 평평한 색으로 그린 플랫 일러스트']]},
+  {g:'우리 전통',items:[
+    ['민화','한국 전통 민화 느낌, 한지 바탕, 오방색, 부드러운 먹선'],
+    ['수묵화','먹의 번짐과 붓 터치가 살아 있는 수묵 담채화'],
+    ['단청 무늬','궁궐 단청처럼 선명한 오방색 무늬를 살린 그림'],
+    ['목판화','나무에 새겨 찍은 듯한 굵은 선의 목판화'],
+    ['한지 공예','한지를 찢어 붙인 듯한 부드러운 종이 질감']]},
+  {g:'그리기 재료',items:[
+    ['수채화','맑고 부드럽게 번지는 수채화'],
+    ['크레파스','크레파스로 그린 듯한 거친 질감의 따뜻한 그림'],
+    ['색연필','색연필로 꼼꼼히 칠한 부드러운 그림'],
+    ['유화','붓 자국이 두껍게 살아 있는 유화'],
+    ['마커 펜','마커로 선명하게 칠한 손그림'],
+    ['파스텔','가루가 번진 듯 부드러운 파스텔 그림']]},
+  {g:'입체·만들기',items:[
+    ['클레이','말랑말랑한 점토 인형 느낌의 클레이 아트'],
+    ['3D 애니메이션','애니메이션 영화 같은 귀여운 3D 그림'],
+    ['피규어','책상 위에 세워 둔 작은 장난감 피규어 사진 느낌'],
+    ['털실 인형','털실로 뜨개질해 만든 인형 느낌'],
+    ['블록 장난감','작은 조립 블록을 쌓아 만든 모습'],
+    ['종이 오리기','색종이를 오려 겹친 듯한 페이퍼컷 아트']]},
+  {g:'디지털·게임',items:[
+    ['웹툰','깔끔한 선과 밝은 채색의 웹툰 그림'],
+    ['픽셀아트','옛날 게임 같은 픽셀 아트'],
+    ['게임 캐릭터','모바일 게임 속 캐릭터 일러스트'],
+    ['네온 사인','어두운 배경에 빛나는 네온 선으로 그린 그림'],
+    ['로우폴리','삼각형 조각을 이어 붙인 로우폴리 3D']]},
+  {g:'재미있게',items:[
+    ['동화책 삽화','따뜻한 동화책 속 삽화'],
+    ['팝아트','굵은 선과 강한 색, 점무늬의 팝아트'],
+    ['낙서 두들','공책에 펜으로 끄적인 듯한 귀여운 낙서'],
+    ['스테인드글라스','색유리 조각을 이어 붙인 스테인드글라스'],
+    ['만화 신문','옛날 신문 만화 같은 흑백 선 그림']]},
 ];
+const STYLES=STYLE_GROUPS.flatMap((g,gi)=>g.items.map(it=>[it[0],it[1],gi]));
 const LAYOUTS=[
   ['구호 말풍선과 한 장','캐릭터 한 명이 구호를 외치는 그림 한 장. 구호는 캐릭터 옆 말풍선 안에 넣어 줘.'],
   ['구호 현수막 포스터','캐릭터가 구호가 적힌 현수막을 들고 있는 세로 포스터.'],
@@ -66,7 +93,7 @@ $('maker').innerHTML=
  +step(2,'s2','캐릭터가 외칠 구호','burst-bubble','꼭 골라요','그림 속 말풍선에 들어갈 말이에요. 캠페인송 후렴 구호를 그대로 써도 좋아요.','<div id="slogans"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('sloganOwn','예: 비밀번호는 나만 알기',20,true)+'<p class="lenwarn" id="lenwarn">짧을수록 AI가 글씨를 또렷하게 써요. 12글자 안쪽이 좋아요.</p>')
  +step(3,'s3','무엇을 닮았나요?','rainbow-star','2개까지','묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn','예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
  +step(4,'s4','성격, 능력, 소품','lightning','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>주제에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('powerOwn','예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
- +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일</div><div class="chips" id="styles"></div>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,true))
+ +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,true))
  +step(6,'s6','이름과 그림 구성','lightbulb','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
@@ -94,7 +121,7 @@ $('maker').innerHTML=
  +'<div class="trow"><button class="btn red" type="button" id="tSave">저장하기</button><button class="btn line" type="button" id="tClear">주소 지우기</button></div></div></dialog>';
 
 /* ===== 상태 ===== */
-const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,layout:0};
+const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:0};
 const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','propOwn','colorOwn','styleOwn','layoutOwn','cname','idea'];
 const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);let tt;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1700)}
@@ -148,7 +175,14 @@ chipSet($('pers'),PERS,'pers',{multi:true,max:2});
 chipSet($('props'),PROPS,'props',{multi:true,max:2});
 chipSet($('colors'),COLORS,'colors',{multi:true,max:2,color:true});
 chipSet($('tones'),TONES,'tone');
-chipSet($('styles'),STYLES,'style',{own:'styleOwn'});
+const stabs=$('stabs');
+STYLE_GROUPS.forEach((g,gi)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=g.g;
+  b.addEventListener('click',()=>{S.stab=gi;buildStyles();paint()});stabs.appendChild(b)});
+function buildStyles(){const el=$('styles');el.innerHTML='';
+  STYLES.forEach((st,i)=>{if(st[2]!==S.stab)return;const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.textContent=st[0];
+    b.addEventListener('click',()=>{S.style=(S.style===i)?null:i;paint()});el.appendChild(b)});
+  const b=document.createElement('button');b.type='button';b.className='chip mine';b.textContent='직접 쓰기';b.dataset.i='own';
+  b.addEventListener('click',()=>{S.style=(S.style==='own')?null:'own';paint();if(S.style==='own')$('styleOwn').focus()});el.appendChild(b);}
 chipSet($('layouts'),LAYOUTS,'layout',{own:'layoutOwn',keep:true});
 FIELDS.forEach(id=>$(id).addEventListener('input',paint));
 
@@ -244,7 +278,8 @@ function paint(){
   if(S.looks.length){pk.append('고른 것:');S.looks.forEach(id=>{const b=document.createElement('b');b.textContent=lookName(id);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',lookName(id)+' 빼기');
     x.addEventListener('click',()=>{S.looks.splice(S.looks.indexOf(id),1);paint();saveSoon()});b.appendChild(x);pk.appendChild(b)})}
   paintChips($('pers'),'pers',true,2);paintChips($('props'),'props',true,2);paintChips($('colors'),'colors',true,2);paintChips($('tones'),'tone');
-  paintChips($('styles'),'style');$('styleOwnBox').hidden=S.style!=='own';
+  [...stabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===S.stab));paintChips($('styles'),'style');
+  {const sp=$('stylePicked');sp.innerHTML='';if(typeof S.style==='number'&&STYLES[S.style][2]!==S.stab){sp.append('고른 스타일:');const bb=document.createElement('b');bb.textContent=STYLES[S.style][0]+' ('+STYLE_GROUPS[STYLES[S.style][2]].g+')';sp.appendChild(bb)}}$('styleOwnBox').hidden=S.style!=='own';
   paintChips($('layouts'),'layout');$('layoutOwnBox').hidden=S.layout!=='own';
   const v=vals(),d=doneOf(v),n=d.filter(Boolean).length;
   d.forEach((x,i)=>$('s'+(i+1)).classList.toggle('done',x));
@@ -278,8 +313,8 @@ let resetArm=0;
 $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.querySelector('span');
   if(Date.now()-resetArm>3000){resetArm=Date.now();lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='var(--red)';
     setTimeout(()=>{lbl.textContent='처음부터 다시';rb.style.borderColor=''},3000);return}
-  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,layout:0});
-  FIELDS.forEach(id=>$(id).value='');buildTopic();buildLooks();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
+  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:0});
+  FIELDS.forEach(id=>$(id).value='');buildTopic();buildLooks();buildStyles();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 
 /* ===== 자동 저장 (이 노트북에만) ===== */
 const SAVE_KEY='mk-designer-'+M.key+'-v1';let saveT;
@@ -289,7 +324,7 @@ function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   one('topic',M.topics.length,true);
   const t=typeof S.topic==='number'?M.topics[S.topic]:null;
   one('slogan',t?t.slogans.length:0,true);one('power',t?t.powers.length:0,true);
-  one('tone',TONES.length);one('style',STYLES.length,true);one('layout',LAYOUTS.length,true);if(S.layout===null)S.layout=0;
+  one('tone',TONES.length);one('style',STYLES.length,true);if(Number.isInteger(d.S.stab)&&STYLE_GROUPS[d.S.stab])S.stab=d.S.stab;one('layout',LAYOUTS.length,true);if(S.layout===null)S.layout=0;
   if(Number.isInteger(d.S.tab)&&LOOKS[d.S.tab])S.tab=d.S.tab;
   const arr=(k,ok,max)=>{if(Array.isArray(d.S[k]))S[k]=d.S[k].filter(ok).slice(0,max)};
   arr('looks',x=>typeof x==='string'&&!!lookName(x),2);arr('pers',x=>Number.isInteger(x)&&PERS[x],2);arr('props',x=>Number.isInteger(x)&&PROPS[x],2);arr('colors',x=>Number.isInteger(x)&&COLORS[x],2);
@@ -318,5 +353,5 @@ $('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');$('tErr'
 {const q=cleanUrl(new URLSearchParams(location.search).get('pad'));if(q)setPad(q)}
 paintPad();
 
-const had=loadWork();buildTopic();buildLooks();paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
+const had=loadWork();buildTopic();buildLooks();buildStyles();paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
 })();
