@@ -105,7 +105,7 @@ $('maker').innerHTML=
  +'<div class="ais"><h3>그림 AI 열기</h3><div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">빙 이미지</a></div>'
  +'<p>새 창에서 열려요. 선생님이 알려 준 앱을 써요. 빙 이미지는 긴 글이 다 안 들어가서 <button type="button" id="copyShort" style="border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer">짧은 주문서 복사</button>를 써요.</p></div>'
 +'</aside></div>'
-+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
++'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/flower-knot.webp" alt=""><img src="../assets/icons/deco/obang-flower.webp" alt=""><img src="../assets/icons/deco/flower-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
 +'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/done.webp" alt=""><div><h2>패들렛에 캐릭터 걸기</h2><p>완성한 캐릭터를 우리 반 패들렛에 걸어요. 친구들 캐릭터에 댓글로 응원해 줘요.</p></div></div>'
  +'<div class="upgrid"><div class="upcard"><h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
