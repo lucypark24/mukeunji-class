@@ -93,7 +93,7 @@ $('maker').innerHTML=
  +step(2,'s2','캐릭터가 외칠 구호','burst-bubble','꼭 골라요','그림 속 말풍선에 들어갈 말이에요. 캠페인송 후렴 구호를 그대로 써도 좋아요.','<div id="slogans"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('sloganOwn','예: 비밀번호는 나만 알기',20,true)+'<p class="lenwarn" id="lenwarn">짧을수록 AI가 글씨를 또렷하게 써요. 12글자 안쪽이 좋아요.</p>')
  +step(3,'s3','무엇을 닮았나요?','rainbow-star','2개까지','묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn','예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
  +step(4,'s4','성격, 능력, 소품','lightning','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>주제에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('powerOwn','예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
- +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,true))
+ +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,false,true))
  +step(6,'s6','이름과 그림 구성','lightbulb','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
@@ -181,9 +181,8 @@ STYLE_GROUPS.forEach((g,gi)=>{const b=document.createElement('button');b.type='b
   b.addEventListener('click',()=>{S.stab=gi;buildStyles();paint()});stabs.appendChild(b)});
 function buildStyles(){const el=$('styles');el.innerHTML='';
   STYLES.forEach((st,i)=>{if(st[2]!==S.stab)return;const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.textContent=st[0];
-    b.addEventListener('click',()=>{S.style=(S.style===i)?null:i;paint()});el.appendChild(b)});
-  const b=document.createElement('button');b.type='button';b.className='chip mine';b.textContent='직접 쓰기';b.dataset.i='own';
-  b.addEventListener('click',()=>{S.style=(S.style==='own')?null:'own';paint();if(S.style==='own')$('styleOwn').focus()});el.appendChild(b);}
+    b.addEventListener('click',()=>{S.style=(S.style===i)?null:i;if(S.style!==null)$('styleOwn').value='';paint()});el.appendChild(b)});}
+$('styleOwn').addEventListener('input',()=>{const v=txt('styleOwn');if(v)S.style='own';else if(S.style==='own')S.style=null;paint()});
 chipSet($('layouts'),LAYOUTS,'layout',{own:'layoutOwn',keep:true});
 FIELDS.forEach(id=>$(id).addEventListener('input',paint));
 // 그림 구성 예시 (선생님이 만든 예시 그림, 눌러서 크게 보기)
@@ -295,7 +294,7 @@ function paint(){
     x.addEventListener('click',()=>{S.looks.splice(S.looks.indexOf(id),1);paint();saveSoon()});b.appendChild(x);pk.appendChild(b)})}
   paintChips($('pers'),'pers',true,2);paintChips($('props'),'props',true,2);paintChips($('colors'),'colors',true,2);paintChips($('tones'),'tone');
   [...stabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===S.stab));paintChips($('styles'),'style');
-  {const sp=$('stylePicked');sp.innerHTML='';if(typeof S.style==='number'&&STYLES[S.style][2]!==S.stab){sp.append('고른 스타일:');const bb=document.createElement('b');bb.textContent=STYLES[S.style][0]+' ('+STYLE_GROUPS[STYLES[S.style][2]].g+')';sp.appendChild(bb)}}$('styleOwnBox').hidden=S.style!=='own';
+  {const sp=$('stylePicked');sp.innerHTML='';if(typeof S.style==='number'&&STYLES[S.style][2]!==S.stab){sp.append('고른 스타일:');const bb=document.createElement('b');bb.textContent=STYLES[S.style][0]+' ('+STYLE_GROUPS[STYLES[S.style][2]].g+')';sp.appendChild(bb)}}
   paintChips($('layouts'),'layout');$('layoutOwnBox').hidden=S.layout!=='own';
   const v=vals(),d=doneOf(v),n=d.filter(Boolean).length;
   d.forEach((x,i)=>$('s'+(i+1)).classList.toggle('done',x));
