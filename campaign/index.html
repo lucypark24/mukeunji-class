@@ -471,10 +471,9 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
           <div class="auto">
             <div class="ck" id="mHook"><i></i><span>우리 후렴 구호가 들어갔어요</span></div>
           </div>
-          <label><input type="checkbox" id="m1"> 소리 내어 끝까지 불러 봤어요</label>
-          <label><input type="checkbox" id="m2"> 부르기 어려운 곳을 짧게 고쳤어요</label>
-          <label><input type="checkbox" id="m3"> 짝이나 모둠에게 들려주고 의견을 들었어요</label>
-          <p class="mstate" id="mstate">미션을 모두 마치면 노래 만들 때 넣을 가사를 복사할 수 있어요.</p>
+          <label><input type="checkbox" id="m1"> 가사를 읽어 보고 체크했어요</label>
+          <label><input type="checkbox" id="m2"> 고칠 부분을 고쳤어요</label>
+          <p class="mstate" id="mstate">미션을 마치면 칭찬 도장을 받아요.</p>
           <div class="cheer" id="cheer"><img src="assets/mk-hooray.webp" alt=""><div><b>다듬기 미션 완료!</b><span>이제 오른쪽 글을 복사해서 노래를 만들어요.</span></div></div>
         </div>
       </div>
@@ -708,8 +707,8 @@ function mission(ly){
   const o=new Set(lyLines(ORIG).map(norm));
   const nl=norm(ly);
   $('mHook').classList.toggle('off',!v.hook);const hOk=!v.hook||nl.includes(norm(v.hook));$('mHook').classList.toggle('on',!!v.hook&&hOk);
-  const all=!!ly&&hOk&&['m1','m2','m3'].every(id=>$(id).checked);
-  $('mstate').textContent=all?'미션 완료! 이제 가사를 복사해요.':(!ly?'미션을 모두 마치면 노래 만들 때 넣을 가사를 복사할 수 있어요.':'아직 남은 미션이 있어요. 다 마치면 가사를 복사할 수 있어요.');
+  const all=!!ly&&hOk&&['m1','m2'].every(id=>$(id).checked);
+  $('mstate').textContent=all?'미션 완료!':(!ly?'가사를 붙여 넣고 미션을 해 봐요.':'남은 미션을 마치면 칭찬 도장을 받아요.');
   $('mstate').classList.toggle('ok',all);$('cheer').classList.toggle('on',all);
   return all;
 }
@@ -724,7 +723,7 @@ function paintSong(){
   $('cpStyle').disabled=noGenre;
   if(noGenre)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
   if(ly){$('lyOut').textContent=ly}else{$('lyOut').innerHTML='<span class="ph">왼쪽에 가사를 붙여 넣으면 여기에 나타나요.</span>'}
-  $('cpLyrics').disabled=!done;
+  $('cpLyrics').disabled=!ly;
   if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">제목을 쓰면 여기에 나타나요.</span>'}
   $('cpTitle').disabled=!ti;
   const post=postText();
@@ -741,7 +740,7 @@ function postText(){
   return t+'\n'+ly+'\n\n🔗 노래 링크(파일로 올리면 지워요): ';
 }
 ['lyrics','songTitle'].forEach(id=>$(id).addEventListener('input',paintSong));
-['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',paintSong));
+['m1','m2'].forEach(id=>$(id).addEventListener('change',paintSong));
 $('lyrics').addEventListener('paste',()=>{if(!$('lyrics').value.trim())setTimeout(()=>{ORIG=$('lyrics').value.trim();paintSong()},0)});
 
 async function copyText(t,msg){
@@ -767,7 +766,7 @@ $('cpPost').addEventListener('click',()=>copyText(postText(),'올릴 글을 복�
 const SAVE_KEY='mk-campaign-work-v1',FIELDS=['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'];
 let saveT;
 function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{try{
-  const d={S,f:{},m:['m1','m2','m3'].map(id=>$(id).checked),o:ORIG};FIELDS.forEach(id=>d.f[id]=$(id).value);
+  const d={S,f:{},m:['m1','m2'].map(id=>$(id).checked),o:ORIG};FIELDS.forEach(id=>d.f[id]=$(id).value);
   localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}},300)}
 function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)return false;
   const ok=k=>d.S[k]===null||d.S[k]==='own'||Number.isInteger(d.S[k]);
@@ -775,10 +774,10 @@ function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   if(S.topic!==null&&!TOPICS[S.topic])S.topic=null;
   if(Array.isArray(d.S.msgs))S.msgs=d.S.msgs.filter(Number.isInteger).slice(0,2);
   FIELDS.forEach(id=>{if(typeof d.f[id]==='string')$(id).value=d.f[id]});
-  (d.m||[]).forEach((c,i)=>$('m'+(i+1)).checked=!!c);ORIG=typeof d.o==='string'?d.o:'';
+  (d.m||[]).slice(0,2).forEach((c,i)=>$('m'+(i+1)).checked=!!c);ORIG=typeof d.o==='string'?d.o:'';
   return FIELDS.some(id=>$(id).value)||S.topic!==null}catch(e){return false}}
 document.querySelectorAll('.chips,#topics').forEach(el=>el.addEventListener('click',saveSoon));
-['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',saveSoon));
+['m1','m2'].forEach(id=>$(id).addEventListener('change',saveSoon));
 
 // 오늘의 패들렛: 선생님이 넣은 주소를 이 컴퓨터에 기억, 학생은 ?pad= 링크로 받음
 const PAD_KEY='mk-campaign-padlet';
