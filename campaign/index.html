@@ -103,6 +103,9 @@ button,textarea,input{font:inherit;color:inherit}
 .words input{width:0}
 .own input{flex:1;min-height:46px;border:2px solid #fff;border-radius:14px;padding:0 14px;font-size:16px;background:#fff}
 .own input:focus{outline:none;border-color:var(--c)}
+.own[hidden]{display:none}
+.chip.mine{border-style:dashed;border-color:var(--c);color:var(--c)}
+.chip.mine[aria-pressed="true"]{border-style:solid;color:#fff}
 
 /* 오른쪽 프롬프트 */
 .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
@@ -326,6 +329,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
       <div class="shead"><span class="num">3</span><h2>어떤 장르로 만들까요?</h2></div>
       <p class="hint">노래의 스타일을 하나 골라요.</p>
       <div class="chips" id="genres"></div>
+      <div class="own" id="genreOwnBox" hidden><input id="genreOwn" maxlength="30" placeholder="장르 직접 쓰기 (예: 동요, 아카펠라, 밴드 뮤직)" aria-label="장르 직접 쓰기"></div>
     </article>
 
     <article class="step c-yel" id="s4">
@@ -333,6 +337,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
       <p class="hint">어떤 느낌으로, 누가 부르면 좋을까요?</p>
       <div class="sub">노래 분위기</div>
       <div class="chips" id="moods"></div>
+      <div class="own" id="moodOwnBox" hidden><input id="moodOwn" maxlength="30" placeholder="분위기 직접 쓰기 (예: 시원하게 터지는, 차분하지만 힘 있는)" aria-label="노래 분위기 직접 쓰기"></div>
       <div class="sub">부르는 목소리</div>
       <div class="chips" id="voices"></div>
     </article>
@@ -522,9 +527,14 @@ function chipSet(el,list,key,opts={}){
     });
     el.appendChild(b);
   });
+  if(opts.own){
+    const b=document.createElement('button');b.type='button';b.className='chip mine';b.textContent='직접 쓰기';b.dataset.i='own';
+    b.addEventListener('click',()=>{S[key]=(S[key]==='own')?null:'own';paint();if(S[key]==='own')$(opts.own).focus()});
+    el.appendChild(b);
+  }
 }
 function paintChips(el,key,multi,max){
-  [...el.children].forEach(b=>{const i=+b.dataset.i;const on=multi?S[key].includes(i):S[key]===i;b.setAttribute('aria-pressed',on);
+  [...el.children].forEach(b=>{const i=b.dataset.i==='own'?'own':+b.dataset.i;const on=multi?S[key].includes(i):S[key]===i;b.setAttribute('aria-pressed',on);
     if(multi)b.setAttribute('aria-disabled',(!on&&S[key].length>=max)?'true':'false')});
 }
 
@@ -537,14 +547,15 @@ function buildMsgs(){const r=$('msgs');
   if(S.topic===null){r.innerHTML='<p class="empty">먼저 1번에서 주제를 골라 주세요.</p>';return}
   const box=document.createElement('div');box.className='chips';r.innerHTML='';r.appendChild(box);
   chipSet(box,TOPICS[S.topic].m,'msgs',{multi:true,max:2});}
-chipSet($('genres'),GENRES,'genre');chipSet($('moods'),MOODS,'mood');chipSet($('voices'),VOICES,'voice');chipSet($('hearers'),HEARERS,'hearer');
-['msgOwn','hook','title','scene','w1','w2','w3'].forEach(id=>$(id).addEventListener('input',paint));
+chipSet($('genres'),GENRES,'genre',{own:'genreOwn'});chipSet($('moods'),MOODS,'mood',{own:'moodOwn'});chipSet($('voices'),VOICES,'voice');chipSet($('hearers'),HEARERS,'hearer');
+['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3'].forEach(id=>$(id).addEventListener('input',paint));
+const pick=(key,list,ownId)=>S[key]==='own'?$(ownId).value.trim():S[key]!==null?list[S[key]][0]:'';
 
 function vals(){
   const t=S.topic!==null?TOPICS[S.topic]:null;
   const msgs=t?S.msgs.map(i=>t.m[i]):[];const own=$('msgOwn').value.trim();if(own)msgs.push(own);
   return{t,topic:t?t.ko:'',msgs,
-    genre:S.genre!==null?GENRES[S.genre][0]:'',mood:S.mood!==null?MOODS[S.mood][0]:'',voice:S.voice!==null?VOICES[S.voice][0]:'',
+    genre:pick('genre',GENRES,'genreOwn'),mood:pick('mood',MOODS,'moodOwn'),voice:S.voice!==null?VOICES[S.voice][0]:'',
     hearer:S.hearer!==null?HEARERS[S.hearer]:'',hook:$('hook').value.trim(),title:$('title').value.trim(),
     scene:$('scene').value.trim(),words:['w1','w2','w3'].map(id=>$(id).value.trim()).filter(Boolean)};
 }
@@ -555,7 +566,7 @@ function build(v,html){
   if(v.topic)t+='[주제] '+m(v.topic)+'\n';
   if(v.msgs.length)t+='[꼭 전할 메시지] '+v.msgs.map(m).join(', ')+'\n';
   if(v.genre)t+='[장르] '+m(v.genre)+'\n';
-  if(v.mood)t+='[분위기] '+m(v.mood)+' 느낌\n';
+  if(v.mood)t+='[분위기] '+m(v.mood)+(/느낌$/.test(v.mood)?'':' 느낌')+'\n';
   if(v.voice)t+='[부르는 사람] '+m(v.voice)+'\n';
   if(v.hearer)t+='[들려줄 사람] '+m(v.hearer)+'\n';
   if(v.scene)t+='[내가 떠올린 장면] '+m(v.scene)+'\n';
@@ -580,6 +591,7 @@ function paint(){
   [...tEl.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.topic));
   const mb=document.querySelector('#msgs .chips');if(mb)paintChips(mb,'msgs',true,2);
   paintChips($('genres'),'genre');paintChips($('moods'),'mood');paintChips($('voices'),'voice');paintChips($('hearers'),'hearer');
+  $('genreOwnBox').hidden=S.genre!=='own';$('moodOwnBox').hidden=S.mood!=='own';
   const v=vals(),n=count(v);
   $('s1').classList.toggle('done',!!v.topic);$('s2').classList.toggle('done',v.msgs.length>0);$('s3').classList.toggle('done',!!v.genre);
   $('s4').classList.toggle('done',!!(v.mood&&v.voice));$('s5').classList.toggle('done',!!(v.scene&&v.words.length));$('s6').classList.toggle('done',!!(v.hearer||v.title));
@@ -590,15 +602,16 @@ function paint(){
   else p.innerHTML=build(v,true);
   const ok=!!(v.topic&&v.genre&&v.scene&&v.words.length);
   $('copy').disabled=!ok;
-  $('copy').querySelector('span').textContent=ok?'프롬프트 복사하기':(!v.topic?'주제를 먼저 골라요':!v.genre?'장르를 골라요':'5번 나의 아이디어를 써요');
+  $('copy').querySelector('span').textContent=ok?'프롬프트 복사하기':(!v.topic?'주제를 먼저 골라요':!v.genre?(S.genre==='own'?'장르를 직접 써요':'장르를 골라요'):'5번 나의 아이디어를 써요');
   paintSong();
 }
 
 // 노래 만들기
 function styleText(){
   const parts=[];
-  if(S.genre!==null)parts.push(GENRES[S.genre][1]);
-  if(S.mood!==null)parts.push(MOODS[S.mood][1]);
+  const own=id=>$(id).value.trim();
+  if(S.genre==='own'){if(own('genreOwn'))parts.push(own('genreOwn'))}else if(S.genre!==null)parts.push(GENRES[S.genre][1]);
+  if(S.mood==='own'){if(own('moodOwn'))parts.push(own('moodOwn'))}else if(S.mood!==null)parts.push(MOODS[S.mood][1]);
   if(S.voice!==null)parts.push(VOICES[S.voice][1]);
   parts.push('Korean lyrics, clear pronunciation, campaign song, catchy singalong chorus');
   return parts.join(', ');
@@ -625,8 +638,9 @@ function paintSong(){
   const lines=ly?ly.split('\n').filter(s=>s.trim()).length:0;
   $('lyinfo').textContent=ly?('가사 '+lines+'줄을 붙여 넣었어요.'+(/\[(verse|chorus)/i.test(ly)?'':' [Verse], [Chorus] 표시가 있으면 노래가 더 잘 나와요.')):'아직 가사가 없어요.';
   $('style').textContent=styleText();
-  $('cpStyle').disabled=S.genre===null;
-  if(S.genre===null)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
+  const noGenre=!vals().genre;
+  $('cpStyle').disabled=noGenre;
+  if(noGenre)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
   if(ly){$('lyOut').textContent=ly}else{$('lyOut').innerHTML='<span class="ph">왼쪽에 가사를 붙여 넣으면 여기에 나타나요.</span>'}
   $('cpLyrics').disabled=!done;
   if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">제목을 쓰면 여기에 나타나요.</span>'}
@@ -645,7 +659,7 @@ $('save').addEventListener('click',()=>{const v=vals();if($('copy').disabled){to
   const blob=new Blob([build(v,false)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=(v.title||v.topic)+' 캠페인송 가사 프롬프트.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('글 파일로 저장했어요')});
 $('reset').addEventListener('click',()=>{Object.assign(S,{topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null});
-  ['msgOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();$('make').scrollIntoView();toast('처음부터 다시 해요')});
+  ['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();$('make').scrollIntoView();toast('처음부터 다시 해요')});
 $('cpStyle').addEventListener('click',()=>copyText(styleText(),'음악 스타일을 복사했어요'));
 $('cpLyrics').addEventListener('click',()=>copyText($('lyrics').value.trim(),'가사를 복사했어요'));
 $('cpTitle').addEventListener('click',()=>copyText($('songTitle').value.trim(),'제목을 복사했어요'));
