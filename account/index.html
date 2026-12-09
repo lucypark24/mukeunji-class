@@ -54,6 +54,24 @@ main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
 .intro>img{width:150px;filter:drop-shadow(0 8px 12px rgba(74,59,92,.15))}
 .studentlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;color:var(--lav);background:#fff;border:0;border-radius:999px;padding:8px 16px;box-shadow:0 2px 8px rgba(138,108,207,.15)}
 
+.box{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:20px 22px;margin-bottom:20px}
+.box h2{font-size:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.box h2 img{width:30px;height:30px}
+.box h2 small{font:400 14px/1.4 "Noto Sans KR";color:var(--soft)}
+.box h2 .pill{margin-left:auto}
+.boxform{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.boxform input[type=text],.boxform input[type=password]{flex:1 1 180px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#FDFCFF}
+.boxform .check{padding:6px 10px}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.sv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);background:#FAF7FF;border-radius:16px;padding:12px 40px 12px 14px;transition:border-color .15s,transform .15s}
+.sv:hover{border-color:var(--lav);transform:translateY(-2px)}
+.sv b{font:400 18px/1.3 "Jua"}
+.sv span{font-size:13px;color:var(--soft)}
+.sv .rm{position:absolute;right:6px;top:6px;border:0;background:none;padding:6px;border-radius:10px;opacity:.55}
+.sv .rm:hover{opacity:1;background:#FFF0F2}
+.sv .rm img{width:18px;height:18px;display:block}
+.sv.on{border-color:var(--lav);background:var(--lav2)}
+.boxempty{color:var(--soft);font-size:14px;margin:12px 0 0}
 .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px}
 .card h2{font-size:22px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -66,6 +84,7 @@ main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
 .drop span{font-size:13.5px;color:var(--soft)}
 .or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:14px 0 10px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+textarea::placeholder{color:#A99CBD;font-family:"Noto Sans KR",sans-serif;font-size:14px}
 textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:14.5px/1.55 ui-monospace,"Noto Sans KR",monospace;background:#FDFCFF}
 textarea:focus,input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 3px var(--lav2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -240,6 +259,29 @@ td.del img{width:20px;height:20px;display:block}
       <img src="../assets/st-idea.png" alt="">
     </div>
 
+    <div class="box" id="boxCard">
+      <div id="boxClosed">
+        <h2><img src="../assets/icons/ui/folder.webp" alt="">내 명단함 <small>명단을 한곳에 모아 두고, 어느 컴퓨터에서든 눌러서 불러와요.</small></h2>
+        <form class="boxform" id="boxForm" autocomplete="off">
+          <input type="text" id="boxName" maxlength="30" placeholder="명단함 이름 (예: 묵은지)" aria-label="명단함 이름">
+          <input type="password" id="boxPw" maxlength="40" placeholder="비밀번호 (4글자 이상)" aria-label="명단함 비밀번호" autocomplete="new-password">
+          <button class="btn main" type="submit"><img class="ic" src="../assets/icons/ui/folder.webp" alt="">명단함 열기</button>
+          <label class="check"><input type="checkbox" id="boxKeep"><span>이 컴퓨터에서 계속 열어 두기</span></label>
+        </form>
+        <p class="hint">처음이면 새 명단함이 만들어져요. 다른 컴퓨터에서도 같은 이름과 비밀번호를 넣으면 같은 명단함이 열려요.</p>
+        <p class="msg" id="boxMsg" role="status"></p>
+      </div>
+      <div id="boxOpen" hidden>
+        <h2><img src="../assets/icons/ui/folder.webp" alt=""><span id="boxTitle">내 명단함</span><button class="pill" type="button" id="boxClose"><span class="t">명단함 닫기</span></button></h2>
+        <div class="row">
+          <button class="btn main" type="button" id="boxSave"><img class="ic" src="../assets/icons/ui/save.webp" alt="">지금 명단 저장하기</button>
+          <span class="hint" style="margin:0">아래 ‘화면 제목’이 저장 이름이 돼요. 같은 이름이면 새로 고쳐 저장해요.</span>
+        </div>
+        <div class="saved" id="saved"></div>
+        <p class="msg" id="boxMsg2" role="status"></p>
+      </div>
+    </div>
+
     <div class="grid2">
       <div class="card">
         <h2><span class="n">1</span>명단 넣기</h2>
@@ -250,9 +292,10 @@ td.del img{width:20px;height:20px;display:block}
           <input type="file" id="file" accept=".xlsx,.csv,.txt,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
         </label>
         <div class="or">또는 엑셀에서 복사해서 붙여넣기</div>
-        <textarea id="paste" placeholder="번호	이름	아이디	비밀번호&#10;1	김하늘	sky01	abcd1234&#10;2	이바다	sea02	efgh5678" spellcheck="false"></textarea>
+        <textarea id="paste" placeholder="① 엑셀에서 번호~비밀번호 칸을 드래그하고 Ctrl + C&#10;② 여기를 누르고 Ctrl + V → 바로 명단이 만들어져요&#10;&#10;(예시) 번호  이름  아이디  비밀번호 / 1  김하늘  sky01  abcd1234" spellcheck="false" aria-label="엑셀에서 복사한 명단 붙여넣기"></textarea>
         <div class="row">
           <button class="btn main" type="button" id="pasteBtn"><img class="ic" src="../assets/icons/ui/plus.webp" alt="">명단에 넣기</button>
+          <button class="btn ghost" type="button" id="demoBtn"><img class="ic" src="../assets/icons/sparkles.webp" alt="">예시로 해 보기</button>
           <button class="btn ghost" type="button" id="tplBtn"><img class="ic" src="../assets/icons/ui/download.webp" alt="">엑셀 양식 받기</button>
         </div>
         <p class="msg" id="inMsg" role="status"></p>
@@ -493,7 +536,11 @@ $('#tbody').addEventListener('input',e=>{ const inp=e.target.closest('input'); i
 $('#tbody').addEventListener('click',e=>{ const b=e.target.closest('.del button'); if(!b) return; S.rows.splice(+b.closest('tr').dataset.i,1); save(); renderTable() });
 $('#addRow').onclick=()=>{ const last=S.rows.at(-1); S.rows.push({n:String(last&&/^\d+$/.test(last.n)?+last.n+1:S.rows.length+1),name:'',id:'',pw:''}); save(); renderTable(); $('#tbody tr:last-child input[data-k=name]')?.focus() };
 $('#clearRows').onclick=()=>{ if(!S.rows.length||!confirm('명단을 모두 지울까요?')) return; S.rows=[]; save(); renderTable(); $('#inMsg').textContent='' };
-$('#pasteBtn').onclick=()=>{ const t=$('#paste').value; if(!t.trim()){ $('#inMsg').className='msg bad'; $('#inMsg').textContent='붙여 넣은 내용이 없어요.'; $('#paste').focus(); return } addRows(toRows(splitText(t))); $('#paste').value='' };
+function takePaste(){ const t=$('#paste').value; if(!t.trim()){ $('#inMsg').className='msg bad'; $('#inMsg').textContent='아직 붙여 넣은 내용이 없어요. 회색 글씨는 예시예요. 엑셀에서 칸을 드래그해 Ctrl + C로 복사하고, 위 칸을 누른 뒤 Ctrl + V 해 주세요.'; $('#paste').focus(); return } addRows(toRows(splitText(t))); $('#paste').value='' }
+$('#pasteBtn').onclick=takePaste;
+// 붙여 넣으면 버튼을 안 눌러도 바로 명단에 들어가요
+$('#paste').addEventListener('paste',()=>setTimeout(()=>{ if($('#paste').value.trim()) takePaste() },0));
+$('#demoBtn').onclick=()=>{ if(S.rows.length&&!confirm('지금 명단을 예시 명단으로 바꿀까요?')) return; const names=['김하늘','이바다','박구름','최별','정햇살','강노을']; S.rows=names.map((n,i)=>({n:String(i+1),name:n,id:'student'+String(i+1).padStart(2,'0'),pw:'abcd'+(1000+i*111)})); save(); renderTable(); $('#inMsg').className='msg ok'; $('#inMsg').textContent='예시 명단 6명을 넣었어요. 아래 ‘이 화면에서 쓰기’를 눌러 보세요.' };
 $('#tplBtn').onclick=()=>{
   const csv='\uFEFF번호,이름,아이디,비밀번호\r\n1,김하늘,sky01,abcd1234\r\n2,이바다,sea02,efgh5678\r\n';
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='아이디_명단_양식.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -576,7 +623,7 @@ function normUrl(s){ s=(s||'').trim(); if(!s) return ''; if(!/^https?:\/\//i.tes
 $('#endBtn').onclick=async()=>{
   if(!confirm(S.code?'방을 닫고 명단을 지울까요?\n학생 기기의 명단도 함께 사라져요.':'명단을 지우고 처음 화면으로 갈까요?')) return;
   if(S.code) await closeRoom();
-  wipe(); S.role='teacher'; show('setup'); fillSetup(); toast('명단을 지웠어요. 수고하셨어요!');
+  wipe(); if(Box.id&&!store.get('acct-box',localStorage)) Box.close(); S.role='teacher'; show('setup'); fillSetup(); toast('명단을 지웠어요. 수고하셨어요!');
 };
 
 /* ===== 방 (학생 기기로) ===== */
@@ -679,6 +726,56 @@ async function closeRoom(){
   S.code=null; store.del('acct-host');
 }
 
+
+/* ===== 내 명단함: 선생님이 정한 이름+비밀번호로 books/{8자리}에 명단을 잠가서 저장 (타자 검정 기록장과 같은 방식) ===== */
+const BOOK_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function boxIdOf(nm,pw){ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('account-box|'+nm.replace(/\s+/g,'').toLowerCase()+'|'+pw))); return [...h.slice(0,8)].map(v=>BOOK_ABC[v%BOOK_ABC.length]).join('') }
+const Box={id:null,nm:'',pw:'',items:{},off:null,cur:null,
+  secret(){ return 'box|'+this.nm.replace(/\s+/g,'').toLowerCase()+'|'+this.pw },
+  async open(nm,pw,keep){
+    nm=String(nm||'').trim(); pw=String(pw||''); const m=$('#boxMsg'); m.className='msg';
+    if(!nm){ m.className='msg bad'; m.textContent='명단함 이름을 넣어 주세요.'; $('#boxName').focus(); return }
+    if(pw.length<4){ m.className='msg bad'; m.textContent='비밀번호는 4글자 이상으로 정해 주세요.'; $('#boxPw').focus(); return }
+    m.textContent='여는 중…';
+    try{
+      await ready(); const id=await boxIdOf(nm,pw);
+      const meta=await Net.get(`books/${id}/meta`);
+      if(meta&&meta.app&&meta.app!=='account'){ m.className='msg bad'; m.textContent='이 이름과 비밀번호는 다른 앱에서 쓰고 있어요. 다른 비밀번호로 정해 주세요.'; return }
+      if(!meta) await Net.set(`books/${id}/meta`,{app:'account',created:Net.now()});
+      Object.assign(this,{id,nm,pw}); store.set('acct-box',{nm,pw}); if(keep) store.set('acct-box',{nm,pw},localStorage); else store.del('acct-box',localStorage);
+      this.listen(); this.draw(meta?'명단함을 열었어요.':'새 명단함을 만들었어요. 다른 컴퓨터에서도 같은 이름과 비밀번호로 열 수 있어요. (예전 명단함을 열려던 거라면 비밀번호를 다시 확인해 주세요.)');
+    }catch(e){ console.error(e); m.className='msg bad'; m.textContent='연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.' }
+  },
+  listen(){ this.off&&this.off(); this.off=Net.on(`books/${this.id}/lists`,async v=>{ const out={}; for(const [k,x] of Object.entries(v||{})){ try{ out[k]={...(await unseal(this.secret(),x)),at:x.at} }catch(e){} } this.items=out; this.draw() }) },
+  close(){ this.off&&this.off(); this.off=null; Object.assign(this,{id:null,nm:'',pw:'',items:{},cur:null}); store.del('acct-box'); store.del('acct-box',localStorage); $('#boxPw').value=''; this.draw() },
+  keyOf(t){ return Array.from(new TextEncoder().encode(t)).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,120) },
+  async save(){
+    const m=$('#boxMsg2'); m.className='msg';
+    if(!S.rows.some(r=>r.id||r.pw)){ m.className='msg bad'; m.textContent='저장할 명단이 없어요. 먼저 명단을 넣어 주세요.'; return }
+    let t=S.title.trim(); if(!t){ t=(prompt('저장할 이름을 정해 주세요. (예: 3반 엔트리)')||'').trim(); if(!t) return; S.title=t; $('#title').value=t; save() }
+    const k=this.keyOf(t); if(this.items[k]&&!confirm(`‘${t}’ 명단이 이미 있어요. 지금 명단으로 바꿔 저장할까요?`)) return;
+    try{ const sealed=await seal(this.secret(),{title:t,site:S.site,rows:S.rows.map(r=>({n:r.n,name:r.name,id:r.id,pw:r.pw}))}); await Net.set(`books/${this.id}/lists/${k}`,{...sealed,at:Net.now()}); this.cur=k; m.className='msg ok'; m.textContent=`‘${t}’ 명단(${S.rows.length}명)을 명단함에 저장했어요.` }
+    catch(e){ m.className='msg bad'; m.textContent='저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.' }
+  },
+  load(k){ const d=this.items[k]; if(!d) return; if(S.rows.length&&!this.items[this.cur]&&S.rows.some(r=>r.id)&&!confirm('지금 표에 있는 명단을 저장된 명단으로 바꿀까요?')) return;
+    S.rows=(d.rows||[]).map(r=>({...r})); S.title=d.title||''; S.site=d.site||''; S.done.clear(); this.cur=k; save(); fillSetup(); this.draw();
+    const m=$('#boxMsg2'); m.className='msg ok'; m.textContent=`‘${d.title}’ 명단(${S.rows.length}명)을 불러왔어요. 아래 ‘이 화면에서 쓰기’나 ‘학생 기기로 보내기’를 누르세요.` },
+  async del(k){ const d=this.items[k]; if(!d||!confirm(`‘${d.title}’ 명단을 명단함에서 지울까요?`)) return; try{ await Net.remove(`books/${this.id}/lists/${k}`) }catch(e){ toast('지우지 못했어요. 인터넷을 확인해 주세요.') } },
+  draw(msg){
+    const on=!!this.id; $('#boxClosed').hidden=on; $('#boxOpen').hidden=!on; if(!on) return;
+    $('#boxTitle').textContent=`${this.nm}의 명단함`;
+    if(msg){ const m=$('#boxMsg2'); m.className='msg ok'; m.textContent=msg }
+    const list=Object.entries(this.items).sort((a,b)=>String(a[1].title).localeCompare(b[1].title,'ko',{numeric:true}));
+    $('#saved').innerHTML=list.length?list.map(([k,d])=>`<div class="sv${k===this.cur?' on':''}" role="button" tabindex="0" data-k="${k}"><b>${esc(d.title)}</b><span>${(d.rows||[]).length}명 · ${d.at?new Date(d.at).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})+' 저장':''}</span><button class="rm" type="button" data-rm="${k}" aria-label="${esc(d.title)} 지우기"><img src="../assets/icons/ui/trash.webp" alt=""></button></div>`).join('')
+      :'<p class="boxempty">아직 저장한 명단이 없어요. 명단을 넣고 ‘지금 명단 저장하기’를 누르세요.</p>';
+  }
+};
+$('#boxForm').onsubmit=e=>{ e.preventDefault(); Box.open($('#boxName').value,$('#boxPw').value,$('#boxKeep').checked) };
+$('#boxClose').onclick=()=>Box.close();
+$('#boxSave').onclick=()=>Box.save();
+$('#saved').addEventListener('click',e=>{ const rm=e.target.closest('[data-rm]'); if(rm){ e.stopPropagation(); Box.del(rm.dataset.rm); return } const sv=e.target.closest('.sv'); if(sv) Box.load(sv.dataset.k) });
+$('#saved').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sv')){ e.preventDefault(); Box.load(e.target.dataset.k) } });
+
 /* ===== 학생: 방 들어가기 ===== */
 $('#jCode').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,6) });
 $('#joinForm').onsubmit=async e=>{
@@ -719,6 +816,7 @@ $('#leaveBtn').onclick=()=>leaveStudent('');
   if(location.hash==='#join'){ S.role='student'; show('join'); return }
   const joined=store.get('acct-join'); if(joined){ S.role='student'; $('#jCode').value=joined; show('join'); try{ await joinRoom(joined) }catch(e){} return }
   loadSaved(); fillSetup(); show('setup');
+  const bx=store.get('acct-box')||store.get('acct-box',localStorage); if(bx){ $('#boxName').value=bx.nm; $('#boxKeep').checked=!!store.get('acct-box',localStorage); Box.open(bx.nm,bx.pw,$('#boxKeep').checked) }
   // 새로고침이면 같은 방을 이어 가요
   // (창을 닫으면 서버가 방을 스스로 지우니, 남은 방을 따로 치울 필요는 없어요)
   const mine=store.get('acct-host');
