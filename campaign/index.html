@@ -331,17 +331,9 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
 .btn.or{background:#F2784B;color:#fff}
 .terr.ok{color:#1E8A60}
 .terr{color:#D9602F;font-size:14px;font-weight:700;min-height:1.4em;margin:6px 0 0}
-.tshare{display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:#FFF8F3;border:1.5px solid #FFE0D0}
-.tshare.on{display:block}
-.tdlg .tb .tshare p{margin:0 0 8px}
-.tshare .qr{width:150px;height:150px;flex:none;background:#fff;border-radius:12px;padding:6px}
-.tshare .qr svg{width:100%;height:100%;display:block}
-.tshare b{font:400 18px/1.3 "Jua";display:block;margin-bottom:4px}
-.tshare code{display:block;font-size:12px;word-break:break-all;color:var(--soft);background:#fff;border-radius:8px;padding:6px 8px;margin:6px 0 8px;max-height:64px;overflow:auto}
-.tshare .btn{min-height:40px;font-size:15px;width:100%}
 
 @media(max-width:1000px){.upgrid{grid-template-columns:1fr}}
-@media(max-width:760px){.tshare.on{flex-direction:column}.shead .opt{display:none}.actions .btn.sub{font-size:15px;padding:0 10px}}
+@media(max-width:760px){.shead .opt{display:none}.actions .btn.sub{font-size:15px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -532,7 +524,7 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
         <div class="upface"><img src="assets/mk-checklist.webp" alt=""><div><b>우리 반 작품 게시판</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 탭에서 열려요.</span></div></div>
         <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true"><img src="../assets/icons/ui/upload.webp" alt="">패들렛에 작품 올리기</a>
         <p class="upstate" id="padState"></p>
-        <button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">선생님: 오늘의 패들렛 주소 넣기</button>
+        <button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">오늘의 패들렛 주소 넣기</button>
       </div>
     </div>
   </div>
@@ -545,10 +537,6 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
     <input id="tUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="패들렛 주소">
     <p class="terr" id="tErr"></p>
     <div class="trow"><button class="btn or" type="button" id="tSave">저장하기</button><button class="btn sub" type="button" id="tClear">주소 지우기</button></div>
-    <div class="tshare" id="tShare">
-      <p>학생 노트북에서도 버튼이 열리게 하려면, 학생에게 앱 주소를 줄 때 아래 버튼으로 복사한 주소를 주세요.</p>
-      <button class="btn sub" type="button" id="tCopy">학생용 앱 주소 복사</button>
-    </div>
   </div>
 </dialog>
 
@@ -801,23 +789,19 @@ function cleanUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u
   try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch(e){return ''}}
 function getPad(){try{return localStorage.getItem(PAD_KEY)||''}catch(e){return ''}}
 function setPad(u){try{u?localStorage.setItem(PAD_KEY,u):localStorage.removeItem(PAD_KEY)}catch(e){}paintPad()}
-function studentLink(u){return location.href.split(/[?#]/)[0]+'?pad='+encodeURIComponent(u)+'#upload'}
 function paintPad(){const u=getPad(),a=$('padGo');
   if(u){a.href=u;a.setAttribute('aria-disabled','false');$('padState').innerHTML='오늘의 패들렛: <b>'+esc(new URL(u).hostname+new URL(u).pathname).slice(0,60)+'</b>'}
-  else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 오늘의 패들렛 주소가 없어요. 선생님이 알려 준 링크로 다시 들어와요.'}}
-$('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('선생님이 알려 준 링크로 들어오면 열려요')}});
-function showShare(u){const box=$('tShare');if(!u){box.classList.remove('on');return}
-  box.classList.add('on')}
-$('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';showShare(u);$('tDlg').showModal();if(!u)$('tUrl').focus()});
+  else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 패들렛 주소가 없어요. 선생님이 알려 준 패들렛 주소를 아래 \'오늘의 패들렛 주소 넣기\'에 넣으면 열려요.'}}
+$('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('아래 \'오늘의 패들렛 주소 넣기\'에 주소를 넣어 주세요')}});
+$('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';$('tDlg').showModal();if(!u)$('tUrl').focus()});
 $('tClose').addEventListener('click',()=>$('tDlg').close());
 $('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
 $('tSave').addEventListener('click',()=>{const u=cleanUrl($('tUrl').value);
   if(!u){$('tErr').textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';return}
   const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이 노트북에서는 버튼이 바로 열려요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
-  $('tUrl').value=u;setPad(u);showShare(u)});
+  $('tUrl').value=u;setPad(u)});
 $('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tSave').click()});
-$('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');showShare('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
-$('tCopy').addEventListener('click',()=>copyText(studentLink(getPad()),'학생용 앱 주소를 복사했어요'));
+$('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
 {const q=cleanUrl(new URLSearchParams(location.search).get('pad'));if(q)setPad(q)}
 paintPad();
 
