@@ -38,6 +38,14 @@ const LAYOUTS=[
   ['앞·옆·뒤 설정화','같은 캐릭터의 앞모습, 옆모습, 뒷모습을 나란히 그린 캐릭터 설정화. 구호는 그림 위쪽에 제목처럼 한 줄로 넣어 줘.'],
   ['표정 스티커 4개','같은 캐릭터의 표정이 다른 스티커 4개(기쁨, 놀람, 응원, 단호함)를 2×2로. 구호는 응원 스티커 하나에만 말풍선으로 넣어 줘.'],
 ];
+const TIPS=[
+  ['글씨는 짧게, 따옴표로','AI는 한글을 자주 틀려요. 짧게 쓰고 따옴표로 묶어 정확히 알려 줘요.','안전을 지키자는 말을 넣어 줘','"내 정보는 내가 지켜요" (12자 안쪽)','2'],
+  ['무엇을 닮았는지 분명하게','AI는 "귀엽게"보다 "무엇을 닮았는지"를 들어야 그려요.','귀여운 캐릭터','자물쇠를 닮은 고양이','3'],
+  ['성격은 표정과 자세로','착하다는 말은 그림에 안 보여요. 어떤 표정, 어떤 몸짓인지 써요.','착한 캐릭터','꼼꼼해서 체크 노트를 들고 웃는','4'],
+  ['주제는 능력과 소품으로','무슨 약속을 지키는 캐릭터인지 그림만 봐도 알게 해요.','개인정보 지킴이','자물쇠 방패를 들고 망토를 두른','4'],
+  ['색과 스타일을 콕 집어','"예쁘게" 대신 대표 색과 그림 스타일을 정해요.','예쁘게 그려 줘','파랑·노랑 파스텔톤, 민화 스타일','5'],
+  ['한 번에 끝내지 않기','처음 그림은 연습이에요. 고칠 점을 한 가지씩 이어서 부탁해요.','다 마음에 안 들어, 다시!','구호 글씨만 정확하게 다시 써 줘','고치기'],
+];
 const SAYS=[['think','하나씩 고를 때마다 주문서가 써져요.'],['search','좋아요! 어떤 캐릭터가 나올까요?'],['search','점점 모습이 보여요.'],['thumb','멋진 캐릭터가 되겠어요!'],['thumb','거의 다 왔어요!'],['ai','완성! 복사해서 그림 AI에게 부탁해요.']];
 const SVG=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const IC_COPY=SVG('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>');
@@ -49,7 +57,11 @@ const step=(n,id,title,deco,opt,hint,body)=>'<article class="step" id="'+id+'"><
 const own=(id,ph,max,hidden,label)=>'<div class="own"'+(hidden?' hidden':'')+' id="'+id+'Box">'+(label?'<label for="'+id+'">직접 쓰기</label>':'')+'<input id="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'" aria-label="직접 쓰기"></div>';
 
 $('maker').innerHTML=
-'<div class="wrap main" id="make"><div class="steps">'
+'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>캐릭터 주문서 잘 쓰는 비법</h2><p>AI는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
+ +'<div class="tipgrid">'+TIPS.map((t,i)=>'<div class="tip"><div class="th"><span class="tn">비법 '+(i+1)+'</span><span class="tw">'+(t[4]==='고치기'?'고치기에서 써요':t[4]+'번 단계에서 써요')+'</span></div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex"><div class="bad"><b>✕</b>'+esc(t[2])+'</div><div class="good"><b>○</b>'+esc(t[3])+'</div></div></div>').join('')+'</div>'
+ +'<div class="tipgo"><a class="btn red" href="#make">비법 알았어요, 설계 시작! <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>'
+ +'</div></section>'
++'<div class="wrap main" id="make"><div class="steps">'
  +step(1,'s1',M.topicTitle,'thought-bubble','','하나를 고르면 그 주제에 어울리는 구호와 능력이 아래에 나타나요.','<div class="topics" id="topics"></div>'+own('topicOwn',M.topicOwnPh,30,true))
  +step(2,'s2','캐릭터가 외칠 구호','burst-bubble','꼭 골라요','그림 속 말풍선에 들어갈 말이에요. 캠페인송 후렴 구호를 그대로 써도 좋아요.','<div id="slogans"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('sloganOwn','예: 비밀번호는 나만 알기',20,true)+'<p class="lenwarn" id="lenwarn">짧을수록 AI가 글씨를 또렷하게 써요. 12글자 안쪽이 좋아요.</p>')
  +step(3,'s3','무엇을 닮았나요?','rainbow-star','2개까지','묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn','예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')

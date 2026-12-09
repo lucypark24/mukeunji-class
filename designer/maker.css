@@ -10,7 +10,7 @@
 .flow a{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500;font-size:15px;color:inherit;text-decoration:none}
 .flow a:hover{border-color:var(--blue)}
 .flow b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 15px/1 "Song Myung",serif;background:var(--blue)}
-.flow li:nth-child(2) b{background:var(--red)}.flow li:nth-child(3) b{background:var(--green)}
+.flow li:nth-child(2) b{background:var(--red)}.flow li:nth-child(3) b{background:var(--green)}.flow li:nth-child(4) b{background:var(--yel)}
 .mstage{position:relative;height:210px}
 .mstage .moon{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 45% 40%,#FFF6DF 0%,#F8E6BD 62%,#EFD39B 100%)}
 .mstage img{position:absolute;left:50%;bottom:0;height:200px;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(43,35,32,.18))}
@@ -163,6 +163,25 @@ dialog.tdlg::backdrop{background:rgba(43,35,32,.45)}
 .terr{color:var(--red);font-size:14px;font-weight:700;min-height:1.4em;margin:6px 0 0}
 .terr.ok{color:var(--green)}
 
+/* 주문서 비법 */
+.tips{padding:30px 0 34px;border-bottom:1.5px solid var(--line);background:rgba(250,240,218,.6)}
+.tipgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tip{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.tip .th{display:flex;align-items:center;gap:8px}
+.tip .tn{background:var(--red);color:#FFF3E6;font:400 15px/1 "Song Myung",serif;border-radius:6px;padding:5px 8px;transform:rotate(-3deg)}
+.tip .tw{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--blue);background:#E7EEF7;border-radius:999px;padding:3px 10px}
+.tip h3{font-size:21px;line-height:1.3;margin-top:4px}
+.tip p{margin:0;font-size:14.5px;color:var(--soft)}
+.tip .ex{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.tip .ex div{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;border-radius:10px;padding:7px 10px;line-height:1.45}
+.tip .ex b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
+.tip .bad{background:#F3ECE4;color:#8A7B70;text-decoration:line-through;text-decoration-color:rgba(138,123,112,.5)}
+.tip .bad b{background:#B9A99C}
+.tip .good{background:#E3F1EC;color:#1F5E4F;font-weight:700}
+.tip .good b{background:var(--green)}
+.tipgo{display:flex;justify-content:center;margin-top:20px}
+.tipgo .btn svg{width:16px;height:16px}
+
 /* 넓은 화면(노트북·전자칠판) */
 @media(min-width:1200px){
   .wrap{max-width:1600px}
@@ -173,6 +192,7 @@ dialog.tdlg::backdrop{background:rgba(43,35,32,.45)}
   .mhero p{display:none}.mstage{height:160px}.mstage img{height:156px}.mstage .moon{width:150px;height:150px}
 }
 @media(max-width:1000px){
+  .tipgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .main{grid-template-columns:1fr}.side{position:static}.prompt{max-height:none}
   .fixes{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrid{grid-template-columns:1fr}
 }
@@ -181,4 +201,5 @@ dialog.tdlg::backdrop{background:rgba(43,35,32,.45)}
   .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hint{margin-left:0}.shead .opt{display:none}
   .fixes{grid-template-columns:1fr}
+  .tipgrid{grid-template-columns:1fr}
 }
