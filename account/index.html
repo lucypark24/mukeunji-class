@@ -148,9 +148,24 @@ td.del img{width:20px;height:20px;display:block}
 .copy:active{transform:translateY(3px);box-shadow:0 2px 0 #6A4FB0}
 .copy img{width:24px;height:24px;filter:brightness(0) invert(1)}
 .cred.copied .copy{background:var(--ok);box-shadow:0 5px 0 #1F6440}
-.how{display:flex;gap:10px;align-items:flex-start;background:#FFF8E1;border-radius:16px;padding:12px 14px;font-size:14.5px;margin-top:4px}
-.how img{width:26px;height:26px;flex:none}
-.how kbd{font:700 13px/1 ui-monospace,monospace;background:#fff;border:1px solid #E8D9A8;border-bottom-width:3px;border-radius:6px;padding:3px 6px}
+.how{background:#FFF8E1;border-radius:20px;padding:14px 16px 12px;margin-top:4px}
+.how .t{display:flex;align-items:center;gap:8px;font:400 18px/1.2 "Jua";margin-bottom:10px}
+.how .t img{width:26px;height:26px}
+.keys{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,3vw,22px);padding:6px 0 4px}
+.key{position:relative;display:grid;place-items:center;height:76px;border-radius:14px;background:#5B5B60;box-shadow:0 7px 0 #3A3A3E,0 10px 14px rgba(0,0,0,.18);transform:translateY(0)}
+.key::before{content:"";position:absolute;inset:6px 8px 12px;border-radius:9px;background:linear-gradient(#77777C,#6A6A70)}
+.key b{position:relative;margin-top:-6px;font:600 26px/1 system-ui,"Noto Sans KR",sans-serif;color:#fff}
+.key.ctrl{width:120px}.key.v{width:82px}.key.v b{font-size:32px}
+.kcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+.kcol i{font:700 13px/1 "Noto Sans KR";font-style:normal;color:#8A6400;white-space:nowrap}
+.plus{font:700 36px/1 system-ui;color:#5B5B60;margin-top:18px}
+.how .note{margin:12px 0 0;font-size:13.5px;color:#6B5B2A;text-align:center}
+.how .note kbd{font:700 12px/1 ui-monospace,monospace;background:#fff;border:1px solid #E8D9A8;border-bottom-width:3px;border-radius:6px;padding:2px 5px}
+/* Ctrl 을 먼저 꾹 누른 채로, V 를 톡 → 둘 다 떼기 */
+.key.ctrl{animation:kCtrl 2.8s infinite}.key.v{animation:kV 2.8s infinite}
+@keyframes kCtrl{0%,12%{transform:none;box-shadow:0 7px 0 #3A3A3E,0 10px 14px rgba(0,0,0,.18)}18%,72%{transform:translateY(5px);box-shadow:0 2px 0 #3A3A3E,0 0 0 4px #FFC93C}80%,100%{transform:none;box-shadow:0 7px 0 #3A3A3E,0 10px 14px rgba(0,0,0,.18)}}
+@keyframes kV{0%,38%{transform:none;box-shadow:0 7px 0 #3A3A3E,0 10px 14px rgba(0,0,0,.18)}44%,60%{transform:translateY(5px);box-shadow:0 2px 0 #3A3A3E,0 0 0 4px #FFC93C}66%,100%{transform:none;box-shadow:0 7px 0 #3A3A3E,0 10px 14px rgba(0,0,0,.18)}}
+@media(prefers-reduced-motion:reduce){.key.ctrl,.key.v{animation:none}}
 .sitebtn{display:flex;width:100%;margin-top:12px}
 
 /* 방 (학생 기기로) */
@@ -194,6 +209,7 @@ td.del img{width:20px;height:20px;display:block}
   .sheet .box{border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
   .cred{grid-template-columns:1fr}.copy{width:100%;justify-content:center}
   .who h2{font-size:26px}
+  .toast{top:14px;bottom:auto}
 }
 </style>
 </head>
@@ -315,7 +331,15 @@ td.del img{width:20px;height:20px;display:block}
     <div class="who"><div class="no" id="sNo"></div><div><h2 id="sName"></h2><p>내 이름이 맞는지 확인해요.</p></div><button class="x" type="button" id="sClose" aria-label="닫기"><img src="../assets/icons/ui/cancel.webp" alt=""></button></div>
     <div class="cred" id="cId"><div class="lab">아이디</div><div class="val" id="sId"></div><button class="copy" type="button" data-copy="id"><img src="../assets/icons/ui/document.webp" alt=""><span>복사</span></button></div>
     <div class="cred" id="cPw"><div class="lab">비밀번호</div><div class="val" id="sPw"></div><button class="copy" type="button" data-copy="pw"><img src="../assets/icons/ui/document.webp" alt=""><span>복사</span></button></div>
-    <div class="how"><img src="../assets/icons/lightbulb.webp" alt=""><span>복사를 누른 뒤 로그인 칸을 누르고 <kbd>Ctrl</kbd> + <kbd>V</kbd> 로 붙여 넣어요. 휴대폰·태블릿은 칸을 꾹 눌러 ‘붙여넣기’를 골라요.</span></div>
+    <div class="how">
+      <div class="t"><img src="../assets/icons/lightbulb.webp" alt="">로그인 칸을 누르고, 이렇게 붙여 넣어요</div>
+      <div class="keys" role="img" aria-label="Ctrl 키를 누른 채로 V 키 누르기">
+        <div class="kcol"><div class="key ctrl"><b>Ctrl</b></div><i>① 꾹 누른 채로</i></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div class="kcol"><div class="key v"><b>V</b></div><i>② 톡!</i></div>
+      </div>
+      <p class="note">맥은 <kbd>⌘ Cmd</kbd> + <kbd>V</kbd> · 휴대폰·태블릿은 칸을 꾹 눌러 ‘붙여넣기’</p>
+    </div>
     <a class="btn ghost sitebtn" id="siteBtn" target="_blank" rel="noopener" hidden><img class="ic" src="../assets/icons/ui/link.webp" alt=""><span id="siteTxt">로그인 사이트 열기</span></a>
   </div>
 </div>
