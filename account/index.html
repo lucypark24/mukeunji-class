@@ -66,6 +66,7 @@ main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
 .drop span{font-size:13.5px;color:var(--soft)}
 .or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:14px 0 10px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+textarea::placeholder{color:#A99CBD;font-family:"Noto Sans KR",sans-serif;font-size:14px}
 textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:14.5px/1.55 ui-monospace,"Noto Sans KR",monospace;background:#FDFCFF}
 textarea:focus,input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 3px var(--lav2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -250,9 +251,10 @@ td.del img{width:20px;height:20px;display:block}
           <input type="file" id="file" accept=".xlsx,.csv,.txt,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
         </label>
         <div class="or">또는 엑셀에서 복사해서 붙여넣기</div>
-        <textarea id="paste" placeholder="번호	이름	아이디	비밀번호&#10;1	김하늘	sky01	abcd1234&#10;2	이바다	sea02	efgh5678" spellcheck="false"></textarea>
+        <textarea id="paste" placeholder="① 엑셀에서 번호~비밀번호 칸을 드래그하고 Ctrl + C&#10;② 여기를 누르고 Ctrl + V → 바로 명단이 만들어져요&#10;&#10;(예시) 번호  이름  아이디  비밀번호 / 1  김하늘  sky01  abcd1234" spellcheck="false" aria-label="엑셀에서 복사한 명단 붙여넣기"></textarea>
         <div class="row">
           <button class="btn main" type="button" id="pasteBtn"><img class="ic" src="../assets/icons/ui/plus.webp" alt="">명단에 넣기</button>
+          <button class="btn ghost" type="button" id="demoBtn"><img class="ic" src="../assets/icons/sparkles.webp" alt="">예시로 해 보기</button>
           <button class="btn ghost" type="button" id="tplBtn"><img class="ic" src="../assets/icons/ui/download.webp" alt="">엑셀 양식 받기</button>
         </div>
         <p class="msg" id="inMsg" role="status"></p>
@@ -493,7 +495,11 @@ $('#tbody').addEventListener('input',e=>{ const inp=e.target.closest('input'); i
 $('#tbody').addEventListener('click',e=>{ const b=e.target.closest('.del button'); if(!b) return; S.rows.splice(+b.closest('tr').dataset.i,1); save(); renderTable() });
 $('#addRow').onclick=()=>{ const last=S.rows.at(-1); S.rows.push({n:String(last&&/^\d+$/.test(last.n)?+last.n+1:S.rows.length+1),name:'',id:'',pw:''}); save(); renderTable(); $('#tbody tr:last-child input[data-k=name]')?.focus() };
 $('#clearRows').onclick=()=>{ if(!S.rows.length||!confirm('명단을 모두 지울까요?')) return; S.rows=[]; save(); renderTable(); $('#inMsg').textContent='' };
-$('#pasteBtn').onclick=()=>{ const t=$('#paste').value; if(!t.trim()){ $('#inMsg').className='msg bad'; $('#inMsg').textContent='붙여 넣은 내용이 없어요.'; $('#paste').focus(); return } addRows(toRows(splitText(t))); $('#paste').value='' };
+function takePaste(){ const t=$('#paste').value; if(!t.trim()){ $('#inMsg').className='msg bad'; $('#inMsg').textContent='아직 붙여 넣은 내용이 없어요. 회색 글씨는 예시예요. 엑셀에서 칸을 드래그해 Ctrl + C로 복사하고, 위 칸을 누른 뒤 Ctrl + V 해 주세요.'; $('#paste').focus(); return } addRows(toRows(splitText(t))); $('#paste').value='' }
+$('#pasteBtn').onclick=takePaste;
+// 붙여 넣으면 버튼을 안 눌러도 바로 명단에 들어가요
+$('#paste').addEventListener('paste',()=>setTimeout(()=>{ if($('#paste').value.trim()) takePaste() },0));
+$('#demoBtn').onclick=()=>{ if(S.rows.length&&!confirm('지금 명단을 예시 명단으로 바꿀까요?')) return; const names=['김하늘','이바다','박구름','최별','정햇살','강노을']; S.rows=names.map((n,i)=>({n:String(i+1),name:n,id:'student'+String(i+1).padStart(2,'0'),pw:'abcd'+(1000+i*111)})); save(); renderTable(); $('#inMsg').className='msg ok'; $('#inMsg').textContent='예시 명단 6명을 넣었어요. 아래 ‘이 화면에서 쓰기’를 눌러 보세요.' };
 $('#tplBtn').onclick=()=>{
   const csv='\uFEFF번호,이름,아이디,비밀번호\r\n1,김하늘,sky01,abcd1234\r\n2,이바다,sea02,efgh5678\r\n';
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='아이디_명단_양식.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
