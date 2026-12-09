@@ -168,7 +168,7 @@ button,textarea,input{font:inherit;color:inherit}
 .field{display:block;font-weight:700;font-size:14px;color:var(--soft);margin:12px 0 6px}
 .box input,.box textarea{width:100%;border:2px solid #EEE6FF;border-radius:14px;padding:12px 14px;font-size:16px;background:#FBF9FF}
 .box input{min-height:48px}
-.box textarea{min-height:320px;resize:vertical;line-height:1.7}
+.box textarea{min-height:320px;resize:none;overflow:hidden;line-height:1.7}
 .box input:focus,.box textarea:focus{outline:none;border-color:#8A6CCF;background:#fff}
 .lyinfo{margin:8px 0 0;font-size:13px;color:var(--soft)}
 .out{display:flex;flex-direction:column;gap:16px}
@@ -461,8 +461,6 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
       <div class="box">
         <h3>가사 붙여 넣고 내 말로 다듬기</h3>
         <p>AI가 준 가사 3개 중 마음에 드는 것을 [Verse], [Chorus] 표시까지 복사해 와요. 그다음 이 칸에서 직접 고쳐요.</p>
-        <label class="field" for="songTitle">노래 제목</label>
-        <input id="songTitle" maxlength="40" placeholder="예: 비밀번호는 나만 알아요">
         <label class="field" for="lyrics">가사</label>
         <textarea id="lyrics" placeholder="[Verse 1]&#10;여기에 가사를 붙여 넣어요&#10;&#10;[Chorus]&#10;..."></textarea>
         <p class="lyinfo" id="lyinfo">아직 가사가 없어요.</p>
@@ -713,7 +711,7 @@ function mission(ly){
   return all;
 }
 function paintSong(){
-  const ly=$('lyrics').value.trim(),ti=$('songTitle').value.trim();
+  const ly=$('lyrics').value.trim(),ti=vals().title;fitLy();
   if(!ly)ORIG='';else if(!ORIG&&ly.length>=30)ORIG=ly;
   const done=mission(ly);
   const lines=ly?ly.split('\n').filter(s=>s.trim()).length:0;
@@ -724,7 +722,7 @@ function paintSong(){
   if(noGenre)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
   if(ly){$('lyOut').textContent=ly}else{$('lyOut').innerHTML='<span class="ph">왼쪽에 가사를 붙여 넣으면 여기에 나타나요.</span>'}
   $('cpLyrics').disabled=!ly;
-  if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">제목을 쓰면 여기에 나타나요.</span>'}
+  if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">6번에 노래 제목을 쓰면 여기에 나타나요. 비워 두면 AI가 지어 준 제목을 써요.</span>'}
   $('cpTitle').disabled=!ti;
   const post=postText();
   if(post){$('postOut').textContent=post}else{$('postOut').innerHTML='<span class="ph">위에서 가사를 붙여 넣으면 여기에 올릴 글이 만들어져요.</span>'}
@@ -732,14 +730,16 @@ function paintSong(){
   saveSoon();
 }
 function postText(){
-  const ly=$('lyrics').value.trim();if(!ly)return '';const v=vals(),ti=$('songTitle').value.trim()||v.title;
+  const ly=$('lyrics').value.trim();if(!ly)return '';const v=vals(),ti=v.title;
   let t='';if(ti)t+='🎵 '+ti+'\n';
   const info=[v.topic&&('주제: '+v.topic),v.genre&&('장르: '+v.genre),v.mood&&('분위기: '+v.mood)].filter(Boolean);
   if(info.length)t+=info.join(' / ')+'\n';
   if(v.hook)t+='우리 후렴 구호: '+v.hook+'\n';
   return t+'\n'+ly+'\n\n🔗 노래 링크(파일로 올리면 지워요): ';
 }
-['lyrics','songTitle'].forEach(id=>$(id).addEventListener('input',paintSong));
+$('lyrics').addEventListener('input',paintSong);
+function fitLy(){const t=$('lyrics');t.style.height='auto';t.style.height=Math.max(320,t.scrollHeight+4)+'px'}
+addEventListener('resize',fitLy);
 ['m1','m2'].forEach(id=>$(id).addEventListener('change',paintSong));
 $('lyrics').addEventListener('paste',()=>{if(!$('lyrics').value.trim())setTimeout(()=>{ORIG=$('lyrics').value.trim();paintSong()},0)});
 
@@ -756,14 +756,14 @@ $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.lastChild;
   if(Date.now()-resetArm>3000){resetArm=Date.now();const old=lbl.textContent;lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='#F2784B';
     setTimeout(()=>{lbl.textContent=old;rb.style.borderColor=''},3000);return}
   resetArm=0;Object.assign(S,{topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null});
-  ['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
+  ['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 $('cpStyle').addEventListener('click',()=>copyText(styleText(),'음악 스타일을 복사했어요'));
 $('cpLyrics').addEventListener('click',()=>copyText($('lyrics').value.trim(),'가사를 복사했어요'));
-$('cpTitle').addEventListener('click',()=>copyText($('songTitle').value.trim(),'제목을 복사했어요'));
+$('cpTitle').addEventListener('click',()=>copyText(vals().title,'제목을 복사했어요'));
 $('cpPost').addEventListener('click',()=>copyText(postText(),'올릴 글을 복사했어요. 맨 아래에 노래 링크를 붙여요'));
 
 // 쓰던 내용 자동 저장 (새로고침·창 닫힘 대비, 이 컴퓨터에만)
-const SAVE_KEY='mk-campaign-work-v1',FIELDS=['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'];
+const SAVE_KEY='mk-campaign-work-v1',FIELDS=['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics'];
 let saveT;
 function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{try{
   const d={S,f:{},m:['m1','m2'].map(id=>$(id).checked),o:ORIG};FIELDS.forEach(id=>d.f[id]=$(id).value);
