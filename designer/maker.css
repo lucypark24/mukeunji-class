@@ -183,16 +183,18 @@ dialog.tdlg::backdrop{background:rgba(43,35,32,.45)}
 .tipgo .btn svg{width:16px;height:16px}
 
 /* 그림 구성 예시 */
-.exhead{font-size:14px;font-weight:700;color:var(--c);margin:16px 0 8px}
-.exhead small{font-weight:400;color:var(--soft);margin-left:6px}
-.exgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.exitem{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:6px 6px 8px;cursor:zoom-in;transition:transform .15s,border-color .15s;font-weight:700;font-size:13.5px;color:var(--ink)}
-.exitem:hover{transform:translateY(-2px);border-color:var(--c)}
-.exitem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#F1E6CF}
+.exbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:15px;cursor:pointer}
+.exbtn:hover{background:var(--c);color:#fff}
+.exbtn img{width:22px;height:22px}
+.exthumbs{display:flex;gap:8px;justify-content:center}
+.exitem{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent;background:rgba(255,251,242,.92);border-radius:10px;padding:4px;cursor:pointer;font-weight:700;font-size:12px;color:var(--ink);width:118px;white-space:nowrap}
+.exitem img{width:106px;height:66px;object-fit:cover;border-radius:6px}
+.exitem.on{border-color:var(--red)}
+.exitem:hover{border-color:var(--yel)}
 dialog.exdlg{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible;color:var(--ink)}
 dialog.exdlg::backdrop{background:rgba(30,22,18,.78)}
 .exdlg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
-.exdlg img{max-width:min(88vw,1100px);max-height:78vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#F6EDDA}
+.exdlg figure > img{max-width:min(88vw,1100px);max-height:68vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#F6EDDA}
 .exdlg figcaption{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--paper);border-radius:999px;padding:8px 10px 8px 22px}
 .exdlg figcaption b{font:400 22px/1.2 "Song Myung",serif}
 .exdlg figcaption span{font-size:15px;color:var(--soft)}
@@ -222,5 +224,4 @@ dialog.exdlg::backdrop{background:rgba(30,22,18,.78)}
   .hint{margin-left:0}.shead .opt{display:none}
   .fixes{grid-template-columns:1fr}
   .tipgrid{grid-template-columns:1fr}
-  .exgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
