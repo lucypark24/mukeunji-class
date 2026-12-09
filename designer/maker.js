@@ -60,10 +60,10 @@ const STYLE_GROUPS=[
 ];
 const STYLES=STYLE_GROUPS.flatMap((g,gi)=>g.items.map(it=>[it[0],it[1],gi]));
 const LAYOUTS=[
-  ['구호 말풍선과 한 장','캐릭터 한 명이 구호를 외치는 그림 한 장. 구호는 캐릭터 옆 말풍선 안에 넣어 줘.'],
-  ['구호 현수막 포스터','캐릭터가 구호가 적힌 현수막을 들고 있는 세로 포스터.'],
-  ['앞·옆·뒤 설정화','같은 캐릭터의 앞모습, 옆모습, 뒷모습을 나란히 그린 캐릭터 설정화. 구호는 그림 위쪽에 제목처럼 한 줄로 넣어 줘.'],
-  ['표정 스티커 4개','같은 캐릭터의 표정이 다른 스티커 4개(기쁨, 놀람, 응원, 단호함)를 2×2로. 구호는 응원 스티커 하나에만 말풍선으로 넣어 줘.'],
+  ['구호 말풍선과 한 장','캐릭터 한 명이 구호를 외치는 그림 한 장. 구호는 캐릭터 옆 말풍선 안에 넣어 줘.','bubble'],
+  ['구호 현수막 포스터','캐릭터가 구호가 적힌 현수막을 들고 있는 세로 포스터.','banner'],
+  ['앞·옆·뒤 설정화','같은 캐릭터의 앞모습, 옆모습, 뒷모습을 나란히 그린 캐릭터 설정화. 구호는 그림 위쪽에 제목처럼 한 줄로 넣어 줘.','sheet'],
+  ['표정 스티커 4개','같은 캐릭터의 표정이 다른 스티커 4개(기쁨, 놀람, 응원, 단호함)를 2×2로. 구호는 응원 스티커 하나에만 말풍선으로 넣어 줘.','sticker'],
 ];
 const TIPS=[
   ['글씨는 짧게, 따옴표로','AI는 한글을 자주 틀려요. 짧게 쓰고 따옴표로 묶어 정확히 알려 줘요.','안전을 지키자는 말을 넣어 줘','"내 정보는 내가 지켜요" (12자 안쪽)','2'],
@@ -94,7 +94,7 @@ $('maker').innerHTML=
  +step(3,'s3','무엇을 닮았나요?','rainbow-star','2개까지','묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn','예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
  +step(4,'s4','성격, 능력, 소품','lightning','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>주제에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>'+own('powerOwn','예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
  +step(5,'s5','색과 그림 스타일','rainbow','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,true))
- +step(6,'s6','이름과 그림 구성','lightbulb','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
+ +step(6,'s6','이름과 그림 구성','lightbulb','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 꼭꼭이, 잠금냥" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><div class="exhead">이렇게 나와요 <small>예시를 누르면 크게 보여요</small></div><div class="exgrid" id="exgrid"></div>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
  +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>캐릭터 그림 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
@@ -116,6 +116,7 @@ $('maker').innerHTML=
  +'</ol></div><div class="upcard upgo"><div class="upface"><img src="assets/hi.webp" alt=""><div><b>우리 반 캐릭터 전시관</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 창에서 열려요.</span></div></div>'
   +'<a class="btn red pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true"><img src="../assets/icons/ui/upload.webp" alt="">패들렛에 캐릭터 걸기</a><p class="upstate" id="padState"></p>'
   +'<button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">오늘의 패들렛 주소 넣기</button></div></div></div></section>'
++'<dialog class="exdlg" id="exDlg" aria-label="그림 구성 예시"><button type="button" class="exx" id="exClose" aria-label="닫기">×</button><button type="button" class="exnav prev" id="exPrev" aria-label="이전 예시">‹</button><figure><img id="exImg" alt=""><figcaption><b id="exCap"></b><span id="exDesc"></span><button type="button" class="btn red" id="exPick">이 구성으로 고르기</button></figcaption></figure><button type="button" class="exnav next" id="exNext" aria-label="다음 예시">›</button></dialog>'
 +'<dialog class="tdlg" id="tDlg" aria-labelledby="tTitle"><div class="th"><img src="../assets/icons/ui/settings.webp" alt=""><h3 id="tTitle">오늘의 패들렛 주소</h3><button type="button" id="tClose" aria-label="닫기">×</button></div><div class="tb">'
  +'<p>오늘 수업 패들렛 주소를 붙여 넣고 저장해요. 저장하면 이 노트북의 \'패들렛에 캐릭터 걸기\' 버튼이 그 패들렛으로 열려요.</p><input id="tUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="패들렛 주소"><p class="terr" id="tErr"></p>'
  +'<div class="trow"><button class="btn red" type="button" id="tSave">저장하기</button><button class="btn line" type="button" id="tClear">주소 지우기</button></div></div></dialog>';
@@ -185,6 +186,20 @@ function buildStyles(){const el=$('styles');el.innerHTML='';
   b.addEventListener('click',()=>{S.style=(S.style==='own')?null:'own';paint();if(S.style==='own')$('styleOwn').focus()});el.appendChild(b);}
 chipSet($('layouts'),LAYOUTS,'layout',{own:'layoutOwn',keep:true});
 FIELDS.forEach(id=>$(id).addEventListener('input',paint));
+// 그림 구성 예시 (선생님이 만든 예시 그림, 눌러서 크게 보기)
+const EXDESC=['캐릭터 옆 말풍선에 구호가 들어가요.','캐릭터가 구호 현수막을 들고 있는 세로 포스터예요.','앞모습, 옆모습, 뒷모습을 한 번에 보는 캐릭터 설정화예요.','표정이 다른 스티커 4개. 구호는 한 장에만 들어가요.'];
+const exg=$('exgrid');let exAt=0;
+LAYOUTS.forEach((l,i)=>{if(!l[2])return;const b=document.createElement('button');b.type='button';b.className='exitem';
+  b.innerHTML='<img src="assets/ex/'+l[2]+'-s.webp" alt="'+esc(l[0])+' 예시" loading="lazy"><span>'+esc(l[0])+'</span>';
+  b.addEventListener('click',()=>openEx(i));exg.appendChild(b)});
+function openEx(i){exAt=(i+LAYOUTS.length)%LAYOUTS.length;const l=LAYOUTS[exAt];$('exImg').src='assets/ex/'+l[2]+'.webp';$('exImg').alt=l[0]+' 예시';
+  $('exCap').textContent=l[0];$('exDesc').textContent=EXDESC[exAt]||'';$('exPick').textContent=S.layout===exAt?'지금 고른 구성이에요':'이 구성으로 고르기';
+  if(!$('exDlg').open)$('exDlg').showModal()}
+$('exPrev').addEventListener('click',()=>openEx(exAt-1));$('exNext').addEventListener('click',()=>openEx(exAt+1));
+$('exClose').addEventListener('click',()=>$('exDlg').close());
+$('exDlg').addEventListener('click',e=>{if(e.target===$('exDlg'))$('exDlg').close()});
+$('exDlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openEx(exAt-1);if(e.key==='ArrowRight')openEx(exAt+1)});
+$('exPick').addEventListener('click',()=>{S.layout=exAt;paint();$('exDlg').close();toast(LAYOUTS[exAt][0]+'(으)로 골랐어요')});
 
 /* ===== 값 모으기 ===== */
 const txt=id=>$(id).value.trim();
