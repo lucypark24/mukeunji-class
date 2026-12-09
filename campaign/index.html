@@ -268,6 +268,76 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
   .hint{margin-left:0}
   .fixes,.mgrid{grid-template-columns:1fr}
 }
+/* 단계 장식 아이콘 */
+.shead .deco{width:34px;height:34px;flex:none;margin-left:-4px;transform:rotate(-8deg)}
+.step.done .shead .deco{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.18) rotate(6deg)}100%{transform:scale(1) rotate(-8deg)}}
+.flow a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mstate.ok{display:none}
+.flow li:nth-child(4) b{background:#F2784B}
+
+/* 다듬기 미션 완료 */
+.mis h4{display:flex;align-items:center;gap:8px}
+.mis h4 img{width:26px;height:26px}
+.cheer{display:none;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:16px;background:#E5F8EE;border:1.5px solid #BFE9D3}
+.cheer.on{display:flex;animation:rise .45s ease}
+.cheer img{width:58px;height:auto;flex:none}
+.cheer b{font:400 18px/1.3 "Jua";color:#1E8A60;display:block}
+.cheer span{font-size:14px;color:var(--soft)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 작품 올리기 */
+.part.up{background:linear-gradient(180deg,#FFFDF8,#FFEFE6);border-top:1.5px solid #FFE0D0}
+.upgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.upcard{background:#fff;border-radius:26px;padding:24px;border:1.5px solid #FFD8C6;position:relative}
+.upcard h3{font-size:22px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.upcard h3 img{width:30px;height:30px}
+.upcard > p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.upcard .howto li::before{background:#F2784B}
+.upcard .howto em{color:#C2522A;background:#FFEEE5}
+.upgo{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.btn.pad{min-height:68px;font-size:23px;background:linear-gradient(90deg,#F2784B,#EC6F9B);color:#fff;box-shadow:0 8px 22px rgba(236,111,155,.35);width:100%}
+.btn.pad img{width:34px;height:34px;filter:brightness(0) invert(1)}
+.btn.pad[aria-disabled="true"]{background:#F3C9BA;box-shadow:none;cursor:not-allowed;transform:none}
+.upstate{margin:0;font-size:14px;color:var(--soft);text-align:center}
+.upstate b{color:#C2522A}
+.slot.up2{background:#FFF8F3;border-color:#FFE0D0}
+.slot.up2 .sl b{color:#C2522A}.slot.up2 .sl button{background:#F2784B}
+.slot.up2 .sl button[disabled]{background:#F6C2AD}
+.tset{display:inline-flex;align-items:center;gap:6px;align-self:center;border:1.5px dashed #E8CFC3;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft);cursor:pointer}
+.tset:hover{border-color:#F2784B;color:#C2522A}
+.tset img{width:18px;height:18px;opacity:.75}
+.upface{display:flex;align-items:center;gap:14px}
+.upface img{width:110px;flex:none;filter:drop-shadow(0 6px 10px rgba(74,59,92,.15))}
+.upface b{font:400 22px/1.35 "Jua";display:block}
+.upface span{font-size:14.5px;color:var(--soft)}
+
+/* 선생님 설정 창 */
+dialog.tdlg{border:0;border-radius:26px;padding:0;width:min(560px,92vw);box-shadow:0 20px 60px rgba(74,59,92,.3);color:var(--ink)}
+dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
+.tdlg .th{display:flex;align-items:center;gap:10px;padding:18px 22px;background:linear-gradient(120deg,#FFEFB0,#FFD9C9)}
+.tdlg .th img{width:30px;height:30px}
+.tdlg .th h3{font-size:22px}
+.tdlg .th button{margin-left:auto;border:0;background:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px;line-height:1}
+.tdlg .tb{padding:18px 22px 22px}
+.tdlg .tb p{margin:0 0 8px;font-size:14.5px;color:var(--soft)}
+.tdlg input{width:100%;min-height:48px;border:2px solid #FFE0D0;border-radius:14px;padding:0 14px;font-size:16px}
+.tdlg input:focus{outline:none;border-color:#F2784B}
+.tdlg .trow{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.tdlg .trow .btn{flex:1;height:48px;min-height:0;font-size:17px}
+.btn.or{background:#F2784B;color:#fff}
+.terr.ok{color:#1E8A60}
+.terr{color:#D9602F;font-size:14px;font-weight:700;min-height:1.4em;margin:6px 0 0}
+.tshare{display:none;gap:16px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:#FFF8F3;border:1.5px solid #FFE0D0}
+.tshare.on{display:flex}
+.tshare .qr{width:150px;height:150px;flex:none;background:#fff;border-radius:12px;padding:6px}
+.tshare .qr svg{width:100%;height:100%;display:block}
+.tshare b{font:400 18px/1.3 "Jua";display:block;margin-bottom:4px}
+.tshare code{display:block;font-size:12px;word-break:break-all;color:var(--soft);background:#fff;border-radius:8px;padding:6px 8px;margin:6px 0 8px;max-height:64px;overflow:auto}
+.tshare .btn{min-height:40px;font-size:15px;width:100%}
+
+@media(max-width:1000px){.upgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.tshare.on{flex-direction:column}.shead .opt{display:none}.actions .btn.sub{font-size:15px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -279,11 +349,12 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
     <div>
       <span class="kicker">DIGITAL SAFETY SONG MAKER</span>
       <h1><a class="hlogo" href="../" title="MUKEUNJI 수업 앱 처음으로"><img src="assets/logo.png" alt="MUKEUNJI"></a>디지털 안전 <br><em>캠페인송</em> 만들기</h1>
-      <p>주제와 장르를 고르면 AI에게 가사 3개를 부탁하는 문장이 완성돼요. 마음에 드는 가사 하나로 우리만의 캠페인송을 만들어요!</p>
+      <p>주제와 장르를 고르면 AI에게 가사 3개를 부탁하는 문장이 완성돼요. 마음에 드는 가사 하나로 우리만의 캠페인송을 만들고, 패들렛에 올려 함께 들어요!</p>
       <ol class="flow">
-        <li><b>1</b>주제와 장르 고르기</li>
-        <li><b>2</b>AI에게 가사 3개 받기</li>
-        <li><b>3</b>하나 골라 노래 만들기</li>
+        <li><a href="#make"><b>1</b>주제와 장르 고르기</a></li>
+        <li><a href="#paper"><b>2</b>AI에게 가사 3개 받기</a></li>
+        <li><a href="#song"><b>3</b>다듬어서 노래 만들기</a></li>
+        <li><a href="#upload"><b>4</b>패들렛에 작품 올리기</a></li>
       </ol>
     </div>
     <div class="stage" aria-hidden="true">
@@ -301,27 +372,27 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
   <div class="steps">
 
     <article class="step c-blue" id="s1">
-      <div class="shead"><span class="num">1</span><h2>어떤 주제로 노래할까요?</h2></div>
+      <div class="shead"><span class="num">1</span><h2>어떤 주제로 노래할까요?</h2><img class="deco" src="../assets/icons/thought-bubble.webp" alt=""></div>
       <p class="hint">하나를 고르면 그 주제에 어울리는 메시지가 2번에 나타나요.</p>
       <div class="topics" id="topics"></div>
     </article>
 
     <article class="step c-pink" id="s2">
-      <div class="shead"><span class="num">2</span><h2>노래로 꼭 전하고 싶은 말</h2><span class="opt">2개까지</span></div>
+      <div class="shead"><span class="num">2</span><h2>노래로 꼭 전하고 싶은 말</h2><img class="deco" src="../assets/icons/heart-bubble.webp" alt=""><span class="opt">2개까지</span></div>
       <p class="hint">친구들이 노래를 듣고 꼭 기억했으면 하는 말을 골라요.</p>
       <div id="msgs"><p class="empty">먼저 1번에서 주제를 골라 주세요.</p></div>
       <div class="own"><input id="msgOwn" maxlength="40" placeholder="직접 쓰기 (예: 친구 사진은 허락받고 올려요)" aria-label="전하고 싶은 말 직접 쓰기"></div>
     </article>
 
     <article class="step c-mint" id="s3">
-      <div class="shead"><span class="num">3</span><h2>어떤 장르로 만들까요?</h2></div>
+      <div class="shead"><span class="num">3</span><h2>어떤 장르로 만들까요?</h2><img class="deco" src="../assets/icons/rainbow-star.webp" alt=""></div>
       <p class="hint">노래의 스타일을 하나 골라요.</p>
       <div class="chips" id="genres"></div>
       <div class="own" id="genreOwnBox" hidden><input id="genreOwn" maxlength="30" placeholder="장르 직접 쓰기 (예: 동요, 아카펠라, 밴드 뮤직)" aria-label="장르 직접 쓰기"></div>
     </article>
 
     <article class="step c-yel" id="s4">
-      <div class="shead"><span class="num">4</span><h2>노래 분위기와 목소리</h2></div>
+      <div class="shead"><span class="num">4</span><h2>노래 분위기와 목소리</h2><img class="deco" src="../assets/icons/rainbow.webp" alt=""></div>
       <p class="hint">어떤 느낌으로, 누가 부르면 좋을까요?</p>
       <div class="sub">노래 분위기</div>
       <div class="chips" id="moods"></div>
@@ -331,7 +402,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
     </article>
 
     <article class="step c-peach" id="s5">
-      <div class="shead"><span class="num">5</span><h2>나의 아이디어 쓰기</h2><span class="opt">꼭 써요</span></div>
+      <div class="shead"><span class="num">5</span><h2>나의 아이디어 쓰기</h2><img class="deco" src="../assets/icons/lightbulb.webp" alt=""><span class="opt">꼭 써요</span></div>
       <p class="hint">AI는 내 아이디어로 가사를 써요. 내 생각이 많이 들어갈수록 우리만의 노래가 돼요.</p>
       <div class="sub">노래에 넣고 싶은 장면 <small>겪었거나 본 일을 한두 문장으로</small></div>
       <div class="own" style="margin-top:0"><textarea id="scene" maxlength="120" rows="2" placeholder="예: 단체 대화방에서 친구 사진에 놀리는 말이 올라왔을 때, 내가 '그만하자'라고 썼어요." aria-label="노래에 넣고 싶은 장면"></textarea></div>
@@ -346,7 +417,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
     </article>
 
     <article class="step c-lav" id="s6">
-      <div class="shead"><span class="num">6</span><h2>더 넣고 싶은 것</h2><span class="opt">안 골라도 돼요</span></div>
+      <div class="shead"><span class="num">6</span><h2>더 넣고 싶은 것</h2><img class="deco" src="../assets/icons/chat-bubble.webp" alt=""><span class="opt">안 골라도 돼요</span></div>
       <p class="hint">누구에게 들려줄지, 노래 제목을 정해요.</p>
       <div class="sub">누구에게 들려줄까요?</div>
       <div class="chips" id="hearers"></div>
@@ -399,7 +470,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
         <textarea id="lyrics" placeholder="[Verse 1]&#10;여기에 가사를 붙여 넣어요&#10;&#10;[Chorus]&#10;..."></textarea>
         <p class="lyinfo" id="lyinfo">아직 가사가 없어요.</p>
         <div class="mis">
-          <h4>다듬기 미션</h4>
+          <h4><img src="../assets/icons/checklist.webp" alt="">다듬기 미션</h4>
           <div class="auto">
             <div class="ck" id="mChanged"><i></i><span>내 말로 바꾼 줄 <b id="chg">0</b>줄 <small>(2줄 이상)</small></span></div>
             <div class="ck" id="mHook"><i></i><span>우리 후렴 구호가 들어갔어요</span></div>
@@ -408,6 +479,7 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
           <label><input type="checkbox" id="m2"> 부르기 어려운 곳을 짧게 고쳤어요</label>
           <label><input type="checkbox" id="m3"> 짝이나 모둠에게 들려주고 의견을 들었어요</label>
           <p class="mstate" id="mstate">미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.</p>
+          <div class="cheer" id="cheer"><img src="assets/mk-hooray.webp" alt=""><div><b>다듬기 미션 완료!</b><span>이제 오른쪽 순서대로 Suno에서 노래를 만들어요.</span></div></div>
         </div>
       </div>
       <div class="out">
@@ -442,6 +514,53 @@ footer a{margin-left:auto;color:#6E52B8;font-weight:700;text-decoration:none}
     </div>
   </div>
 </section>
+
+<section class="part up" id="upload">
+  <div class="wrap">
+    <div class="phead">
+      <img src="assets/mk-megaphone.webp" alt="" style="width:80px">
+      <div><h2>패들렛에 작품 올리기</h2><p>다 만든 캠페인송을 우리 반 패들렛에 올려요. 친구들 노래를 듣고 댓글로 응원해 줘요.</p></div>
+    </div>
+    <div class="upgrid">
+      <div class="upcard">
+        <h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3>
+        <p>노래를 다 만들었으면 아래 순서대로 올려요.</p>
+        <ol class="howto">
+          <li><b>Suno에서 노래 링크 복사하기</b><span>고른 노래 옆 <em>⋮</em> 또는 <em>Share</em>를 누르고 <em>Copy Link</em>를 눌러요.</span></li>
+          <li><b>올릴 글 복사하기</b><span>아래 버튼을 누르면 노래 제목, 주제, 가사가 한 번에 복사돼요.</span>
+            <div class="slot up2"><div class="sl"><b>패들렛에 올릴 글</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>
+          <li><b>패들렛 열고 <em>+</em> 누르기</b><span>제목 칸에 <em>노래 제목과 내 이름</em>을 쓰고, 본문에 복사한 글을 붙여 넣어요.</span></li>
+          <li><b>노래 링크 붙이고 게시하기</b><span>본문 맨 아래에 Suno 노래 링크를 붙여 넣고 <em>게시</em>를 눌러요.</span></li>
+        </ol>
+      </div>
+      <div class="upcard upgo">
+        <div class="upface"><img src="assets/mk-checklist.webp" alt=""><div><b>우리 반 작품 게시판</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 탭에서 열려요.</span></div></div>
+        <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true"><img src="../assets/icons/ui/upload.webp" alt="">패들렛에 작품 올리기</a>
+        <p class="upstate" id="padState"></p>
+        <button class="tset" type="button" id="tOpen"><img src="../assets/icons/ui/settings.webp" alt="">선생님: 오늘의 패들렛 주소 넣기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="tdlg" id="tDlg" aria-labelledby="tTitle">
+  <div class="th"><img src="../assets/icons/ui/settings.webp" alt=""><h3 id="tTitle">오늘의 패들렛 주소</h3><button type="button" id="tClose" aria-label="닫기">×</button></div>
+  <div class="tb">
+    <p>오늘 수업 패들렛 주소를 붙여 넣고 저장해요. 저장하면 이 컴퓨터의 '작품 올리기' 버튼이 그 패들렛으로 열려요.</p>
+    <input id="tUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="패들렛 주소">
+    <p class="terr" id="tErr"></p>
+    <div class="trow"><button class="btn or" type="button" id="tSave">저장하기</button><button class="btn sub" type="button" id="tClear">주소 지우기</button></div>
+    <div class="tshare" id="tShare">
+      <div class="qr" id="tQr"></div>
+      <div style="flex:1">
+        <b>학생에게 이 링크를 보내요</b>
+        <p style="margin:0">학생이 이 링크나 QR로 들어오면 학생 노트북에서도 버튼이 오늘 패들렛으로 열려요.</p>
+        <code id="tLink"></code>
+        <button class="btn sub" type="button" id="tCopy">학생용 링크 복사</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -616,7 +735,7 @@ function mission(ly){
   $('mHook').classList.toggle('off',!v.hook);const hOk=!v.hook||nl.includes(norm(v.hook));$('mHook').classList.toggle('on',!!v.hook&&hOk);
   const all=!!ly&&changed>=2&&hOk&&['m1','m2','m3'].every(id=>$(id).checked);
   $('mstate').textContent=all?'미션 완료! 이제 Suno에 넣을 가사를 복사해요.':(!ly?'미션을 모두 마치면 Suno에 넣을 가사를 복사할 수 있어요.':'아직 남은 미션이 있어요. 다 마치면 가사를 복사할 수 있어요.');
-  $('mstate').classList.toggle('ok',all);
+  $('mstate').classList.toggle('ok',all);$('cheer').classList.toggle('on',all);
   return all;
 }
 function paintSong(){
@@ -633,6 +752,18 @@ function paintSong(){
   $('cpLyrics').disabled=!done;
   if(ti){$('tiOut').textContent=ti}else{$('tiOut').innerHTML='<span class="ph">제목을 쓰면 여기에 나타나요.</span>'}
   $('cpTitle').disabled=!ti;
+  const post=postText();
+  if(post){$('postOut').textContent=post}else{$('postOut').innerHTML='<span class="ph">위에서 가사를 붙여 넣으면 여기에 올릴 글이 만들어져요.</span>'}
+  $('cpPost').disabled=!post;
+  saveSoon();
+}
+function postText(){
+  const ly=$('lyrics').value.trim();if(!ly)return '';const v=vals(),ti=$('songTitle').value.trim()||v.title;
+  let t='';if(ti)t+='🎵 '+ti+'\n';
+  const info=[v.topic&&('주제: '+v.topic),v.genre&&('장르: '+v.genre),v.mood&&('분위기: '+v.mood)].filter(Boolean);
+  if(info.length)t+=info.join(' / ')+'\n';
+  if(v.hook)t+='우리 후렴 구호: '+v.hook+'\n';
+  return t+'\n'+ly+'\n\n🔗 노래 링크: ';
 }
 ['lyrics','songTitle'].forEach(id=>$(id).addEventListener('input',paintSong));
 ['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',paintSong));
@@ -646,13 +777,65 @@ $('copy').addEventListener('click',()=>{const v=vals();if(!(v.topic&&v.genre))re
 $('save').addEventListener('click',()=>{const v=vals();if($('copy').disabled){toast('주제, 장르, 나의 아이디어를 먼저 써요');return}
   const blob=new Blob([build(v,false)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=(v.title||v.topic)+' 캠페인송 가사 프롬프트.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('글 파일로 저장했어요')});
-$('reset').addEventListener('click',()=>{Object.assign(S,{topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null});
-  ['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();$('make').scrollIntoView();toast('처음부터 다시 해요')});
+let resetArm=0;
+$('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.lastChild;
+  if(Date.now()-resetArm>3000){resetArm=Date.now();const old=lbl.textContent;lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='#F2784B';
+    setTimeout(()=>{lbl.textContent=old;rb.style.borderColor=''},3000);return}
+  resetArm=0;Object.assign(S,{topic:null,msgs:[],genre:null,mood:null,voice:null,hearer:null});
+  ['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'].forEach(id=>$(id).value='');ORIG='';document.querySelectorAll('.mis input').forEach(c=>c.checked=false);buildMsgs();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 $('cpStyle').addEventListener('click',()=>copyText(styleText(),'음악 스타일을 복사했어요'));
 $('cpLyrics').addEventListener('click',()=>copyText($('lyrics').value.trim(),'가사를 복사했어요'));
 $('cpTitle').addEventListener('click',()=>copyText($('songTitle').value.trim(),'제목을 복사했어요'));
-paint();
+$('cpPost').addEventListener('click',()=>copyText(postText(),'올릴 글을 복사했어요. 맨 아래에 노래 링크를 붙여요'));
+
+// 쓰던 내용 자동 저장 (새로고침·창 닫힘 대비, 이 컴퓨터에만)
+const SAVE_KEY='mk-campaign-work-v1',FIELDS=['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics','songTitle'];
+let saveT;
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{try{
+  const d={S,f:{},m:['m1','m2','m3'].map(id=>$(id).checked),o:ORIG};FIELDS.forEach(id=>d.f[id]=$(id).value);
+  localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}},300)}
+function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)return false;
+  const ok=k=>d.S[k]===null||d.S[k]==='own'||Number.isInteger(d.S[k]);
+  ['topic','genre','mood','voice','hearer'].forEach(k=>{if(k in d.S&&ok(k))S[k]=d.S[k]});
+  if(S.topic!==null&&!TOPICS[S.topic])S.topic=null;
+  if(Array.isArray(d.S.msgs))S.msgs=d.S.msgs.filter(Number.isInteger).slice(0,2);
+  FIELDS.forEach(id=>{if(typeof d.f[id]==='string')$(id).value=d.f[id]});
+  (d.m||[]).forEach((c,i)=>$('m'+(i+1)).checked=!!c);ORIG=typeof d.o==='string'?d.o:'';
+  return FIELDS.some(id=>$(id).value)||S.topic!==null}catch(e){return false}}
+document.querySelectorAll('.chips,#topics').forEach(el=>el.addEventListener('click',saveSoon));
+['m1','m2','m3'].forEach(id=>$(id).addEventListener('change',saveSoon));
+
+// 오늘의 패들렛: 선생님이 넣은 주소를 이 컴퓨터에 기억, 학생은 ?pad= 링크로 받음
+const PAD_KEY='mk-campaign-padlet';
+function cleanUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch(e){return ''}}
+function getPad(){try{return localStorage.getItem(PAD_KEY)||''}catch(e){return ''}}
+function setPad(u){try{u?localStorage.setItem(PAD_KEY,u):localStorage.removeItem(PAD_KEY)}catch(e){}paintPad()}
+function studentLink(u){return location.href.split(/[?#]/)[0]+'?pad='+encodeURIComponent(u)+'#upload'}
+function paintPad(){const u=getPad(),a=$('padGo');
+  if(u){a.href=u;a.setAttribute('aria-disabled','false');$('padState').innerHTML='오늘의 패들렛: <b>'+esc(new URL(u).hostname+new URL(u).pathname).slice(0,60)+'</b>'}
+  else{a.href='#';a.setAttribute('aria-disabled','true');$('padState').textContent='아직 오늘의 패들렛 주소가 없어요. 선생님이 알려 준 링크로 다시 들어와요.'}}
+$('padGo').addEventListener('click',e=>{if(!getPad()){e.preventDefault();toast('선생님이 알려 준 링크로 들어오면 열려요')}});
+function showShare(u){const box=$('tShare');if(!u){box.classList.remove('on');return}
+  const link=studentLink(u);$('tLink').textContent=link;box.classList.add('on');
+  try{const q=qrcode(0,'M');q.addData(link);q.make();$('tQr').innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}catch(e){$('tQr').innerHTML=''}}
+$('tOpen').addEventListener('click',()=>{const u=getPad();$('tUrl').value=u;$('tErr').textContent='';showShare(u);$('tDlg').showModal();if(!u)$('tUrl').focus()});
+$('tClose').addEventListener('click',()=>$('tDlg').close());
+$('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
+$('tSave').addEventListener('click',()=>{const u=cleanUrl($('tUrl').value);
+  if(!u){$('tErr').textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';return}
+  const pd=/padlet\./i.test(u);$('tErr').textContent=pd?'저장했어요! 이제 아래 학생용 링크를 보내 주세요.':'패들렛 주소가 아닌 것 같아요. 그래도 저장했어요.';$('tErr').classList.toggle('ok',pd);
+  $('tUrl').value=u;setPad(u);showShare(u)});
+$('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tSave').click()});
+$('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');showShare('');$('tErr').textContent='주소를 지웠어요.';$('tErr').classList.add('ok')});
+$('tCopy').addEventListener('click',()=>copyText(studentLink(getPad()),'학생용 링크를 복사했어요'));
+{const q=cleanUrl(new URLSearchParams(location.search).get('pad'));if(q)setPad(q)}
+paintPad();
+
+const had=loadWork();buildMsgs();
+paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
 })();
 </script>
+<script src="qrcode.js"></script>
 </body>
 </html>
