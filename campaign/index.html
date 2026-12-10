@@ -210,6 +210,9 @@ button,textarea,input{font:inherit;color:inherit}
 .mstate{margin:8px 0 0;font-size:14px;font-weight:700;color:#D9602F}
 .mstate.ok{color:#1E8A60}
 #lyOut{max-height:180px}
+.slot .ko{margin:0 0 6px;font-size:14px;font-weight:700;color:#6E52B8}
+.slot .ko small{font-weight:400;color:var(--soft);margin-left:4px}
+.slot .ko:empty{display:none}
 .tips .warn{border-top:1.5px dashed #E3D8FA;padding-top:10px}
 .warn{margin:12px 0 0;font-size:13px;color:var(--soft);line-height:1.6}
 
@@ -480,7 +483,7 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
           <div class="oh"><h3>노래 만들 때 넣을 글</h3><span class="apps"><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://suno.com/create" target="_blank" rel="noopener">Suno</a></span></div>
           <p>노래를 만드는 앱에 복사 버튼으로 하나씩 붙여 넣어요.</p>
           <div class="slot"><div class="sl"><b>가사</b><button type="button" id="cpLyrics" disabled>복사</button></div><pre id="lyOut"></pre></div>
-          <div class="slot"><div class="sl"><b>음악 스타일</b><button type="button" id="cpStyle" disabled>복사</button></div><pre id="style"></pre></div>
+          <div class="slot"><div class="sl"><b>음악 스타일</b><button type="button" id="cpStyle" disabled>복사</button></div><p class="ko" id="styleKo"></p><pre id="style"></pre></div>
           <div class="slot"><div class="sl"><b>제목</b><button type="button" id="cpTitle" disabled>복사</button></div><pre id="tiOut"></pre></div>
         </div>
         <div class="ocard tips">
@@ -716,6 +719,7 @@ function paintSong(){
   const lines=ly?ly.split('\n').filter(s=>s.trim()).length:0;
   $('lyinfo').textContent=ly?('가사 '+lines+'줄을 붙여 넣었어요.'+(/\[(verse|chorus)/i.test(ly)?'':' [Verse], [Chorus] 표시가 있으면 노래가 더 잘 나와요.')):'아직 가사가 없어요.';
   $('style').textContent=styleText();
+  {const v=vals(),ko=[v.genre,v.mood,v.voice].filter(Boolean);$('styleKo').innerHTML=v.genre?'내가 고른 것: '+esc(ko.join(' · '))+'<small>(노래 AI가 잘 알아듣게 영어로 바꿨어요)</small>':''}
   const noGenre=!vals().genre;
   $('cpStyle').disabled=noGenre;
   if(noGenre)$('style').innerHTML='<span class="ph">위에서 장르를 고르면 여기에 써져요.</span>';
