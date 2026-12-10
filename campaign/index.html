@@ -502,18 +502,17 @@ dialog.tdlg::backdrop{background:rgba(74,59,92,.45)}
   <div class="wrap">
     <div class="phead">
       <img src="assets/mk-megaphone.webp" alt="" style="width:80px">
-      <div><h2>패들렛에 작품 올리기</h2><p>다 만든 캠페인송을 우리 반 패들렛에 올려요. 친구들 노래를 듣고 댓글로 응원해 줘요.</p></div>
+      <div><h2>패들렛에 작품 올리기</h2><p>다 만든 캠페인송을 우리 반 패들렛에 올려요. 친구들 가사를 읽고 댓글로 응원해 줘요.</p></div>
     </div>
     <div class="upgrid">
       <div class="upcard">
         <h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3>
-        <p>노래를 다 만들었으면 아래 순서대로 올려요.</p>
+        <p>다듬은 가사를 아래 순서대로 올려요.</p>
         <ol class="howto">
-          <li><b>만든 노래 챙기기</b><span>노래를 만든 앱(Gemini, Suno 등)에서 <em>공유</em>를 눌러 <em>링크를 복사</em>하거나, <em>다운로드</em>로 노래 파일을 내려받아요.</span></li>
-          <li><b>올릴 글 복사하기</b><span>아래 버튼을 누르면 노래 제목, 주제, 가사가 한 번에 복사돼요.</span>
-            <div class="slot up2"><div class="sl"><b>패들렛에 올릴 글</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>
+          <li><b>올릴 가사 복사하기</b><span>아래 버튼을 누르면 노래 제목과 가사가 한 번에 복사돼요.</span>
+            <div class="slot up2"><div class="sl"><b>패들렛에 올릴 가사</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>
           <li><b>패들렛 열고 <em>+</em> 누르기</b><span>제목 칸에 <em>노래 제목과 내 이름</em>을 쓰고, 본문에 복사한 글을 붙여 넣어요.</span></li>
-          <li><b>노래 넣고 게시하기</b><span>링크는 본문 맨 아래에 붙여 넣고, 파일은 패들렛의 <em>업로드</em> 버튼으로 올려요. 다 되면 <em>게시</em>를 눌러요.</span></li>
+          <li><b>게시하기</b><span>다 붙여 넣었으면 <em>게시</em>를 눌러요.</span></li>
         </ol>
       </div>
       <div class="upcard upgo">
@@ -731,11 +730,10 @@ function paintSong(){
 }
 function postText(){
   const ly=$('lyrics').value.trim();if(!ly)return '';const v=vals(),ti=v.title;
-  let t='';if(ti)t+='🎵 '+ti+'\n';
-  const info=[v.topic&&('주제: '+v.topic),v.genre&&('장르: '+v.genre),v.mood&&('분위기: '+v.mood)].filter(Boolean);
-  if(info.length)t+=info.join(' / ')+'\n';
-  if(v.hook)t+='우리 후렴 구호: '+v.hook+'\n';
-  return t+'\n'+ly+'\n\n🔗 노래 링크(파일로 올리면 지워요): ';
+  // 프롬프트 문장이 같이 붙여 넣어졌으면 빼고 가사만
+  const pl=new Set(build(v,false).split('\n').map(norm).filter(Boolean));
+  const body=ly.split('\n').filter(l=>!pl.has(norm(l))).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return (ti?'🎵 '+ti+'\n\n':'')+body;
 }
 $('lyrics').addEventListener('input',paintSong);
 function fitLy(){const t=$('lyrics');t.style.height='auto';t.style.height=Math.max(320,t.scrollHeight+4)+'px'}
@@ -760,7 +758,7 @@ $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.lastChild;
 $('cpStyle').addEventListener('click',()=>copyText(styleText(),'음악 스타일을 복사했어요'));
 $('cpLyrics').addEventListener('click',()=>copyText($('lyrics').value.trim(),'가사를 복사했어요'));
 $('cpTitle').addEventListener('click',()=>copyText(vals().title,'제목을 복사했어요'));
-$('cpPost').addEventListener('click',()=>copyText(postText(),'올릴 글을 복사했어요. 맨 아래에 노래 링크를 붙여요'));
+$('cpPost').addEventListener('click',()=>copyText(postText(),'올릴 가사를 복사했어요'));
 
 // 쓰던 내용 자동 저장 (새로고침·창 닫힘 대비, 이 컴퓨터에만)
 const SAVE_KEY='mk-campaign-work-v1',FIELDS=['msgOwn','genreOwn','moodOwn','hook','title','scene','w1','w2','w3','lyrics'];
