@@ -33,6 +33,7 @@ img{user-select:none;-webkit-user-drag:none}
 .bar{flex:none;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,2vw,34px);background:#fff;border-bottom:3px solid var(--ink);position:relative;z-index:3}
 .bar .logo{height:44px}
 .bar .logolink{display:flex;line-height:0}
+.bar .mk-home{display:flex;align-items:center;width:26px;margin-left:-4px;opacity:.5;cursor:default;line-height:0;-webkit-tap-highlight-color:transparent}.bar .mk-home img{width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
 .bar .name{white-space:nowrap;font-family:'Jua';font-size:26px;letter-spacing:-.5px}
 .bar .name b{font-weight:400;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
 .bar .sp{flex:1}
@@ -265,12 +266,13 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 <body>
 <div id="app">
   <header class="bar">
-    <a class="logolink" href="../" id="logoLink" title="MUKEUNJI 수업 앱 처음으로"><img class="logo" src="assets/logo.webp" alt="MUKEUNJI"></a>
+    <span class="logolink"><img class="logo" src="assets/logo.webp" alt="MUKEUNJI" draggable="false"></span>
     <div class="name"><b>쓱쓱 그림 퀴즈</b></div>
     <div class="sp"></div>
     <span class="pill" id="roomPill" hidden><img class="ic" src="../assets/icons/checklist.webp" alt="">방 <span id="roomPillCode"></span></span>
     <button class="pill" type="button" id="soundBtn" aria-pressed="true">소리 켬</button>
     <button class="pill" type="button" id="homeBtn" hidden>처음으로</button>
+    <a class="mk-home" href="../" id="logoLink" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
     <div class="rings" aria-hidden="true"></div>
   </header>
   <main>
