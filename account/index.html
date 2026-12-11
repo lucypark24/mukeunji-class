@@ -113,7 +113,7 @@ td.del img{width:20px;height:20px;display:block}
 .empty{text-align:center;color:var(--soft);padding:30px 10px}
 .empty img{width:90px;display:block;margin:0 auto 8px;opacity:.9}
 
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
 .field input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#FDFCFF}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;padding:10px 12px;border-radius:14px;background:#FAF7FF;cursor:pointer}
@@ -307,6 +307,11 @@ td.del img{width:20px;height:20px;display:block}
 
       <div class="card">
         <h2><span class="n">2</span>명단 확인 · 고치기<span class="cnt" id="cnt"></span></h2>
+        <div class="opts">
+          <div class="field"><label for="title">화면 제목 (선택)</label><input id="title" maxlength="40" placeholder="예: 3반 엔트리 계정"></div>
+          <div class="field"><label for="site">로그인할 사이트 주소 (선택)</label><input id="site" maxlength="300" inputmode="url" placeholder="예: playentry.org"></div>
+          <label class="check"><input type="checkbox" id="optKeep"><span>이 컴퓨터에 명단 기억하기<small>끄면 창을 닫을 때 명단이 사라져요. 교실 공용 컴퓨터라면 끄는 게 안전해요.</small></span></label>
+        </div>
         <div class="tablewrap"><table>
           <thead><tr><th>번호</th><th>이름</th><th>아이디</th><th>비밀번호</th><th></th></tr></thead>
           <tbody id="tbody"></tbody>
@@ -314,11 +319,6 @@ td.del img{width:20px;height:20px;display:block}
         <div class="row">
           <button class="btn ghost" type="button" id="addRow"><img class="ic" src="../assets/icons/ui/plus.webp" alt="">한 줄 추가</button>
           <button class="btn ghost" type="button" id="clearRows"><img class="ic" src="../assets/icons/ui/trash.webp" alt="">명단 비우기</button>
-        </div>
-        <div class="opts">
-          <div class="field"><label for="title">화면 제목 (선택)</label><input id="title" maxlength="40" placeholder="예: 3반 엔트리 계정"></div>
-          <div class="field"><label for="site">로그인할 사이트 주소 (선택)</label><input id="site" maxlength="300" inputmode="url" placeholder="예: playentry.org"></div>
-          <label class="check"><input type="checkbox" id="optKeep"><span>이 컴퓨터에 명단 기억하기<small>끄면 창을 닫을 때 명단이 사라져요. 교실 공용 컴퓨터라면 끄는 게 안전해요.</small></span></label>
         </div>
       </div>
     </div>
