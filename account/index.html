@@ -65,6 +65,10 @@ main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
 .saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
 .sv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);background:#FAF7FF;border-radius:16px;padding:12px 40px 12px 14px;transition:border-color .15s,transform .15s}
 .sv:hover{border-color:var(--lav);transform:translateY(-2px)}
+.sv.on{border-color:var(--lav);background:var(--lav2);box-shadow:0 0 0 2px var(--lav) inset}
+.sv.on span::after{content:'지금 보는 명단';display:block;color:var(--lav);font-weight:700}
+.boxsub{margin:16px 0 0;font-weight:700;color:var(--soft);font-size:14px}
+.boxsave{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .sv b{font:400 18px/1.3 "Jua"}
 .sv span{font-size:13px;color:var(--soft)}
 .sv .rm{position:absolute;right:6px;top:6px;border:0;background:none;padding:6px;border-radius:10px;opacity:.55}
@@ -275,13 +279,17 @@ td.del img{width:20px;height:20px;display:block}
       </div>
       <div id="boxOpen" hidden>
         <h2><img src="../assets/icons/ui/folder.webp" alt=""><span id="boxTitle">내 명단함</span><button class="pill" type="button" id="boxClose"><span class="t">명단함 닫기</span></button></h2>
-        <div class="boxform">
-          <input type="text" id="saveName" maxlength="40" placeholder="저장 이름 (예: 6-2반)" aria-label="저장 이름">
-          <button class="btn main" type="button" id="boxSave"><img class="ic" src="../assets/icons/ui/save.webp" alt="">지금 명단 저장</button>
-        </div>
-        <p class="hint">반마다 이름을 다르게 해서 저장하면 여러 개가 쌓여요. 같은 이름으로 저장하면 그 명단을 새로 고쳐요.</p>
+        <p class="boxsub">저장한 명단 · 누르면 바로 열려요</p>
         <div class="saved" id="saved"></div>
         <p class="msg" id="boxMsg2" role="status"></p>
+        <div class="boxsave">
+          <p class="boxsub" style="margin:0">새 명단 저장하기</p>
+          <div class="boxform">
+            <input type="text" id="saveName" maxlength="40" placeholder="저장 이름 (예: 6-2반)" aria-label="저장 이름">
+            <button class="btn" type="button" id="boxSave"><img class="ic" src="../assets/icons/ui/save.webp" alt="">명단함에 저장</button>
+          </div>
+          <p class="hint">아래에 명단을 넣고 이름(예: 6-2반)을 써서 저장하면 위 목록에 쌓여요. 같은 이름으로 저장하면 그 명단을 새로 고쳐요.</p>
+        </div>
       </div>
     </div>
 
@@ -763,15 +771,15 @@ const Box={id:null,nm:'',pw:'',items:{},off:null,cur:null,
   },
   load(k){ const d=this.items[k]; if(!d) return; if(S.rows.length&&!this.items[this.cur]&&S.rows.some(r=>r.id)&&!confirm('지금 표에 있는 명단을 저장된 명단으로 바꿀까요?')) return;
     S.rows=(d.rows||[]).map(r=>({...r})); S.title=d.title||''; S.site=d.site||''; S.done.clear(); this.cur=k; $('#saveName').value=d.title||''; save(); fillSetup(); this.draw();
-    const m=$('#boxMsg2'); m.className='msg ok'; m.textContent=`‘${d.title}’ 명단(${S.rows.length}명)을 불러왔어요. 아래 ‘이 화면에서 쓰기’나 ‘학생 기기로 보내기’를 누르세요.` },
+    const m=$('#boxMsg2'); m.className='msg ok'; m.textContent=`‘${d.title}’ 명단(${S.rows.length}명)을 불러왔어요. 아래 ‘이 화면에서 쓰기’나 ‘학생 기기로 보내기’를 누르세요.`; const tw=document.querySelector('.tablewrap'); tw&&tw.closest('.card').scrollIntoView({behavior:'smooth',block:'start'}) },
   async del(k){ const d=this.items[k]; if(!d||!confirm(`‘${d.title}’ 명단을 명단함에서 지울까요?`)) return; try{ await Net.remove(`books/${this.id}/lists/${k}`) }catch(e){ toast('지우지 못했어요. 인터넷을 확인해 주세요.') } },
   draw(msg){
     const on=!!this.id; $('#boxClosed').hidden=on; $('#boxOpen').hidden=!on; if(!on) return;
-    $('#boxTitle').innerHTML=`내 명단함 <small>${esc(this.nm)}</small>`;
+    $('#boxTitle').textContent=`${this.nm.replace(/\s*선생님$/,'')} 선생님의 명단함`;
     if(msg){ const m=$('#boxMsg2'); m.className='msg ok'; m.textContent=msg }
     const list=Object.entries(this.items).sort((a,b)=>String(a[1].title).localeCompare(b[1].title,'ko',{numeric:true}));
     $('#saved').innerHTML=list.length?list.map(([k,d])=>`<div class="sv${k===this.cur?' on':''}" role="button" tabindex="0" data-k="${k}"><b>${esc(d.title)}</b><span>${(d.rows||[]).length}명 · ${d.at?new Date(d.at).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})+' 저장':''}</span><button class="rm" type="button" data-rm="${k}" aria-label="${esc(d.title)} 지우기"><img src="../assets/icons/ui/trash.webp" alt=""></button></div>`).join('')
-      :'<p class="boxempty">아직 저장한 명단이 없어요. 명단을 넣고 저장 이름(예: 6-2반)을 쓴 뒤 ‘지금 명단 저장’을 누르세요.</p>';
+      :'<p class="boxempty">아직 저장한 명단이 없어요. 아래 ‘새 명단 저장하기’에서 반마다 저장해 보세요.</p>';
   }
 };
 $('#boxForm').onsubmit=e=>{ e.preventDefault(); Box.open($('#boxName').value,$('#boxPw').value,$('#boxKeep').checked) };
