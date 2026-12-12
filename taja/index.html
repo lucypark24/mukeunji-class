@@ -460,6 +460,10 @@ const TEXTS = [
  {id:'t4',title:'코딩하는 날',body:'컴퓨터는 우리가 알려 주는 순서대로만 움직인다.\n그래서 코딩을 할 때는 차례를 꼼꼼하게 생각해야 한다.\n작은 실수 하나 때문에 로봇이 엉뚱한 곳으로 갈 수도 있다.\n틀린 곳을 찾아 고치는 일을 디버깅이라고 부른다.\n끝까지 고쳐서 로봇이 움직이는 순간 우리는 함께 박수를 쳤다.'},
  {id:'t5',title:'속담 모음 (짧은 글)',body:'가는 말이 고와야 오는 말이 곱다.\n낮말은 새가 듣고 밤말은 쥐가 듣는다.\n천 리 길도 한 걸음부터.\n백지장도 맞들면 낫다.\n티끌 모아 태산.\n세 살 버릇 여든까지 간다.\n돌다리도 두들겨 보고 건너라.\n원숭이도 나무에서 떨어질 때가 있다.'}
 ];
+/* 단계별 낱말: stage 번호를 붙이면 '단계별 낱말' 묶음에 차례대로 나와요. 2단계부터는 같은 모양으로 아래에 더하면 돼요. */
+const STAGESETS = [
+ {id:'s1',stage:1,title:'1단계: 받침·쌍자음·Shift 없는 낱말',words:'나비 바다 사과 나무 우유 모자 의자 기차 바지 오리 포도 거미 두부 노래 소리 자두 다리 고래 하마 라디오 피아노 버스 치즈 피자 토마토 고구마 바나나 소나무 개미 지구'}
+];
 const WORDSETS = [
  {id:'w1',title:'기초 낱말',words:'나비 바다 사과 하늘 구름 나무 우유 모자 가방 의자 기차 바지 오리 포도 시계 거미 두부 노래 소리 자두 다리 우산 고래 토끼 무지개 연필 지우개 책상 공책 운동장'},
  {id:'w2',title:'학교 낱말',words:'교실 선생님 친구 칠판 급식 도서관 체육관 과학실 음악실 받아쓰기 숙제 알림장 소풍 운동회 졸업식 입학식 시간표 점심시간 실내화 사물함'},
@@ -537,7 +541,7 @@ function renderPicker(sel,who){
    <label class="f">종류</label>
    <div class="seg" data-k="kind"><button type="button" data-v="long" aria-pressed="${L}">긴 글</button><button type="button" data-v="word" aria-pressed="${!L}">낱말</button></div>
    <label class="f" for="${who}Src">${L?'지문':'낱말 묶음'}</label>
-   <div class="row"><select id="${who}Src" style="flex:1 1 220px;width:auto">${srcs.map(s=>`<option value="${esc(s.id)}"${s.id===p.src?' selected':''}>${s.id.startsWith('c')?'[내가 만든] ':''}${esc(s.title)}</option>`).join('')}</select>
+   <div class="row"><select id="${who}Src" style="flex:1 1 220px;width:auto">${srcOptions(srcs,p.src,L)}</select>
      <button class="btn lav" type="button" id="${who}Add">${L?'지문 직접 넣기':'낱말 문제 내기'}</button>${cur&&cur.id.startsWith('c')?`<button class="btn" type="button" id="${who}Edit">고치기</button><button class="btn ghost" type="button" id="${who}Del">지우기</button>`:''}</div>
    <div id="${who}New" class="editor" hidden>
      <label class="f" for="${who}NT">제목</label><input type="text" id="${who}NT" maxlength="30" placeholder="${L?'예: 3단원 읽기 자료':'예: 이번 주 받아쓰기 낱말'}">
@@ -576,8 +580,14 @@ function renderPicker(sel,who){
     store.set(key,list); redo();
   };
 }
+function srcOptions(srcs,cur,L){
+  const opt=s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${L&&s.id.startsWith('c')?'[내가 만든] ':''}${esc(s.title)}</option>`;
+  if(L) return srcs.map(opt).join('');
+  const grp=(label,a)=>a.length?`<optgroup label="${label}">${a.map(opt).join('')}</optgroup>`:'';
+  return grp('단계별 낱말',srcs.filter(s=>s.stage))+grp('주제별 낱말',srcs.filter(s=>!s.stage&&!s.id.startsWith('c')))+grp('내가 만든 낱말',srcs.filter(s=>s.id.startsWith('c')));
+}
 function splitWords(s){return String(s||'').split(/[\s,，、·]+/).map(w=>w.trim()).filter(Boolean)}
-function allWords(){return WORDSETS.concat(store.get('taja-custom-words',[]))}
+function allWords(){return STAGESETS.concat(WORDSETS,store.get('taja-custom-words',[]))}
 /* 고른 것으로 시험지 만들기 */
 function buildTest(p){
   if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
