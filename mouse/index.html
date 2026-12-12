@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마우스 탐험대 · MUKEUNJI</title>
+<meta name="description" content="클릭부터 끌어서 놓기, 휠, 길 따라가기까지 단계별로 익히는 마우스 연습">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 단정한 교실 게시판. 학생이 헤매지 않게 크게, 한 번에 하나씩.
+   IDEA: 탐험 지도 위의 여덟 단계. 한 칸씩 통과하며 마우스를 익힘.
+   COLOUR: 바탕 #FBF7FF, 글자 #4A3B5C, 라벤더 #8A6CCF (메인화면과 같은 집) + 단계별 파스텔
+   TYPE: Jua 제목·번호 + Noto Sans KR 본문 */
+:root{color-scheme:light;--bg:#FBF7FF;--ink:#4A3B5C;--soft:#7A6B8C;--lav:#8A6CCF;--lav2:#EEE6FF;--pink:#FFE3EC;--yel:#FFF1C2;--mint:#DDF5E6;--sky:#E3F4FF;--line:#EBE2F7;--ok:#2E8A57;--warn:#C0394B;
+  --red:#F2665E;--blue:#4C8DEB;--yellow:#F5BF2E;--green:#3DB57E}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+img{user-select:none;-webkit-user-drag:none}
+#app{height:100dvh;display:flex;flex-direction:column}
+
+/* 위 막대 */
+.bar{flex:none;background:rgba(251,247,255,.92);border-bottom:1px solid var(--line);z-index:20}
+.bar .in{max-width:1600px;margin:0 auto;padding:0 max(2.4vw,14px);height:62px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:400 23px/1 "Jua";color:var(--lav);white-space:nowrap}
+.brand small{display:block;font-size:12.5px;color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:15px;white-space:nowrap}
+.pill:hover{border-color:var(--lav)}
+.pill[aria-pressed=false]{color:var(--soft)}
+.mk-home{display:flex;align-items:center;width:24px;margin-left:4px;opacity:.5;cursor:default;-webkit-tap-highlight-color:transparent}
+.mk-home img{width:100%;height:auto;pointer-events:none}
+
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow:auto;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.wrap{max-width:1600px;margin:0 auto;padding:22px max(2.4vw,14px) 40px}
+
+/* 첫 화면: 탐험 지도 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;background:linear-gradient(120deg,#FFE3EC 0%,#EEE6FF 50%,#E3F4FF 100%);border-radius:28px;padding:24px 34px;margin-bottom:22px;position:relative;overflow:hidden}
+.intro h1{font-size:clamp(32px,3.6vw,54px);line-height:1.15}
+.intro h1 em{font-style:normal;color:var(--lav)}
+.intro p{margin:8px 0 0;color:var(--soft);font-size:clamp(16px,1.1vw,19px);max-width:42em}
+.intro .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.intro>img{height:clamp(130px,17vh,190px);filter:drop-shadow(0 8px 12px rgba(74,59,92,.15))}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--lav);color:#fff;font:400 21px/1 "Jua";box-shadow:0 6px 16px rgba(138,108,207,.35);transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big.sub{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px}
+.reset{font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px}
+
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
+.st{--c:#EEE6FF;--d:#8A6CCF;position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.st:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(74,59,92,.12)}
+.st .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--d);font:400 24px/1 "Jua"}
+.st h3{font-size:clamp(21px,1.45vw,26px);margin-top:4px}
+.st p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.5}
+.st .rec{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--soft)}
+.st.done .rec{color:var(--ok)}
+.st.done .n{background:var(--d);color:#fff}
+.st .demo{position:absolute;right:16px;top:16px;width:56px;height:56px}
+
+/* 연습 화면 */
+#v-play{display:flex;flex-direction:column;overflow:hidden}
+.phead{flex:none;display:flex;align-items:center;gap:16px;padding:14px max(2.4vw,14px);border-bottom:1px solid var(--line);background:#fff}
+.phead .n{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 26px/1 "Jua";color:#fff;background:var(--d,#8A6CCF)}
+.phead h2{font-size:clamp(22px,1.6vw,30px);line-height:1.2}
+.phead p{margin:2px 0 0;color:var(--soft);font-size:clamp(15px,1.05vw,18px)}
+.phead .sp{flex:1}
+.stat{display:flex;gap:10px;flex:none}
+.stat span{font:400 20px/1 "Jua";background:var(--lav2);color:var(--lav);border-radius:14px;padding:10px 14px;white-space:nowrap}
+.stat span small{font:500 13px/1 "Noto Sans KR";margin-right:6px;color:var(--soft)}
+#arena{flex:1;min-height:0;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;
+  background-color:#FFFDF8;background-image:radial-gradient(rgba(138,108,207,.14) 1.4px,transparent 1.5px);background-size:26px 26px}
+.say{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font:400 20px/1.3 "Jua";padding:10px 20px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:30}
+.say.on{opacity:.92}
+
+/* 시작 / 결과 덮개 */
+.cover{position:absolute;inset:0;background:rgba(251,247,255,.88);display:grid;place-items:center;z-index:40;padding:20px}
+.cover .box{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:28px 34px;max-width:620px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(74,59,92,.14)}
+.cover img{height:150px}
+.cover h3{font-size:clamp(28px,2.2vw,38px);margin:8px 0 6px}
+.cover p{margin:0 0 6px;color:var(--soft);font-size:17px}
+.cover ol{text-align:left;margin:10px auto 4px;padding-left:1.4em;max-width:30em;font-size:17px}
+.cover ol li{margin:4px 0}
+.cover .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.cover .res{display:flex;justify-content:center;gap:12px;margin:12px 0 4px;flex-wrap:wrap}
+.cover .res span{background:var(--lav2);border-radius:16px;padding:10px 18px;font:400 22px/1.2 "Jua";color:var(--lav)}
+.cover .res span small{display:block;font:500 13px/1.3 "Noto Sans KR";color:var(--soft)}
+.cover .res span.new{background:#FFF1C2;color:#A26A00}
+
+/* 1. 마우스 살펴보기 */
+.look{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:center;justify-content:center;padding:20px 5vw;max-width:1200px;margin:0 auto}
+.look svg{height:min(62vh,520px);width:auto}
+.look .part{transition:fill .15s}
+.look .part.hit{fill:var(--yellow)}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.tasks li{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px}
+.tasks li b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--lav2);color:var(--lav);font:400 22px/1 "Jua"}
+.tasks li span{font:400 clamp(20px,1.6vw,28px)/1.3 "Jua"}
+.tasks li small{display:block;font:400 15px/1.4 "Noto Sans KR";color:var(--soft)}
+.tasks li.ok{border-color:#9AD9B5;background:#F1FBF5}
+.tasks li.ok b{background:var(--green);color:#fff}
+
+/* 2. 클릭 */
+.tgt{position:absolute;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 0 16%,var(--red) 17% 33%,#fff 34% 50%,var(--red) 51% 67%,#fff 68% 84%,var(--red) 85%);box-shadow:0 6px 14px rgba(74,59,92,.18);animation:pop .2s ease}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}}
+.burst{position:absolute;border-radius:50%;border:4px solid var(--yellow);transform:translate(-50%,-50%);animation:burst .4s ease forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+
+/* 3. 더블클릭: 폴더 */
+.folders{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(10px,2vw,30px);padding:clamp(16px,4vh,50px) clamp(16px,6vw,120px)}
+.folders{place-items:center}
+.fd{width:clamp(130px,14vw,230px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:3px solid transparent;border-radius:22px;background:none;padding:6px}
+.fd img{width:clamp(70px,9vw,140px);transition:transform .2s}
+.fd span{font:400 clamp(18px,1.4vw,24px)/1 "Jua"}
+.fd.sel{background:#E3F0FF;border-color:#9CC3F5}
+.fd.open{background:#F1FBF5;border-color:#9AD9B5}
+.fd.open img{transform:scale(1.08) rotate(-4deg)}
+.fd.open span{color:var(--ok)}
+.fd .gem{display:none;font:400 clamp(30px,2.6vw,46px)/1 "Jua";color:var(--ok)}
+.fd.open .gem{display:block}
+.fd.open img{display:none}
+
+/* 4. 오른쪽 클릭 */
+.ask{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 24px;font:400 clamp(20px,1.5vw,26px)/1.3 "Jua";white-space:nowrap;z-index:5}
+.ask i{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin:0 4px}
+.blob{position:absolute;width:clamp(120px,13vw,200px);aspect-ratio:1;border-radius:30% 70% 60% 40%/50% 40% 60% 50%;transform:translate(-50%,-50%);background:#fff;border:4px dashed #BBAFCC;transition:background .25s,border-color .25s}
+.blob.fill{border-style:solid;border-color:rgba(0,0,0,.12)}
+.cmenu{position:absolute;z-index:20;background:#fff;border:1px solid #D9D2E3;border-radius:10px;box-shadow:0 10px 26px rgba(40,30,60,.22);padding:6px;min-width:210px}
+.cmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:7px;font-size:17px}
+.cmenu button:hover{background:#EEE6FF}
+.cmenu button i{width:18px;height:18px;border-radius:50%;flex:none}
+.cmenu hr{border:0;border-top:1px solid #EEE;margin:4px 6px}
+.cmenu .dim{color:#AAA;pointer-events:none}
+
+/* 5. 끌어서 놓기 */
+.ball{position:absolute;width:clamp(56px,5.4vw,84px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 6px 12px rgba(74,59,92,.18);cursor:grab;touch-action:none;z-index:2}
+.ball.drag{cursor:grabbing;z-index:10;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 14px 24px rgba(74,59,92,.28);transform:translate(-50%,-50%) scale(1.1)}
+.ball.back{transition:left .3s,top .3s}
+.baskets{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:clamp(14px,3vw,50px);padding:0 20px}
+.bk{width:clamp(150px,18vw,260px);height:clamp(110px,18vh,170px);border-radius:16px 16px 34px 34px;border:4px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px;font:400 22px/1 "Jua";color:var(--c)}
+.bk.over{background:color-mix(in srgb,var(--c) 30%,#fff);transform:scale(1.04)}
+.bk .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:8px}
+.bk .got i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+
+/* 6. 휠 */
+.scroller{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.scroller::-webkit-scrollbar{display:none}
+.scroller .long{position:relative;background:linear-gradient(180deg,#E3F4FF,#DDF5E6 30%,#FFF1C2 60%,#FFE3EC 85%,#EEE6FF)}
+.scroller .mark{position:absolute;left:0;right:0;border-top:2px dashed rgba(74,59,92,.12);font:400 15px/1 "Jua";color:rgba(74,59,92,.35);padding:6px 14px}
+.num{position:absolute;width:clamp(70px,6vw,96px);aspect-ratio:1;border-radius:22px;border:3px solid var(--ink);background:#fff;font:400 clamp(32px,2.8vw,46px)/1 "Jua";transform:translate(-50%,-50%);box-shadow:0 5px 0 var(--ink)}
+.num.got{background:var(--green);color:#fff;border-color:var(--green);box-shadow:none}
+.wheelhint{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:400 17px/1.2 "Jua";color:var(--soft);pointer-events:none;z-index:5;text-align:center}
+.wheelhint svg{width:46px;animation:nod 1.4s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(8px)}}
+.find{position:absolute;left:20px;top:18px;z-index:5;background:var(--ink);color:#fff;border-radius:18px;padding:10px 18px;font:400 22px/1.2 "Jua";pointer-events:none}
+.find b{font-weight:400;color:#FFD84D;font-size:1.3em;margin-left:4px}
+
+/* 7. 길 따라가기 */
+#arena canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* 8. 종합 도전 */
+.cmd{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:24px;padding:0;width:clamp(120px,10vw,160px);height:clamp(90px,8vw,120px);color:#fff;font:400 clamp(22px,1.6vw,28px)/1.2 "Jua";box-shadow:0 6px 0 rgba(0,0,0,.18);animation:pop .2s ease}
+.cmd.c1{background:var(--blue)}.cmd.c2{background:var(--green)}.cmd.c3{background:var(--red)}
+.cmd small{display:block;font:500 13px/1.3 "Noto Sans KR";opacity:.9}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{margin-left:-8px}40%,80%{margin-left:8px}}
+
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.look{grid-template-columns:1fr;justify-items:center}.look svg{height:34vh}.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.stat span small{display:none}}
+@media(max-width:600px){.intro{grid-template-columns:1fr;padding:20px}.intro>img{display:none}.brand small{display:none}.phead p{display:none}}
+@media(prefers-reduced-motion:reduce){.view,.tgt,.cmd{animation:none}.wheelhint svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="bar">
+  <div class="in">
+    <div class="brand"><img src="assets/explorer.webp" alt=""><div><b>마우스 탐험대</b><small>클릭부터 길 따라가기까지, 한 단계씩</small></div></div>
+    <button class="pill" type="button" id="mapBtn" hidden>지도로</button>
+    <button class="pill" type="button" id="soundBtn" aria-pressed="true"><span class="t">소리</span> <span id="soundTxt">켬</span></button>
+    <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="v-map">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <h1>마우스 <em>탐험대</em></h1>
+          <p>마우스 버튼 살펴보기부터 클릭, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지. 여덟 단계를 차례로 통과해 보세요.</p>
+          <div class="row">
+            <button class="big" type="button" id="goNext">1단계부터 시작</button>
+            <span class="note" id="touchNote" hidden>마우스가 있는 컴퓨터에서 하면 모든 단계를 할 수 있어요.</span>
+          </div>
+        </div>
+        <img src="assets/explorer.webp" alt="">
+      </div>
+      <div class="map" id="map"></div>
+      <p style="text-align:right;margin:14px 0 0"><button class="reset" type="button" id="resetBtn">이 컴퓨터의 기록 지우기</button></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-play" hidden>
+    <div class="phead">
+      <div class="n" id="pNum">1</div>
+      <div><h2 id="pTitle"></h2><p id="pHow"></p></div>
+      <div class="sp"></div>
+      <div class="stat"><span id="sCount"><small>진행</small><b id="count">0 / 0</b></span><span><small>시간</small><b id="clock">0.0초</b></span></div>
+    </div>
+    <div id="arena"></div>
+  </section>
+</main>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS={red:['빨강','#F2665E'],blue:['파랑','#4C8DEB'],yellow:['노랑','#F5BF2E'],green:['초록','#3DB57E']};
+
+/* ---------- 기록 (이 컴퓨터에만) ---------- */
+const KEY='mkjMouseTrek';
+let rec={};try{rec=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const saveRec=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}};
+
+/* ---------- 소리 ---------- */
+let sound=true,ac=null;
+try{sound=localStorage.getItem('mkjMouseSound')!=='off'}catch(e){}
+function beep(f=660,d=.08,type='sine',v=.08){
+  if(!sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+const good=()=>{beep(784,.08);setTimeout(()=>beep(1046,.1),70)};
+const bad=()=>beep(196,.16,'triangle',.07);
+const tick=()=>beep(880,.05,'sine',.05);
+function setSound(){$('soundTxt').textContent=sound?'켬':'끔';$('soundBtn').setAttribute('aria-pressed',sound)}
+$('soundBtn').onclick=()=>{sound=!sound;try{localStorage.setItem('mkjMouseSound',sound?'on':'off')}catch(e){}setSound()};
+setSound();
+
+/* ---------- 단계 ---------- */
+const STAGES=[
+ {id:'look',t:'마우스 살펴보기',d:'왼쪽 버튼, 오른쪽 버튼, 휠이 어디 있는지 눌러 보며 알아봐요.',how:'마우스의 세 곳을 하나씩 써 보세요.',c:'#EEE6FF',k:'#8A6CCF',
+  rules:['검지는 왼쪽 버튼, 중지는 오른쪽 버튼 위에 살짝 올려요.','손바닥으로 마우스를 감싸듯 잡아요.','왼쪽 버튼, 오른쪽 버튼, 휠을 차례로 써 보세요.']},
+ {id:'click',t:'클릭',d:'나타나는 과녁을 왼쪽 버튼으로 한 번 눌러요. 점점 작아져요.',how:'과녁을 왼쪽 버튼으로 한 번 누르세요.',c:'#FFE3EC',k:'#D9506B',n:15,
+  rules:['과녁 위에 마우스 화살표를 올려요.','왼쪽 버튼을 한 번 "딸깍" 눌러요.','과녁 15개를 모두 맞히면 통과!']},
+ {id:'dbl',t:'두 번 클릭',d:'폴더를 빠르게 두 번 눌러 열어요. 컴퓨터에서 파일을 열 때 쓰는 방법이에요.',how:'폴더를 왼쪽 버튼으로 빠르게 두 번 누르세요.',c:'#E3F4FF',k:'#3A78C9',n:8,
+  rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
+ {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
+  rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
+ {id:'drag',t:'끌어서 놓기',d:'공을 꾹 누른 채 끌어서 같은 색 바구니에 넣어요.',how:'공을 누른 채로 끌어서, 같은 색 바구니에 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:9,
+  rules:['공 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니까지 옮겨요.','바구니 위에서 손가락을 떼면 쏙! 다른 색이면 제자리로 돌아가요.']},
+ {id:'wheel',t:'휠 굴리기',d:'휠을 굴려 화면을 위아래로 움직이며 숫자를 1부터 차례로 찾아요.',how:'휠을 굴려 숫자를 찾고, 1부터 차례로 누르세요.',c:'#E6F0FF',k:'#4C6FD9',n:6,
+  rules:['숫자는 긴 화면 여기저기에 숨어 있어요.','휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','1부터 6까지 차례로 찾아 누르면 통과!']},
+ {id:'path',t:'길 따라가기',d:'출발점을 누르고, 길 밖으로 나가지 않게 도착점까지 움직여요.',how:'초록 출발점을 누른 뒤, 길 안에서 빨간 도착점까지 움직이세요.',c:'#FFE9DA',k:'#D9682B',n:3,
+  rules:['초록 출발점을 한 번 눌러요.','버튼은 떼고, 화살표만 길을 따라 천천히 움직여요.','길 밖으로 나가면 처음부터! 길 3개를 지나면 통과.']},
+ {id:'mix',t:'종합 도전',d:'적힌 대로 클릭, 두 번 클릭, 오른쪽 클릭을 골라 써요. 40초 동안 몇 개?',how:'상자에 적힌 방법대로 눌러요.',c:'#F3E6FF',k:'#8A4FC4',sec:40,pass:12,
+  rules:['상자에 "클릭", "두 번 클릭", "오른쪽 클릭" 중 하나가 적혀 있어요.','적힌 방법대로 누르면 1점! 다르게 누르면 점수가 없어요.','40초 동안 12점 넘으면 통과예요.']}
+];
+const DEMO={ /* 지도 카드 오른쪽 위 작은 그림 */
+ look:'<svg viewBox="0 0 56 56"><rect x="14" y="6" width="28" height="44" rx="14" fill="#fff" stroke="#8A6CCF" stroke-width="3"/><path d="M28 6v16M14 22h28" stroke="#8A6CCF" stroke-width="3"/><rect x="25.5" y="11" width="5" height="8" rx="2.5" fill="#8A6CCF"/></svg>',
+ click:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#F2665E"/><circle cx="28" cy="28" r="15" fill="#fff"/><circle cx="28" cy="28" r="8" fill="#F2665E"/></svg>',
+ dbl:'<svg viewBox="0 0 56 56"><path d="M6 16a4 4 0 0 1 4-4h12l5 5h19a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#F5BF2E"/><path d="M6 22h44" stroke="#E0A514" stroke-width="2"/></svg>',
+ right:'<svg viewBox="0 0 56 56"><rect x="8" y="8" width="34" height="40" rx="5" fill="#fff" stroke="#B7820A" stroke-width="3"/><path d="M15 18h20M15 28h20M15 38h14" stroke="#B7820A" stroke-width="3" stroke-linecap="round"/></svg>',
+ drag:'<svg viewBox="0 0 56 56"><circle cx="16" cy="16" r="9" fill="#3DB57E"/><path d="M22 22l14 14" stroke="#2E8A57" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M30 34h20v10a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="none" stroke="#2E8A57" stroke-width="3"/></svg>',
+ wheel:'<svg viewBox="0 0 56 56"><rect x="21" y="6" width="14" height="44" rx="7" fill="#fff" stroke="#4C6FD9" stroke-width="3"/><path d="M28 14v8M28 34v8" stroke="#4C6FD9" stroke-width="3" stroke-linecap="round"/></svg>',
+ path:'<svg viewBox="0 0 56 56"><path d="M8 44C14 20 26 44 32 24S46 10 48 12" fill="none" stroke="#FFD9BF" stroke-width="10" stroke-linecap="round"/><circle cx="8" cy="44" r="5" fill="#3DB57E"/><circle cx="48" cy="12" r="5" fill="#F2665E"/></svg>',
+ mix:'<svg viewBox="0 0 56 56"><rect x="4" y="8" width="22" height="18" rx="5" fill="#4C8DEB"/><rect x="30" y="18" width="22" height="18" rx="5" fill="#3DB57E"/><rect x="12" y="32" width="22" height="18" rx="5" fill="#F2665E"/></svg>'
+};
+
+function recText(s){
+  const r=rec[s.id];if(!r)return '아직 안 했어요';
+  if(s.id==='mix')return `통과 · 최고 ${r.best}점`;
+  return `통과 · 최고 ${r.best.toFixed(1)}초`;
+}
+function drawMap(){
+  $('map').innerHTML=STAGES.map((s,i)=>`<button type="button" class="st${rec[s.id]?' done':''}" data-i="${i}" style="--c:${s.c};--d:${s.k}">
+    <span class="demo" aria-hidden="true">${DEMO[s.id]}</span>
+    <span class="n">${i+1}</span><h3>${s.t}</h3><p>${s.d}</p><span class="rec">${recText(s)}</span></button>`).join('');
+  $('map').querySelectorAll('.st').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  const next=STAGES.findIndex(s=>!rec[s.id]);
+  $('goNext').textContent=next<0?'1단계부터 다시':next===0?'1단계부터 시작':`${next+1}단계 이어서 하기`;
+  $('goNext').onclick=()=>open(next<0?0:next);
+}
+$('resetBtn').onclick=()=>{if(confirm('이 컴퓨터에 남은 통과 기록을 모두 지울까요?')){rec={};saveRec();drawMap()}};
+if(matchMedia('(hover:none)').matches)$('touchNote').hidden=false;
+
+/* ---------- 연습 화면 틀 ---------- */
+const arena=$('arena');
+let cur=-1,cleanup=null,t0=0,timer=0,running=false,sayT=0;
+function say(msg,ms=1400){let s=arena.querySelector('.say');if(!s){s=document.createElement('div');s.className='say';arena.appendChild(s)}s.textContent=msg;s.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>s.classList.remove('on'),ms)}
+function count(a,b){$('count').textContent=b==null?a:`${a} / ${b}`}
+function stopClock(){running=false;cancelAnimationFrame(timer)}
+function startClock(limit,onEnd){
+  t0=performance.now();running=true;
+  const f=()=>{if(!running)return;const s=(performance.now()-t0)/1000;
+    if(limit){const left=Math.max(0,limit-s);$('clock').textContent=left.toFixed(1)+'초';if(left<=0){stopClock();onEnd();return}}
+    else $('clock').textContent=s.toFixed(1)+'초';
+    timer=requestAnimationFrame(f)};
+  f();
+}
+function elapsed(){return (performance.now()-t0)/1000}
+function clearArena(){if(cleanup){cleanup();cleanup=null}stopClock();arena.innerHTML='';arena.className='';arena.oncontextmenu=e=>e.preventDefault()}
+
+function show(v){$('v-map').hidden=v!=='map';$('v-play').hidden=v!=='play';$('mapBtn').hidden=v!=='play'}
+$('mapBtn').onclick=()=>{clearArena();cur=-1;drawMap();show('map')};
+
+function open(i){
+  cur=i;const s=STAGES[i];clearArena();show('play');
+  const head=document.querySelector('.phead');head.style.setProperty('--d',s.k);
+  $('pNum').textContent=i+1;$('pTitle').textContent=s.t;$('pHow').textContent=s.how;
+  $('sCount').querySelector('small').textContent=s.id==='mix'?'점수':'진행';
+  count(s.id==='mix'?'0점':0,s.id==='mix'?null:(s.id==='look'?3:s.n));
+  $('clock').textContent=s.sec?s.sec.toFixed(1)+'초':'0.0초';
+  const c=document.createElement('div');c.className='cover';
+  c.innerHTML=`<div class="box"><img src="assets/teach.webp" alt=""><h3>${i+1}단계 · ${s.t}</h3><ol>${s.rules.map(r=>`<li>${r}</li>`).join('')}</ol><div class="btns"><button class="big" type="button">시작하기</button></div></div>`;
+  arena.appendChild(c);
+  c.querySelector('.big').onclick=()=>{c.remove();tick();PLAY[s.id](s)};
+}
+
+function finish(s,{score=null,extra=''}={}){
+  stopClock();
+  const t=elapsed();
+  const isMix=s.id==='mix';
+  const passed=isMix?score>=s.pass:true;
+  const prev=rec[s.id];let isNew=false;
+  if(passed){
+    if(isMix){if(!prev||score>prev.best){rec[s.id]={best:score};isNew=!!prev}}
+    else if(!prev||t<prev.best){rec[s.id]={best:t};isNew=!!prev}
+    saveRec();
+  }
+  const last=cur===STAGES.length-1;
+  const allDone=STAGES.every(x=>rec[x.id]);
+  const pic=!passed?'hmm':(last&&allDone)?'grad':'yay';
+  const title=!passed?'조금만 더!':(last&&allDone)?'여덟 단계 모두 통과!':`${cur+1}단계 통과!`;
+  const main=isMix?`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'이번 점수'}</small>${score}점</span>`:`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'걸린 시간'}</small>${t.toFixed(1)}초</span>`;
+  const best=rec[s.id]&&!isNew&&prev?`<span><small>최고 기록</small>${isMix?rec[s.id].best+'점':rec[s.id].best.toFixed(1)+'초'}</span>`:'';
+  const c=document.createElement('div');c.className='cover';
+  c.innerHTML=`<div class="box"><img src="assets/${pic}.webp" alt=""><h3>${title}</h3>${!passed?`<p>${s.pass}점을 넘으면 통과예요. 한 번 더 해 볼까요?</p>`:''}<div class="res">${main}${best}${extra}</div>
+   <div class="btns">${passed&&!last?'<button class="big" type="button" data-a="next">다음 단계</button>':''}<button class="big${passed&&!last?' sub':''}" type="button" data-a="again">다시 하기</button><button class="big sub" type="button" data-a="map">지도로</button></div></div>`;
+  arena.appendChild(c);
+  passed?(good(),setTimeout(()=>beep(1318,.16),180)):bad();
+  c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='next')open(cur+1);else if(a==='again')open(cur);else $('mapBtn').onclick()});
+  c.querySelector('button').focus();
+}
+
+/* 마우스 그림 (살펴보기) */
+const MOUSE_SVG=`<svg viewBox="0 0 300 380" aria-label="마우스 그림">
+ <defs><clipPath id="body"><path d="M120 10C55 10 20 60 20 140v90c0 85 45 140 100 140s100-55 100-140v-90C220 60 185 10 120 10z"/></clipPath></defs>
+ <path d="M120 10C55 10 20 60 20 140v90c0 85 45 140 100 140s100-55 100-140v-90C220 60 185 10 120 10z" fill="#fff" stroke="#4A3B5C" stroke-width="6"/>
+ <g clip-path="url(#body)"><rect class="part" id="pL" x="20" y="10" width="100" height="150" fill="#F4F0FA"/><rect class="part" id="pR" x="120" y="10" width="100" height="150" fill="#F4F0FA"/></g>
+ <path d="M120 10v150M20 160h200" stroke="#4A3B5C" stroke-width="6"/>
+ <rect class="part" id="pW" x="106" y="48" width="28" height="64" rx="14" fill="#DCD3EA" stroke="#4A3B5C" stroke-width="5"/>
+ <path d="M112 66h16M112 80h16M112 94h16" stroke="#4A3B5C" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+ <text x="70" y="140" text-anchor="middle" font-family="Jua" font-size="22" fill="#4A3B5C">왼쪽</text>
+ <text x="170" y="140" text-anchor="middle" font-family="Jua" font-size="22" fill="#4A3B5C">오른쪽</text>
+ <path d="M138 80H252" stroke="#4A3B5C" stroke-width="2" stroke-dasharray="4 4"/><text x="258" y="87" font-family="Jua" font-size="22" fill="#4A3B5C">휠</text>
+</svg>`;
+
+const PLAY={
+ /* 1. 살펴보기 */
+ look(s){
+  arena.innerHTML=`<div class="look">${MOUSE_SVG}<ul class="tasks">
+   <li id="tL"><b>1</b><span>왼쪽 버튼 누르기<small>검지로 "딸깍". 가장 많이 쓰는 버튼이에요.</small></span></li>
+   <li id="tR"><b>2</b><span>오른쪽 버튼 누르기<small>중지로 "딸깍". 숨은 메뉴를 열 때 써요.</small></span></li>
+   <li id="tW"><b>3</b><span>휠 굴리기<small>검지로 바퀴를 위아래로 굴려요. 화면을 올리고 내려요.</small></span></li></ul></div>`;
+  const done={L:0,R:0,W:0};let n=0;
+  const flash=id=>{const p=$(id);p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),260)};
+  const mark=k=>{flash('p'+k);if(done[k])return;done[k]=1;n++;$('t'+k).classList.add('ok');count(n,3);good();
+    if(n===3)setTimeout(()=>finish(s),500)};
+  const md=e=>{if(e.button===0)mark('L');else if(e.button===2)mark('R');else if(e.button===1){e.preventDefault();flash('pW');say('휠은 누르지 말고 굴려요')}};
+  const cm=e=>{e.preventDefault();if(e.pointerType==='touch'||e.button!==2)mark('R')};
+  const wh=e=>{e.preventDefault();mark('W')};
+  arena.addEventListener('mousedown',md);arena.addEventListener('contextmenu',cm);arena.addEventListener('wheel',wh,{passive:false});
+  startClock();
+  cleanup=()=>{arena.removeEventListener('mousedown',md);arena.removeEventListener('contextmenu',cm);arena.removeEventListener('wheel',wh)};
+ },
+
+ /* 2. 클릭 */
+ click(s){
+  let n=0,miss=0;const W=()=>arena.clientWidth,H=()=>arena.clientHeight;
+  const next=()=>{
+   arena.querySelectorAll('.tgt').forEach(x=>x.remove());
+   const size=Math.round(120-(n/(s.n-1))*76*(Math.min(W(),1400)/1400*.4+.6));
+   const b=document.createElement('button');b.type='button';b.className='tgt';b.setAttribute('aria-label','과녁');
+   b.style.width=b.style.height=size+'px';
+   b.style.left=rnd(size,W()-size)+'px';b.style.top=rnd(size,H()-size-60)+'px';
+   b.addEventListener('mousedown',e=>e.stopPropagation());
+   b.onclick=e=>{e.stopPropagation();const p=document.createElement('div');p.className='burst';p.style.cssText=`left:${b.style.left};top:${b.style.top};width:${size}px;height:${size}px`;arena.appendChild(p);setTimeout(()=>p.remove(),450);
+     n++;count(n,s.n);tick();if(n>=s.n){b.remove();finish(s,{extra:`<span><small>빗나간 클릭</small>${miss}번</span>`})}else next()};
+   arena.appendChild(b);
+  };
+  const md=e=>{if(e.button===0&&!e.target.closest('.cover,.tgt')){miss++;}else if(e.button===2)say('왼쪽 버튼으로 눌러요')};
+  arena.addEventListener('mousedown',md);
+  startClock();next();
+  cleanup=()=>arena.removeEventListener('mousedown',md);
+ },
+
+ /* 3. 두 번 클릭 */
+ dbl(s){
+  const g=document.createElement('div');g.className='folders';
+  const names=['사진','음악','숙제','그림','동영상','문서','게임','보물'];
+  g.innerHTML=names.map((nm,i)=>`<button type="button" class="fd" data-i="${i}"><img src="../assets/icons/ui/folder.webp" alt=""><span class="gem">${i+1}</span><span>${nm}</span></button>`).join('');
+  arena.appendChild(g);
+  let n=0,singles=0;
+  g.querySelectorAll('.fd').forEach(f=>{
+   f.onclick=()=>{if(f.classList.contains('open'))return;g.querySelectorAll('.fd.sel').forEach(x=>x.classList.remove('sel'));f.classList.add('sel');
+     singles++;if(singles%3===0)say('멈춘 채로 빠르게 두 번!')};
+   f.ondblclick=()=>{if(f.classList.contains('open'))return;f.classList.remove('sel');f.classList.add('open');n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),400)};
+  });
+  startClock();
+ },
+
+ /* 4. 오른쪽 클릭 */
+ right(s){
+  const order=shuffle(Object.keys(COLORS).concat(Object.keys(COLORS))).slice(0,s.n);
+  let n=0,menu=null,blob=null;
+  const ask=document.createElement('div');ask.className='ask';arena.appendChild(ask);
+  const closeMenu=()=>{if(menu){menu.remove();menu=null}};
+  const next=()=>{
+   closeMenu();if(blob)blob.remove();
+   const want=order[n];ask.innerHTML=`오른쪽 클릭해서 <i style="background:${COLORS[want][1]}"></i>${COLORS[want][0]}으로 칠하기`;
+   blob=document.createElement('div');blob.className='blob';
+   blob.style.left=rnd(18,82)+'%';blob.style.top=rnd(32,78)+'%';
+   arena.appendChild(blob);
+   blob.onmousedown=e=>{if(e.button===0){say('오른쪽 버튼이에요');bad()}};
+   blob.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();openMenu(e,want)};
+  };
+  const openMenu=(e,want)=>{
+   closeMenu();const r=arena.getBoundingClientRect();
+   menu=document.createElement('div');menu.className='cmenu';
+   menu.innerHTML=`<button class="dim" type="button">자르기</button><button class="dim" type="button">복사</button><hr>`+
+     shuffle(Object.keys(COLORS)).map(k=>`<button type="button" data-k="${k}"><i style="background:${COLORS[k][1]}"></i>${COLORS[k][0]}으로 칠하기</button>`).join('');
+   arena.appendChild(menu);
+   let x=e.clientX-r.left,y=e.clientY-r.top;
+   if(x+menu.offsetWidth>r.width-8)x=r.width-menu.offsetWidth-8;if(y+menu.offsetHeight>r.height-8)y=r.height-menu.offsetHeight-8;
+   menu.style.left=x+'px';menu.style.top=y+'px';tick();
+   menu.querySelectorAll('[data-k]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();
+     if(b.dataset.k!==want){say(`${COLORS[want][0]}을 골라요`);bad();return}
+     closeMenu();blob.style.background=COLORS[want][1];blob.classList.add('fill');blob.onmousedown=blob.oncontextmenu=null;blob.oncontextmenu=ev2=>ev2.preventDefault();
+     n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),450);else setTimeout(next,450)});
+  };
+  const md=e=>{if(menu&&!e.target.closest('.cmenu'))closeMenu()};
+  arena.addEventListener('mousedown',md);
+  startClock();next();
+  cleanup=()=>arena.removeEventListener('mousedown',md);
+ },
+
+ /* 5. 끌어서 놓기 */
+ drag(s){
+  const keys=['red','blue','yellow'];
+  const bks=document.createElement('div');bks.className='baskets';
+  bks.innerHTML=keys.map(k=>`<div class="bk" data-k="${k}" style="--c:${COLORS[k][1]}"><div class="got"></div>${COLORS[k][0]} 바구니</div>`).join('');
+  arena.appendChild(bks);
+  const W=arena.clientWidth,H=arena.clientHeight,top=H-bks.offsetHeight-40;
+  const list=shuffle([...keys,...keys,...keys]);let n=0;
+  // 공 자리: 겹치지 않게 격자에 흩어 놓기
+  const cols=Math.min(9,Math.max(5,Math.floor(W/140))),rows=Math.ceil(list.length/cols);
+  const cells=shuffle([...Array(cols*Math.max(rows,2)).keys()]).slice(0,list.length);
+  list.forEach((k,i)=>{
+   const b=document.createElement('div');b.className='ball';b.style.background=COLORS[k][1];b.dataset.k=k;
+   const c=cells[i],cx=c%cols,cy=Math.floor(c/cols),rs=Math.max(rows,2);
+   const x=(cx+.5)/cols*W+rnd(-20,20),y=40+(cy+.5)/rs*(top-60)+rnd(-14,14);
+   b.style.left=x+'px';b.style.top=y+'px';b.dataset.x=x;b.dataset.y=y;
+   arena.appendChild(b);
+   let ox=0,oy=0,on=false;
+   b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();on=true;b.setPointerCapture(e.pointerId);b.classList.remove('back');b.classList.add('drag');const r=arena.getBoundingClientRect();ox=e.clientX-r.left-parseFloat(b.style.left);oy=e.clientY-r.top-parseFloat(b.style.top)};
+   b.onpointermove=e=>{if(!on)return;const r=arena.getBoundingClientRect();b.style.left=(e.clientX-r.left-ox)+'px';b.style.top=(e.clientY-r.top-oy)+'px';
+     bks.querySelectorAll('.bk').forEach(t=>{const q=t.getBoundingClientRect();t.classList.toggle('over',e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)})};
+   b.onpointerup=b.onpointercancel=e=>{if(!on)return;on=false;b.classList.remove('drag');
+     const t=bks.querySelector('.bk.over');bks.querySelectorAll('.bk').forEach(x=>x.classList.remove('over'));
+     if(t&&t.dataset.k===k){b.remove();t.querySelector('.got').insertAdjacentHTML('beforeend','<i></i>');n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),350)}
+     else{if(t){say(`${COLORS[k][0]} 바구니에 넣어요`);bad()}b.classList.add('back');b.style.left=b.dataset.x+'px';b.style.top=b.dataset.y+'px'}};
+  });
+  startClock();
+ },
+
+ /* 6. 휠 */
+ wheel(s){
+  const H=arena.clientHeight,W=arena.clientWidth,len=H*5;
+  arena.innerHTML=`<div class="find">찾을 숫자<b id="want">1</b></div><div class="wheelhint" id="wh"><svg viewBox="0 0 46 70"><rect x="3" y="3" width="40" height="64" rx="20" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="18" y="12" width="10" height="18" rx="5" fill="currentColor"/><path d="M15 44l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>휠을<br>굴려요</div><div class="scroller" id="sc"><div class="long" style="height:${len}px"></div></div>`;
+  const long=arena.querySelector('.long'),sc=$('sc');
+  for(let i=1;i<5;i++)long.insertAdjacentHTML('beforeend',`<div class="mark" style="top:${i*H}px">${i+1}번째 화면</div>`);
+  // 숫자 6개를 서로 다른 높이에 섞어 놓기 (1은 첫 화면 아래쪽부터)
+  const slots=shuffle([...Array(s.n).keys()]);
+  let want=1;
+  for(let v=1;v<=s.n;v++){
+   const sl=v===1?Math.max(1,slots[0]):slots[v-1];
+   const y=Math.min(len-90,(sl+.5)/s.n*(len-H*.3)+H*.25+rnd(-40,40));
+   const b=document.createElement('button');b.type='button';b.className='num';b.textContent=v;
+   b.style.left=rnd(14,78)+'%';b.style.top=y+'px';
+   b.onclick=()=>{if(b.classList.contains('got'))return;
+     if(v!==want){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(`${want}부터 찾아요`);bad();return}
+     b.classList.add('got');count(want,s.n);good();want++;
+     if(want>s.n)setTimeout(()=>finish(s),400);else $('want').textContent=want};
+   long.appendChild(b);
+  }
+  sc.addEventListener('scroll',()=>{$('wh').style.opacity=.35},{once:true});
+  startClock();
+ },
+
+ /* 7. 길 따라가기 */
+ path(s){
+  const cv=document.createElement('canvas');arena.appendChild(cv);
+  const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);
+  let W,H,p2d,lw,start,end,level=0,state='wait',fails=0;
+  const COURSES=[
+   [[.08,.75],[.25,.75],[.35,.35],[.55,.35],[.65,.7],[.92,.7]],
+   [[.08,.2],[.3,.2],[.3,.8],[.55,.8],[.55,.25],[.8,.25],[.8,.75],[.92,.75]],
+   [[.07,.5],[.17,.2],[.27,.8],[.37,.2],[.47,.8],[.57,.2],[.67,.8],[.77,.2],[.93,.5]]
+  ];
+  const WIDTH=[.16,.12,.085];
+  function build(){
+   W=arena.clientWidth;H=arena.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+   const pts=COURSES[level].map(([x,y])=>[x*W,y*H]);
+   lw=Math.max(30,Math.min(W,H)*WIDTH[level]);
+   p2d=new Path2D();p2d.moveTo(...pts[0]);
+   for(let i=1;i<pts.length-1;i++){const [x,y]=pts[i],[nx,ny]=pts[i+1];p2d.quadraticCurveTo(x,y,(x+nx)/2,(y+ny)/2)}
+   p2d.lineTo(...pts[pts.length-1]);
+   start=pts[0];end=pts[pts.length-1];draw();
+  }
+  function draw(hl){
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+   ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.strokeStyle='#E9DFF6';ctx.lineWidth=lw+14;ctx.stroke(p2d);
+   ctx.strokeStyle=state==='go'?'#FFE9C2':'#fff';ctx.lineWidth=lw;ctx.stroke(p2d);
+   ctx.setLineDash([2,14]);ctx.strokeStyle='rgba(74,59,92,.25)';ctx.lineWidth=3;ctx.stroke(p2d);ctx.setLineDash([]);
+   const r=Math.max(20,lw*.42);
+   ctx.fillStyle='#3DB57E';ctx.beginPath();ctx.arc(...start,r,0,7);ctx.fill();
+   ctx.fillStyle='#F2665E';ctx.beginPath();ctx.arc(...end,r,0,7);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font=`${Math.round(r*.62)}px Jua`;ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText('출발',...start);ctx.fillText('도착',...end);
+   ctx.fillStyle='rgba(74,59,92,.55)';ctx.font='20px Jua';ctx.textAlign='left';ctx.textBaseline='top';
+   ctx.fillText(`길 ${level+1} / ${COURSES.length}`,18,16);
+   if(hl){ctx.fillStyle='rgba(242,102,94,.9)';ctx.beginPath();ctx.arc(hl[0],hl[1],12,0,7);ctx.fill()}
+  }
+  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<Math.max(20,lw*.42)+6;
+  const inside=p=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=lw;return ctx.isPointInStroke(p2d,p[0]*dpr,p[1]*dpr)||near(p,start)||near(p,end)};
+  cv.onpointerdown=e=>{if(e.button!==0)return;const p=pos(e);
+   if(state!=='go'&&near(p,start)){state='go';draw();tick();say('천천히, 길 안으로')}
+   else if(state!=='go')say('초록 출발점을 먼저 눌러요')};
+  cv.onpointermove=e=>{if(state!=='go')return;const p=pos(e);
+   if(!inside(p)){state='wait';fails++;bad();draw(p);say('길 밖으로 나갔어요. 출발점부터 다시!');return}
+   if(near(p,end)){level++;good();count(level,s.n);
+     if(level>=COURSES.length){state='end';finish(s,{extra:`<span><small>다시 출발</small>${fails}번</span>`})}
+     else{state='wait';build();say('좋아요! 다음 길은 더 좁아요')}}};
+  const ro=new ResizeObserver(()=>{if(state!=='end')build()});ro.observe(arena);
+  build();startClock();
+  cleanup=()=>ro.disconnect();
+ },
+
+ /* 8. 종합 도전 */
+ mix(s){
+  const TYPES=[['click','클릭','왼쪽 한 번','c1'],['dbl','두 번 클릭','왼쪽 빠르게 두 번','c2'],['right','오른쪽 클릭','오른쪽 한 번','c3']];
+  let score=0,b=null,last=-1,over=false;
+  const W=()=>arena.clientWidth,H=()=>arena.clientHeight;
+  const next=()=>{
+   if(b)b.remove();if(over)return;
+   let t;do{t=Math.random()*3|0}while(t===last&&Math.random()<.6);last=t;
+   const [k,label,sub,cls]=TYPES[t];
+   b=document.createElement('button');b.type='button';b.className='cmd '+cls;b.innerHTML=`${label}<small>${sub}</small>`;
+   b.style.left=rnd(12,88)+'%';b.style.top=rnd(18,82)+'%';
+   const hit=()=>{score++;count(score+'점');good();next()};
+   const miss=()=>{bad();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(label+'이에요',900)};
+   b.onclick=()=>{if(k==='click')hit();else if(k==='right')miss()}; /* 두 번 클릭은 dblclick에서 */
+   b.ondblclick=()=>{if(k==='dbl')hit()};
+   b.oncontextmenu=e=>{e.preventDefault();if(k==='right')hit();else miss()};
+   arena.appendChild(b);
+  };
+  startClock(s.sec,()=>{over=true;if(b)b.remove();finish(s,{score})});
+  next();
+  cleanup=()=>{over=true};
+ }
+};
+
+/* 시작 */
+drawMap();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('v-play').hidden)$('mapBtn').onclick()});
+})();
+</script>
+</body>
+</html>
