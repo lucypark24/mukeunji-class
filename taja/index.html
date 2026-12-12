@@ -467,6 +467,8 @@ const STAGESETS = [
  {id:'s3',stage:3,title:'3단계: 받침과 Shift가 섞인 낱말',words:'떡볶이 빨강 까치발 딸기 꽃병 깜짝 땀방울 쌀밥 씨앗 짝꿍 빵집 꿈나무 꽃잎 똑똑 찜질방 쓰레기통 계단 시계탑 썰매 쌍둥이 짬뽕 빨래 꿀벌 꽃게 땅콩 떡국 끝말잇기 예절 있다 뜀틀'},
  {id:'s4',stage:4,title:'4단계: 겹받침 낱말',words:'닭 흙 삶 값 몫 넋 여덟 넓다 앉다 읽다 젊다 굶다 밟다 핥다 옳다 싫다 많다 괜찮다 맑다 밝다 짧다 닮다 없다 앓다 끓다 잃다 얇다 굵다 닭고기 흙탕물'}
 ];
+/* 5단계: 1~4단계 낱말을 모두 모아 늘 섞어서 내요. */
+STAGESETS.push({id:'s5',stage:5,title:'5단계: 무작위 낱말 테스트',mix:true,words:STAGESETS.map(s=>s.words).join(' ')});
 const WORDSETS = [
  {id:'w1',title:'기초 낱말',words:'나비 바다 사과 하늘 구름 나무 우유 모자 가방 의자 기차 바지 오리 포도 시계 거미 두부 노래 소리 자두 다리 우산 고래 토끼 무지개 연필 지우개 책상 공책 운동장'},
  {id:'w2',title:'학교 낱말',words:'교실 선생님 친구 칠판 급식 도서관 체육관 과학실 음악실 받아쓰기 숙제 알림장 소풍 운동회 졸업식 입학식 시간표 점심시간 실내화 사물함'},
@@ -554,7 +556,7 @@ function renderPicker(sel,who){
    </div>
    <p class="small" id="${who}Prev" style="margin:8px 0 0"></p>
    ${!L?`<label class="f">낱말 수</label><div class="seg" data-k="count">${COUNTS.map(n=>`<button type="button" data-v="${n}" aria-pressed="${p.count===n}">${n?n+'개':'묶음 전부'}</button>`).join('')}</div>
-   <label class="f">순서</label><div class="seg" data-k="order"><button type="button" data-v="0" aria-pressed="${!p.order}">섞어서</button><button type="button" data-v="1" aria-pressed="${!!p.order}">넣은 순서대로</button></div>`:''}
+   ${cur&&cur.mix?'':`<label class="f">순서</label>`}<div class="seg" data-k="order"${cur&&cur.mix?' hidden':''}><button type="button" data-v="0" aria-pressed="${!p.order}">섞어서</button><button type="button" data-v="1" aria-pressed="${!!p.order}">넣은 순서대로</button></div>`:''}
    <label class="f">시간</label>
    <div class="seg" data-k="limit">${LIMITS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${p.limit===v}">${l}</button>`).join('')}</div>`;
   const sv=()=>store.set('taja-pick-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
@@ -595,7 +597,7 @@ function allWords(){return STAGESETS.concat(WORDSETS,store.get('taja-custom-word
 function buildTest(p){
   if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
   const s=allWords().find(x=>x.id===p.src)||WORDSETS[0]; const ws=splitWords(s.words);
-  const mix=a=>p.order?a.slice():shuffle(a);
+  const mix=a=>p.order&&!s.mix?a.slice():shuffle(a);
   const need=p.limit?Math.max(120,ws.length):(p.count||ws.length);
   let units=[]; while(units.length<need) units=units.concat(mix(ws));
   return {kind:'word',title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:need};
