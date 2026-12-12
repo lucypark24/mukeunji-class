@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 코딩장금이의 특수키 학당과 짝인 마우스 학당. 다정하고 단정하게, 한 번에 하나씩.
-   IDEA: 마우스도령(갓 쓴 흰 쥐)이 훈장처럼 아홉 단계를 안내하고, 다 통과하면 장원 급제.
+   IDEA: 마우스도령(갓 쓴 흰 쥐)이 훈장처럼 여러 단계를 안내하고, 다 통과하면 장원 급제.
    COLOUR: 특수키 학당과 같은 크림 바탕 #FBF6EA·글자 #3d2a21·단청 띠, 포인트는 도령 옷의 남색 #23356B와 금색
    TYPE: Song Myung 간판·제목 + Jua 번호·단추 + Noto Sans KR 본문 */
 :root{color-scheme:light;--bg:#FBF6EA;--ink:#3d2a21;--soft:#8b7266;--lav:#23356B;--lav2:#E4E8F4;--gold:#E0A526;--wood:#5B3A29;--pink:#FFE3EC;--yel:#FFF1C2;--mint:#DDF5E6;--sky:#E3F4FF;--line:#EADCC8;--ok:#2E8A57;--warn:#C0394B;
@@ -60,16 +60,23 @@ main{flex:1;min-height:0;position:relative}
 .big:hover{transform:translateY(-2px)}
 .big.sub{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
 .note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px}
-.rest{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 24px;border-radius:22px;background:linear-gradient(120deg,#E8F4FF,#FFF1F5);border:2px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
+.rests{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rest{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;border-radius:22px;background:linear-gradient(120deg,#E8F4FF,#FFF1F5);border:2px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
 .rest:hover{transform:translateY(-2px)}
 .rest .tag{font:400 14px/1 "Jua";color:#7A2135;background:#F8E8EB;border-radius:999px;padding:6px 12px;flex:none}
 .rest b{font:400 26px/1.2 "Jua";color:#E0486F;flex:none}
-.rest span.t{color:var(--soft);font-size:16px;flex:1}
+.rest span.t{color:var(--soft);font-size:15px;flex:1 1 100%;order:3}
+.rest .go{margin-left:auto}
 .rest .go{font:400 18px/1 "Jua";color:#fff;background:var(--lav);border-radius:999px;padding:12px 20px;flex:none}
-@media(max-width:600px){.rest{flex-wrap:wrap}.rest span.t{flex-basis:100%;order:3}}
+@media(max-width:700px){.rests{grid-template-columns:1fr}}
+.pathdr{position:absolute;pointer-events:none;transform:translate(-50%,-88%);filter:drop-shadow(0 4px 6px rgba(61,42,33,.25));z-index:2}
+.pathem{position:absolute;width:110px;pointer-events:none;transform:translate(-50%,-50%);z-index:3;animation:empop .9s ease-out forwards}
+@keyframes empop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
 .reset{font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px}
 
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
+.map .st:last-child:nth-child(4n+2){grid-column:span 3}
+.map .st:last-child:nth-child(4n+3){grid-column:span 2}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
 .st{--c:#EEE6FF;--d:#8A6CCF;position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 .st:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(74,59,92,.12)}
 .st h3,.st p{padding-right:0}
@@ -136,7 +143,18 @@ main{flex:1;min-height:0;position:relative}
 /* 3. 웹 페이지 미션: 가짜 웹 사이트에서 메뉴·체크칸·목록·팝업 다루기 */
 .page{position:absolute;inset:clamp(12px,2.4vh,28px) clamp(14px,5vw,120px);background:#fff;border:2px solid #E4DAF5;border-radius:18px;box-shadow:0 10px 30px rgba(74,59,92,.08);display:flex;flex-direction:column;overflow:hidden}
 .page .ptop{flex:none;display:flex;align-items:center;gap:8px;padding:9px 16px;background:#F6F2FC;border-bottom:1px solid #E4DAF5;font-size:14px;color:var(--soft)}
-.page .ptop i{width:11px;height:11px;border-radius:50%;background:#DCD3EA}
+.page .ptabs{flex:none;display:flex;align-items:flex-end;gap:4px;padding:8px 12px 0;background:#EDE6F8}
+.page .ptabs i{width:11px;height:11px;border-radius:50%;background:#DCD3EA;align-self:center;margin-right:2px}
+.page .ptabs i:nth-of-type(3){margin-right:10px}
+.page .tab{display:flex;align-items:center;gap:6px;min-width:0;width:200px;padding:7px 8px 7px 14px;border-radius:10px 10px 0 0;font-size:14px;color:var(--soft);background:transparent}
+.page .tab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page .tab.on{background:#F6F2FC;color:var(--ink)}
+.page .tab .tx,.page .tplus{border:0;background:none;color:#888;font-size:16px;line-height:1;padding:3px 6px;border-radius:6px;cursor:pointer}
+.page .tab .tx:hover,.page .tplus:hover{background:#E2D8F2}
+.page .tplus{font-size:20px;align-self:center;margin-left:2px}
+.site.blank .snav,.site.blank .sfoot{display:none}
+.newtab{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:8vh;color:var(--soft)}
+.newtab .q{width:min(460px,90%);border:1.5px solid #E4DAF5;border-radius:999px;padding:12px 20px;color:#aaa}
 .page .ptop span{margin-left:8px;background:#fff;border-radius:999px;padding:3px 14px;flex:1;max-width:420px}
 .mission{flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;background:#24867A;color:#fff;font:400 clamp(19px,1.45vw,26px)/1.3 "Jua"}
 .mission b{flex:none;font-weight:400;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.8em}
@@ -201,6 +219,13 @@ main{flex:1;min-height:0;position:relative}
 .cmenu button i{width:18px;height:18px;border-radius:50%;flex:none}
 .cmenu hr{border:0;border-top:1px solid #EEE;margin:4px 6px}
 .cmenu .dim{color:#AAA;pointer-events:none}
+.paint{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;gap:24px}
+.paint .pv{position:relative;height:100%;aspect-ratio:1;max-width:70%}
+.paint .pv canvas,.paint .pv img{position:absolute;inset:0;width:100%;height:100%}
+.paint .pv img{pointer-events:none}
+.paint .pdone{align-self:flex-end;margin-bottom:24px}
+.cmenu.cols{display:grid;grid-template-columns:1fr 1fr;min-width:300px}
+.cmenu.cols button{font-size:16px;padding:8px 10px}
 
 /* 5. 끌어서 놓기 */
 .ball{position:absolute;width:clamp(56px,5.4vw,84px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 6px 12px rgba(74,59,92,.18);cursor:grab;touch-action:none;z-index:2}
@@ -229,13 +254,14 @@ main{flex:1;min-height:0;position:relative}
 #arena canvas{position:absolute;inset:0;width:100%;height:100%}
 
 /* 8. 종합 도전 */
-.cmd{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:24px;padding:0;width:clamp(120px,10vw,160px);height:clamp(90px,8vw,120px);color:#fff;font:400 clamp(22px,1.6vw,28px)/1.2 "Jua";box-shadow:0 6px 0 rgba(0,0,0,.18);animation:pop .2s ease}
-.cmd.c1{background:var(--blue)}.cmd.c2{background:var(--green)}.cmd.c3{background:var(--red)}
-.cmd small{display:block;font:500 13px/1.3 "Noto Sans KR";opacity:.9}
+.cmd{position:absolute;transform:translate(-50%,-50%);border:4px solid;border-radius:28px;padding:6px;width:clamp(130px,11vw,170px);height:clamp(130px,11vw,170px);background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pop .2s ease;display:grid;place-items:center}
+.cmd.c1{border-color:var(--blue)}.cmd.c2{border-color:var(--green)}.cmd.c3{border-color:var(--red)}
+.cmd img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{margin-left:-8px}40%,80%{margin-left:8px}}
 
-@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.look{grid-template-columns:1fr;justify-items:center}.look svg{height:34vh}.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.stat span small{display:none}}
+@media(max-width:1180px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}.map .st:last-child{grid-column:auto!important}.map .st:last-child:nth-child(3n+1){grid-column:1/-1!important}.map .st:last-child:nth-child(3n+2){grid-column:span 2!important}}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map .st:last-child{grid-column:auto!important}.map .st:last-child:nth-child(2n+1){grid-column:1/-1!important}.look{grid-template-columns:1fr;justify-items:center}.look svg{height:34vh}.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.stat span small{display:none}}
 @media(max-width:600px){.intro{grid-template-columns:1fr;padding:20px}.intro>img{display:none}.brand small{display:none}.phead p{display:none}}
 @media(prefers-reduced-motion:reduce){.view,.tgt,.cmd{animation:none}.wheelhint img{animation:none}}
 </style>
@@ -259,7 +285,7 @@ main{flex:1;min-height:0;position:relative}
         <div>
           <span class="kicker">코딩장금이 × 마우스도령</span>
           <h1>마우스도령의 <em>마우스 학당</em></h1>
-          <p>특수키는 코딩장금이에게, 마우스는 마우스도령에게! 버튼 살펴보기부터 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지 아홉 단계를 통과하면 장원 급제예요.</p>
+          <p>특수키는 코딩장금이에게, 마우스는 마우스도령에게! 버튼 살펴보기부터 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 도령 색칠하기, 끌어서 놓기, 휠, 길 따라가기까지 모든 단계를 통과하면 장원 급제예요.</p>
           <div class="row">
             <button class="big" type="button" id="goNext">1단계부터 시작</button>
             <span class="note" id="touchNote" hidden>마우스가 있는 컴퓨터에서 하면 모든 단계를 할 수 있어요.</span>
@@ -268,7 +294,10 @@ main{flex:1;min-height:0;position:relative}
         <img src="assets/pair.webp" alt="코딩장금이와 마우스도령">
       </div>
       <div class="map" id="map"></div>
+      <div class="rests">
       <a class="rest" href="balloon.html"><span class="tag">쉬는 시간 게임</span><b>풍선팡팡</b><span class="t">떠오르는 풍선을 클릭해서 팡! 60초 동안 몇 점을 낼 수 있을까요?</span><span class="go">놀러 가기</span></a>
+      <a class="rest" href="tteok.html"><span class="tag">쉬는 시간 게임</span><b style="color:#A9714B">떡 두 번 콕콕</b><span class="t">떡판의 떡을 두 번 클릭하면 쿵떡! 식기 전에 쪄 주세요.</span><span class="go">놀러 가기</span></a>
+      </div>
       <p style="text-align:right;margin:14px 0 0"><button class="reset" type="button" id="resetBtn">이 컴퓨터의 기록 지우기</button></p>
       <p class="mk-copy" style="margin-top:18px">© 2026 MUKEUNJI. All rights reserved.</p>
     </div>
@@ -314,23 +343,25 @@ setSound();
 
 /* ---------- 단계 ---------- */
 const STAGES=[
- {id:'look',t:'마우스 살펴보기',d:'왼쪽 버튼, 오른쪽 버튼, 휠이 어디 있는지 눌러 보며 알아봐요.',how:'마우스의 세 곳을 하나씩 써 보세요.',c:'#EEE6FF',k:'#8A6CCF',
-  rules:['검지는 왼쪽 버튼, 중지는 오른쪽 버튼 위에 살짝 올려요.','손바닥으로 마우스를 감싸듯 잡아요.','왼쪽 버튼, 오른쪽 버튼, 휠을 차례로 써 보세요.']},
+ {id:'look',t:'마우스 살펴보기',d:'왼쪽 버튼, 오른쪽 버튼, 휠이 어디 있는지 알아보고, 클릭과 두 번 클릭도 해 봐요.',how:'마우스의 세 곳을 써 본 뒤, 클릭과 두 번 클릭을 해 보세요.',c:'#EEE6FF',k:'#8A6CCF',
+  rules:['검지는 왼쪽 버튼, 중지는 오른쪽 버튼 위에 살짝 올려요.','손바닥으로 마우스를 감싸듯 잡아요.','왼쪽 버튼, 오른쪽 버튼, 휠을 써 본 뒤 클릭과 두 번 클릭을 해요.']},
  {id:'click',t:'클릭',d:'나타나는 과녁을 왼쪽 버튼으로 한 번 눌러요. 점점 작아져요.',how:'과녁을 왼쪽 버튼으로 한 번 누르세요.',c:'#FFE3EC',k:'#D9506B',n:15,
   rules:['과녁 위에 마우스 화살표를 올려요.','왼쪽 버튼을 한 번 "딸깍" 눌러요.','과녁 15개를 모두 맞히면 통과!']},
- {id:'web',t:'웹 페이지 미션',d:'웹 사이트에서 메뉴, 팝업 닫기, 체크칸, 목록, 게시판을 다뤄요. 진짜 사이트에서 헤매지 않게!',how:'초록 띠에 적힌 미션대로 눌러요.',c:'#E0F3F1',k:'#24867A',n:12,
-  rules:['"학당 소식" 사이트에서 미션 12개를 해결해요.','초록 띠에 적힌 미션을 읽고, 그곳을 찾아 눌러요.','다른 곳을 누르면 도움말이 나와요. 광고 단추는 조심!']},
+ {id:'web',t:'웹 페이지 미션',d:'웹 사이트에서 메뉴, 팝업 닫기, 탭 열고 닫기, 체크칸, 목록, 게시판을 다뤄요. 진짜 사이트에서 헤매지 않게!',how:'초록 띠에 적힌 미션대로 눌러요.',c:'#E0F3F1',k:'#24867A',n:15,
+  rules:['"학당 소식" 사이트에서 미션 15개를 해결해요.','초록 띠에 적힌 미션을 읽고, 그곳을 찾아 눌러요.','다른 곳을 누르면 도움말이 나와요. 광고 단추는 조심!']},
  {id:'dbl',t:'두 번 클릭',d:'폴더를 빠르게 두 번 눌러 열어요. 컴퓨터에서 파일을 열 때 쓰는 방법이에요.',how:'폴더를 왼쪽 버튼으로 빠르게 두 번 누르세요.',c:'#E3F4FF',k:'#3A78C9',n:8,
   rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
  {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
+ {id:'paint',t:'도령 색칠하기',d:'오른쪽 클릭 메뉴에서 색을 골라 마우스도령을 칠해요.',how:'칠할 곳에서 오른쪽 클릭, 메뉴에서 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:8,
+  rules:['칠하고 싶은 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍".','열린 메뉴에서 마음에 드는 색을 왼쪽 버튼으로 골라요.','서로 다른 곳 8군데를 칠하면 통과! 더 칠해도 좋아요.']},
  {id:'drag',t:'끌어서 놓기',d:'공을 꾹 누른 채 끌어서 같은 색 바구니에 넣어요.',how:'공을 누른 채로 끌어서, 같은 색 바구니에 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:9,
   rules:['공 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니까지 옮겨요.','바구니 위에서 손가락을 떼면 쏙! 다른 색이면 제자리로 돌아가요.']},
  {id:'wheel',t:'휠 굴리기',d:'휠을 굴려 화면을 위아래로 움직이며 숫자를 1부터 차례로 찾아요.',how:'휠을 굴려 숫자를 찾고, 1부터 차례로 누르세요.',c:'#E6F0FF',k:'#4C6FD9',n:6,
   rules:['숫자는 긴 화면 여기저기에 숨어 있어요.','휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','1부터 6까지 차례로 찾아 누르면 통과!']},
  {id:'path',t:'길 따라가기',d:'출발점을 누르고, 길 밖으로 나가지 않게 도착점까지 움직여요.',how:'초록 출발점을 누른 뒤, 길 안에서 빨간 도착점까지 움직이세요.',c:'#FFE9DA',k:'#D9682B',n:3,
   rules:['초록 출발점을 한 번 눌러요.','버튼은 떼고, 화살표만 길을 따라 천천히 움직여요.','길 밖으로 나가면 처음부터! 길 3개를 지나면 통과.']},
- {id:'mix',t:'과거 시험',d:'적힌 대로 클릭, 두 번 클릭, 오른쪽 클릭을 골라 써요. 40초 동안 12점이면 급제!',how:'상자에 적힌 방법대로 눌러요.',c:'#F3E6FF',k:'#8A4FC4',sec:40,pass:12,
+ {id:'mix',t:'과거 시험',d:'그림이 알려 주는 대로 클릭, 두 번 클릭, 오른쪽 클릭을 골라 써요. 40초 동안 12점이면 급제!',how:'상자 그림이 알려 주는 방법대로 눌러요.',c:'#F3E6FF',k:'#8A4FC4',sec:40,pass:12,
   rules:['상자에 "클릭", "두 번 클릭", "오른쪽 클릭" 중 하나가 적혀 있어요.','적힌 방법대로 누르면 1점! 다르게 누르면 점수가 없어요.','40초 동안 12점 넘으면 통과예요.']}
 ];
 
@@ -376,7 +407,7 @@ function open(i){
   const head=document.querySelector('.phead');head.style.setProperty('--d',s.k);
   $('pNum').textContent=i+1;$('pTitle').textContent=s.t;$('pHow').textContent=s.how;
   $('sCount').querySelector('small').textContent=s.id==='mix'?'점수':'진행';
-  count(s.id==='mix'?'0점':0,s.id==='mix'?null:(s.id==='look'?3:s.n));
+  count(s.id==='mix'?'0점':0,s.id==='mix'?null:(s.id==='look'?5:s.n));
   $('clock').textContent=s.sec?s.sec.toFixed(1)+'초':'0.0초';
   const c=document.createElement('div');c.className='cover';
   c.innerHTML=`<div class="box"><img src="assets/st-${s.id}.webp" alt=""><h3>${i+1}단계 · ${s.t}</h3><ol>${s.rules.map(r=>`<li>${r}</li>`).join('')}</ol><div class="btns"><button class="big" type="button">시작하기</button></div></div>`;
@@ -398,7 +429,7 @@ function finish(s,{score=null,extra=''}={}){
   const last=cur===STAGES.length-1;
   const allDone=STAGES.every(x=>rec[x.id]);
   const pic=!passed?'dr-think':(last&&allDone)?'st-win':'dr-yay';
-  const title=!passed?'조금만 더!':(last&&allDone)?'장원 급제! 아홉 단계 모두 통과':`${cur+1}단계 통과!`;
+  const title=!passed?'조금만 더!':(last&&allDone)?`장원 급제! ${STAGES.length}단계 모두 통과`:`${cur+1}단계 통과!`;
   const badge=isNew?'<img class="bestic" src="assets/em-best.webp" alt="최고 기록">':'';
   const main=isMix?`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'이번 점수'}</small>${score}점</span>`:`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'걸린 시간'}</small>${t.toFixed(1)}초</span>`;
   const best=rec[s.id]&&!isNew&&prev?`<span><small>최고 기록</small>${isMix?rec[s.id].best+'점':rec[s.id].best.toFixed(1)+'초'}</span>`:'';
@@ -431,16 +462,26 @@ const PLAY={
    <li id="tL"><img class="tic" src="assets/em-left.webp" alt=""><span>왼쪽 버튼 누르기<small>검지로 "딸깍". 가장 많이 쓰는 버튼이에요.</small></span></li>
    <li id="tR"><img class="tic" src="assets/em-right.webp" alt=""><span>오른쪽 버튼 누르기<small>중지로 "딸깍". 숨은 메뉴를 열 때 써요.</small></span></li>
    <li id="tW"><img class="tic" src="assets/em-wheel.webp" alt=""><span>휠 굴리기<small>검지로 바퀴를 위아래로 굴려요. 화면을 올리고 내려요.</small></span></li></ul></div>`;
-  const done={L:0,R:0,W:0};let n=0;
-  const flash=id=>{const p=$(id);p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),260)};
-  const mark=k=>{flash('p'+k);if(done[k])return;done[k]=1;n++;$('t'+k).classList.add('ok');count(n,3);good();
-    if(n===3)setTimeout(()=>finish(s),500)};
-  const md=e=>{if(e.button===0)mark('L');else if(e.button===2)mark('R');else if(e.button===1){e.preventDefault();flash('pW');say('휠은 누르지 말고 굴려요')}};
+  const done={L:0,R:0,W:0,C:0,D:0};let n=0,phase=1,ct=null;
+  const flash=id=>{const p=$(id);if(!p)return;p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),260)};
+  const second=()=>{phase=2;
+    arena.querySelector('.tasks').innerHTML=`
+   <li id="tC"><img class="tic" src="assets/em-left.webp" alt=""><span>클릭<small>왼쪽 버튼을 한 번 "딸깍". 고르거나 누를 때 써요.</small></span></li>
+   <li id="tD"><img class="tic" src="assets/em-dbl.webp" alt=""><span>두 번 클릭 (더블클릭)<small>왼쪽 버튼을 빠르게 "딸깍딸깍". 폴더나 파일을 열 때 써요.</small></span></li>`;
+    say('이번엔 클릭과 두 번 클릭!')};
+  const mark=k=>{if(k!=='C'&&k!=='D')flash('p'+k);if(done[k])return;done[k]=1;n++;$('t'+k).classList.add('ok');count(n,5);good();
+    if(n===3)setTimeout(second,600);if(n===5)setTimeout(()=>finish(s),500)};
+  const md=e=>{if(phase===2){if(e.button===0)flash('pL');return}
+    if(e.button===0)mark('L');else if(e.button===2)mark('R');else if(e.button===1){e.preventDefault();flash('pW');say('휠은 누르지 말고 굴려요')}};
+  const ck=e=>{if(phase!==2||e.button!==0)return;clearTimeout(ct);
+    if(e.detail>=2){mark('D');return}
+    ct=setTimeout(()=>{if(!done.C)mark('C')},320)};
+  arena.addEventListener('click',ck);
   const cm=e=>{e.preventDefault();if(e.pointerType==='touch'||e.button!==2)mark('R')};
-  const wh=e=>{e.preventDefault();mark('W')};
+  const wh=e=>{e.preventDefault();if(phase===1)mark('W')};
   arena.addEventListener('mousedown',md);arena.addEventListener('contextmenu',cm);arena.addEventListener('wheel',wh,{passive:false});
   startClock();
-  cleanup=()=>{arena.removeEventListener('mousedown',md);arena.removeEventListener('contextmenu',cm);arena.removeEventListener('wheel',wh)};
+  cleanup=()=>{clearTimeout(ct);arena.removeEventListener('click',ck);arena.removeEventListener('mousedown',md);arena.removeEventListener('contextmenu',cm);arena.removeEventListener('wheel',wh)};
  },
 
  /* 2. 클릭 */
@@ -466,7 +507,7 @@ const PLAY={
  /* 웹 페이지 미션 */
  web(s){
   const pg=document.createElement('div');pg.className='page';
-  pg.innerHTML=`<div class="ptop"><i></i><i></i><i></i><span id="wAddr"></span></div><div class="mission"><b id="wNo"></b><span id="wMsg"></span></div>
+  pg.innerHTML=`<div class="ptabs" id="wTabs"></div><div class="ptop"><span id="wAddr"></span></div><div class="mission"><b id="wNo"></b><span id="wMsg"></span></div>
    <div class="site"><nav class="snav"><strong>학당 소식</strong>${['홈','지도','준비물','게시판'].map(n=>`<a href="#" data-nav="${n}">${n}</a>`).join('')}</nav>
    <div class="sbody" id="sb"></div><div class="sfoot" id="sf"></div></div>`;
   arena.appendChild(pg);
@@ -482,7 +523,7 @@ const PLAY={
      modal(`<button class="x" type="button" data-ok="1" aria-label="닫기">×</button><h4>오늘의 공지</h4><p>이번 주에는 비가 올 수 있어요. 우산을 꼭 챙겨 주세요.</p>`)}},
    {m:"지도 아래에서 '날씨' 탭을 누르세요.",nav:'지도',h:"회색 탭 세 개 중 '날씨'를 찾아요.",
     b:()=>{sb.innerHTML=`<div class="tabs"><button type="button">지도</button><button type="button">사진</button><button type="button" data-ok="1">날씨</button></div><div class="fakeimg">학당 가는 길</div>`;sb.querySelector('.tabs button').classList.add('on')}},
-   {m:"위 메뉴에서 '준비물'를 누르세요.",nav:'지도',h:"위쪽 메뉴 줄에서 '준비물'를 찾아요.",
+   {m:"위 메뉴에서 '준비물'을 누르세요.",nav:'지도',h:"위쪽 메뉴 줄에서 '준비물'을 찾아요.",
     b:()=>{sb.innerHTML=`<div class="tabs"><button type="button">지도</button><button type="button">사진</button><button type="button" class="on">날씨</button></div><h4>토요일 날씨</h4><p>아침에는 흐리고, 낮부터 맑아져요. 바람이 조금 불어요.</p>`;navOk('준비물')}},
    {m:"붓, 먹, 종이에만 체크하고 '다 챙겼어요'를 누르세요.",nav:'준비물',h:"네모 칸을 눌러 체크해요. 다 하면 초록 단추!",
     b:()=>{const it=['붓','과자','먹','게임기','종이','베개'];
@@ -497,6 +538,13 @@ const PLAY={
    {m:"광고 창이 떴어요. 큰 단추 말고, 작은 '닫기'를 누르세요.",nav:'준비물',h:"큰 단추는 광고예요. 아래 작은 글자를 찾아요.",
     b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;
      modal(`<h4>축하합니다!</h4><p>지금 누르면 선물을 드려요.</p><button class="ad" type="button" data-bad="1">무료 선물 받기</button><button class="small" type="button" data-ok="1">닫기</button>`)}},
+   {m:"이벤트 창이 또 떴어요. 이번엔 오른쪽 위 ×를 눌러 닫으세요.",nav:'준비물',h:"'자세히 보기'는 누르지 말고, 창 오른쪽 위 작은 ×를 찾아요.",
+    b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;
+     modal(`<button class="x" type="button" data-ok="1" aria-label="닫기">×</button><h4>깜짝 이벤트</h4><p>오늘만 붓과 먹을 반값에 드려요!</p><button class="ad" type="button" data-bad="1">자세히 보기</button>`)}},
+   {m:"브라우저 맨 위 탭 줄에서 '+'를 눌러 새 탭을 여세요.",nav:'준비물',h:"'학당 소식' 탭 오른쪽에 있는 작은 +를 찾아요.",
+    b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;pg.querySelector('.tplus').dataset.ok=1}},
+   {m:"새 탭이 열렸어요. '새 탭' 오른쪽 ×를 눌러 탭을 닫으세요.",nav:'준비물',tabs:2,h:"위쪽 '새 탭' 글자 오른쪽의 작은 ×를 찾아요.",
+    b:()=>{site.classList.add('blank');$('wAddr').textContent='';sb.innerHTML=`<div class="newtab"><h4>새 탭</h4><div class="q">검색어나 주소를 입력하세요</div></div>`;pg.querySelectorAll('.tab .tx')[1].dataset.ok=1}},
    {m:"위 메뉴에서 '게시판'을 누르세요.",nav:'준비물',h:"위쪽 메뉴 줄에서 '게시판'을 찾아요.",
     b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;navOk('게시판')}},
    {m:"게시판 아래 쪽 번호에서 3을 누르세요.",nav:'게시판',h:"글 목록 맨 아래 작은 숫자들을 봐요.",
@@ -505,7 +553,9 @@ const PLAY={
     b:()=>{board(3,'장원 급제 비법')}},
    {m:"글을 끝까지 내려서 '맨 위로'를 누르고, 맨 아래 작은 '수업 마치기'를 누르세요.",nav:'게시판',h:"휠을 굴려 글 끝까지 내려가요.",
     b:()=>{let top=false;
-     sb.innerHTML=`<h4>장원 급제 비법</h4>${Array(6).fill(`<p>${lorem}</p>`).join('')}<a href="#" class="toTop" id="wTop">맨 위로</a>`;
+     const tips=['첫째, 아침에 일찍 일어나 하루를 차분하게 시작해요. 마음이 급하면 붓끝도 흔들려요.','둘째, 먹은 천천히 갈아요. 서두르지 않고 먹을 가는 동안 오늘 쓸 글자를 머릿속에 그려 봐요.','셋째, 모르는 글자는 그냥 넘어가지 말고 꼭 물어봐요. 훈장님도, 마우스도령도 기꺼이 알려 줘요.','넷째, 마우스는 손바닥으로 가볍게 감싸 쥐어요. 너무 꽉 쥐면 손목이 금방 아파요.','다섯째, 클릭은 검지로 톡! 두 번 클릭은 같은 자리에서 빠르게 톡톡 눌러요.','여섯째, 화면이 길면 휠을 굴려 내려가요. 끝까지 읽어야 중요한 내용을 놓치지 않아요.','일곱째, 공부한 것은 그날 저녁에 한 번 더 떠올려 봐요. 잠들기 전 복습이 가장 오래 남아요.','여덟째, 친구가 어려워하면 먼저 도와줘요. 가르치다 보면 내 실력도 함께 늘어요.','아홉째, 쉬는 시간에는 눈을 감고 먼 곳을 바라보며 눈을 쉬게 해요.','열째, 수라간 간식은 공부를 마친 뒤에! 코딩장금이가 맛있는 약과를 준비해 둘 거예요.','마지막으로, 틀려도 괜찮아요. 장원 급제한 선비들도 처음에는 모두 서툴렀답니다.'];
+     sb.innerHTML=`<div id="wPost" style="display:flex;flex-direction:column;justify-content:space-between;gap:26px"><div><h4>장원 급제 비법</h4><p>학당 선배들이 전해 준 장원 급제 비법을 모았어요. 끝까지 읽어 보세요.</p></div>${tips.map(t=>`<p>${t}</p>`).join('')}<a href="#" class="toTop" id="wTop" style="align-self:flex-start">맨 위로</a></div>`;
+     $('wPost').style.minHeight=Math.max(sb.clientHeight*2.2,900)+'px';sb.scrollTop=0;
      $('wTop').dataset.h=1;$('wTop').onclick=e=>{e.preventDefault();sb.scrollTo({top:0,behavior:'smooth'});top=true;tick();say('좋아요! 이제 맨 아래 작은 글자예요')};
      sf.innerHTML=foot.replace('<span>© 학당 소식</span>','<span>© 학당 소식 · <a href="#" id="wEnd">수업 마치기</a></span>');
      $('wEnd').dataset.h=1;$('wEnd').onclick=e=>{e.preventDefault();top?ok():no("먼저 글 끝의 '맨 위로'를 눌러요")}}}
@@ -519,13 +569,20 @@ const PLAY={
    sb.innerHTML=`<h4>게시판</h4><table class="board">${rows.join('')}</table><div class="pager"><a href="#">&lt;</a>${[1,2,3,4,5].map(n=>n===page?`<b>${n}</b>`:`<a href="#">${n}</a>`).join('')}<a href="#">&gt;</a></div>`;
   }
   function render(){
-   const c=M[i];hint=c.h;site.querySelectorAll('.modal').forEach(x=>x.remove());
+   const c=M[i];hint=c.h;site.querySelectorAll('.modal').forEach(x=>x.remove());site.classList.remove('blank');
+   const tn=c.tabs===2?['학당 소식','새 탭']:['학당 소식'];
+   $('wTabs').innerHTML='<i></i><i></i><i></i>'+tn.map((t,k)=>`<div class="tab${k===tn.length-1?' on':''}"><span>${t}</span><button class="tx" type="button" aria-label="탭 닫기">×</button></div>`).join('')+'<button class="tplus" type="button" aria-label="새 탭">+</button>';
    site.querySelectorAll('.snav a').forEach(a=>{a.classList.toggle('on',a.dataset.nav===c.nav);delete a.dataset.ok});
    $('wNo').textContent=`미션 ${i+1}`;$('wMsg').textContent=c.m;$('wAddr').textContent='학당소식.예시/'+c.nav;
    sf.innerHTML=foot;sb.scrollTop=0;c.b();
   }
   function ok(){i++;count(i,s.n);good();if(i>=M.length){finish(s,{extra:`<span><small>헛누름</small>${miss}번</span>`});return}setTimeout(render,250)}
   function no(msg){miss++;bad();say(msg||hint)}
+  $('wTabs').addEventListener('click',e=>{
+   const el=e.target.closest('button');if(!el)return;
+   if(el.dataset.ok){ok();return}
+   no(el.classList.contains('tx')?"그 탭을 닫으면 안 돼요. 미션을 다시 읽어요":hint);
+  });
   site.addEventListener('click',e=>{
    const el=e.target.closest('a,button');if(!el)return;
    if(el.tagName==='A')e.preventDefault();
@@ -550,6 +607,55 @@ const PLAY={
    f.ondblclick=()=>{if(f.classList.contains('open'))return;f.classList.remove('sel');f.classList.add('open');n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),400)};
   });
   startClock();
+ },
+
+ /* 오른쪽 클릭 2: 도령 색칠하기 */
+ paint(s){
+  const PAL=[['빨강','#F2665E'],['주황','#F59A3C'],['노랑','#F5CF4A'],['연두','#9CD86A'],['초록','#3DB57E'],['하늘','#7EC8F2'],['남색','#2E4A8F'],['분홍','#F7A8C4'],['보라','#A58BE0'],['갈색','#A9714B'],['회색','#B9B4BF'],['하양','#FFFFFF']];
+  const box=document.createElement('div');box.className='paint';
+  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button>';
+  arena.appendChild(box);
+  const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),img=box.querySelector('img'),done=box.querySelector('.pdone');
+  const N=800;let lab=null,outside=-1,painted=new Set(),menu=null,img2=null;
+  img.onload=()=>{
+   const t=document.createElement('canvas');t.width=t.height=N;const tc=t.getContext('2d');tc.drawImage(img,0,0,N,N);
+   const a=tc.getImageData(0,0,N,N).data;lab=new Int32Array(N*N).fill(-1);let id=0;
+   const wall=k=>a[k*4+3]>110;const q=new Int32Array(N*N);
+   for(let k=0;k<N*N;k++){if(lab[k]!==-1||wall(k))continue;let h=0,tl=0;q[tl++]=k;lab[k]=id;
+     while(h<tl){const c=q[h++],x=c%N,y=(c/N)|0;
+       if(x>0){const m=c-1;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(x<N-1){const m=c+1;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(y>0){const m=c-N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(y<N-1){const m=c+N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}}
+     id++}
+   outside=lab[0];img2=ctx.createImageData(N,N);
+  };
+  if(img.complete)img.onload();
+  const at=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
+   if(x<0||y<0||x>=N||y>=N||!lab)return -1;
+   for(let d=0;d<4;d++)for(const [dx,dy] of [[0,0],[d,0],[-d,0],[0,d],[0,-d]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N&&lab[yy*N+xx]>=0)return lab[yy*N+xx]}
+   return -1};
+  const fill=(L,hex)=>{const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),d=img2.data;
+   const set=k=>{d[k*4]=r;d[k*4+1]=g;d[k*4+2]=b;d[k*4+3]=255};
+   for(let k=0;k<N*N;k++)if(lab[k]===L){set(k);const x=k%N;
+     if(x>0&&lab[k-1]===-1)set(k-1);if(x<N-1&&lab[k+1]===-1)set(k+1);if(k>=N&&lab[k-N]===-1)set(k-N);if(k<N*N-N&&lab[k+N]===-1)set(k+N)}
+   ctx.putImageData(img2,0,0)};
+  const closeMenu=()=>{if(menu){menu.remove();menu=null}};
+  cv.oncontextmenu=e=>{e.preventDefault();closeMenu();const L=at(e);
+   if(L<0||L===outside){say('도령 그림 안쪽에서 오른쪽 클릭해요');return}
+   const r=arena.getBoundingClientRect();menu=document.createElement('div');menu.className='cmenu cols';
+   menu.innerHTML=PAL.map(([n,c])=>`<button type="button" data-c="${c}"><i style="background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${n}</button>`).join('');
+   arena.appendChild(menu);let x=e.clientX-r.left,y=e.clientY-r.top;
+   if(x+menu.offsetWidth>r.width-8)x=r.width-menu.offsetWidth-8;if(y+menu.offsetHeight>r.height-8)y=r.height-menu.offsetHeight-8;
+   menu.style.left=x+'px';menu.style.top=y+'px';tick();
+   menu.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();closeMenu();fill(L,b.dataset.c);
+     if(!painted.has(L)){painted.add(L);const k=Math.min(painted.size,s.n);count(k,s.n);good();
+       if(painted.size===s.n){done.hidden=false;say('통과! 더 칠하고 다 칠했어요를 눌러요')}}else tick()})};
+  cv.onmousedown=e=>{if(e.button===0&&!menu){say('색칠은 오른쪽 버튼으로!')}};
+  const md=e=>{if(menu&&!e.target.closest('.cmenu'))closeMenu()};arena.addEventListener('mousedown',md);
+  done.onclick=()=>finish(s,{extra:`<span><small>칠한 곳</small>${painted.size}군데</span>`});
+  startClock();
+  cleanup=()=>arena.removeEventListener('mousedown',md);
  },
 
  /* 4. 오른쪽 클릭 */
@@ -643,8 +749,11 @@ const PLAY={
  /* 7. 길 따라가기 */
  path(s){
   const cv=document.createElement('canvas');arena.appendChild(cv);
+  const dr=document.createElement('img');dr.src='assets/dr-cheer.webp';dr.alt='';dr.className='pathdr';arena.appendChild(dr);
   const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);
-  let W,H,p2d,lw,start,end,level=0,state='wait',fails=0;
+  let W,H,p2d,lw,start,end,level=0,state='wait',fails=0,trail=[];
+  const putDr=p=>{dr.style.left=p[0]+'px';dr.style.top=p[1]+'px'};
+  const pop=(src,p)=>{const im=document.createElement('img');im.src='assets/'+src+'.webp';im.alt='';im.className='pathem';im.style.left=p[0]+'px';im.style.top=p[1]+'px';arena.appendChild(im);setTimeout(()=>im.remove(),950)};
   const COURSES=[
    [[.08,.75],[.25,.75],[.35,.35],[.55,.35],[.65,.7],[.92,.7]],
    [[.08,.2],[.3,.2],[.3,.8],[.55,.8],[.55,.25],[.8,.25],[.8,.75],[.92,.75]],
@@ -658,7 +767,8 @@ const PLAY={
    p2d=new Path2D();p2d.moveTo(...pts[0]);
    for(let i=1;i<pts.length-1;i++){const [x,y]=pts[i],[nx,ny]=pts[i+1];p2d.quadraticCurveTo(x,y,(x+nx)/2,(y+ny)/2)}
    p2d.lineTo(...pts[pts.length-1]);
-   start=pts[0];end=pts[pts.length-1];draw();
+   start=pts[0];end=pts[pts.length-1];trail=[];
+   dr.style.width=Math.round(Math.max(56,Math.min(96,lw*1.05)))+'px';putDr(start);draw();
   }
   function draw(hl){
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
@@ -666,6 +776,7 @@ const PLAY={
    ctx.strokeStyle='#E9DFF6';ctx.lineWidth=lw+14;ctx.stroke(p2d);
    ctx.strokeStyle=state==='go'?'#FFE9C2':'#fff';ctx.lineWidth=lw;ctx.stroke(p2d);
    ctx.setLineDash([2,14]);ctx.strokeStyle='rgba(74,59,92,.25)';ctx.lineWidth=3;ctx.stroke(p2d);ctx.setLineDash([]);
+   if(trail.length>1){ctx.strokeStyle='rgba(224,165,38,.7)';ctx.lineWidth=Math.max(12,lw*.42);ctx.beginPath();ctx.moveTo(...trail[0]);trail.forEach(q=>ctx.lineTo(...q));ctx.stroke()}
    const r=Math.max(20,lw*.42);
    ctx.fillStyle='#3DB57E';ctx.beginPath();ctx.arc(...start,r,0,7);ctx.fill();
    ctx.fillStyle='#F2665E';ctx.beginPath();ctx.arc(...end,r,0,7);ctx.fill();
@@ -679,11 +790,12 @@ const PLAY={
   const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<Math.max(20,lw*.42)+6;
   const inside=p=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=lw;return ctx.isPointInStroke(p2d,p[0]*dpr,p[1]*dpr)||near(p,start)||near(p,end)};
   cv.onpointerdown=e=>{if(e.button!==0)return;const p=pos(e);
-   if(state!=='go'&&near(p,start)){state='go';draw();tick();say('천천히, 길 안으로')}
+   if(state!=='go'&&near(p,start)){state='go';trail=[start.slice(),p];putDr(p);draw();tick();say('마우스도령이 따라가요. 천천히!')}
    else if(state!=='go')say('초록 출발점을 먼저 눌러요')};
   cv.onpointermove=e=>{if(state!=='go')return;const p=pos(e);
-   if(!inside(p)){state='wait';fails++;bad();draw(p);say('길 밖으로 나갔어요. 출발점부터 다시!');return}
-   if(near(p,end)){level++;good();count(level,s.n);
+   if(!inside(p)){state='wait';fails++;bad();pop('em-retry',p);trail=[];putDr(start);draw(p);say('길 밖으로 나갔어요. 출발점부터 다시!');return}
+   trail.push(p);putDr(p);draw();
+   if(near(p,end)){level++;good();pop('em-ok',end);count(level,s.n);
      if(level>=COURSES.length){state='end';finish(s,{extra:`<span><small>다시 출발</small>${fails}번</span>`})}
      else{state='wait';build();say('좋아요! 다음 길은 더 좁아요')}}};
   const ro=new ResizeObserver(()=>{if(state!=='end')build()});ro.observe(arena);
@@ -693,14 +805,14 @@ const PLAY={
 
  /* 8. 종합 도전 */
  mix(s){
-  const TYPES=[['click','클릭','왼쪽 한 번','c1'],['dbl','두 번 클릭','왼쪽 빠르게 두 번','c2'],['right','오른쪽 클릭','오른쪽 한 번','c3']];
+  const TYPES=[['click','클릭','em-left','c1'],['dbl','두 번 클릭','em-dbl','c2'],['right','오른쪽 클릭','em-right','c3']];
   let score=0,b=null,last=-1,over=false;
   const W=()=>arena.clientWidth,H=()=>arena.clientHeight;
   const next=()=>{
    if(b)b.remove();if(over)return;
    let t;do{t=Math.random()*3|0}while(t===last&&Math.random()<.6);last=t;
-   const [k,label,sub,cls]=TYPES[t];
-   b=document.createElement('button');b.type='button';b.className='cmd '+cls;b.innerHTML=`${label}<small>${sub}</small>`;
+   const [k,label,em,cls]=TYPES[t];
+   b=document.createElement('button');b.type='button';b.className='cmd '+cls;b.setAttribute('aria-label',label);b.innerHTML=`<img src="assets/${em}.webp" alt="" draggable="false">`;
    b.style.left=rnd(12,88)+'%';b.style.top=rnd(18,82)+'%';
    const hit=()=>{score++;count(score+'점');good();next()};
    const miss=()=>{bad();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(label+'이에요',900)};

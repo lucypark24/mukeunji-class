@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>떡 두 번 콕콕 · 마우스 학당 쉬는 시간</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EA;--ink:#3d2a21;--soft:#8b7266;--lav:#23356B;--line:#EADCC8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
+.top{flex:none;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,36px);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px) 6}
+.top a{color:var(--lav);text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:400 17px/1 "Jua"}
+.top h1{margin:0;font:400 clamp(22px,2vw,30px)/1.2 "Song Myung",serif}
+.top .sp{flex:1}
+.pill{background:#E4E8F4;border-radius:14px;padding:6px 14px;font:400 15px/1.2 "Jua";color:var(--soft)}
+.pill b{font:400 24px/1 "Jua";color:var(--lav);margin-left:6px}
+#arena{flex:1;position:relative;min-height:0}
+.tboard{position:absolute;inset:clamp(14px,4vh,40px) clamp(16px,8vw,160px);border-radius:28px;background:repeating-linear-gradient(90deg,#C99A6B 0 60px,#C2915F 60px 62px);box-shadow:inset 0 0 0 10px #A9714B,0 10px 24px rgba(61,42,33,.18)}
+.tk{position:absolute;transform:translate(-50%,-50%);width:clamp(90px,8vw,130px);aspect-ratio:1.5;border:0;border-radius:38%;background:radial-gradient(circle at 40% 35%,#FFFDF6,#EDE3CF 70%);box-shadow:0 6px 0 rgba(90,60,30,.25);cursor:pointer;animation:tkin .25s ease}
+.tk:after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:6px;border-radius:99px;background:rgba(255,255,255,.75);transform-origin:left;animation:tklife var(--life) linear forwards}
+.tk.half{background:linear-gradient(90deg,#F7B5C9 0 50%,#EDE3CF 50%);animation:shake .3s}
+.tk.done{background:radial-gradient(circle at 40% 35%,#FFE3EC,#F59AB6 75%);animation:tkout .6s ease forwards;pointer-events:none}
+.tk.done:after,.tk.gone:after{display:none}
+.tk.gone{animation:tkout .35s ease forwards;pointer-events:none;filter:grayscale(1)}
+.kung{position:absolute;transform:translate(-50%,-140%);font:400 clamp(28px,2.4vw,40px)/1 "Jua";color:#7A2135;text-shadow:0 2px 0 #fff;pointer-events:none;animation:kung .7s ease-out forwards}
+@keyframes tkin{from{transform:translate(-50%,-50%) scale(.3)}}
+@keyframes tkout{to{transform:translate(-50%,-80%) scale(.6);opacity:0}}
+@keyframes tklife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes kung{from{transform:translate(-50%,-100%) scale(.6)}40%{transform:translate(-50%,-150%) scale(1.15)}to{transform:translate(-50%,-190%);opacity:0}}
+
+.screen{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(251,246,234,.72)}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(92vw,460px)}
+.card img{height:130px}
+.card h2{margin:6px 0;font:400 34px/1.2 "Jua"}
+.card p{margin:4px 0 14px;color:var(--soft)}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;border:0;background:var(--lav);color:#fff;font:400 22px/1 "Jua";box-shadow:0 5px 0 #141F42;cursor:pointer}
+.stats{display:flex;gap:10px;justify-content:center;margin:8px 0 16px}
+.stats span{background:#F6EFE2;border-radius:14px;padding:6px 14px;color:var(--soft);font-size:14px}
+.stats b{display:block;font:400 26px/1.1 "Jua";color:var(--ink)}
+[hidden]{display:none!important}
+.say{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;font:400 19px/1.3 "Jua";padding:9px 20px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.say.on{opacity:1}
+@keyframes shake{20%,60%{margin-left:-8px}40%,80%{margin-left:8px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">마우스 학당으로</a><h1>떡 두 번 콕콕</h1><span class="sp"></span><span class="pill">쪄 낸 떡<b id="sc">0</b></span><span class="pill">남은 시간<b id="tm">60</b></span></div>
+<div id="arena">
+ <div class="tboard" id="board"></div>
+ <div class="say" id="say"></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/dr-cheer.webp" alt="마우스도령"><h2>떡 두 번 콕콕</h2><p>떡판에 올라온 떡을 빠르게 두 번 클릭하면 "쿵떡!" 하고 쪄져요.<br>한 번만 누르면 반만 익어요. 갈수록 떡이 빨리 식어요!</p><button class="big" id="go" type="button">시작하기</button><p style="margin:12px 0 0;font-size:14px">최고 기록 <b id="best">0</b>개</p></div></div>
+ <div class="screen" id="end" hidden><div class="card"><img id="endpic" src="assets/dr-yay.webp" alt=""><h2 id="endt">시간 끝!</h2><div class="stats"><span>쪄 낸 떡<b id="e1">0</b></span><span>반만 익힘<b id="e2">0</b></span><span>식은 떡<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
+</div>
+<p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let sound=true;try{sound=localStorage.getItem('mkjMouseSound')!=='off'}catch(e){}
+let AC=null;
+const beep=(f,d,type='sine',v=.15)=>{if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const kungSnd=()=>{beep(140,.18,'sine',.35);setTimeout(()=>beep(660,.12,'triangle',.12),90)};
+let sayT;const say=m=>{const e=$('say');e.textContent=m;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1100)};
+const KEY='mkjTteokBest';let best=0;try{best=+localStorage.getItem(KEY)||0}catch(e){}$('best').textContent=best;
+const board=$('board');
+var n=0,half=0,miss=0,t=null,timer=0,clock=0,left=60,playing=false;
+function spawn(){
+ if(t)t.remove();if(!playing)return;
+ t=document.createElement('button');t.type='button';t.className='tk';t.setAttribute('aria-label','떡');
+ t.style.left=rnd(12,88)+'%';t.style.top=rnd(20,80)+'%';board.appendChild(t);
+ const me=t,life=Math.max(.9,3.2-n*.11)*1000;me.style.setProperty('--life',life+'ms');
+ clearTimeout(timer);timer=setTimeout(()=>{if(me.classList.contains('done'))return;miss++;me.classList.add('gone');beep(220,.2,'triangle',.08);say('떡이 식었어요');setTimeout(spawn,300)},life);
+ me.onclick=()=>{if(me.classList.contains('done')||me.classList.contains('half'))return;me.classList.add('half');half++;beep(330,.08,'square',.05);say('반만 익었어요! 빠르게 두 번')};
+ me.ondblclick=()=>{if(me.classList.contains('done'))return;clearTimeout(timer);me.classList.remove('half');me.classList.add('done');
+  const k=document.createElement('div');k.className='kung';k.textContent='쿵떡!';k.style.left=me.style.left;k.style.top=me.style.top;board.appendChild(k);setTimeout(()=>k.remove(),700);
+  n++;$('sc').textContent=n;kungSnd();setTimeout(spawn,300)};
+}
+function start(){
+ n=half=miss=0;left=60;$('sc').textContent=0;$('tm').textContent=60;board.innerHTML='';t=null;
+ $('start').hidden=true;$('end').hidden=true;playing=true;spawn();
+ clearInterval(clock);clock=setInterval(()=>{left--;$('tm').textContent=left;if(left<=10)beep(880,.05,'sine',.05);if(left<=0)end()},1000);
+}
+function end(){
+ playing=false;clearInterval(clock);clearTimeout(timer);if(t)t.remove();
+ const nb=n>best;if(nb){best=n;try{localStorage.setItem(KEY,n)}catch(e){}$('best').textContent=best}
+ $('endt').textContent=nb?'최고 기록!':'시간 끝!';$('endpic').src=nb?'assets/em-best.webp':'assets/dr-yay.webp';
+ $('e1').textContent=n;$('e2').textContent=half;$('e3').textContent=miss;$('end').hidden=false;
+}
+$('go').onclick=start;$('again').onclick=start;
+</script>
+</body>
+</html>
