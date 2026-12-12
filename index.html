@@ -183,6 +183,18 @@ section{padding:40px 0 56px}
 .a-draw .chips a{background:#fff;color:#9A3B22}
 .a-draw .chips a:hover{background:#FF7A5C;color:#fff}
 
+/* 마우스도령의 마우스 학당: 특수키 학당과 짝, 크림 한지 + 단청 띠 + 남색 */
+.a-mouse{--bg:#FBF6EA;--ink2:#23356B;--tint:#E4E8F4;grid-column:1/-1;padding-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-mouse::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px)}
+.a-mouse h3{font-family:"Song Myung","Jua",serif;font-size:30px}
+.a-mouse .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
+.a-mouse .top img{width:104px;margin:0}
+.a-mouse p{grid-column:2;grid-row:1;max-width:44em}
+.a-mouse .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.a-mouse .steps8 span{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid #EADCC8}
+.a-mouse .steps8 b{font:400 14px/1 "Jua";color:#23356B;margin-right:5px}
+.a-mouse .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#23356B;color:#fff}
+@media(max-width:960px){.a-mouse{display:flex}.a-mouse .top{flex-direction:row;justify-content:space-between}.a-mouse .go{margin-top:auto;align-self:flex-start}}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -416,6 +428,15 @@ footer .r{margin-left:auto}
           <a class="go" href="campaign/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
+        <article class="app a-mouse" data-k="class">
+          <div class="top">
+            <div><span class="kind">수업 진행 · 정보</span><h3>마우스도령의<br>마우스 학당</h3></div>
+            <img src="mouse/assets/dr-thumb.webp" alt="">
+          </div>
+          <p>코딩장금이의 짝꿍 마우스도령과 함께 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기를 익히고 과거 시험으로 장원 급제에 도전해요.</p>
+          <div class="steps8" aria-hidden="true"><span><b>1</b>마우스 살펴보기</span><span><b>2</b>클릭</span><span><b>3</b>웹 페이지 미션</span><span><b>4</b>두 번 클릭</span><span><b>5</b>오른쪽 클릭</span><span><b>6</b>끌어서 놓기</span><span><b>7</b>휠 굴리기</span><span><b>8</b>길 따라가기</span><span><b>9</b>과거 시험</span></div>
+          <a class="go" href="mouse/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
         <article class="app a-dsgn" data-k="make">
           <div class="top">
             <div><span class="kind">만들기 · AI 미술</span><h3>나는야 <br>캐릭터 디자이너!</h3></div>
