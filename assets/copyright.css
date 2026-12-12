@@ -1,0 +1,6 @@
+/* 모든 앱 공통: 맨 아래 저작권 한 줄 (작고 흐리게) */
+.mk-copy{display:block;margin:0;padding:6px 12px 14px;text-align:center;font:400 12px/1.4 system-ui,"Noto Sans KR",sans-serif;letter-spacing:.01em;color:inherit;opacity:.55;pointer-events:none;user-select:none}
+footer .mk-copy{padding:10px 0 0;flex-basis:100%}
+/* 꽉 찬 한 화면 앱(첫 화면 안쪽 아래에 고정) */
+.mk-copy.pin{position:absolute;left:0;right:0;bottom:0;padding:4px 12px 6px}
+@media print{.mk-copy{display:none}}
