@@ -237,14 +237,15 @@ main{flex:1;min-height:0;position:relative}
 
 /* 5. 끌어서 놓기 */
 .ball{position:absolute;width:clamp(56px,5.4vw,84px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 6px 12px rgba(74,59,92,.18);cursor:grab;touch-action:none;z-index:2}
-.ball.dor{background:none;box-shadow:none;border-radius:0;width:clamp(80px,7.5vw,120px);height:auto;aspect-ratio:auto;filter:drop-shadow(0 6px 8px rgba(74,59,92,.2));user-select:none;-webkit-user-drag:none}
+.ball.dor{background:none;box-shadow:none;border-radius:0;width:clamp(70px,6.4vw,104px);height:auto;aspect-ratio:auto;filter:drop-shadow(0 6px 8px rgba(74,59,92,.2));user-select:none;-webkit-user-drag:none}
 .ball.dor.drag{box-shadow:none;filter:drop-shadow(0 14px 16px rgba(74,59,92,.3))}
 .hakdang{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:clamp(240px,26vw,360px);display:flex;flex-direction:column;align-items:center;border-radius:24px;padding:8px 8px 12px;transition:transform .15s,background .15s}
 .hakdang>img{width:100%;display:block;pointer-events:none}
 .hakdang>b{margin-top:6px;background:#6B3F22;color:#FFE9B8;font:400 22px/1 "Song Myung",serif;padding:7px 18px;border-radius:8px;border:2px solid #3D2A21}
 .hakdang.over{background:rgba(46,138,87,.14);transform:translateX(-50%) scale(1.04)}
-.hakdang .got{display:flex;gap:2px;min-height:44px;margin-top:-4px}
-.hakdang .got img{width:44px;height:44px;object-fit:contain}
+.hakdang .got{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:36px;margin-top:-4px;max-width:100%}
+.hakdang .got img{width:34px;height:34px;object-fit:contain}
+.ball.dor.item{width:clamp(56px,5vw,84px)}
 .ball.drag{cursor:grabbing;z-index:10;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 14px 24px rgba(74,59,92,.28);transform:translate(-50%,-50%) scale(1.1)}
 .ball.back{transition:left .3s,top .3s}
 .baskets{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:clamp(14px,3vw,50px);padding:0 20px}
@@ -322,7 +323,7 @@ main{flex:1;min-height:0;position:relative}
       <div class="rests">
       <a class="rest" href="balloon.html"><span class="tag">쉬는 시간 게임</span><b>풍선팡팡</b><span class="t">떠오르는 풍선을 클릭해서 팡! 60초 동안 몇 점을 낼 수 있을까요?</span><span class="go">놀러 가기</span></a>
       <a class="rest" href="tteok.html"><span class="tag">쉬는 시간 게임</span><b style="color:#A9714B">떡 두 번 콕콕</b><span class="t">떡판의 떡을 두 번 클릭하면 쿵떡! 식기 전에 쪄 주세요.</span><span class="go">놀러 가기</span></a>
-      <a class="rest" href="mole.html"><span class="tag">쉬는 시간 게임</span><b style="color:#6B3F22">도령 두더지 잡기</b><span class="t">장독대에서 쏙 나온 도령을 콕! 장금이는 누르면 안 돼요.</span><span class="go">놀러 가기</span></a>
+      <a class="rest" href="mole.html"><span class="tag">쉬는 시간 게임</span><b style="color:#6B3F22">도령 두더지 잡기</b><span class="t">항아리에서 빼꼼 나온 도령을 두 번 콕콕! 장금이는 누르면 안 돼요.</span><span class="go">놀러 가기</span></a>
       </div>
       <p style="text-align:right;margin:14px 0 0"><button class="reset" type="button" id="resetBtn">이 컴퓨터의 기록 지우기</button></p>
       <p class="mk-copy" style="margin-top:18px">© 2026 MUKEUNJI. All rights reserved.</p>
@@ -381,7 +382,7 @@ const STAGES=[
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
  {id:'paint',t:'도령 색칠하기',d:'왼쪽 위 예시를 보고, 오른쪽 클릭 메뉴로 색을 골라 똑같이 칠해요.',how:'예시와 같은 곳에서 오른쪽 클릭, 같은 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:16,
   rules:['왼쪽 위 예시 그림을 잘 봐요.','칠할 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍", 메뉴에서 같은 색을 왼쪽 버튼으로 골라요.','예시와 똑같이 다 칠하면 통과! 틀리면 다시 칠하면 돼요.']},
- {id:'drag',t:'끌어서 놓기',d:'공은 같은 색 바구니에, 흩어진 마우스도령은 학당으로 끌어서 옮겨요.',how:'누른 채로 끌어서 바구니나 학당 위에서 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:12,
+ {id:'drag',t:'끌어서 놓기',d:'공은 같은 색 바구니에, 흩어진 도령과 문방구는 학당으로 끌어서 옮겨요.',how:'누른 채로 끌어서 바구니나 학당 위에서 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:18,
   rules:['공이나 도령 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니나 학당까지 옮겨요.','위에서 손가락을 떼면 쏙! 맞는 곳이 아니면 제자리로 돌아가요.']},
  {id:'wheel',t:'휠 굴리기',d:'화면을 위아래로, 옆으로 움직이며 숫자를 1부터 차례로 찾아요.',how:'첫 화면은 휠로 위아래, 다음 화면은 Shift + 휠로 옆으로 움직여요.',c:'#E6F0FF',k:'#4C6FD9',n:8,
   rules:['휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','Shift를 누른 채 휠을 굴리면 화면이 옆으로 움직여요. 아래 막대를 끌어도 돼요.','세로 1~4, 가로 1~4를 차례로 찾아 누르면 통과!']},
@@ -761,17 +762,17 @@ const PLAY={
   const second=()=>{
    arena.innerHTML=`<div class="hakdang"><img src="assets/hakdang.webp" alt="학당"><div class="got"></div><b>마우스 학당</b></div>`;
    const hk=arena.querySelector('.hakdang'),W=arena.clientWidth,H=arena.clientHeight;
-   const DR=['cheer','laptop','point','think','thumb','yay'];
+   const DR=['dr-cheer','dr-laptop','dr-point','dr-think','dr-thumb','dr-yay','it-brush','it-inkstone','it-book','it-scroll','it-desk','it-openbook'];
    // 학당이 있는 가운데 아래는 비워 두고 흩어 놓기
    const pos=spots(DR.length,W,H-30,(cols,rs)=>c=>{const cx=(c%cols+.5)/cols,cy=(Math.floor(c/cols)+.5)/rs;return !(cy>.45&&Math.abs(cx-.5)<.3)});
    DR.forEach((d,i)=>{
-    const im=document.createElement('img');im.src=`assets/dr-${d}.webp`;im.alt='마우스도령';im.className='ball dor';im.draggable=false;
+    const im=document.createElement('img');im.src=`assets/${d}.webp`;im.alt=d.startsWith('dr')?'마우스도령':'문방구';if(d.startsWith('it'))im.classList.add('item');im.className='ball dor';im.draggable=false;
     const [x,y]=pos[i];im.style.left=x+'px';im.style.top=y+'px';im.dataset.x=x;im.dataset.y=y;arena.appendChild(im);
     draggable(im,()=>[hk],t=>{
-     if(!t)return false;im.remove();hk.querySelector('.got').insertAdjacentHTML('beforeend',`<img src="assets/dr-${d}.webp" alt="">`);
-     n++;count(n,s.n);good();if(n>=s.n){say('모두 학당에 왔어요!');setTimeout(()=>finish(s),600)}return true});
+     if(!t)return false;im.remove();hk.querySelector('.got').insertAdjacentHTML('beforeend',`<img src="assets/${d}.webp" alt="">`);
+     n++;count(n,s.n);good();if(n>=s.n){say('모두 학당에 모였어요!');setTimeout(()=>finish(s),600)}return true});
    });
-   say('이번엔 도령들을 학당으로!');
+   say('이번엔 도령과 문방구를 학당으로!');
   };
   first();startClock();
  },

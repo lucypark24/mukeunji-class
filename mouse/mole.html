@@ -21,16 +21,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .pill{background:#E4E8F4;border-radius:14px;padding:6px 14px;font:400 15px/1.2 "Jua";color:var(--soft)}
 .pill b{font:400 24px/1 "Jua";color:var(--lav);margin-left:6px}
 #arena{flex:1;position:relative;min-height:0}
-.yard{position:absolute;inset:clamp(10px,3vh,30px) clamp(16px,8vw,160px);border-radius:28px;background:linear-gradient(#EFE2C6,#E3D0AA);box-shadow:inset 0 0 0 10px #CDB386,0 10px 24px rgba(61,42,33,.15);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2% 6%;gap:1% 6%}
-.hole{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
-.win{position:absolute;left:50%;bottom:44%;transform:translateX(-50%);width:70%;height:120%;overflow:hidden;pointer-events:none}
-.pop{position:absolute;left:50%;bottom:0;height:100%;max-height:150px;aspect-ratio:1;transform:translate(-50%,105%);transition:transform .16s ease-out;pointer-events:auto;cursor:pointer;border:0;padding:0;background:none}
-.pop img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;pointer-events:none;-webkit-user-drag:none}
-.pop.up{transform:translate(-50%,8%)}
-.pop.hit{transform:translate(-50%,40%) rotate(-12deg);filter:saturate(.6) brightness(1.1)}
-.jar{position:relative;width:min(70%,170px);aspect-ratio:1.25;pointer-events:none;z-index:2}
-.jar svg{width:100%;height:100%;display:block}
-.pung{position:absolute;left:50%;bottom:70%;transform:translateX(-50%);font:400 clamp(26px,2.4vw,38px)/1 "Jua";color:#C8402F;text-shadow:0 2px 0 #fff;pointer-events:none;z-index:3;animation:pung .6s ease-out forwards}
+.yard{position:absolute;inset:clamp(10px,3vh,30px) clamp(16px,8vw,160px);border-radius:28px;background:linear-gradient(#EAF3DA,#D7E8BF);box-shadow:inset 0 0 0 10px #B9CF97,0 10px 24px rgba(61,42,33,.15);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2% 6%;gap:1% 6%}
+.hole{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;cursor:pointer}
+.hole .jar{position:relative;height:100%;max-height:220px;max-width:100%;object-fit:contain;object-position:bottom;display:block;z-index:2;pointer-events:none;-webkit-user-drag:none;transform-origin:50% 100%}
+.hole.up .jar{animation:pop .18s ease-out}
+.hole.hit .jar{animation:bonk .3s}
+@keyframes pop{from{transform:scaleY(.9)}}
+@keyframes bonk{30%{transform:scale(1.06,.92)}}
+.win{position:absolute;left:50%;bottom:60%;transform:translateX(-50%);width:60%;height:80%;overflow:hidden;pointer-events:none;z-index:1}
+.jgp{position:absolute;left:50%;bottom:0;height:100%;transform:translate(-50%,105%);transition:transform .16s ease-out;-webkit-user-drag:none}
+.hole.jg .jgp{transform:translate(-50%,10%)}
+.pung{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);font:400 clamp(26px,2.4vw,38px)/1 "Jua";color:#C8402F;text-shadow:0 2px 0 #fff;pointer-events:none;z-index:3;animation:pung .6s ease-out forwards}
 .pung.bad{color:#5B6170}
 @keyframes pung{from{transform:translate(-50%,10px) scale(.6)}40%{transform:translate(-50%,-14px) scale(1.15)}to{transform:translate(-50%,-40px);opacity:0}}
 
@@ -54,7 +55,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 <div id="arena">
  <div class="yard" id="yard"></div>
  <div class="say" id="say"></div>
- <div class="screen" id="start"><div class="card"><img src="assets/dr-think.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><p>장독대에서 쏙 나온 마우스도령을 재빨리 클릭해요.<br>코딩장금이는 누르면 안 돼요! 갈수록 빨라져요.</p><button class="big" id="go" type="button">시작하기</button><p style="margin:12px 0 0;font-size:14px">최고 기록 <b id="best">0</b>명</p></div></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/mole-peek.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><p>항아리에서 빼꼼 나온 마우스도령을 빠르게 두 번 클릭해요.<br>코딩장금이는 누르면 안 돼요! 갈수록 빨라져요.</p><button class="big" id="go" type="button">시작하기</button><p style="margin:12px 0 0;font-size:14px">최고 기록 <b id="best">0</b>명</p></div></div>
  <div class="screen" id="end" hidden><div class="card"><img id="endpic" src="assets/dr-yay.webp" alt=""><h2 id="endt">시간 끝!</h2><div class="stats"><span>잡은 도령<b id="e1">0</b></span><span>놓친 도령<b id="e2">0</b></span><span>장금이 누름<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
 </div>
 <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
@@ -66,36 +67,36 @@ const beep=(f,d,type='sine',v=.15)=>{if(!sound)return;try{AC=AC||new (window.Aud
 let sayT;const say=m=>{const e=$('say');e.textContent=m;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1000)};
 const KEY='mkjMoleBest';let best=0;try{best=+localStorage.getItem(KEY)||0}catch(e){}$('best').textContent=best;
 const DR=['cheer','laptop','point','think','thumb','yay'];
-const yard=$('yard');const JAR='<svg viewBox="0 0 125 100" aria-hidden="true"><ellipse cx="62.5" cy="20" rx="40" ry="9" fill="#2E1E16"/><path d="M22 20 Q8 55 26 90 Q62.5 100 99 90 Q117 55 103 20 Q62.5 32 22 20Z" fill="#6B3F22"/><path d="M22 20 Q62.5 32 103 20" fill="none" stroke="#4A2A17" stroke-width="5"/><path d="M30 50 Q62.5 60 95 50" fill="none" stroke="#8A5530" stroke-width="3"/><ellipse cx="45" cy="45" rx="6" ry="14" fill="#8A5530" opacity=".6"/></svg>';
-yard.innerHTML=Array.from({length:9},(_,i)=>`<div class="hole" data-i="${i}"><div class="win"><button class="pop" type="button" aria-label="쏙 나온 친구"><img alt=""></button></div><div class="jar">${JAR}</div></div>`).join('');
-const holes=[...yard.querySelectorAll('.hole')];
+const yard=$('yard');
+yard.innerHTML=Array.from({length:9},(_,i)=>`<div class="hole" data-i="${i}"><div class="win"><img class="jgp" src="assets/jg-hi.webp" alt=""></div><img class="jar" src="assets/mole-empty.webp" alt="항아리"></div>`).join('');
+const holes=[...yard.querySelectorAll('.hole')];['peek','dizzy'].forEach(k=>{const im=new Image();im.src=`assets/mole-${k}.webp`});
 let n=0,miss=0,wrong=0,left=45,playing=false,clock=0,next=0;const busy=new Set();
 function pung(h,txt,bad){const p=document.createElement('div');p.className='pung'+(bad?' bad':'');p.textContent=txt;h.appendChild(p);setTimeout(()=>p.remove(),600)}
 function popOne(){
  if(!playing)return;
  const free=holes.filter((h,i)=>!busy.has(i));if(free.length){
   const h=free[Math.floor(Math.random()*free.length)],i=+h.dataset.i;busy.add(i);
-  const jg=n>=3&&Math.random()<.2;const b=h.querySelector('.pop'),img=b.querySelector('img');
-  img.src=jg?'assets/jg-hi.webp':`assets/dr-${DR[Math.floor(Math.random()*DR.length)]}.webp`;b.dataset.jg=jg?1:0;
-  b.classList.remove('hit');b.classList.add('up');let done=false;
-  const stay=Math.max(650,1500-n*25);
-  const down=()=>{b.classList.remove('up');setTimeout(()=>{busy.delete(i);b.classList.remove('hit')},200)};
-  const t=setTimeout(()=>{if(done)return;done=true;if(!jg){miss++}down()},stay);
-  b.onpointerdown=e=>{if(e.button!==0||done||!playing)return;done=true;clearTimeout(t);b.classList.add('hit');
-   if(jg){wrong++;n=Math.max(0,n-1);$('sc').textContent=n;pung(h,'앗!',true);say('장금이는 누르면 안 돼요');beep(200,.25,'triangle',.12)}
-   else{n++;$('sc').textContent=n;pung(h,'콩!');beep(520,.06,'square',.08);setTimeout(()=>beep(780,.08,'triangle',.1),50)}
-   setTimeout(down,250)};
+  const jg=n>=3&&Math.random()<.2;const jar=h.querySelector('.jar');let done=false;
+  if(jg)h.classList.add('jg');else{jar.src='assets/mole-peek.webp';h.classList.add('up')}
+  const stay=Math.max(1000,1900-n*25);
+  const down=()=>{reset(h);setTimeout(()=>busy.delete(i),250)};
+  const t=setTimeout(()=>{if(done)return;done=true;if(!jg)miss++;down()},stay);
+  let ht=0;h.onclick=e=>{if(done||!playing||jg||e.detail!==1)return;clearTimeout(ht);ht=setTimeout(()=>{if(!done)say('빠르게 두 번 클릭!')},350)};
+  h.ondblclick=()=>{if(done||!playing)return;done=true;clearTimeout(t);clearTimeout(ht);
+   if(jg){wrong++;n=Math.max(0,n-1);$('sc').textContent=n;pung(h,'앗!',true);say('장금이는 누르면 안 돼요');beep(200,.25,'triangle',.12);setTimeout(down,300)}
+   else{h.classList.add('hit');jar.src='assets/mole-dizzy.webp';n++;$('sc').textContent=n;pung(h,'콩콩!');beep(520,.06,'square',.08);setTimeout(()=>beep(780,.08,'triangle',.1),50);setTimeout(down,450)}};
  }
- next=setTimeout(popOne,Math.max(380,900-n*18));
+ next=setTimeout(popOne,Math.max(450,950-n*18));
 }
+function reset(h){h.classList.toggle('up',false);h.classList.toggle('jg',false);h.classList.toggle('hit',false);h.querySelector('.jar').src='assets/mole-empty.webp';h.onclick=h.ondblclick=null}
 function start(){
  n=miss=wrong=0;left=45;$('sc').textContent=0;$('tm').textContent=45;busy.clear();
- holes.forEach(h=>h.querySelector('.pop').classList.remove('up','hit'));
+ holes.forEach(reset);
  $('start').hidden=true;$('end').hidden=true;playing=true;popOne();
  clearInterval(clock);clock=setInterval(()=>{left--;$('tm').textContent=left;if(left<=5&&left>0)beep(880,.05,'sine',.05);if(left<=0)end()},1000);
 }
 function end(){
- playing=false;clearInterval(clock);clearTimeout(next);holes.forEach(h=>h.querySelector('.pop').classList.remove('up'));
+ playing=false;clearInterval(clock);clearTimeout(next);holes.forEach(reset);
  const nb=n>best;if(nb){best=n;try{localStorage.setItem(KEY,n)}catch(e){}$('best').textContent=best}
  $('endt').textContent=nb?'최고 기록!':'시간 끝!';$('endpic').src=nb?'assets/em-best.webp':'assets/dr-yay.webp';
  $('e1').textContent=n;$('e2').textContent=miss;$('e3').textContent=wrong;$('end').hidden=false;
