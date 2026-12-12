@@ -226,6 +226,12 @@ main{flex:1;min-height:0;position:relative}
 .paint .pdone{align-self:flex-end;margin-bottom:24px}
 .paint .pex{position:absolute;left:clamp(8px,2vw,28px);top:8px;width:clamp(150px,17vw,250px);background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 8px 4px;text-align:center;font:400 16px/1.2 "Jua";color:var(--soft);box-shadow:0 6px 16px rgba(61,42,33,.1)}
 .paint .pex img{width:100%;display:block}
+.paint .phint{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:5px solid #E5484D;background:rgba(229,72,77,.18);pointer-events:none;z-index:3;animation:phint 1s ease-in-out infinite}
+@keyframes phint{0%,100%{transform:scale(.7);opacity:.9}50%{transform:scale(1.25);opacity:.35}}
+.paint .pex ul{list-style:none;margin:6px 0 4px;padding:0;text-align:left;font:400 13px/1.25 "Noto Sans KR",sans-serif;color:var(--ink)}
+.paint .pex li{display:flex;align-items:center;gap:6px;padding:2px 0}
+.paint .pex li i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink)}
+.paint .pex li b{flex:none;font:400 14px/1 "Jua";min-width:52px}
 .cmenu.cols{display:grid;grid-template-columns:1fr 1fr;min-width:300px}
 .cmenu.cols button{font-size:16px;padding:8px 10px}
 
@@ -622,13 +628,17 @@ const PLAY={
 
  /* 오른쪽 클릭 2: 도령 색칠하기 */
  paint(s){
-  const PAL=[['남색','#2E3A8F'],['황금','#F7D22E'],['분홍','#FFB0B0'],['아이보리','#FFF6DA'],['크림','#FCEFEA'],['빨강','#F25C5D'],['하늘','#7EC8F2'],['초록','#3DB57E'],['주황','#F59A3C'],['보라','#A58BE0'],['갈색','#A9714B'],['검정','#2B2B33']];
-  const TGT=[[0.6, 0.1013, "남색"], [0.555, 0.1888, "황금"], [0.2575, 0.2875, "분홍"], [0.4813, 0.26, "남색"], [0.7963, 0.385, "분홍"], [0.705, 0.4138, "황금"], [0.4838, 0.5125, "빨강"], [0.2875, 0.6138, "아이보리"], [0.3875, 0.675, "남색"], [0.5288, 0.675, "남색"], [0.7238, 0.7037, "분홍"], [0.6412, 0.7412, "아이보리"], [0.46, 0.7538, "황금"], [0.3187, 0.835, "남색"], [0.5563, 0.8475, "남색"], [0.37, 0.85, "황금"]];let want=null;const right=new Set();
+  const PAL=[['남색','#35336F'],['아이보리','#FEF6D6'],['노란색','#FFD705'],['분홍색','#FFABB1'],['살구색','#FDF2EE'],['빨간색','#FD4F54'],['검은색','#232322'],['흰색','#FFFFFF'],['하늘색','#7EC8F2'],['초록색','#3DB57E'],['주황색','#F59A3C'],['보라색','#A58BE0']];
+  const TGT=[[0.6, 0.1013, "남색"], [0.555, 0.1888, "노란색"], [0.2575, 0.2875, "분홍색"], [0.4813, 0.26, "남색"], [0.7963, 0.385, "분홍색"], [0.705, 0.4138, "노란색"], [0.4838, 0.5125, "빨간색"], [0.2875, 0.6138, "아이보리"], [0.3875, 0.675, "남색"], [0.5288, 0.675, "남색"], [0.7238, 0.7037, "분홍색"], [0.6412, 0.7412, "아이보리"], [0.46, 0.7538, "노란색"], [0.3187, 0.835, "남색"], [0.5563, 0.8475, "남색"], [0.37, 0.85, "노란색"]];let want=null;const right=new Set();
   const box=document.createElement('div');box.className='paint';
-  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button><div class="pex"><img src="assets/paint-example.webp" alt="색칠 예시">예시</div>';
+  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button><div class="pex"><img src="assets/paint-example.webp" alt="색칠 예시"><ul><li><i style="background:#35336F"></i><b>남색</b>갓, 조끼</li><li><i style="background:#FEF6D6"></i><b>아이보리</b>저고리, 소매</li><li><i style="background:#FFD705"></i><b>노란색</b>갓 띠, 구슬, 허리띠, 수술</li><li><i style="background:#FFABB1"></i><b>분홍색</b>귀 안쪽, 꼬리</li><li><i style="background:#FDF2EE"></i><b>살구색</b>얼굴, 손, 발</li><li><i style="background:#FD4F54"></i><b>빨간색</b>입</li></ul></div>';
   arena.appendChild(box);
   const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),img=box.querySelector('img'),done=box.querySelector('.pdone');
-  const N=800;let lab=null,outside=-1,painted=new Set(),menu=null,img2=null;
+  const N=800;let lab=null,outside=-1,painted=new Set(),menu=null,img2=null;const wpt=new Map();
+  // 남은 곳이 3군데 이하면 그 자리를 깜빡여 알려 주기
+  const hints=()=>{box.querySelectorAll('.phint').forEach(x=>x.remove());const left=[...want.keys()].filter(L=>!right.has(L));
+   if(left.length>3||!left.length)return;const pv=box.querySelector('.pv');
+   left.forEach(L=>{const [fx,fy]=wpt.get(L);const h=document.createElement('i');h.className='phint';h.style.left=fx*100+'%';h.style.top=fy*100+'%';pv.appendChild(h)})};
   img.onload=()=>{
    const t=document.createElement('canvas');t.width=t.height=N;const tc=t.getContext('2d');tc.drawImage(img,0,0,N,N);
    const a=tc.getImageData(0,0,N,N).data;lab=new Int32Array(N*N).fill(-1);let id=0;
@@ -641,7 +651,7 @@ const PLAY={
        if(y<N-1){const m=c+N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}}
      id++}
    outside=lab[0];img2=ctx.createImageData(N,N);
-   want=new Map();TGT.forEach(([fx,fy,c])=>{const L=lab[Math.floor(fy*N)*N+Math.floor(fx*N)];if(L>=0)want.set(L,c)});
+   want=new Map();TGT.forEach(([fx,fy,c])=>{const L=lab[Math.floor(fy*N)*N+Math.floor(fx*N)];if(L>=0){want.set(L,c);wpt.set(L,[fx,fy])}});
   };
   if(img.complete)img.onload();
   const at=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
@@ -666,7 +676,7 @@ const PLAY={
      if(!need){tick()}
      else if(need===b.dataset.n){right.add(L);good()}
      else{right.delete(L);bad();say(`예시를 봐요. 여기는 ${need}${/[가-힣]/.test(need.slice(-1))&&(need.charCodeAt(need.length-1)-44032)%28?'이에요':'예요'}`)}
-     count(right.size,want.size);
+     count(right.size,want.size);hints();
      if(right.size===want.size){say('예시와 똑같아요!');setTimeout(()=>finish(s,{extra:`<span><small>칠한 곳</small>${painted.size}군데</span>`}),700)}})};
   cv.onmousedown=e=>{if(e.button===0&&!menu){say('색칠은 오른쪽 버튼으로!')}};
   const md=e=>{if(menu&&!e.target.closest('.cmenu'))closeMenu()};arena.addEventListener('mousedown',md);
