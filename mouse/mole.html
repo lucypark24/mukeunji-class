@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 @keyframes pung{from{transform:translate(-50%,10px) scale(.6)}40%{transform:translate(-50%,-14px) scale(1.15)}to{transform:translate(-50%,-40px);opacity:0}}
 
 .screen{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(251,246,234,.72)}
-.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(92vw,460px)}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(94vw,600px)}
 .card img{height:130px}
 .card h2{margin:6px 0;font:400 34px/1.2 "Jua"}
 .card p{margin:4px 0 14px;color:var(--soft)}
@@ -46,6 +46,13 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .say{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;font:400 19px/1.3 "Jua";padding:9px 20px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
 .say.on{opacity:1}
 @keyframes shake{20%,60%{margin-left:-8px}40%,80%{margin-left:8px}}
+
+.steps{list-style:none;counter-reset:s;margin:10px auto 18px;padding:0;text-align:left;display:inline-flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:10px;font:500 18px/1.45 "Noto Sans KR",sans-serif;color:var(--ink)}
+.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--lav);color:#fff;font:400 17px/28px "Jua";text-align:center}
+.steps b{color:#C8402F}
+@media(min-width:640px){.steps li{white-space:nowrap}}
+.best{margin:12px 0 0;font:400 17px/1.3 "Jua";color:var(--ink)}
 </style>
 </head>
 <body>
@@ -53,7 +60,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 <div id="arena">
  <div class="yard" id="yard"></div>
  <div class="say" id="say"></div>
- <div class="screen" id="start"><div class="card"><img src="assets/mole-peek.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><p>항아리에서 빼꼼 나온 마우스도령을 빠르게 두 번 클릭해요.<br>코딩장금이는 누르면 안 돼요! 갈수록 빨라져요.</p><button class="big" id="go" type="button">시작하기</button><p style="margin:12px 0 0;font-size:14px">최고 기록 <b id="best">0</b>명</p></div></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/mole-peek.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><ol class="steps"><li><span>항아리에서 빼꼼 나온 도령을 <b>빠르게 두 번</b> 클릭해요.</span></li><li><span>코딩장금이는 누르면 안 돼요!</span></li><li><span>45초 동안, 갈수록 빨라져요.</span></li></ol><button class="big" id="go" type="button">시작하기</button><p class="best">최고 기록 <b id="best">0</b>명</p></div></div>
  <div class="screen" id="end" hidden><div class="card"><img id="endpic" src="assets/dr-yay.webp" alt=""><h2 id="endt">시간 끝!</h2><div class="stats"><span>잡은 도령<b id="e1">0</b></span><span>놓친 도령<b id="e2">0</b></span><span>장금이 누름<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
 </div>
 <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>

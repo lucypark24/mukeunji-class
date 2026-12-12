@@ -63,7 +63,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 @keyframes shine{50%{background:#FFF0C2}}
 
 .screen{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(251,246,234,.78)}
-.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(92vw,480px)}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(94vw,600px)}
 .card img{height:150px}
 .endpics{display:flex;align-items:flex-end;justify-content:center;gap:6px}
 .endpics img{height:140px}
@@ -77,6 +77,13 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .say{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;font:400 19px/1.3 "Jua";padding:9px 20px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
 .say.on{opacity:1}
 @media(max-width:900px){#arena{grid-template-columns:1fr 1fr;overflow:auto}.shopp{grid-column:1/-1;min-height:260px}}
+
+.steps{list-style:none;counter-reset:s;margin:10px auto 18px;padding:0;text-align:left;display:inline-flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:10px;font:500 18px/1.45 "Noto Sans KR",sans-serif;color:var(--ink)}
+.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--lav);color:#fff;font:400 17px/28px "Jua";text-align:center}
+.steps b{color:#C8402F}
+@media(min-width:640px){.steps li{white-space:nowrap}}
+.best{margin:12px 0 0;font:400 17px/1.3 "Jua";color:var(--ink)}
 </style>
 </head>
 <body>
@@ -87,7 +94,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
   <button class="rice" id="rice" type="button" aria-label="떡 치기"><img src="assets/tk-rice.webp" alt=""></button><div class="tip">떡을 콕콕 누르면 엽전이 생겨요</div></section>
  <section class="panel store"><h2>떡집 살림</h2><div id="items"></div></section>
  <div class="say" id="say"></div>
- <div class="screen" id="start"><div class="card"><img src="assets/tk-drmae.webp" alt="떡메 치는 마우스도령"><h2>도령의 떡집 키우기</h2><p>떡을 콕콕 눌러 엽전을 모으고, 떡집 살림을 사서 저절로 떡이 팔리게 해요.<br>초가 떡집을 <b>큰 한옥 떡집</b>으로 키우면 성공!</p><button class="big" id="go" type="button">떡집 열기</button><p style="margin:12px 0 0;font-size:14px" id="bestline"></p></div></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/tk-drmae.webp" alt="떡메 치는 마우스도령"><h2>도령의 떡집 키우기</h2><ol class="steps"><li><span>떡을 콕콕 눌러 엽전을 모아요.</span></li><li><span>엽전으로 떡집 살림을 사면 엽전이 저절로 쌓여요.</span></li><li><span>초가 떡집을 <b>큰 한옥 떡집</b>으로 키우면 성공!</span></li></ol><button class="big" id="go" type="button">떡집 열기</button><p class="best" id="bestline"></p></div></div>
  <div class="screen" id="end" hidden><div class="card"><div class="endpics"><img src="assets/tk-shop3.webp" alt="큰 한옥 떡집"><img src="assets/tk-drcoin.webp" alt="엽전 세는 마우스도령"></div><h2 id="endt">큰 한옥 떡집 완성!</h2><div class="stats"><span>걸린 시간<b id="e1">0:00</b></span><span>떡 누른 횟수<b id="e2">0</b></span><span>산 살림<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
 </div>
 <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
