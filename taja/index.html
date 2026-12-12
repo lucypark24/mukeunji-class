@@ -164,6 +164,16 @@ textarea{min-height:150px;resize:vertical;line-height:1.7}
 .wordbox .nx{display:flex;justify-content:center;gap:14px;color:var(--soft);font:400 18px "Gowun Batang",serif;min-height:1.6em;flex-wrap:wrap}
 .wordbox .typein{max-width:380px;margin:18px auto 0;text-align:center;font-size:30px!important;display:block}
 .tfoot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.withkb .wordbox{padding:16px 20px 20px}.withkb .wordbox .now{font-size:clamp(44px,7vw,72px)}.withkb .wordbox .typein{margin-top:10px}
+.kbd{margin:14px auto 0;max-width:660px;display:grid;gap:5px;user-select:none}
+.kbd .kr{display:flex;gap:5px;justify-content:center}
+.kbd i{font-style:normal;flex:1 1 44px;max-width:46px;min-width:0;height:38px;border-radius:6px;background:var(--field);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 2px 0 var(--line);color:var(--soft)}
+.kbd i.wide{flex-basis:80px;max-width:84px;font-size:13px}
+.kbd i.space{flex-basis:320px;max-width:340px;font-size:13px}
+.kbd i.home{text-decoration:underline;text-underline-offset:5px}
+.kbd i.on{background:#22355E;color:#FBF6EA;border-color:#22355E;box-shadow:0 2px 0 #142140}
+.passbox{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--field);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.passbox p{margin:0;flex:1 1 260px}
 
 /* 결과: 인장 찍힌 교지 */
 .sheet{border:3px solid var(--frame);box-shadow:inset 0 0 0 3px var(--field),inset 0 0 0 4px var(--frame);border-radius:2px;background:var(--field);overflow:hidden;position:relative}
@@ -342,7 +352,7 @@ td .bar{width:100%;min-width:70px}
     </div>
     <div class="bar tbar"><i id="sBar"></i></div>
     <div id="area"></div>
-    <div class="tfoot"><p class="hint" id="tHint"></p><span class="sp"></span><button class="btn" type="button" id="submitBtn">시험 제출하기</button></div>
+    <div class="tfoot"><p class="hint" id="tHint"></p><span class="sp"></span><button class="btn" type="button" id="kbToggle" hidden>키보드 끄기</button><button class="btn" type="button" id="submitBtn">시험 제출하기</button></div>
   </section>
 
   <!-- 결과지 -->
@@ -370,7 +380,8 @@ td .bar{width:100%;min-width:70px}
       <div class="rank" id="rRank" hidden></div>
     </div>
     <div id="rSolo" hidden style="margin-top:20px">
-      <div class="row"><button class="btn pri lg" type="button" id="againBtn">한 번 더</button><button class="btn lg" type="button" data-go="solo">다른 글 고르기</button></div>
+      <div class="passbox" id="passBox" hidden></div>
+      <div class="row" style="margin-top:16px"><button class="btn pri lg" type="button" id="againBtn">한 번 더</button><button class="btn lg" type="button" id="retryBtn" hidden></button><button class="btn lg" type="button" data-go="solo">다른 글 고르기</button></div>
       <h3 style="margin:26px 0 10px;font-size:17px">이 기기의 연습 기록</h3>
       <div class="tbl"><table><thead><tr><th>날짜</th><th>연습</th><th class="n">타수</th><th class="n">정확도</th></tr></thead><tbody id="recBody"></tbody></table></div>
     </div>
@@ -383,6 +394,8 @@ td .bar{width:100%;min-width:70px}
     <p class="lead">연습할 글과 시간을 고르고 시작해요. 기록은 이 기기에만 남아요.</p>
     <div class="tset"><div id="soloPick"></div><aside class="preview"><h3>미리보기</h3><div class="pv" id="soloPv"></div></aside></div>
     <div class="row" style="margin-top:24px"><button class="btn pri lg" type="button" id="soloStart">연습 시작</button></div>
+    <h3 style="margin:30px 0 10px;font-size:17px">단계별 내 기록 <span class="small" style="font-weight:400">이 기기에만 남아요</span></h3>
+    <div class="tbl"><table><thead><tr><th>단계</th><th class="n">최고 타수</th><th class="n">최고 정확도</th><th class="n">연습</th><th class="n">통과</th></tr></thead><tbody id="stageRec"></tbody></table></div>
   </section>
 
   <!-- 명예의 전당 · 학생별 기록 -->
@@ -390,6 +403,7 @@ td .bar{width:100%;min-width:70px}
     <div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h2 class="ttl" id="fTitle">명예의 전당</h2><p class="lead" id="fLead" style="margin:0"></p></div><span class="sp"></span>
       <div class="seg" id="fTab"><button type="button" data-v="fame" aria-pressed="true">명예의 전당</button><button type="button" data-v="stu" aria-pressed="false">학생별 기록</button></div></div>
     <div class="bookbar" id="bookBar" hidden></div>
+    <div class="row" id="fSchool" style="margin-top:12px;gap:10px" hidden></div>
     <div id="fFame">
       <div class="row" style="margin-top:14px"><span class="sp"></span><div class="seg" id="fSort"><button type="button" data-v="date" aria-pressed="true">최근순</button><button type="button" data-v="cpm" aria-pressed="false">타수순</button></div></div>
       <div class="champ" id="fTop"></div>
@@ -407,6 +421,8 @@ td .bar{width:100%;min-width:70px}
     <h2 class="ttl" id="tsTitle">시험 만들기</h2>
     <p class="lead">시험 내용을 고르고 방을 만들면 방 번호와 학생용 링크가 나와요.</p>
     <div class="tset"><div id="teachPick"></div><aside class="preview"><h3>시험지 미리보기</h3><div class="pv" id="teachPv"></div></aside></div>
+    <label class="f" for="tSchool">학교·반 <span class="small" style="font-weight:400">명예의 전당에서 학교별로 나눠 볼 때 써요</span></label>
+    <input type="text" id="tSchool" maxlength="20" list="tSchoolList" autocomplete="off" placeholder="예: 천안초 6-2" style="max-width:360px"><datalist id="tSchoolList"></datalist>
     <p class="err" id="tErr" role="alert"></p>
     <div class="row"><button class="btn pri lg" type="button" id="makeRoom">방 만들기</button><button class="btn lg" type="button" id="reopenRoom" hidden>이전 방 다시 열기</button><button class="btn lg" type="button" id="backRoom" hidden>방으로 돌아가기</button></div>
   </section>
@@ -462,18 +478,28 @@ const TEXTS = [
 ];
 /* 단계별 낱말: stage 번호를 붙이면 '단계별 낱말' 묶음에 차례대로 나와요. 2단계부터는 같은 모양으로 아래에 더하면 돼요. */
 const STAGESETS = [
- {id:'s1',stage:1,title:'1단계: 받침·쌍자음·Shift 없는 낱말',words:'나비 바다 사과 나무 우유 모자 의자 기차 바지 오리 포도 거미 두부 노래 소리 자두 다리 고래 하마 라디오 피아노 버스 치즈 피자 토마토 고구마 바나나 소나무 개미 지구'},
+ {id:'s1',stage:1,title:'1단계: 받침 없는 낱말',words:'나비 바다 사과 나무 우유 모자 의자 기차 바지 오리 포도 거미 두부 노래 소리 자두 다리 고래 하마 라디오 피아노 버스 치즈 피자 토마토 고구마 바나나 소나무 개미 지구'},
  {id:'s2',stage:2,title:'2단계: 쉬운 받침 낱말',words:'사람 가방 학교 연필 친구 바람 하늘 구름 공책 우산 수박 감자 사탕 책상 시간 학생 선물 마음 신발 컴퓨터 인형 강물 사진 운동 거울 노을 김밥 가족 편지 도서관'},
  {id:'s3',stage:3,title:'3단계: Shift 키 쓰는 받침 낱말',words:'떡볶이 빨강 까치발 딸기 꽃병 깜짝 땀방울 쌀밥 씨앗 짝꿍 빵집 꿈나무 꽃잎 똑똑 찜질방 쓰레기통 계단 시계탑 썰매 쌍둥이 짬뽕 빨래 꿀벌 꽃게 땅콩 떡국 끝말잇기 예절 있다 뜀틀'},
  {id:'s4',stage:4,title:'4단계: 겹받침 낱말',words:'닭 흙 삶 값 몫 넋 여덟 넓다 앉다 읽다 젊다 굶다 밟다 핥다 옳다 싫다 많다 괜찮다 맑다 밝다 짧다 닮다 없다 앓다 끓다 잃다 얇다 굵다 닭고기 흙탕물'}
 ];
 /* 5단계: 1~4단계 낱말을 모두 모아 늘 섞어서 내요. */
 STAGESETS.push({id:'s5',stage:5,title:'5단계: 무작위 낱말 테스트',mix:true,words:STAGESETS.map(s=>s.words).join(' ')});
+/* 6단계: 짧은 문장. 한 줄씩 치고 Enter (lines:true) */
+STAGESETS.push({id:'s6',stage:6,title:'6단계: 짧은 문장',lines:true,words:'가는 말이 고와야 오는 말이 곱다.\n낮말은 새가 듣고 밤말은 쥐가 듣는다.\n천 리 길도 한 걸음부터.\n티끌 모아 태산.\n백지장도 맞들면 낫다.\n세 살 버릇 여든까지 간다.\n돌다리도 두들겨 보고 건너라.\n원숭이도 나무에서 떨어질 때가 있다.\n콩 심은 데 콩 나고 팥 심은 데 팥 난다.\n소 잃고 외양간 고친다.\n우물 안 개구리.\n누워서 떡 먹기.\n등잔 밑이 어둡다.\n하늘은 스스로 돕는 자를 돕는다.\n시작이 반이다.\n오늘 할 일을 내일로 미루지 말자.\n아침에 일어나 물 한 잔을 마셔요.\n창문을 열고 맑은 공기를 마셔요.\n친구에게 고맙다고 말해요.\n책을 읽으면 생각이 넓어져요.\n천천히 정확하게 치는 연습을 해요.\n손가락을 기본 자리에 올려요.\n바른 자세로 앉아 화면을 봐요.\n비밀번호는 다른 사람에게 알려 주지 않아요.\n모르는 링크는 누르지 않아요.\n인터넷에 올린 글은 오래 남아요.\n컴퓨터는 알려 준 순서대로 움직여요.\n틀린 곳을 찾아 고치는 일을 디버깅이라고 해요.\n꾸준히 연습하면 누구나 빨라져요.\n오늘도 즐겁게 타자 연습을 해요.'});
+/* 0단계: 손가락 자리 익히기. 글쇠 하나씩 치고 Space */
+STAGESETS.unshift(
+ {id:'s0a',stage:0,title:'0단계: 자리 익히기 1 (가운데 줄)',words:'ㅁ ㄴ ㅇ ㄹ ㅎ ㅗ ㅓ ㅏ ㅣ'},
+ {id:'s0b',stage:0,title:'0단계: 자리 익히기 2 (윗줄)',words:'ㅂ ㅈ ㄷ ㄱ ㅅ ㅛ ㅕ ㅑ ㅐ ㅔ'},
+ {id:'s0c',stage:0,title:'0단계: 자리 익히기 3 (아랫줄)',words:'ㅋ ㅌ ㅊ ㅍ ㅠ ㅜ ㅡ'}
+);
+/* 단계 통과 기준: 끝까지 치고 정확도 95% 이상 */
+const PASS_ACC=95;
+function unitsOf(s){return s.lines?toLines(s.words):splitWords(s.words)}
+function nextStage(id){const i=STAGESETS.findIndex(x=>x.id===id); return i>=0&&i<STAGESETS.length-1&&!STAGESETS[i].mix?STAGESETS[i+1]:null}
 const WORDSETS = [
- {id:'w1',title:'기초 낱말',words:'나비 바다 사과 하늘 구름 나무 우유 모자 가방 의자 기차 바지 오리 포도 시계 거미 두부 노래 소리 자두 다리 우산 고래 토끼 무지개 연필 지우개 책상 공책 운동장'},
  {id:'w2',title:'학교 낱말',words:'교실 선생님 친구 칠판 급식 도서관 체육관 과학실 음악실 받아쓰기 숙제 알림장 소풍 운동회 졸업식 입학식 시간표 점심시간 실내화 사물함'},
  {id:'w3',title:'동물 이름',words:'강아지 고양이 코끼리 기린 호랑이 사자 펭귄 다람쥐 거북이 햄스터 앵무새 돌고래 부엉이 고슴도치 너구리 하마 얼룩말 캥거루 판다 수달'},
- {id:'w4',title:'겹받침 낱말',words:'닭 흙 삶 값 몫 넋 넓이 앉다 읽다 젊다 굶다 밟다 핥다 옳다 싫다 많다 괜찮아 훌륭해 왼쪽 맑음'}
 ];
 const LIMITS = [[0,'끝까지'],[60,'1분'],[120,'2분'],[180,'3분'],[300,'5분']];
 const COUNTS = [0,10,20,30];
@@ -536,15 +562,15 @@ function joinSay(t,img){ $('#joinSay').textContent=t; $('#joinImg').src='assets/
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(!b) return; if(b.dataset.go==='tsetup'&&TR.code&&!$('#v-troom').hidden) return; if(b.dataset.go==='tsetup'&&TR.code&&!$('#v-fame').hidden&&leaveHook){show('troom');drawRoom();return} if(b.dataset.go!=='tsetup') TR.changing=null; go(b.dataset.go)});
 
 /* ===== 시험 고르기 ===== */
-const pick={solo:store.get('taja-pick-solo',{kind:'long',src:'t0',limit:0,count:20,order:0}),teach:store.get('taja-pick-teach',{kind:'long',src:'t0',limit:0,count:20,order:0})};
+const pick={solo:store.get('taja-pick2-solo',{kind:'word',src:'s1',limit:0,count:20,order:0}),teach:store.get('taja-pick2-teach',{kind:'word',src:'s1',limit:0,count:20,order:0})};
 function renderPicker(sel,who){
   const p=pick[who], box=$(sel), L=p.kind==='long';
   const srcs=L?allTexts():allWords();
-  if(!srcs.some(s=>s.id===p.src)) p.src=srcs[0].id;
+  if(!srcs.some(s=>s.id===p.src)) p.src=L?srcs[0].id:'s1';
   const cur=srcs.find(s=>s.id===p.src);
   box.innerHTML=`
    <label class="f">종류</label>
-   <div class="seg" data-k="kind"><button type="button" data-v="long" aria-pressed="${L}">긴 글</button><button type="button" data-v="word" aria-pressed="${!L}">낱말</button></div>
+   <div class="seg" data-k="kind"><button type="button" data-v="word" aria-pressed="${!L}">낱말</button><button type="button" data-v="long" aria-pressed="${L}">긴 글</button></div>
    <label class="f" for="${who}Src">${L?'지문':'낱말 묶음'}</label>
    <div class="row"><select id="${who}Src" style="flex:1 1 220px;width:auto">${srcOptions(srcs,p.src,L)}</select>
      <button class="btn lav" type="button" id="${who}Add">${L?'지문 직접 넣기':'낱말 문제 내기'}</button>${cur&&cur.id.startsWith('c')?`<button class="btn" type="button" id="${who}Edit">고치기</button><button class="btn ghost" type="button" id="${who}Del">지우기</button>`:''}</div>
@@ -555,19 +581,19 @@ function renderPicker(sel,who){
      <div class="row" style="margin-top:8px"><button class="btn mint" type="button" id="${who}Save">저장하고 고르기</button><button class="btn" type="button" id="${who}Cancel">취소</button><span class="small" id="${who}Cnt"></span></div>
    </div>
    <p class="small" id="${who}Prev" style="margin:8px 0 0"></p>
-   ${!L?`<label class="f">낱말 수</label><div class="seg" data-k="count">${COUNTS.map(n=>`<button type="button" data-v="${n}" aria-pressed="${p.count===n}">${n?n+'개':'묶음 전부'}</button>`).join('')}</div>
+   ${!L?`<label class="f">${cur&&cur.lines?'문장 수':'낱말 수'}</label><div class="seg" data-k="count">${COUNTS.map(n=>`<button type="button" data-v="${n}" aria-pressed="${p.count===n}">${n?n+'개':'묶음 전부'}</button>`).join('')}</div>
    ${cur&&cur.mix?'':`<label class="f">순서</label>`}<div class="seg" data-k="order"${cur&&cur.mix?' hidden':''}><button type="button" data-v="0" aria-pressed="${!p.order}">섞어서</button><button type="button" data-v="1" aria-pressed="${!!p.order}">넣은 순서대로</button></div>`:''}
    <label class="f">시간</label>
    <div class="seg" data-k="limit">${LIMITS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${p.limit===v}">${l}</button>`).join('')}</div>`;
-  const sv=()=>store.set('taja-pick-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
+  const sv=()=>store.set('taja-pick2-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
   const key=L?'taja-custom':'taja-custom-words', mine=()=>store.get(key,[]);
   box.querySelectorAll('.seg').forEach(seg=>seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=seg.dataset.k;p[k]=k==='kind'?b.dataset.v:+b.dataset.v;redo()});
   const prev=$('#'+who+'Prev'), ed=$('#'+who+'New'), nt=$('#'+who+'NT'), nb=$('#'+who+'NB'), cnt=$('#'+who+'Cnt');
   const count=()=>{cnt.textContent=L?toLines(nb.value).length+'줄':splitWords(nb.value).length+'개'};
   nb.oninput=count;
   const pv=$('#'+who+'Pv');
-  if(pv&&cur){ if(L){pv.className='pv';pv.textContent=toLines(cur.body).join('\n')} else {pv.className='pv words';pv.innerHTML=splitWords(cur.words).map(w=>`<span>${esc(w)}</span>`).join('')} }
-  if(cur) prev.textContent=L?toLines(cur.body).slice(0,2).join(' / ')+' …  (모두 '+toLines(cur.body).length+'줄)':splitWords(cur.words).slice(0,10).join(', ')+' …  (모두 '+splitWords(cur.words).length+'개)';
+  if(pv&&cur){ if(L){pv.className='pv';pv.textContent=toLines(cur.body).join('\n')} else if(cur.lines){pv.className='pv';pv.textContent=unitsOf(cur).join('\n')} else {pv.className='pv words';pv.innerHTML=splitWords(cur.words).map(w=>`<span>${esc(w)}</span>`).join('')} }
+  if(cur) prev.textContent=L?toLines(cur.body).slice(0,2).join(' / ')+' …  (모두 '+toLines(cur.body).length+'줄)':cur.lines?unitsOf(cur).slice(0,2).join(' / ')+' …  (모두 '+unitsOf(cur).length+'문장)':splitWords(cur.words).slice(0,10).join(', ')+' …  (모두 '+splitWords(cur.words).length+'개)';
   let editing=null;
   const open=it=>{editing=it||null;ed.hidden=false;nt.value=it?it.title:'';nb.value=it?(L?it.body:splitWords(it.words).join(' ')):'';count();(it?nb:nt).focus()};
   $('#'+who+'Src').onchange=e=>{p.src=e.target.value;redo()};
@@ -589,20 +615,20 @@ function srcOptions(srcs,cur,L){
   const opt=s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${L&&s.id.startsWith('c')?'[내가 만든] ':''}${esc(s.title)}</option>`;
   if(L) return srcs.map(opt).join('');
   const grp=(label,a)=>a.length?`<optgroup label="${label}">${a.map(opt).join('')}</optgroup>`:'';
-  return grp('단계별 낱말',srcs.filter(s=>s.stage))+grp('주제별 낱말',srcs.filter(s=>!s.stage&&!s.id.startsWith('c')))+grp('내가 만든 낱말',srcs.filter(s=>s.id.startsWith('c')));
+  return grp('단계별 낱말',srcs.filter(s=>s.stage!=null))+grp('주제별 낱말',srcs.filter(s=>s.stage==null&&!s.id.startsWith('c')))+grp('내가 만든 낱말',srcs.filter(s=>s.id.startsWith('c')));
 }
 function splitWords(s){return String(s||'').split(/[\s,，、·]+/).map(w=>w.trim()).filter(Boolean)}
 function allWords(){return STAGESETS.concat(WORDSETS,store.get('taja-custom-words',[]))}
 /* 고른 것으로 시험지 만들기 */
 function buildTest(p){
   if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
-  const s=allWords().find(x=>x.id===p.src)||WORDSETS[0]; const ws=splitWords(s.words);
+  const s=allWords().find(x=>x.id===p.src)||STAGESETS.find(x=>x.id==='s1'); const ws=unitsOf(s);
   const mix=a=>p.order&&!s.mix?a.slice():shuffle(a);
   const need=p.limit?Math.max(120,ws.length):(p.count||ws.length);
   let units=[]; while(units.length<need) units=units.concat(mix(ws));
-  return {kind:'word',title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:need};
+  return {kind:s.lines?'long':'word',tag:s.lines?'문장 연습':undefined,src:s.id,title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:need};
 }
-function testTags(t){ const a=[t.kind==='long'?'긴 글 검정':'낱말 연습',t.title]; a.push(t.limit?LIMITS.find(l=>l[0]===t.limit)?.[1]+' 동안':(t.kind==='word'?t.units.length+'개':'끝까지')); return a }
+function testTags(t){ const a=[t.tag||(t.kind==='long'?'긴 글 검정':'낱말 연습'),t.title]; a.push(t.limit?LIMITS.find(l=>l[0]===t.limit)?.[1]+' 동안':(t.kind==='word'||t.tag?t.units.length+'개':'끝까지')); return a }
 
 /* ===== 타자 엔진 ===== */
 const T={};
@@ -620,6 +646,8 @@ function startTest(test,opt){
   $('#area').innerHTML=T.kind==='long'
    ?`<div class="paper"><div id="pDone"></div><div class="ln cur" id="pCur"></div><div class="inrow"><span></span>${inp}</div><div id="pNext"></div></div>`
    :`<div class="wordbox"><div class="cnt" id="wCnt"></div><div class="now" id="wNow"></div><div class="nx" id="wNext"></div>${inp}</div>`;
+  $('#area').insertAdjacentHTML('beforeend','<div class="kbd" id="kbd" aria-hidden="true"></div>');
+  $('#kbd').hidden=!(T.solo&&store.get('taja-kbd',true)); $('#area').classList.toggle('withkb',!$('#kbd').hidden); $('#kbToggle').hidden=!T.solo; kbLabel();
   $('#tHint').innerHTML=T.kind==='long'
    ?'<span>한 줄을 다 치면 <kbd>Enter</kbd></span><span class="hide-sm">틀린 글자는 <kbd>Backspace</kbd>로 고쳐요</span>'
    :'<span>낱말을 치고 <kbd>Space</kbd> 또는 <kbd>Enter</kbd></span>';
@@ -702,7 +730,36 @@ function render(){
     const nx=T.units.slice(i+1,i+4);
     $('#wNext').innerHTML=nx.length?'<span>다음</span>'+nx.map(w=>`<span>${esc(w)}</span>`).join(''):'<span>마지막 낱말이에요</span>';
   }
+  drawKbd();
 }
+
+/* ===== 화면 키보드 (혼자 연습): 다음에 칠 글쇠를 표시 ===== */
+const KB_ROWS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ',',','.']];
+const KB_SHIFT={'ㅃ':'ㅂ','ㅉ':'ㅈ','ㄸ':'ㄷ','ㄲ':'ㄱ','ㅆ':'ㅅ','ㅒ':'ㅐ','ㅖ':'ㅔ'};
+const K_CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', K_JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', K_JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const K_SPLIT={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ','ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+function keysOf(ch){ const c=ch.charCodeAt(0)-0xAC00; const j=c>=0&&c<11172?K_CHO[c/588|0]+K_JUNG[(c%588)/28|0]+K_JONG[c%28]:ch; return [...j].flatMap(x=>[...(K_SPLIT[x]||x)]) }
+function nextKey(tgt,raw,composing){
+  const done=composing&&raw?raw.slice(0,-1):raw, part=composing&&raw?raw.slice(-1):'';
+  if(tgt.slice(0,done.length)!==done) return 'BS';
+  if(done.length>=tgt.length) return part?'BS':'END';
+  const stream=[...tgt.slice(done.length)].flatMap(keysOf), have=part?keysOf(part):[];
+  for(let i=0;i<have.length;i++) if(have[i]!==stream[i]) return 'BS';
+  return stream[have.length]||'END';
+}
+function drawKbd(){
+  const k=$('#kbd'); if(!k||k.hidden) return;
+  const tgt=T.units[T.idx]; if(tgt==null||T.finished){k.innerHTML='';return}
+  let nk=nextKey(tgt,$('#tin').value,T.composing), sh=false;
+  if(KB_SHIFT[nk]){nk=KB_SHIFT[nk];sh=true}
+  if(nk==='END') nk=T.kind==='word'?' ':'ENTER';
+  const key=(x,cls='',label=x)=>`<i class="${cls}${x===nk?' on':''}">${label}</i>`;
+  const row=(a,pre='',post='')=>`<div class="kr">${pre}${a.map(x=>key(x,x==='ㄹ'||x==='ㅓ'?'home':'')).join('')}${post}</div>`;
+  const shift=`<i class="wide${sh?' on':''}">Shift</i>`;
+  k.innerHTML=row(KB_ROWS[0],'',key('BS','wide','지우기'))+row(KB_ROWS[1],'',key('ENTER','wide','Enter'))+row(KB_ROWS[2],shift,shift)+`<div class="kr">${key(' ','space','Space')}</div>`;
+}
+function kbLabel(){ const k=$('#kbd'); $('#kbToggle').textContent=k&&!k.hidden?'키보드 끄기':'키보드 켜기' }
+$('#kbToggle').onclick=()=>{ const k=$('#kbd'); if(!k) return; k.hidden=!k.hidden; store.set('taja-kbd',!k.hidden); $('#area').classList.toggle('withkb',!k.hidden); kbLabel(); drawKbd(); $('#tin')?.focus() };
 function finish(why){
   if(T.finished) return; T.finished=true; clearInterval(T.timer); T.timer=null;
   const tin=$('#tin'); if(tin){ const v=tin.value; if(v.trim()&&T.idx<T.units.length){T.done.push(T.kind==='word'?v.trim():v);T.idx++} tin.value=''; tin.disabled=true; tin.blur() }
@@ -731,15 +788,31 @@ function showResult(st,who,mode){
 }
 
 /* ===== 혼자 연습 ===== */
-function soloRun(){
-  const test=buildTest(pick.solo);
+let soloWrong=[], soloTest=null;
+function soloRun(retry){
+  const test=retry||buildTest(pick.solo); soloTest=test;
   startTest(test,{solo:true,onFinish:st=>{
     const recs=store.get('taja-records',[]); recs.unshift({d:new Date().toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'}),t:test.title,cpm:st.cpm,acc:st.acc}); store.set('taja-records',recs.slice(0,30));
+    soloWrong=[...new Set(T.units.slice(0,T.done.length).filter((u,i)=>T.done[i]!==u))];
+    const stage=!retry&&STAGESETS.find(x=>x.id===test.src), passed=!!stage&&st.why!=='submit'&&st.acc>=PASS_ACC;
+    if(stage&&T.done.length){ const b=store.get('taja-stagebest',{}), o=b[stage.id]||{cpm:0,acc:0,n:0}; b[stage.id]={cpm:Math.max(o.cpm,st.cpm),acc:Math.max(o.acc,st.acc),n:o.n+1,pass:o.pass||passed}; store.set('taja-stagebest',b); renderStageRec() }
     showResult(st,'','solo'); renderRecs();
+    const rb=$('#retryBtn'), unit=test.kind==='word'?'낱말':(test.tag?'문장':'줄');
+    rb.hidden=!soloWrong.length; rb.textContent=`틀린 ${unit}만 다시 (${soloWrong.length}개)`;
+    const pb=$('#passBox'), nx=stage&&nextStage(stage.id);
+    pb.hidden=!stage||!!stage.mix&&!passed;
+    if(stage&&passed) pb.innerHTML=`<p><b>통과했어요.</b> 정확도 ${PASS_ACC}% 이상이에요.</p>`+(nx?`<button class="btn mint" type="button" id="nextStageBtn">다음 단계: ${esc(nx.title)}</button>`:'');
+    else if(stage) pb.innerHTML=`<p>끝까지 치고 정확도 ${PASS_ACC}% 이상이면 통과예요. 다음 단계로 넘어갈 수 있어요.</p>`;
+    const nb=$('#nextStageBtn'); if(nb) nb.onclick=()=>{pick.solo.kind='word';pick.solo.src=nx.id;store.set('taja-pick2-solo',pick.solo);renderPicker('#soloPick','solo');soloGo()};
   }});
 }
+function renderStageRec(){
+  const b=store.get('taja-stagebest',{});
+  $('#stageRec').innerHTML=STAGESETS.map(x=>{const r=b[x.id];return `<tr><td>${esc(x.title)}</td><td class="n">${r?'<b>'+r.cpm+'</b>':'-'}</td><td class="n">${r?r.acc+'%':'-'}</td><td class="n">${r?r.n+'번':'-'}</td><td class="n">${r&&r.pass?'통과':'-'}</td></tr>`}).join('');
+}
 function renderRecs(){ const r=store.get('taja-records',[]); const best=Math.max(0,...r.map(x=>+x.cpm||0)); $('#recBody').innerHTML=r.length?r.slice(0,10).map(x=>`<tr><td class="num">${esc(x.d)}</td><td>${esc(x.t)}${+x.cpm===best&&best?' <span class="chip done">최고</span>':''}</td><td class="n"><b>${esc(x.cpm)}</b></td><td class="n">${esc(x.acc)}%</td></tr>`).join(''):'<tr><td colspan="4" class="small">아직 기록이 없어요.</td></tr>' }
-const soloGo=()=>{T.solo=true;countdown(Date.now()+3200,'곧 연습이 시작돼요',soloRun)};
+const soloGo=()=>{T.solo=true;countdown(Date.now()+3200,'곧 연습이 시작돼요',()=>soloRun())};
+$('#retryBtn').onclick=()=>{ if(!soloWrong.length||!soloTest) return; const t={kind:soloTest.kind,tag:soloTest.tag,title:soloTest.title.replace(/ \(틀린 것 다시\)$/,'')+' (틀린 것 다시)',units:shuffle(soloWrong.slice()),limit:0}; T.solo=true; countdown(Date.now()+3200,'틀린 것만 다시 쳐요',()=>soloRun(t)) };
 $('#soloStart').onclick=soloGo; $('#againBtn').onclick=soloGo;
 
 /* ===== 카운트다운 ===== */
@@ -871,8 +944,9 @@ async function makeRoom(test,code){
     if(!code){ for(let k=0;k<20;k++){ const c=String(100000+Math.floor(Math.random()*900000)); if(!(await Net.get(`rooms/${c}/info`))){code=c;break} } }
     const old=await Net.get(`rooms/${code}/info`);
     if(old&&old.owner!==uid){err.textContent='이 방은 다른 기기에서 만든 방이라 열 수 없어요. 새 방을 만들어 주세요.';return}
-    if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,created:Net.now()});
-    else if(test) await Net.update(`rooms/${code}/info`,{test,status:'wait'});
+    const school=$('#tSchool').value.trim(); store.set('taja-school',school);
+    if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,school,created:Net.now()});
+    else if(test) await Net.update(`rooms/${code}/info`,{test,school,status:'wait'});
     store.set('taja-myroom',code); TR.changing=null; openRoom(code); Book.start().then(famePublish);
   }catch(x){ err.textContent='방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.' }
   finally{ $('#makeRoom').disabled=false }
@@ -919,6 +993,8 @@ function drawRoom(){
   if(st==='run'&&all.length&&doneN===all.length) endTest();
 }
 function endTest(){ if(TR.info?.status==='run') Net.update(`rooms/${TR.code}/info`,{status:'end',endAt:Net.now()}) }
+function fillSchools(){ $('#tSchoolList').innerHTML=schoolsOf().map(x=>`<option value="${esc(x)}">`).join(''); if(!$('#tSchool').value) $('#tSchool').value=store.get('taja-school','') }
+fillSchools();
 $('#makeRoom').onclick=()=>makeRoom(buildTest(pick.teach),TR.changing||null);
 $('#backRoom').onclick=()=>{ const c=TR.changing; TR.changing=null; if(c) openRoom(c) };
 $('#reopenRoom').onclick=async()=>{ const c=store.get('taja-myroom',null); if(!c) return; await ready(); const i=await Net.get(`rooms/${c}/info`); if(!i){$('#tErr').textContent='이전 방이 없어요. 새로 만들어 주세요.';return} makeRoom(null,c) };
@@ -957,7 +1033,10 @@ const roundKey=(code,info)=>code+'#'+(info.created||0)+'#'+info.round;
 const nkey=n=>String(n).trim().replace(/[.#$\[\]\/]/g,'_')||'_';
 function fameList(){ return store.get('taja-fame',[]) }
 function histList(){ return store.get('taja-hist',[]) }
-function histByName(){ const m={}; histList().forEach(h=>h.res.forEach(r=>{(m[nkey(r.name)]=m[nkey(r.name)]||{name:r.name,rows:[]}).rows.push({k:h.k,d:h.date,ts:h.ts,t:h.title,n:h.n,r:r.rank,c:r.cpm,a:r.acc,o:r.typos,x:r.done?1:0})})); Object.values(m).forEach(v=>v.rows.sort((a,b)=>a.ts-b.ts)); return m }
+let fameSchool='';
+function schoolsOf(){ const seen=new Map(); histList().concat(fameList()).forEach(x=>{ if(x.school&&!seen.has(x.school)) seen.set(x.school,x.ts||0) }); return [...seen.keys()] }
+const inSchool=x=>!fameSchool||x.school===fameSchool;
+function histByName(){ const m={}; histList().filter(inSchool).forEach(h=>h.res.forEach(r=>{(m[nkey(r.name)]=m[nkey(r.name)]||{name:r.name,rows:[]}).rows.push({k:h.k,d:h.date,ts:h.ts,t:h.title,n:h.n,r:r.rank,c:r.cpm,a:r.acc,o:r.typos,x:r.done?1:0})})); Object.values(m).forEach(v=>v.rows.sort((a,b)=>a.ts-b.ts)); return m }
 function famePublish(){ if(!TR.code) return; const hb=histByName(), hist={}; Object.entries(hb).forEach(([k,v])=>{hist[k]=v.rows.slice(-20)}); Net.update(`rooms/${TR.code}/info`,{fame:fameList().slice(0,40),hist}) }
 const today=()=>{const d=new Date();return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
 function recordChampion(info){
@@ -965,13 +1044,13 @@ function recordChampion(info){
   const r=ranked(TR.players,info.round);
   const hist=histList();
   if(r.length&&!hist.some(h=>h.k===key)){
-    const h={k:key,date,ts,title:info.test.title,kind:info.test.kind,n:r.length,res:r.map((p,i)=>({name:p.name,rank:i+1,cpm:+p.cpm||0,acc:+p.acc||0,typos:+p.typos||0,time:+p.time||0,done:p.state==='done'}))};
+    const h={k:key,date,ts,school:info.school||'',title:info.test.title,kind:info.test.kind,n:r.length,res:r.map((p,i)=>({name:p.name,rank:i+1,cpm:+p.cpm||0,acc:+p.acc||0,typos:+p.typos||0,time:+p.time||0,done:p.state==='done'}))};
     hist.unshift(h); store.set('taja-hist',hist); Book.queue('hist',key,h); changed=true;
   }
   const list=fameList(); const done=r.filter(p=>p.state==='done');
   if(done.length&&!list.some(f=>f.key===key||f.key.startsWith(key+'-'))){
     const top=done.filter(p=>(p.cpm||0)===(done[0].cpm||0)&&(p.acc||0)===(done[0].acc||0));
-    top.forEach((p,i)=>{const f={key:key+(i?'-'+i:''),name:p.name,cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts}; list.unshift(f); Book.queue('fame',f.key,f)});
+    top.forEach((p,i)=>{const f={key:key+(i?'-'+i:''),name:p.name,school:info.school||'',cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts}; list.unshift(f); Book.queue('fame',f.key,f)});
     store.set('taja-fame',list); changed=true;
   }
   if(changed){ famePublish(); Book.flush() }
@@ -1031,7 +1110,7 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
   /* 선생님이 정한 이름 + 비밀번호로 기록장 열기 (없으면 새로 만듦). 같은 이름·비밀번호면 어느 컴퓨터에서든 같은 기록장 */
   async open(nm,pw){
     nm=String(nm||'').trim(); pw=String(pw||'').trim(); this.err='';
-    if(!nm){ this.err='기록장 이름을 넣어 주세요.'; return drawBook() }
+    if(!nm){ this.err='선생님 이름을 넣어 주세요.'; return drawBook() }
     if(pw.length<4){ this.err='비밀번호는 4글자 이상으로 정해 주세요.'; return drawBook() }
     const id=await bookIdOf(nm,pw);
     if(id===this.id&&this.state==='on'){ this.ui=''; return drawBook() }
@@ -1050,26 +1129,27 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
   use(id){ this.off&&this.off(); this.off=null; this.id=id; this.meta=null; this.ui=''; store.set('taja-book',id); store.set('taja-fame',[]); store.set('taja-hist',[]); store.set('taja-moved',true); this.state='off'; refreshFame(); this.start().then(famePublish) },
   del(key){ const k=fbKey(key); store.set('taja-fame',fameList().filter(f=>f.key!==key)); this.queue('fame',k,null); this.flush(); famePublish(); refreshFame() }
 };
-function bookLabel(){ const m=Book.meta||{}; return m.auto||!m.name?'<b>이 컴퓨터의 기록장</b>':'<b>'+esc(m.name)+'</b>' }
+function bookTitle(n){ n=String(n||'').trim(); return !n?'':/선생님$/.test(n)?n+'의 기록장':n+' 선생님의 기록장' }
+function bookLabel(){ const m=Book.meta||{}; return m.auto||!m.name?'<b>이 컴퓨터의 기록장</b>':'<b>'+esc(bookTitle(m.name))+'</b>' }
 function drawBookLine(){ const el=$('#trBook'); if(!el) return;
-  el.innerHTML=Book.state==='on'?(Book.meta&&Book.meta.auto?'기록은 이 컴퓨터의 기록장에 쌓여요. 명예의 전당에서 기록장 이름과 비밀번호를 정하면 다른 컴퓨터에서도 볼 수 있어요.':'명예의 전당·학생별 기록은 기록장 '+bookLabel()+'에 계속 쌓여요.'):Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
+  el.innerHTML=Book.state==='on'?(Book.meta&&Book.meta.auto?'기록은 이 컴퓨터의 기록장에 쌓여요. 명예의 전당에서 선생님 이름과 비밀번호를 정하면 다른 컴퓨터에서도 볼 수 있어요.':'명예의 전당·학생별 기록은 '+bookLabel()+'에 계속 쌓여요.'+(TR.info&&TR.info.school?' 학교·반: <b>'+esc(TR.info.school)+'</b>':'')):Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
 function drawBook(){
   drawBookLine();
   const bar=$('#bookBar'); if(!bar) return;
   const student=Room.code&&!Room.teacher; bar.hidden=!!student; if(student) return;
   bar.classList.toggle('bad',Book.state==='err');
   const auto=Book.state==='on'&&Book.meta&&Book.meta.auto;
-  const form=`<input type="text" class="bnm" id="bkName" maxlength="30" placeholder="기록장 이름 (예: 묵은지)" aria-label="기록장 이름" autocomplete="off"><input type="password" class="bnm bpw" id="bkPw" maxlength="30" placeholder="비밀번호 (4글자 이상)" aria-label="기록장 비밀번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.ui==='open'?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
+  const form=`<input type="text" class="bnm" id="bkName" maxlength="30" placeholder="선생님 이름 (예: 묵은지)" aria-label="선생님 이름" autocomplete="off"><input type="password" class="bnm bpw" id="bkPw" maxlength="30" placeholder="비밀번호 (4글자 이상)" aria-label="기록장 비밀번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.ui==='open'?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
   const err=Book.err?`<span class="msg" style="color:var(--bad);font-weight:700">${esc(Book.err)}</span>`:'';
   const note=Book.notice?`<span class="msg" style="color:var(--ink);font-weight:700">${esc(Book.notice)}</span>`:'';
   const demo=Net.demo?'<span class="msg">미리보기 모드라 이 브라우저 안에만 저장돼요. 사이트 주소에서는 인터넷에 저장돼요.</span>':'';
   let h;
-  if(Book.ui==='open') h=`<span>기록장 이름과 비밀번호를 넣어 주세요. 처음 쓰는 이름이면 새로 만들어져요.</span>${form}${err}`;
-  else if(auto) h=`<span>기록장 이름과 비밀번호를 정해 두면 다른 컴퓨터에서도 그대로 이어서 볼 수 있어요. 지금까지 기록도 함께 옮겨져요.</span>${form}${err}${demo}`;
-  else if(Book.state==='on') h=`<span>기록장</span><span class="bid">${esc(Book.meta?.name||'')}</span><span class="sp"></span><button class="btn" type="button" data-bk="open">다른 기록장 열기</button>${note}<span class="msg">기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 이름과 비밀번호만 넣으면 돼요.</span>${demo}`;
+  if(Book.ui==='open') h=`<span>선생님 이름과 비밀번호를 넣어 주세요. 선생님마다 기록장이 따로 생기고, 처음 쓰는 이름이면 새로 만들어져요.</span>${form}${err}`;
+  else if(auto) h=`<span>선생님 이름과 비밀번호를 정해 두면 선생님 기록장이 생겨서 다른 컴퓨터에서도 그대로 이어서 볼 수 있어요. 지금까지 기록도 함께 옮겨져요.</span>${form}${err}${demo}`;
+  else if(Book.state==='on') h=`<span class="bid">${esc(bookTitle(Book.meta?.name||''))}</span><span class="sp"></span><button class="btn" type="button" data-bk="open">다른 기록장 열기</button>${note}<span class="msg">기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 이름과 비밀번호만 넣으면 돼요.</span>${demo}`;
   else if(Book.state==='wait') h='<span>기록장에 연결하는 중...</span>';
   else if(Book.state==='err') h=`<span>기록장에 연결하지 못했어요. 지금 기록은 이 컴퓨터에만 저장되고, 연결되면 자동으로 올라가요.</span><span class="sp"></span><button class="btn" type="button" data-bk="retry">다시 연결</button>`;
-  else h=`<span>기록장 이름과 비밀번호를 정해 주세요. 어느 컴퓨터에서든 같은 이름과 비밀번호를 넣으면 기록이 이어져요.</span>${form}${err}`;
+  else h=`<span>선생님 이름과 비밀번호를 정해 주세요. 선생님마다 기록장이 따로 생겨요. 어느 컴퓨터에서든 같은 이름과 비밀번호를 넣으면 기록이 이어져요.</span>${form}${err}`;
   bar.innerHTML=h;
 }
 $('#bookBar').addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(!b) return; const a=b.dataset.bk;
@@ -1079,29 +1159,37 @@ $('#bookBar').addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'
   if(a==='retry'){Book.state='off';Book.start()} });
 $('#bookBar').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='bkName'||e.target.id==='bkPw')) Book.open($('#bkName').value,$('#bkPw').value) });
 function refreshFame(){ drawBook(); if(!$('#v-fame').hidden) renderFame(); if(TR.code&&!$('#v-troom').hidden) drawRoom() }
+function drawSchoolBar(){
+  const list=schoolsOf(); if(fameSchool&&!list.includes(fameSchool)) fameSchool='';
+  const bar=$('#fSchool'); bar.hidden=!list.length;
+  bar.innerHTML=list.length?`<span class="small" style="font-weight:700">학교·반</span><div class="seg">${['',...list].map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="${x===fameSchool}">${x?esc(x):'전체'}</button>`).join('')}</div>`:'';
+}
 function renderFame(){
+  drawSchoolBar();
   document.querySelectorAll('#fTab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameTab)));
   $('#fFame').hidden=fameTab!=='fame'; $('#fStu').hidden=fameTab!=='stu';
   if(fameTab==='stu') return renderStu();
   $('#fTitle').textContent='명예의 전당';
   const own=fameList(); const fromRoom=!own.length&&Room.info?.fame?Room.info.fame:null;
-  const list=(fromRoom||own).slice();
+  const list=(fromRoom||own).filter(inSchool);
   $('#fTools').hidden=!own.length;
   $('#fLead').textContent=fromRoom?'우리 반 선생님이 기록한 1등들이에요.':'시험이 끝나면 1등 기록이 자동으로 올라가요.';
   document.querySelectorAll('#fSort button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameSort)));
+  if(!list.length&&fameSchool){ $('#fTop').hidden=true; $('#fList').innerHTML='<div class="empty">'+esc(fameSchool)+'에서 올라온 1등 기록이 아직 없어요.</div>'; return }
   if(!list.length){ $('#fTop').hidden=true; $('#fList').innerHTML='<div class="empty">아직 기록이 없어요.<br>선생님 화면에서 시험을 끝내면 1등 학생이 여기에 올라가요.</div>'; return }
   const best=list.slice().sort((a,b)=>b.cpm-a.cpm||b.acc-a.acc)[0];
   $('#fTop').hidden=false;
   $('#fTop').innerHTML=`<img src="assets/best.png" alt=""><div><small>최고 기록 보유자</small><div class="nm">${esc(best.name)}</div><div class="rec">${esc(best.date)} · ${esc(best.title)} · 정확도 ${+best.acc}%</div></div><div class="v">${+best.cpm}<span>타/분</span></div>`;
+  const showSch=!fameSchool&&list.some(f=>f.school);
   if(fameSort==='cpm') list.sort((a,b)=>b.cpm-a.cpm||b.acc-a.acc); else list.sort((a,b)=>(b.ts||0)-(a.ts||0));
-  $('#fList').innerHTML=`<div class="tbl"><table><thead><tr><th style="width:56px"></th><th>날짜</th><th>이름</th><th>시험</th><th class="n">타수</th><th class="n">정확도</th>${fromRoom?'':'<th style="width:44px"></th>'}</tr></thead><tbody>${
-    list.map((f,i)=>`<tr><td><span class="${fameSort==='cpm'&&i<3?'medal m'+(i+1):'crown'}">${fameSort==='cpm'?i+1:'1'}</span></td><td class="num">${esc(f.date)}</td><td><b>${esc(f.name)}</b></td><td>${esc(f.title)}</td><td class="n"><b>${+f.cpm}</b></td><td class="n">${+f.acc}%</td>${fromRoom?'':`<td><button class="xbtn" type="button" data-del="${esc(f.key)}" aria-label="${esc(f.name)} 기록 지우기">×</button></td>`}</tr>`).join('')
+  $('#fList').innerHTML=`<div class="tbl"><table><thead><tr><th style="width:56px"></th><th>날짜</th>${showSch?'<th>학교·반</th>':''}<th>이름</th><th>시험</th><th class="n">타수</th><th class="n">정확도</th>${fromRoom?'':'<th style="width:44px"></th>'}</tr></thead><tbody>${
+    list.map((f,i)=>`<tr><td><span class="${fameSort==='cpm'&&i<3?'medal m'+(i+1):'crown'}">${fameSort==='cpm'?i+1:'1'}</span></td><td class="num">${esc(f.date)}</td>${showSch?`<td>${esc(f.school||'')}</td>`:''}<td><b>${esc(f.name)}</b></td><td>${esc(f.title)}</td><td class="n"><b>${+f.cpm}</b></td><td class="n">${+f.acc}%</td>${fromRoom?'':`<td><button class="xbtn" type="button" data-del="${esc(f.key)}" aria-label="${esc(f.name)} 기록 지우기">×</button></td>`}</tr>`).join('')
   }</tbody></table></div>`;
 }
 let stuPick=null;
 function diffTag(v,unit){ if(v==null||!isFinite(v)||v===0) return ''; return v>0?`<span class="up">▲${v}${unit}</span>`:`<span class="dn">▼${-v}${unit}</span>` }
 function renderStu(){
-  const own=histList().length?histByName():null;
+  const own=histList().length?histByName():null; if(own&&!Object.keys(own).length){ $('#stuPickRow').hidden=true; $('#fLead').textContent=''; $('#stuBody').innerHTML='<div class="empty">'+esc(fameSchool)+' 학생 기록이 아직 없어요.</div>'; return }
   const mine=!own&&Room.code&&!Room.teacher&&Room.info?.hist?Room.info.hist[nkey(Room.name)]:null;
   $('#fTitle').textContent=own?'학생별 기록':'나의 기록';
   $('#stuPickRow').hidden=!own;
@@ -1127,12 +1215,13 @@ function renderStu(){
         return `<tr><td class="num">${esc(r.d)} <span class="small">${r.ts?new Date(r.ts).toTimeString().slice(0,5):''}</span></td><td>${esc(r.t)}${r.x?'':' <span class="small">(미제출)</span>'}</td><td class="n"><b>${+r.r}</b> / ${+r.n}</td><td><div class="cbar"><b class="num" style="min-width:3.2em">${+r.c||0}</b><div class="bar"><i style="width:${best?Math.round((+r.c||0)/best*100):0}%"></i></div></div></td><td class="n">${prev?diffTag((+r.c||0)-(+prev.c||0),'타')||'<span class="small">같음</span>':'<span class="small">첫 기록</span>'}</td><td class="n">${+r.a||0}%</td></tr>`}).join('')
     }</tbody></table></div>`;
 }
+$('#fSchool').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameSchool=b.dataset.v;stuPick=null;renderFame()};
 $('#fTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameTab=b.dataset.v;renderFame()};
 $('#stuSel').onchange=e=>{stuPick=e.target.value;renderStu()};
-$('#stuCopy').onclick=()=>{ const rows=[['날짜','이름','시험','등수','참여 인원','타수','정확도','오타']]; histList().slice().reverse().forEach(h=>h.res.forEach(r=>rows.push([h.date,r.name,h.title,r.rank,h.n,r.cpm,r.acc+'%',r.typos]))); copyText(rows.map(x=>x.join('\t')).join('\n'),$('#stuCopy'),'전체 기록 복사') };
+$('#stuCopy').onclick=()=>{ const rows=[['날짜','학교·반','이름','시험','등수','참여 인원','타수','정확도','오타']]; histList().filter(inSchool).slice().reverse().forEach(h=>h.res.forEach(r=>rows.push([h.date,h.school||'',r.name,h.title,r.rank,h.n,r.cpm,r.acc+'%',r.typos]))); copyText(rows.map(x=>x.join('\t')).join('\n'),$('#stuCopy'),'전체 기록 복사') };
 $('#fSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameSort=b.dataset.v;renderFame()};
 $('#fList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;Book.del(b.dataset.del)};
-$('#fCopy').onclick=()=>copyText(['날짜\t이름\t시험\t타수\t정확도'].concat(fameList().map(f=>[f.date,f.name,f.title,f.cpm,f.acc+'%'].join('\t'))).join('\n'),$('#fCopy'),'기록 복사');
+$('#fCopy').onclick=()=>copyText(['날짜\t학교·반\t이름\t시험\t타수\t정확도'].concat(fameList().filter(inSchool).map(f=>[f.date,f.school||'',f.name,f.title,f.cpm,f.acc+'%'].join('\t'))).join('\n'),$('#fCopy'),'기록 복사');
 
 /* ===== 시작 ===== */
 const q=new URLSearchParams(location.search); const qr=(q.get('room')||'').replace(/\D/g,'').slice(0,6);
@@ -1140,7 +1229,7 @@ const saved=ss.get('taja-join');
 if(saved){ $('#jCode').value=saved.code; $('#jName').value=saved.name; show('wait'); $('#wWho').textContent=saved.name+' 학생, 다시 연결하는 중...'; joinRoom(saved.code,saved.name).catch(()=>go('join')) }
 else if(qr){ $('#jCode').value=qr; go('join') }
 else go('home');
-renderRecs();
+renderRecs(); renderStageRec();
 }
 </script>
 </body>
