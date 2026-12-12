@@ -60,7 +60,7 @@ main{flex:1;min-height:0;position:relative}
 .big:hover{transform:translateY(-2px)}
 .big.sub{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
 .note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px}
-.rests{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rests{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
 .rest{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;border-radius:22px;background:linear-gradient(120deg,#E8F4FF,#FFF1F5);border:2px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
 .rest:hover{transform:translateY(-2px)}
 .rest .tag{font:400 14px/1 "Jua";color:#7A2135;background:#F8E8EB;border-radius:999px;padding:6px 12px;flex:none}
@@ -68,7 +68,7 @@ main{flex:1;min-height:0;position:relative}
 .rest span.t{color:var(--soft);font-size:15px;flex:1 1 100%;order:3}
 .rest .go{margin-left:auto}
 .rest .go{font:400 18px/1 "Jua";color:#fff;background:var(--lav);border-radius:999px;padding:12px 20px;flex:none}
-@media(max-width:700px){.rests{grid-template-columns:1fr}}
+@media(max-width:900px){.rests{grid-template-columns:1fr}}
 .pathdr{position:absolute;pointer-events:none;transform:translate(-50%,-88%);filter:drop-shadow(0 4px 6px rgba(61,42,33,.25));z-index:2}
 .pathem{position:absolute;width:110px;pointer-events:none;transform:translate(-50%,-50%);z-index:3;animation:empop .9s ease-out forwards}
 @keyframes empop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
@@ -322,6 +322,7 @@ main{flex:1;min-height:0;position:relative}
       <div class="rests">
       <a class="rest" href="balloon.html"><span class="tag">쉬는 시간 게임</span><b>풍선팡팡</b><span class="t">떠오르는 풍선을 클릭해서 팡! 60초 동안 몇 점을 낼 수 있을까요?</span><span class="go">놀러 가기</span></a>
       <a class="rest" href="tteok.html"><span class="tag">쉬는 시간 게임</span><b style="color:#A9714B">떡 두 번 콕콕</b><span class="t">떡판의 떡을 두 번 클릭하면 쿵떡! 식기 전에 쪄 주세요.</span><span class="go">놀러 가기</span></a>
+      <a class="rest" href="mole.html"><span class="tag">쉬는 시간 게임</span><b style="color:#6B3F22">도령 두더지 잡기</b><span class="t">장독대에서 쏙 나온 도령을 콕! 장금이는 누르면 안 돼요.</span><span class="go">놀러 가기</span></a>
       </div>
       <p style="text-align:right;margin:14px 0 0"><button class="reset" type="button" id="resetBtn">이 컴퓨터의 기록 지우기</button></p>
       <p class="mk-copy" style="margin-top:18px">© 2026 MUKEUNJI. All rights reserved.</p>
