@@ -470,10 +470,8 @@ const STAGESETS = [
 /* 5단계: 1~4단계 낱말을 모두 모아 늘 섞어서 내요. */
 STAGESETS.push({id:'s5',stage:5,title:'5단계: 무작위 낱말 테스트',mix:true,words:STAGESETS.map(s=>s.words).join(' ')});
 const WORDSETS = [
- {id:'w1',title:'기초 낱말',words:'나비 바다 사과 하늘 구름 나무 우유 모자 가방 의자 기차 바지 오리 포도 시계 거미 두부 노래 소리 자두 다리 우산 고래 토끼 무지개 연필 지우개 책상 공책 운동장'},
  {id:'w2',title:'학교 낱말',words:'교실 선생님 친구 칠판 급식 도서관 체육관 과학실 음악실 받아쓰기 숙제 알림장 소풍 운동회 졸업식 입학식 시간표 점심시간 실내화 사물함'},
  {id:'w3',title:'동물 이름',words:'강아지 고양이 코끼리 기린 호랑이 사자 펭귄 다람쥐 거북이 햄스터 앵무새 돌고래 부엉이 고슴도치 너구리 하마 얼룩말 캥거루 판다 수달'},
- {id:'w4',title:'겹받침 낱말',words:'닭 흙 삶 값 몫 넋 넓이 앉다 읽다 젊다 굶다 밟다 핥다 옳다 싫다 많다 괜찮아 훌륭해 왼쪽 맑음'}
 ];
 const LIMITS = [[0,'끝까지'],[60,'1분'],[120,'2분'],[180,'3분'],[300,'5분']];
 const COUNTS = [0,10,20,30];
@@ -596,7 +594,7 @@ function allWords(){return STAGESETS.concat(WORDSETS,store.get('taja-custom-word
 /* 고른 것으로 시험지 만들기 */
 function buildTest(p){
   if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
-  const s=allWords().find(x=>x.id===p.src)||WORDSETS[0]; const ws=splitWords(s.words);
+  const s=allWords().find(x=>x.id===p.src)||STAGESETS[0]; const ws=splitWords(s.words);
   const mix=a=>p.order&&!s.mix?a.slice():shuffle(a);
   const need=p.limit?Math.max(120,ws.length):(p.count||ws.length);
   let units=[]; while(units.length<need) units=units.concat(mix(ws));
