@@ -382,10 +382,10 @@ const STAGES=[
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
  {id:'paint',t:'도령 색칠하기',d:'왼쪽 위 예시를 보고, 오른쪽 클릭 메뉴로 색을 골라 똑같이 칠해요.',how:'예시와 같은 곳에서 오른쪽 클릭, 같은 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:16,
   rules:['왼쪽 위 예시 그림을 잘 봐요.','칠할 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍", 메뉴에서 같은 색을 왼쪽 버튼으로 골라요.','예시와 똑같이 다 칠하면 통과! 틀리면 다시 칠하면 돼요.']},
- {id:'drag',t:'끌어서 놓기',d:'공은 같은 색 바구니에, 흩어진 도령과 문방구는 학당으로 끌어서 옮겨요.',how:'누른 채로 끌어서 바구니나 학당 위에서 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:18,
+ {id:'drag',t:'끌어서 놓기',d:'공은 같은 색 바구니에, 흩어진 도령과 문방구는 학당으로 끌어서 옮겨요.',how:'누른 채로 끌어서 바구니나 학당 위에서 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:21,
   rules:['공이나 도령 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니나 학당까지 옮겨요.','위에서 손가락을 떼면 쏙! 맞는 곳이 아니면 제자리로 돌아가요.']},
- {id:'wheel',t:'휠 굴리기',d:'화면을 위아래로, 옆으로 움직이며 숫자를 1부터 차례로 찾아요.',how:'첫 화면은 휠로 위아래, 다음 화면은 Shift + 휠로 옆으로 움직여요.',c:'#E6F0FF',k:'#4C6FD9',n:8,
-  rules:['휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','Shift를 누른 채 휠을 굴리면 화면이 옆으로 움직여요. 아래 막대를 끌어도 돼요.','세로 1~4, 가로 1~4를 차례로 찾아 누르면 통과!']},
+ {id:'wheel',t:'휠 굴리기',d:'화면을 위아래로, 옆으로 움직이며 숫자를 1부터 차례로 찾아요.',how:'첫 화면은 휠로 위아래, 다음 화면은 Shift + 휠로 옆으로 움직여요.',c:'#E6F0FF',k:'#4C6FD9',n:14,
+  rules:['휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','Shift를 누른 채 휠을 굴리면 화면이 옆으로 움직여요. 아래 막대를 끌어도 돼요.','세로 1~7, 가로 1~7을 차례로 찾아 누르면 통과!']},
  {id:'path',t:'길 따라가기',d:'출발점을 누르고, 길 밖으로 나가지 않게 도착점까지 움직여요.',how:'초록 출발점을 누른 뒤, 길 안에서 빨간 도착점까지 움직이세요.',c:'#FFE9DA',k:'#D9682B',n:3,
   rules:['초록 출발점을 한 번 눌러요.','버튼은 떼고, 화살표만 길을 따라 천천히 움직여요.','길 밖으로 나가면 처음부터! 길 3개를 지나면 통과.']},
  {id:'mix',t:'과거 시험',d:'그림이 알려 주는 대로 클릭, 두 번 클릭, 오른쪽 클릭을 골라 써요. 40초 동안 12점이면 급제!',how:'상자 그림이 알려 주는 방법대로 눌러요.',c:'#F3E6FF',k:'#8A4FC4',sec:40,pass:12,
@@ -750,7 +750,7 @@ const PLAY={
    bks.innerHTML=keys.map(k=>`<div class="bk" data-k="${k}" style="--c:${COLORS[k][1]}"><div class="got"></div>${COLORS[k][0]} 바구니</div>`).join('');
    arena.appendChild(bks);
    const W=arena.clientWidth,H=arena.clientHeight,top=H-bks.offsetHeight-40;
-   const list=shuffle([...keys,...keys]),pos=spots(list.length,W,top);let m=0;
+   const list=shuffle([...keys,...keys,...keys]),pos=spots(list.length,W,top);let m=0;
    list.forEach((k,i)=>{
     const b=document.createElement('div');b.className='ball';b.style.background=COLORS[k][1];b.dataset.k=k;
     const [x,y]=pos[i];b.style.left=x+'px';b.style.top=y+'px';b.dataset.x=x;b.dataset.y=y;arena.appendChild(b);
@@ -779,7 +779,7 @@ const PLAY={
 
  /* 6. 휠: 1화면 세로, 2화면 가로 */
  wheel(s){
-  const H=arena.clientHeight,W=arena.clientWidth,per=4;
+  const H=arena.clientHeight,W=arena.clientWidth,per=7;
   let want=1,phase=1,got=0,warn=0;
   const place=(long,vert,len)=>{
    const slots=shuffle([...Array(per).keys()]);
@@ -797,18 +797,18 @@ const PLAY={
    }
   };
   const first=()=>{
-   const len=H*4;
+   const len=H*5;
    arena.innerHTML=`<div class="find">세로 스크롤 · 찾을 숫자<b id="want">1</b></div><div class="wheelhint" id="wh"><img src="assets/em-wheel.webp" alt="">휠을 위아래로</div><div class="scroller" id="sc"><div class="long" style="height:${len}px"></div></div>`;
    const long=arena.querySelector('.long');
-   for(let i=1;i<4;i++)long.insertAdjacentHTML('beforeend',`<div class="mark" style="top:${i*H}px">${i+1}번째 화면</div>`);
+   for(let i=1;i<5;i++)long.insertAdjacentHTML('beforeend',`<div class="mark" style="top:${i*H}px">${i+1}번째 화면</div>`);
    place(long,true,len);
    $('sc').addEventListener('scroll',()=>{$('wh').style.opacity=.35},{once:true});
   };
   const second=()=>{phase=2;want=1;
-   const len=W*4;
+   const len=W*5;
    arena.innerHTML=`<div class="find">가로 스크롤 · 찾을 숫자<b id="want">1</b></div><div class="hhint" id="wh"><span><kbd>Shift</kbd> 누른 채 휠 굴리기</span><small>또는 아래 막대를 옆으로 끌기</small></div><div class="scroller wide" id="sc"><div class="long" style="width:${len}px"></div></div>`;
    const long=arena.querySelector('.long'),sc=$('sc');
-   for(let i=1;i<4;i++)long.insertAdjacentHTML('beforeend',`<div class="mark" style="left:${i*W}px">${i+1}번째 화면</div>`);
+   for(let i=1;i<5;i++)long.insertAdjacentHTML('beforeend',`<div class="mark" style="left:${i*W}px">${i+1}번째 화면</div>`);
    place(long,false,len);
    // 마우스에 따라 Shift+휠이 가로로 안 움직이면 대신 움직여 주기
    sc.addEventListener('wheel',e=>{
