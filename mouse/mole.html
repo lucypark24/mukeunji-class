@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 @keyframes pung{from{transform:translate(-50%,10px) scale(.6)}40%{transform:translate(-50%,-14px) scale(1.15)}to{transform:translate(-50%,-40px);opacity:0}}
 
 .screen{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(251,246,234,.72)}
-.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(92vw,520px)}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(94vw,600px)}
 .card img{height:130px}
 .card h2{margin:6px 0;font:400 34px/1.2 "Jua"}
 .card p{margin:4px 0 14px;color:var(--soft)}
@@ -51,6 +51,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .steps li{counter-increment:s;display:flex;align-items:flex-start;gap:10px;font:500 18px/1.45 "Noto Sans KR",sans-serif;color:var(--ink)}
 .steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--lav);color:#fff;font:400 17px/28px "Jua";text-align:center}
 .steps b{color:#C8402F}
+@media(min-width:640px){.steps li{white-space:nowrap}}
 .best{margin:12px 0 0;font:400 17px/1.3 "Jua";color:var(--ink)}
 </style>
 </head>
