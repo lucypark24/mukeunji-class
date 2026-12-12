@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정하고 단정한 교실 게시판. 학생이 헤매지 않게 크게, 한 번에 하나씩.
-   IDEA: 탐험 지도 위의 여덟 단계. 한 칸씩 통과하며 마우스를 익힘.
+   IDEA: 탐험 지도 위의 아홉 단계. 한 칸씩 통과하며 마우스를 익힘.
    COLOUR: 바탕 #FBF7FF, 글자 #4A3B5C, 라벤더 #8A6CCF (메인화면과 같은 집) + 단계별 파스텔
    TYPE: Jua 제목·번호 + Noto Sans KR 본문 */
 :root{color-scheme:light;--bg:#FBF7FF;--ink:#4A3B5C;--soft:#7A6B8C;--lav:#8A6CCF;--lav2:#EEE6FF;--pink:#FFE3EC;--yel:#FFF1C2;--mint:#DDF5E6;--sky:#E3F4FF;--line:#EBE2F7;--ok:#2E8A57;--warn:#C0394B;
@@ -57,7 +57,7 @@ main{flex:1;min-height:0;position:relative}
 .note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px}
 .reset{font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px}
 
-.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
 .st{--c:#EEE6FF;--d:#8A6CCF;position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 .st:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(74,59,92,.12)}
 .st .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--d);font:400 24px/1 "Jua"}
@@ -116,6 +116,20 @@ main{flex:1;min-height:0;position:relative}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}}
 .burst{position:absolute;border-radius:50%;border:4px solid var(--yellow);transform:translate(-50%,-50%);animation:burst .4s ease forwards;pointer-events:none}
 @keyframes burst{to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+
+/* 3. 링크 누르기: 한 화면씩 넘기는 웹 페이지 */
+.page{position:absolute;inset:clamp(14px,3vh,34px) clamp(14px,6vw,140px);background:#fff;border:2px solid #E4DAF5;border-radius:18px;box-shadow:0 10px 30px rgba(74,59,92,.08);display:flex;flex-direction:column;overflow:hidden}
+.page .ptop{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px;background:#F6F2FC;border-bottom:1px solid #E4DAF5;font-size:15px;color:var(--soft)}
+.page .ptop i{width:11px;height:11px;border-radius:50%;background:#DCD3EA}
+.page .ptop b{margin-left:8px;font-weight:500}
+.page .pmsg{flex:none;text-align:center;font:400 clamp(20px,1.6vw,28px)/1.35 "Jua";padding:18px 16px 0}
+.page .pbody{flex:1;position:relative}
+.lk{position:absolute;color:#1A62C9;text-decoration:underline;text-underline-offset:.18em;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%)}
+.lk:hover{color:#8A4FC4}
+.startbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.lgrid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,auto)}
+.lgrid a{color:#1A62C9;text-decoration:underline;text-underline-offset:.15em;font-weight:700;text-align:center;line-height:1.1}
+.lgrid a:hover{color:#8A4FC4}
 
 /* 3. 더블클릭: 폴더 */
 .folders{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(10px,2vw,30px);padding:clamp(16px,4vh,50px) clamp(16px,6vw,120px)}
@@ -198,7 +212,7 @@ main{flex:1;min-height:0;position:relative}
       <div class="intro">
         <div>
           <h1>마우스 <em>탐험대</em></h1>
-          <p>마우스 버튼 살펴보기부터 클릭, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지. 여덟 단계를 차례로 통과해 보세요.</p>
+          <p>마우스 버튼 살펴보기부터 클릭, 링크 누르기, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지. 아홉 단계를 차례로 통과해 보세요.</p>
           <div class="row">
             <button class="big" type="button" id="goNext">1단계부터 시작</button>
             <span class="note" id="touchNote" hidden>마우스가 있는 컴퓨터에서 하면 모든 단계를 할 수 있어요.</span>
@@ -255,6 +269,8 @@ const STAGES=[
   rules:['검지는 왼쪽 버튼, 중지는 오른쪽 버튼 위에 살짝 올려요.','손바닥으로 마우스를 감싸듯 잡아요.','왼쪽 버튼, 오른쪽 버튼, 휠을 차례로 써 보세요.']},
  {id:'click',t:'클릭',d:'나타나는 과녁을 왼쪽 버튼으로 한 번 눌러요. 점점 작아져요.',how:'과녁을 왼쪽 버튼으로 한 번 누르세요.',c:'#FFE3EC',k:'#D9506B',n:15,
   rules:['과녁 위에 마우스 화살표를 올려요.','왼쪽 버튼을 한 번 "딸깍" 눌러요.','과녁 15개를 모두 맞히면 통과!']},
+ {id:'link',t:'링크 누르기',d:'밑줄 있는 글자(링크)를 눌러 한 화면씩 나아가요. 갈수록 작아지고, 틀리면 뒤로 가요.',how:'밑줄 있는 글자를 찾아 누르세요.',c:'#E0F3F1',k:'#24867A',n:13,
+  rules:['밑줄이 그어진 글자가 링크예요. 누르면 다음 화면으로 가요.','링크 위에 올리면 화살표가 손 모양으로 바뀌어요. 그때 눌러요.','뒤로 갈수록 작아져요. 숫자 고르기에서 틀리면 두 화면 뒤로!']},
  {id:'dbl',t:'두 번 클릭',d:'폴더를 빠르게 두 번 눌러 열어요. 컴퓨터에서 파일을 열 때 쓰는 방법이에요.',how:'폴더를 왼쪽 버튼으로 빠르게 두 번 누르세요.',c:'#E3F4FF',k:'#3A78C9',n:8,
   rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
  {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
@@ -276,6 +292,7 @@ const DEMO={ /* 지도 카드 오른쪽 위 작은 그림 */
  drag:'<svg viewBox="0 0 56 56"><circle cx="16" cy="16" r="9" fill="#3DB57E"/><path d="M22 22l14 14" stroke="#2E8A57" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M30 34h20v10a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="none" stroke="#2E8A57" stroke-width="3"/></svg>',
  wheel:'<svg viewBox="0 0 56 56"><rect x="21" y="6" width="14" height="44" rx="7" fill="#fff" stroke="#4C6FD9" stroke-width="3"/><path d="M28 14v8M28 34v8" stroke="#4C6FD9" stroke-width="3" stroke-linecap="round"/></svg>',
  path:'<svg viewBox="0 0 56 56"><path d="M8 44C14 20 26 44 32 24S46 10 48 12" fill="none" stroke="#FFD9BF" stroke-width="10" stroke-linecap="round"/><circle cx="8" cy="44" r="5" fill="#3DB57E"/><circle cx="48" cy="12" r="5" fill="#F2665E"/></svg>',
+ link:'<svg viewBox="0 0 56 56"><text x="28" y="30" text-anchor="middle" font-family="Jua" font-size="20" fill="#24867A">링크</text><path d="M10 37h36" stroke="#24867A" stroke-width="3" stroke-linecap="round"/><path d="M34 34l10 14 2-6 6-1z" fill="#fff" stroke="#4A3B5C" stroke-width="2" stroke-linejoin="round"/></svg>',
  mix:'<svg viewBox="0 0 56 56"><rect x="4" y="8" width="22" height="18" rx="5" fill="#4C8DEB"/><rect x="30" y="18" width="22" height="18" rx="5" fill="#3DB57E"/><rect x="12" y="32" width="22" height="18" rx="5" fill="#F2665E"/></svg>'
 };
 
@@ -343,7 +360,7 @@ function finish(s,{score=null,extra=''}={}){
   const last=cur===STAGES.length-1;
   const allDone=STAGES.every(x=>rec[x.id]);
   const pic=!passed?'hmm':(last&&allDone)?'grad':'yay';
-  const title=!passed?'조금만 더!':(last&&allDone)?'여덟 단계 모두 통과!':`${cur+1}단계 통과!`;
+  const title=!passed?'조금만 더!':(last&&allDone)?'모든 단계 통과!':`${cur+1}단계 통과!`;
   const main=isMix?`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'이번 점수'}</small>${score}점</span>`:`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'걸린 시간'}</small>${t.toFixed(1)}초</span>`;
   const best=rec[s.id]&&!isNew&&prev?`<span><small>최고 기록</small>${isMix?rec[s.id].best+'점':rec[s.id].best.toFixed(1)+'초'}</span>`:'';
   const c=document.createElement('div');c.className='cover';
@@ -405,6 +422,48 @@ const PLAY={
   arena.addEventListener('mousedown',md);
   startClock();next();
   cleanup=()=>arena.removeEventListener('mousedown',md);
+ },
+
+ /* 링크 누르기 */
+ link(s){
+  const pg=document.createElement('div');pg.className='page';
+  pg.innerHTML='<div class="ptop"><i></i><i></i><i></i><b id="lkNo"></b></div><div class="pmsg" id="lkMsg"></div><div class="pbody" id="lkBody"></div>';
+  arena.appendChild(pg);
+  const R=()=>rnd(18,82);
+  const SCR=[
+   {t:'btn',m:'탐험을 떠나 볼까요? 가운데 단추를 누르세요.'},
+   {t:'pos',m:'밑줄 있는 글자가 링크예요. 오른쪽 링크를 누르세요.',w:'숲길로 가기',x:84,y:50,f:34},
+   {t:'pos',m:'이번엔 아래쪽이에요.',w:'다리 건너기',x:50,y:86,f:34},
+   {t:'pos',m:'이번엔 왼쪽이에요.',w:'동굴 들어가기',x:16,y:50,f:34},
+   {t:'pos',m:'오른쪽 위를 보세요.',w:'언덕 오르기',x:84,y:14,f:28},
+   {t:'pos',m:'조금 작아졌어요.',w:'샘물',x:50,y:50,f:22},
+   {t:'pos',m:'더 작아요. 어디 있을까요?',w:'보물 지도',f:17},
+   {t:'pos',m:'아주 작은 링크예요. 화살표가 손 모양이 되면 눌러요.',w:'열쇠',f:14},
+   {t:'grid',a:4,b:9,f:44},
+   {t:'grid',a:2,b:5,f:34},
+   {t:'grid',a:8,b:3,f:26},
+   {t:'grid',a:6,b:0,f:20},
+   {t:'grid',a:1,b:7,f:16}
+  ];
+  let i=0;
+  const go=()=>{i++;count(i,s.n);tick();if(i>=SCR.length){finish(s);return}render()};
+  const back=()=>{bad();i=Math.max(8,i-2);count(i,s.n);say('앗! 두 화면 뒤로 가요');render()};
+  function render(){
+   const c=SCR[i],body=$('lkBody');$('lkNo').textContent=`링크 연습 ${i+1} / ${SCR.length}`;
+   if(c.t==='btn'){$('lkMsg').textContent=c.m;body.innerHTML='<button class="big startbtn" type="button">출발!</button>';body.querySelector('button').onclick=go;return}
+   if(c.t==='pos'){$('lkMsg').textContent=c.m;
+     body.innerHTML=`<a href="#" class="lk" style="left:${c.x??R()}%;top:${c.y??R()}%;font-size:${c.f}px">${c.w}</a>`;
+     body.querySelector('a').onclick=e=>{e.preventDefault();go()};return}
+   const josa=n=>'013678'.includes(n)?'을':'를';
+   $('lkMsg').innerHTML=`숫자 <b style="color:#1A62C9">${c.a}</b>${josa(c.a)} 누르세요. ${c.b}${josa(c.b)} 누르면 두 화면 뒤로!`;
+   const k=Math.random()*9|0,gap=Math.round(c.f*.35);
+   body.innerHTML=`<div class="lgrid" style="gap:${gap}px ${gap*1.6}px;font-size:${c.f}px">`+[...Array(9)].map((_,j)=>`<a href="#" data-ok="${j===k?1:0}">${j===k?c.a:c.b}</a>`).join('')+'</div>';
+   body.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();a.dataset.ok==='1'?go():back()});
+  }
+  arena.addEventListener('click',stop,true);
+  function stop(e){const a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()}
+  render();startClock();
+  cleanup=()=>arena.removeEventListener('click',stop,true);
  },
 
  /* 3. 두 번 클릭 */
