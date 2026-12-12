@@ -505,7 +505,9 @@ const PLAY={
     b:()=>{board(3,'장원 급제 비법')}},
    {m:"글을 끝까지 내려서 '맨 위로'를 누르고, 맨 아래 작은 '수업 마치기'를 누르세요.",nav:'게시판',h:"휠을 굴려 글 끝까지 내려가요.",
     b:()=>{let top=false;
-     sb.innerHTML=`<h4>장원 급제 비법</h4>${Array(6).fill(`<p>${lorem}</p>`).join('')}<a href="#" class="toTop" id="wTop">맨 위로</a>`;
+     const tips=['첫째, 아침에 일찍 일어나 하루를 차분하게 시작해요. 마음이 급하면 붓끝도 흔들려요.','둘째, 먹은 천천히 갈아요. 서두르지 않고 먹을 가는 동안 오늘 쓸 글자를 머릿속에 그려 봐요.','셋째, 모르는 글자는 그냥 넘어가지 말고 꼭 물어봐요. 훈장님도, 마우스도령도 기꺼이 알려 줘요.','넷째, 마우스는 손바닥으로 가볍게 감싸 쥐어요. 너무 꽉 쥐면 손목이 금방 아파요.','다섯째, 클릭은 검지로 톡! 두 번 클릭은 같은 자리에서 빠르게 톡톡 눌러요.','여섯째, 화면이 길면 휠을 굴려 내려가요. 끝까지 읽어야 중요한 내용을 놓치지 않아요.','일곱째, 공부한 것은 그날 저녁에 한 번 더 떠올려 봐요. 잠들기 전 복습이 가장 오래 남아요.','여덟째, 친구가 어려워하면 먼저 도와줘요. 가르치다 보면 내 실력도 함께 늘어요.','아홉째, 쉬는 시간에는 눈을 감고 먼 곳을 바라보며 눈을 쉬게 해요.','열째, 수라간 간식은 공부를 마친 뒤에! 코딩장금이가 맛있는 약과를 준비해 둘 거예요.','마지막으로, 틀려도 괜찮아요. 장원 급제한 선비들도 처음에는 모두 서툴렀답니다.'];
+     sb.innerHTML=`<div id="wPost" style="display:flex;flex-direction:column;justify-content:space-between;gap:26px"><div><h4>장원 급제 비법</h4><p>학당 선배들이 전해 준 장원 급제 비법을 모았어요. 끝까지 읽어 보세요.</p></div>${tips.map(t=>`<p>${t}</p>`).join('')}<a href="#" class="toTop" id="wTop" style="align-self:flex-start">맨 위로</a></div>`;
+     $('wPost').style.minHeight=Math.max(sb.clientHeight*2.2,900)+'px';sb.scrollTop=0;
      $('wTop').dataset.h=1;$('wTop').onclick=e=>{e.preventDefault();sb.scrollTo({top:0,behavior:'smooth'});top=true;tick();say('좋아요! 이제 맨 아래 작은 글자예요')};
      sf.innerHTML=foot.replace('<span>© 학당 소식</span>','<span>© 학당 소식 · <a href="#" id="wEnd">수업 마치기</a></span>');
      $('wEnd').dataset.h=1;$('wEnd').onclick=e=>{e.preventDefault();top?ok():no("먼저 글 끝의 '맨 위로'를 눌러요")}}}
