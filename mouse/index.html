@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 코딩장금이의 특수키 학당과 짝인 마우스 학당. 다정하고 단정하게, 한 번에 하나씩.
-   IDEA: 마우스도령(갓 쓴 흰 쥐)이 훈장처럼 아홉 단계를 안내하고, 다 통과하면 장원 급제.
+   IDEA: 마우스도령(갓 쓴 흰 쥐)이 훈장처럼 여러 단계를 안내하고, 다 통과하면 장원 급제.
    COLOUR: 특수키 학당과 같은 크림 바탕 #FBF6EA·글자 #3d2a21·단청 띠, 포인트는 도령 옷의 남색 #23356B와 금색
    TYPE: Song Myung 간판·제목 + Jua 번호·단추 + Noto Sans KR 본문 */
 :root{color-scheme:light;--bg:#FBF6EA;--ink:#3d2a21;--soft:#8b7266;--lav:#23356B;--lav2:#E4E8F4;--gold:#E0A526;--wood:#5B3A29;--pink:#FFE3EC;--yel:#FFF1C2;--mint:#DDF5E6;--sky:#E3F4FF;--line:#EADCC8;--ok:#2E8A57;--warn:#C0394B;
@@ -60,19 +60,23 @@ main{flex:1;min-height:0;position:relative}
 .big:hover{transform:translateY(-2px)}
 .big.sub{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
 .note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.7);border-radius:12px;padding:6px 12px}
-.rest{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 24px;border-radius:22px;background:linear-gradient(120deg,#E8F4FF,#FFF1F5);border:2px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
+.rests{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rest{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;border-radius:22px;background:linear-gradient(120deg,#E8F4FF,#FFF1F5);border:2px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
 .rest:hover{transform:translateY(-2px)}
 .rest .tag{font:400 14px/1 "Jua";color:#7A2135;background:#F8E8EB;border-radius:999px;padding:6px 12px;flex:none}
 .rest b{font:400 26px/1.2 "Jua";color:#E0486F;flex:none}
-.rest span.t{color:var(--soft);font-size:16px;flex:1}
+.rest span.t{color:var(--soft);font-size:15px;flex:1 1 100%;order:3}
+.rest .go{margin-left:auto}
 .rest .go{font:400 18px/1 "Jua";color:#fff;background:var(--lav);border-radius:999px;padding:12px 20px;flex:none}
-@media(max-width:600px){.rest{flex-wrap:wrap}.rest span.t{flex-basis:100%;order:3}}
+@media(max-width:700px){.rests{grid-template-columns:1fr}}
 .pathdr{position:absolute;pointer-events:none;transform:translate(-50%,-88%);filter:drop-shadow(0 4px 6px rgba(61,42,33,.25));z-index:2}
 .pathem{position:absolute;width:110px;pointer-events:none;transform:translate(-50%,-50%);z-index:3;animation:empop .9s ease-out forwards}
 @keyframes empop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
 .reset{font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px}
 
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
+.map .st:last-child:nth-child(4n+2){grid-column:span 3}
+.map .st:last-child:nth-child(4n+3){grid-column:span 2}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
 .st{--c:#EEE6FF;--d:#8A6CCF;position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 .st:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(74,59,92,.12)}
 .st h3,.st p{padding-right:0}
@@ -215,6 +219,13 @@ main{flex:1;min-height:0;position:relative}
 .cmenu button i{width:18px;height:18px;border-radius:50%;flex:none}
 .cmenu hr{border:0;border-top:1px solid #EEE;margin:4px 6px}
 .cmenu .dim{color:#AAA;pointer-events:none}
+.paint{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;gap:24px}
+.paint .pv{position:relative;height:100%;aspect-ratio:1;max-width:70%}
+.paint .pv canvas,.paint .pv img{position:absolute;inset:0;width:100%;height:100%}
+.paint .pv img{pointer-events:none}
+.paint .pdone{align-self:flex-end;margin-bottom:24px}
+.cmenu.cols{display:grid;grid-template-columns:1fr 1fr;min-width:300px}
+.cmenu.cols button{font-size:16px;padding:8px 10px}
 
 /* 5. 끌어서 놓기 */
 .ball{position:absolute;width:clamp(56px,5.4vw,84px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 6px 12px rgba(74,59,92,.18);cursor:grab;touch-action:none;z-index:2}
@@ -249,7 +260,8 @@ main{flex:1;min-height:0;position:relative}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{margin-left:-8px}40%,80%{margin-left:8px}}
 
-@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.look{grid-template-columns:1fr;justify-items:center}.look svg{height:34vh}.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.stat span small{display:none}}
+@media(max-width:1180px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}.map .st:last-child{grid-column:auto!important}.map .st:last-child:nth-child(3n+1){grid-column:1/-1!important}.map .st:last-child:nth-child(3n+2){grid-column:span 2!important}}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map .st:last-child{grid-column:auto!important}.map .st:last-child:nth-child(2n+1){grid-column:1/-1!important}.look{grid-template-columns:1fr;justify-items:center}.look svg{height:34vh}.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.stat span small{display:none}}
 @media(max-width:600px){.intro{grid-template-columns:1fr;padding:20px}.intro>img{display:none}.brand small{display:none}.phead p{display:none}}
 @media(prefers-reduced-motion:reduce){.view,.tgt,.cmd{animation:none}.wheelhint img{animation:none}}
 </style>
@@ -273,7 +285,7 @@ main{flex:1;min-height:0;position:relative}
         <div>
           <span class="kicker">코딩장금이 × 마우스도령</span>
           <h1>마우스도령의 <em>마우스 학당</em></h1>
-          <p>특수키는 코딩장금이에게, 마우스는 마우스도령에게! 버튼 살펴보기부터 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지 아홉 단계를 통과하면 장원 급제예요.</p>
+          <p>특수키는 코딩장금이에게, 마우스는 마우스도령에게! 버튼 살펴보기부터 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 도령 색칠하기, 끌어서 놓기, 휠, 길 따라가기까지 모든 단계를 통과하면 장원 급제예요.</p>
           <div class="row">
             <button class="big" type="button" id="goNext">1단계부터 시작</button>
             <span class="note" id="touchNote" hidden>마우스가 있는 컴퓨터에서 하면 모든 단계를 할 수 있어요.</span>
@@ -282,7 +294,10 @@ main{flex:1;min-height:0;position:relative}
         <img src="assets/pair.webp" alt="코딩장금이와 마우스도령">
       </div>
       <div class="map" id="map"></div>
+      <div class="rests">
       <a class="rest" href="balloon.html"><span class="tag">쉬는 시간 게임</span><b>풍선팡팡</b><span class="t">떠오르는 풍선을 클릭해서 팡! 60초 동안 몇 점을 낼 수 있을까요?</span><span class="go">놀러 가기</span></a>
+      <a class="rest" href="tteok.html"><span class="tag">쉬는 시간 게임</span><b style="color:#A9714B">떡 두 번 콕콕</b><span class="t">떡판의 떡을 두 번 클릭하면 쿵떡! 식기 전에 쪄 주세요.</span><span class="go">놀러 가기</span></a>
+      </div>
       <p style="text-align:right;margin:14px 0 0"><button class="reset" type="button" id="resetBtn">이 컴퓨터의 기록 지우기</button></p>
       <p class="mk-copy" style="margin-top:18px">© 2026 MUKEUNJI. All rights reserved.</p>
     </div>
@@ -338,6 +353,8 @@ const STAGES=[
   rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
  {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
+ {id:'paint',t:'도령 색칠하기',d:'오른쪽 클릭 메뉴에서 색을 골라 마우스도령을 칠해요.',how:'칠할 곳에서 오른쪽 클릭, 메뉴에서 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:8,
+  rules:['칠하고 싶은 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍".','열린 메뉴에서 마음에 드는 색을 왼쪽 버튼으로 골라요.','서로 다른 곳 8군데를 칠하면 통과! 더 칠해도 좋아요.']},
  {id:'drag',t:'끌어서 놓기',d:'공을 꾹 누른 채 끌어서 같은 색 바구니에 넣어요.',how:'공을 누른 채로 끌어서, 같은 색 바구니에 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:9,
   rules:['공 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니까지 옮겨요.','바구니 위에서 손가락을 떼면 쏙! 다른 색이면 제자리로 돌아가요.']},
  {id:'wheel',t:'휠 굴리기',d:'휠을 굴려 화면을 위아래로 움직이며 숫자를 1부터 차례로 찾아요.',how:'휠을 굴려 숫자를 찾고, 1부터 차례로 누르세요.',c:'#E6F0FF',k:'#4C6FD9',n:6,
@@ -412,7 +429,7 @@ function finish(s,{score=null,extra=''}={}){
   const last=cur===STAGES.length-1;
   const allDone=STAGES.every(x=>rec[x.id]);
   const pic=!passed?'dr-think':(last&&allDone)?'st-win':'dr-yay';
-  const title=!passed?'조금만 더!':(last&&allDone)?'장원 급제! 아홉 단계 모두 통과':`${cur+1}단계 통과!`;
+  const title=!passed?'조금만 더!':(last&&allDone)?`장원 급제! ${STAGES.length}단계 모두 통과`:`${cur+1}단계 통과!`;
   const badge=isNew?'<img class="bestic" src="assets/em-best.webp" alt="최고 기록">':'';
   const main=isMix?`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'이번 점수'}</small>${score}점</span>`:`<span${isNew?' class="new"':''}><small>${isNew?'새 최고 기록':'걸린 시간'}</small>${t.toFixed(1)}초</span>`;
   const best=rec[s.id]&&!isNew&&prev?`<span><small>최고 기록</small>${isMix?rec[s.id].best+'점':rec[s.id].best.toFixed(1)+'초'}</span>`:'';
@@ -590,6 +607,55 @@ const PLAY={
    f.ondblclick=()=>{if(f.classList.contains('open'))return;f.classList.remove('sel');f.classList.add('open');n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),400)};
   });
   startClock();
+ },
+
+ /* 오른쪽 클릭 2: 도령 색칠하기 */
+ paint(s){
+  const PAL=[['빨강','#F2665E'],['주황','#F59A3C'],['노랑','#F5CF4A'],['연두','#9CD86A'],['초록','#3DB57E'],['하늘','#7EC8F2'],['남색','#2E4A8F'],['분홍','#F7A8C4'],['보라','#A58BE0'],['갈색','#A9714B'],['회색','#B9B4BF'],['하양','#FFFFFF']];
+  const box=document.createElement('div');box.className='paint';
+  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button>';
+  arena.appendChild(box);
+  const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),img=box.querySelector('img'),done=box.querySelector('.pdone');
+  const N=800;let lab=null,outside=-1,painted=new Set(),menu=null,img2=null;
+  img.onload=()=>{
+   const t=document.createElement('canvas');t.width=t.height=N;const tc=t.getContext('2d');tc.drawImage(img,0,0,N,N);
+   const a=tc.getImageData(0,0,N,N).data;lab=new Int32Array(N*N).fill(-1);let id=0;
+   const wall=k=>a[k*4+3]>110;const q=new Int32Array(N*N);
+   for(let k=0;k<N*N;k++){if(lab[k]!==-1||wall(k))continue;let h=0,tl=0;q[tl++]=k;lab[k]=id;
+     while(h<tl){const c=q[h++],x=c%N,y=(c/N)|0;
+       if(x>0){const m=c-1;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(x<N-1){const m=c+1;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(y>0){const m=c-N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}
+       if(y<N-1){const m=c+N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}}
+     id++}
+   outside=lab[0];img2=ctx.createImageData(N,N);
+  };
+  if(img.complete)img.onload();
+  const at=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
+   if(x<0||y<0||x>=N||y>=N||!lab)return -1;
+   for(let d=0;d<4;d++)for(const [dx,dy] of [[0,0],[d,0],[-d,0],[0,d],[0,-d]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N&&lab[yy*N+xx]>=0)return lab[yy*N+xx]}
+   return -1};
+  const fill=(L,hex)=>{const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),d=img2.data;
+   const set=k=>{d[k*4]=r;d[k*4+1]=g;d[k*4+2]=b;d[k*4+3]=255};
+   for(let k=0;k<N*N;k++)if(lab[k]===L){set(k);const x=k%N;
+     if(x>0&&lab[k-1]===-1)set(k-1);if(x<N-1&&lab[k+1]===-1)set(k+1);if(k>=N&&lab[k-N]===-1)set(k-N);if(k<N*N-N&&lab[k+N]===-1)set(k+N)}
+   ctx.putImageData(img2,0,0)};
+  const closeMenu=()=>{if(menu){menu.remove();menu=null}};
+  cv.oncontextmenu=e=>{e.preventDefault();closeMenu();const L=at(e);
+   if(L<0||L===outside){say('도령 그림 안쪽에서 오른쪽 클릭해요');return}
+   const r=arena.getBoundingClientRect();menu=document.createElement('div');menu.className='cmenu cols';
+   menu.innerHTML=PAL.map(([n,c])=>`<button type="button" data-c="${c}"><i style="background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${n}</button>`).join('');
+   arena.appendChild(menu);let x=e.clientX-r.left,y=e.clientY-r.top;
+   if(x+menu.offsetWidth>r.width-8)x=r.width-menu.offsetWidth-8;if(y+menu.offsetHeight>r.height-8)y=r.height-menu.offsetHeight-8;
+   menu.style.left=x+'px';menu.style.top=y+'px';tick();
+   menu.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();closeMenu();fill(L,b.dataset.c);
+     if(!painted.has(L)){painted.add(L);const k=Math.min(painted.size,s.n);count(k,s.n);good();
+       if(painted.size===s.n){done.hidden=false;say('통과! 더 칠하고 다 칠했어요를 눌러요')}}else tick()})};
+  cv.onmousedown=e=>{if(e.button===0&&!menu){say('색칠은 오른쪽 버튼으로!')}};
+  const md=e=>{if(menu&&!e.target.closest('.cmenu'))closeMenu()};arena.addEventListener('mousedown',md);
+  done.onclick=()=>finish(s,{extra:`<span><small>칠한 곳</small>${painted.size}군데</span>`});
+  startClock();
+  cleanup=()=>arena.removeEventListener('mousedown',md);
  },
 
  /* 4. 오른쪽 클릭 */
