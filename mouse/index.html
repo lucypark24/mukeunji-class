@@ -117,19 +117,48 @@ main{flex:1;min-height:0;position:relative}
 .burst{position:absolute;border-radius:50%;border:4px solid var(--yellow);transform:translate(-50%,-50%);animation:burst .4s ease forwards;pointer-events:none}
 @keyframes burst{to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 
-/* 3. 링크 누르기: 한 화면씩 넘기는 웹 페이지 */
-.page{position:absolute;inset:clamp(14px,3vh,34px) clamp(14px,6vw,140px);background:#fff;border:2px solid #E4DAF5;border-radius:18px;box-shadow:0 10px 30px rgba(74,59,92,.08);display:flex;flex-direction:column;overflow:hidden}
-.page .ptop{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px;background:#F6F2FC;border-bottom:1px solid #E4DAF5;font-size:15px;color:var(--soft)}
+/* 3. 웹 페이지 미션: 가짜 웹 사이트에서 메뉴·체크칸·목록·팝업 다루기 */
+.page{position:absolute;inset:clamp(12px,2.4vh,28px) clamp(14px,5vw,120px);background:#fff;border:2px solid #E4DAF5;border-radius:18px;box-shadow:0 10px 30px rgba(74,59,92,.08);display:flex;flex-direction:column;overflow:hidden}
+.page .ptop{flex:none;display:flex;align-items:center;gap:8px;padding:9px 16px;background:#F6F2FC;border-bottom:1px solid #E4DAF5;font-size:14px;color:var(--soft)}
 .page .ptop i{width:11px;height:11px;border-radius:50%;background:#DCD3EA}
-.page .ptop b{margin-left:8px;font-weight:500}
-.page .pmsg{flex:none;text-align:center;font:400 clamp(20px,1.6vw,28px)/1.35 "Jua";padding:18px 16px 0}
-.page .pbody{flex:1;position:relative}
-.lk{position:absolute;color:#1A62C9;text-decoration:underline;text-underline-offset:.18em;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%)}
-.lk:hover{color:#8A4FC4}
-.startbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.lgrid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,auto)}
-.lgrid a{color:#1A62C9;text-decoration:underline;text-underline-offset:.15em;font-weight:700;text-align:center;line-height:1.1}
-.lgrid a:hover{color:#8A4FC4}
+.page .ptop span{margin-left:8px;background:#fff;border-radius:999px;padding:3px 14px;flex:1;max-width:420px}
+.mission{flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;background:#24867A;color:#fff;font:400 clamp(19px,1.45vw,26px)/1.3 "Jua"}
+.mission b{flex:none;font-weight:400;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.8em}
+.site{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;font-size:16px;color:#333}
+.snav{flex:none;display:flex;align-items:center;gap:4px;padding:10px 18px;border-bottom:1px solid #EEE}
+.snav strong{font:400 21px/1 "Jua";color:#24867A;margin-right:auto}
+.snav a{padding:8px 14px;border-radius:8px;color:#333;text-decoration:none;font-weight:500}
+.snav a:hover{background:#EEF7F5}
+.snav a.on{color:#24867A;box-shadow:inset 0 -3px 0 #24867A;border-radius:0}
+.sbody{flex:1;min-height:0;overflow:auto;padding:20px 26px;position:relative}
+.sbody h4{margin:0 0 10px;font-size:22px}
+.sbody p{margin:0 0 10px;line-height:1.7}
+.sfoot{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-top:1px solid #EEE;font-size:12px;color:#999}
+.sfoot a{color:#888}
+.site a{color:#1A62C9}
+.fakeimg{height:150px;border-radius:12px;background:linear-gradient(135deg,#DDF5E6,#E3F4FF);display:grid;place-items:center;color:#5A8;font:400 20px/1 "Jua";margin-bottom:12px}
+.tabs{display:flex;gap:2px;border-bottom:2px solid #DDD;margin-bottom:14px}
+.tabs button{border:1px solid #DDD;border-bottom:0;background:#F6F6F6;padding:8px 20px;border-radius:8px 8px 0 0;font-size:16px}
+.tabs button.on{background:#fff;font-weight:700;color:#24867A}
+.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;margin:6px 0 16px;max-width:620px}
+.chk label,.rad label{display:flex;align-items:center;gap:8px;font-size:18px;cursor:pointer}
+.chk input,.rad input{width:20px;height:20px;accent-color:#24867A;cursor:pointer}
+.rad{display:flex;gap:26px;margin:8px 0 16px}
+.sbtn{border:0;background:#24867A;color:#fff;border-radius:8px;padding:10px 20px;font-size:16px;font-weight:700}
+.sbody select{font-size:18px;padding:8px 12px;border-radius:8px;border:1px solid #BBB;min-width:200px}
+.sbody input[type=search]{font-size:17px;padding:10px 14px;border-radius:999px;border:1px solid #BBB;width:min(420px,100%)}
+.board{width:100%;border-collapse:collapse;font-size:14px}
+.board td{padding:7px 8px;border-bottom:1px solid #EEE}
+.board td:first-child{width:40px;color:#999;text-align:center}
+.board td:last-child{width:90px;color:#999}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:14px;font-size:14px}
+.pager a{padding:2px 6px}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.28);display:grid;place-items:center;z-index:5}
+.modal .mbox{background:#fff;border-radius:14px;width:min(440px,90%);padding:20px 22px 18px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.modal .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;line-height:1;color:#777;padding:4px 7px}
+.modal .ad{display:block;width:100%;border:0;border-radius:12px;background:#FF6B4A;color:#fff;font:400 26px/1 "Jua";padding:20px;margin:12px 0 10px}
+.modal .small{display:block;margin:0 auto;border:0;background:none;color:#999;font-size:13px;text-decoration:underline}
+.toTop{display:inline-block;margin-top:10px;font-size:14px}
 
 /* 3. 더블클릭: 폴더 */
 .folders{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(10px,2vw,30px);padding:clamp(16px,4vh,50px) clamp(16px,6vw,120px)}
@@ -212,7 +241,7 @@ main{flex:1;min-height:0;position:relative}
       <div class="intro">
         <div>
           <h1>마우스 <em>탐험대</em></h1>
-          <p>마우스 버튼 살펴보기부터 클릭, 링크 누르기, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지. 아홉 단계를 차례로 통과해 보세요.</p>
+          <p>마우스 버튼 살펴보기부터 클릭, 웹 페이지 미션, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기까지. 아홉 단계를 차례로 통과해 보세요.</p>
           <div class="row">
             <button class="big" type="button" id="goNext">1단계부터 시작</button>
             <span class="note" id="touchNote" hidden>마우스가 있는 컴퓨터에서 하면 모든 단계를 할 수 있어요.</span>
@@ -269,8 +298,8 @@ const STAGES=[
   rules:['검지는 왼쪽 버튼, 중지는 오른쪽 버튼 위에 살짝 올려요.','손바닥으로 마우스를 감싸듯 잡아요.','왼쪽 버튼, 오른쪽 버튼, 휠을 차례로 써 보세요.']},
  {id:'click',t:'클릭',d:'나타나는 과녁을 왼쪽 버튼으로 한 번 눌러요. 점점 작아져요.',how:'과녁을 왼쪽 버튼으로 한 번 누르세요.',c:'#FFE3EC',k:'#D9506B',n:15,
   rules:['과녁 위에 마우스 화살표를 올려요.','왼쪽 버튼을 한 번 "딸깍" 눌러요.','과녁 15개를 모두 맞히면 통과!']},
- {id:'link',t:'링크 누르기',d:'밑줄 있는 글자(링크)를 눌러 한 화면씩 나아가요. 갈수록 작아지고, 틀리면 뒤로 가요.',how:'밑줄 있는 글자를 찾아 누르세요.',c:'#E0F3F1',k:'#24867A',n:13,
-  rules:['밑줄이 그어진 글자가 링크예요. 누르면 다음 화면으로 가요.','링크 위에 올리면 화살표가 손 모양으로 바뀌어요. 그때 눌러요.','뒤로 갈수록 작아져요. 숫자 고르기에서 틀리면 두 화면 뒤로!']},
+ {id:'web',t:'웹 페이지 미션',d:'웹 사이트에서 메뉴, 팝업 닫기, 체크칸, 목록, 게시판을 다뤄요. 진짜 사이트에서 헤매지 않게!',how:'초록 띠에 적힌 미션대로 눌러요.',c:'#E0F3F1',k:'#24867A',n:12,
+  rules:['"탐험대 소식" 사이트에서 미션 12개를 해결해요.','초록 띠에 적힌 미션을 읽고, 그곳을 찾아 눌러요.','다른 곳을 누르면 도움말이 나와요. 광고 단추는 조심!']},
  {id:'dbl',t:'두 번 클릭',d:'폴더를 빠르게 두 번 눌러 열어요. 컴퓨터에서 파일을 열 때 쓰는 방법이에요.',how:'폴더를 왼쪽 버튼으로 빠르게 두 번 누르세요.',c:'#E3F4FF',k:'#3A78C9',n:8,
   rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
  {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
@@ -292,7 +321,7 @@ const DEMO={ /* 지도 카드 오른쪽 위 작은 그림 */
  drag:'<svg viewBox="0 0 56 56"><circle cx="16" cy="16" r="9" fill="#3DB57E"/><path d="M22 22l14 14" stroke="#2E8A57" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M30 34h20v10a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="none" stroke="#2E8A57" stroke-width="3"/></svg>',
  wheel:'<svg viewBox="0 0 56 56"><rect x="21" y="6" width="14" height="44" rx="7" fill="#fff" stroke="#4C6FD9" stroke-width="3"/><path d="M28 14v8M28 34v8" stroke="#4C6FD9" stroke-width="3" stroke-linecap="round"/></svg>',
  path:'<svg viewBox="0 0 56 56"><path d="M8 44C14 20 26 44 32 24S46 10 48 12" fill="none" stroke="#FFD9BF" stroke-width="10" stroke-linecap="round"/><circle cx="8" cy="44" r="5" fill="#3DB57E"/><circle cx="48" cy="12" r="5" fill="#F2665E"/></svg>',
- link:'<svg viewBox="0 0 56 56"><text x="28" y="30" text-anchor="middle" font-family="Jua" font-size="20" fill="#24867A">링크</text><path d="M10 37h36" stroke="#24867A" stroke-width="3" stroke-linecap="round"/><path d="M34 34l10 14 2-6 6-1z" fill="#fff" stroke="#4A3B5C" stroke-width="2" stroke-linejoin="round"/></svg>',
+ web:'<svg viewBox="0 0 56 56"><rect x="5" y="8" width="46" height="40" rx="6" fill="#fff" stroke="#24867A" stroke-width="3"/><path d="M5 18h46" stroke="#24867A" stroke-width="3"/><rect x="12" y="25" width="8" height="8" rx="2" fill="none" stroke="#24867A" stroke-width="2.5"/><path d="M24 29h18M12 40h30" stroke="#24867A" stroke-width="2.5" stroke-linecap="round"/></svg>',
  mix:'<svg viewBox="0 0 56 56"><rect x="4" y="8" width="22" height="18" rx="5" fill="#4C8DEB"/><rect x="30" y="18" width="22" height="18" rx="5" fill="#3DB57E"/><rect x="12" y="32" width="22" height="18" rx="5" fill="#F2665E"/></svg>'
 };
 
@@ -424,46 +453,78 @@ const PLAY={
   cleanup=()=>arena.removeEventListener('mousedown',md);
  },
 
- /* 링크 누르기 */
- link(s){
+ /* 웹 페이지 미션 */
+ web(s){
   const pg=document.createElement('div');pg.className='page';
-  pg.innerHTML='<div class="ptop"><i></i><i></i><i></i><b id="lkNo"></b></div><div class="pmsg" id="lkMsg"></div><div class="pbody" id="lkBody"></div>';
+  pg.innerHTML=`<div class="ptop"><i></i><i></i><i></i><span id="wAddr"></span></div><div class="mission"><b id="wNo"></b><span id="wMsg"></span></div>
+   <div class="site"><nav class="snav"><strong>탐험대 소식</strong>${['홈','지도','장비','게시판'].map(n=>`<a href="#" data-nav="${n}">${n}</a>`).join('')}</nav>
+   <div class="sbody" id="sb"></div><div class="sfoot" id="sf"></div></div>`;
   arena.appendChild(pg);
-  const R=()=>rnd(18,82);
-  const SCR=[
-   {t:'btn',m:'탐험을 떠나 볼까요? 가운데 단추를 누르세요.'},
-   {t:'pos',m:'밑줄 있는 글자가 링크예요. 오른쪽 링크를 누르세요.',w:'숲길로 가기',x:84,y:50,f:34},
-   {t:'pos',m:'이번엔 아래쪽이에요.',w:'다리 건너기',x:50,y:86,f:34},
-   {t:'pos',m:'이번엔 왼쪽이에요.',w:'동굴 들어가기',x:16,y:50,f:34},
-   {t:'pos',m:'오른쪽 위를 보세요.',w:'언덕 오르기',x:84,y:14,f:28},
-   {t:'pos',m:'조금 작아졌어요.',w:'샘물',x:50,y:50,f:22},
-   {t:'pos',m:'더 작아요. 어디 있을까요?',w:'보물 지도',f:17},
-   {t:'pos',m:'아주 작은 링크예요. 화살표가 손 모양이 되면 눌러요.',w:'열쇠',f:14},
-   {t:'grid',a:4,b:9,f:44},
-   {t:'grid',a:2,b:5,f:34},
-   {t:'grid',a:8,b:3,f:26},
-   {t:'grid',a:6,b:0,f:20},
-   {t:'grid',a:1,b:7,f:16}
+  const sb=$('sb'),sf=$('sf'),site=pg.querySelector('.site');
+  let i=0,miss=0,hint='';
+  const lorem='탐험대는 매주 토요일 아침에 모여 숲길과 언덕을 걸어요. 길을 걷다 본 나무와 새, 돌의 모양을 기록하고, 돌아와서 함께 지도를 그려요. 처음 오는 친구도 누구나 함께할 수 있어요.';
+  const foot='<span>© 탐험대 소식</span><span><a href="#">이용 약관</a> · <a href="#">도움말</a></span>';
+  const M=[
+   {m:"위 메뉴에서 '지도'를 누르세요.",nav:'홈',h:"위쪽 메뉴 줄에서 '지도'를 찾아요.",
+    b:()=>{sb.innerHTML=`<div class="fakeimg">탐험대 소식에 오신 것을 환영해요</div><h4>이번 주 소식</h4><p>${lorem}</p>`;navOk('지도')}},
+   {m:"공지 창이 떴어요. 오른쪽 위 ×를 눌러 닫으세요.",nav:'지도',h:"공지 창 오른쪽 위 작은 ×를 찾아요.",
+    b:()=>{sb.innerHTML=`<div class="fakeimg">탐험 지도</div><p>${lorem}</p>`;
+     modal(`<button class="x" type="button" data-ok="1" aria-label="닫기">×</button><h4>오늘의 공지</h4><p>이번 주에는 비가 올 수 있어요. 우산을 꼭 챙겨 주세요.</p>`)}},
+   {m:"지도 아래에서 '날씨' 탭을 누르세요.",nav:'지도',h:"회색 탭 세 개 중 '날씨'를 찾아요.",
+    b:()=>{sb.innerHTML=`<div class="tabs"><button type="button">지도</button><button type="button">사진</button><button type="button" data-ok="1">날씨</button></div><div class="fakeimg">탐험 지도</div>`;sb.querySelector('.tabs button').classList.add('on')}},
+   {m:"위 메뉴에서 '장비'를 누르세요.",nav:'지도',h:"위쪽 메뉴 줄에서 '장비'를 찾아요.",
+    b:()=>{sb.innerHTML=`<div class="tabs"><button type="button">지도</button><button type="button">사진</button><button type="button" class="on">날씨</button></div><h4>토요일 날씨</h4><p>아침에는 흐리고, 낮부터 맑아져요. 바람이 조금 불어요.</p>`;navOk('장비')}},
+   {m:"물통, 손전등, 모자에만 체크하고 '다 챙겼어요'를 누르세요.",nav:'장비',h:"네모 칸을 눌러 체크해요. 다 하면 초록 단추!",
+    b:()=>{const it=['물통','과자','손전등','게임기','모자','베개'];
+     sb.innerHTML=`<h4>챙길 물건</h4><div class="chk">${it.map(t=>`<label><input type="checkbox" value="${t}">${t}</label>`).join('')}</div><button class="sbtn" type="button" id="wDone">다 챙겼어요</button>`;
+     $('wDone').dataset.h=1;$('wDone').onclick=()=>{const v=[...sb.querySelectorAll('input:checked')].map(x=>x.value).sort().join();v===['물통','손전등','모자'].sort().join()?ok():no('물통, 손전등, 모자에만 체크했나요?')}}},
+   {m:"'출발 요일' 목록을 열어 '토요일'을 고르세요.",nav:'장비',h:"네모 목록 칸을 누르면 아래로 펼쳐져요.",
+    b:()=>{sb.innerHTML=`<h4>출발 요일</h4><select id="wSel"><option>골라 주세요</option>${['월요일','화요일','수요일','목요일','금요일','토요일','일요일'].map(d=>`<option>${d}</option>`).join('')}</select>`;
+     $('wSel').onchange=e=>{e.target.value==='토요일'?ok():no('토요일을 골라요')}}},
+   {m:"함께할 모둠으로 '별 모둠'에 동그라미를 고르세요.",nav:'장비',h:"동그라미 단추 중 '별 모둠'을 눌러요.",
+    b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><div class="rad">${['해 모둠','달 모둠','별 모둠','구름 모둠'].map(t=>`<label><input type="radio" name="g" value="${t}">${t}</label>`).join('')}</div>`;
+     sb.querySelectorAll('input').forEach(r=>r.onchange=()=>{r.value==='별 모둠'?ok():no('별 모둠을 골라요')})}},
+   {m:"광고 창이 떴어요. 큰 단추 말고, 작은 '닫기'를 누르세요.",nav:'장비',h:"큰 단추는 광고예요. 아래 작은 글자를 찾아요.",
+    b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;
+     modal(`<h4>축하합니다!</h4><p>지금 누르면 선물을 드려요.</p><button class="ad" type="button" data-bad="1">무료 선물 받기</button><button class="small" type="button" data-ok="1">닫기</button>`)}},
+   {m:"위 메뉴에서 '게시판'을 누르세요.",nav:'장비',h:"위쪽 메뉴 줄에서 '게시판'을 찾아요.",
+    b:()=>{sb.innerHTML=`<h4>모둠 고르기</h4><p>별 모둠을 골랐어요.</p>`;navOk('게시판')}},
+   {m:"게시판 아래 쪽 번호에서 3을 누르세요.",nav:'게시판',h:"글 목록 맨 아래 작은 숫자들을 봐요.",
+    b:()=>{board(1);sb.querySelector('.pager').querySelectorAll('a').forEach(a=>{if(a.textContent==='3')a.dataset.ok=1})}},
+   {m:"'보물 지도를 찾았어요' 글을 누르세요.",nav:'게시판',h:"글 제목들 사이에서 찾아요.",
+    b:()=>{board(3,'보물 지도를 찾았어요')}},
+   {m:"글을 끝까지 내려서 '맨 위로'를 누르고, 맨 아래 작은 '탐험 끝내기'를 누르세요.",nav:'게시판',h:"휠을 굴려 글 끝까지 내려가요.",
+    b:()=>{let top=false;
+     sb.innerHTML=`<h4>보물 지도를 찾았어요</h4>${Array(6).fill(`<p>${lorem}</p>`).join('')}<a href="#" class="toTop" id="wTop">맨 위로</a>`;
+     $('wTop').dataset.h=1;$('wTop').onclick=e=>{e.preventDefault();sb.scrollTo({top:0,behavior:'smooth'});top=true;tick();say('좋아요! 이제 맨 아래 작은 글자예요')};
+     sf.innerHTML=foot.replace('<span>© 탐험대 소식</span>','<span>© 탐험대 소식 · <a href="#" id="wEnd">탐험 끝내기</a></span>');
+     $('wEnd').dataset.h=1;$('wEnd').onclick=e=>{e.preventDefault();top?ok():no("먼저 글 끝의 '맨 위로'를 눌러요")}}}
   ];
-  let i=0;
-  const go=()=>{i++;count(i,s.n);tick();if(i>=SCR.length){finish(s);return}render()};
-  const back=()=>{bad();i=Math.max(8,i-2);count(i,s.n);say('앗! 두 화면 뒤로 가요');render()};
-  function render(){
-   const c=SCR[i],body=$('lkBody');$('lkNo').textContent=`링크 연습 ${i+1} / ${SCR.length}`;
-   if(c.t==='btn'){$('lkMsg').textContent=c.m;body.innerHTML='<button class="big startbtn" type="button">출발!</button>';body.querySelector('button').onclick=go;return}
-   if(c.t==='pos'){$('lkMsg').textContent=c.m;
-     body.innerHTML=`<a href="#" class="lk" style="left:${c.x??R()}%;top:${c.y??R()}%;font-size:${c.f}px">${c.w}</a>`;
-     body.querySelector('a').onclick=e=>{e.preventDefault();go()};return}
-   const josa=n=>'013678'.includes(n)?'을':'를';
-   $('lkMsg').innerHTML=`숫자 <b style="color:#1A62C9">${c.a}</b>${josa(c.a)} 누르세요. ${c.b}${josa(c.b)} 누르면 두 화면 뒤로!`;
-   const k=Math.random()*9|0,gap=Math.round(c.f*.35);
-   body.innerHTML=`<div class="lgrid" style="gap:${gap}px ${gap*1.6}px;font-size:${c.f}px">`+[...Array(9)].map((_,j)=>`<a href="#" data-ok="${j===k?1:0}">${j===k?c.a:c.b}</a>`).join('')+'</div>';
-   body.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();a.dataset.ok==='1'?go():back()});
+  function navOk(n){site.querySelector(`.snav a[data-nav="${n}"]`).dataset.ok=1}
+  function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox">${html}</div>`;site.appendChild(m)}
+  function board(page,want){
+   const T=['이번 주 모임 장소','새로 온 친구 인사','숲길에서 본 딱따구리','비 오는 날 준비물','언덕 위 사진 모음','지난주 탐험 기록','돌멩이 모양 비교','다음 달 탐험 계획','도토리 세기 결과','보물 지도를 찾았어요'];
+   const rows=(page===1?T.slice(0,8):shuffle(T.slice()).slice(0,8)).map((t,k)=>`<tr><td>${(page===1?40:24)-k}</td><td><a href="#"${t===want?' data-ok="1"':''}>${t}</a></td><td>12.${10-k%5}</td></tr>`);
+   if(want&&!rows.join('').includes(want))rows[3]=`<tr><td>21</td><td><a href="#" data-ok="1">${want}</a></td><td>12.07</td></tr>`;
+   sb.innerHTML=`<h4>게시판</h4><table class="board">${rows.join('')}</table><div class="pager"><a href="#">&lt;</a>${[1,2,3,4,5].map(n=>n===page?`<b>${n}</b>`:`<a href="#">${n}</a>`).join('')}<a href="#">&gt;</a></div>`;
   }
-  arena.addEventListener('click',stop,true);
-  function stop(e){const a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()}
+  function render(){
+   const c=M[i];hint=c.h;site.querySelectorAll('.modal').forEach(x=>x.remove());
+   site.querySelectorAll('.snav a').forEach(a=>{a.classList.toggle('on',a.dataset.nav===c.nav);delete a.dataset.ok});
+   $('wNo').textContent=`미션 ${i+1}`;$('wMsg').textContent=c.m;$('wAddr').textContent='탐험대소식.예시/'+c.nav;
+   sf.innerHTML=foot;sb.scrollTop=0;c.b();
+  }
+  function ok(){i++;count(i,s.n);good();if(i>=M.length){finish(s,{extra:`<span><small>헛누름</small>${miss}번</span>`});return}setTimeout(render,250)}
+  function no(msg){miss++;bad();say(msg||hint)}
+  site.addEventListener('click',e=>{
+   const el=e.target.closest('a,button');if(!el)return;
+   if(el.tagName==='A')e.preventDefault();
+   if(el.dataset.h)return;
+   if(el.dataset.ok){ok();return}
+   if(el.dataset.bad){no('그건 광고 단추예요! 작은 닫기를 찾아요');return}
+   no();
+  });
   render();startClock();
-  cleanup=()=>arena.removeEventListener('click',stop,true);
  },
 
  /* 3. 두 번 클릭 */
