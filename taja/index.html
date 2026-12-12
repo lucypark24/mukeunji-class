@@ -403,6 +403,7 @@ td .bar{width:100%;min-width:70px}
     <div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h2 class="ttl" id="fTitle">명예의 전당</h2><p class="lead" id="fLead" style="margin:0"></p></div><span class="sp"></span>
       <div class="seg" id="fTab"><button type="button" data-v="fame" aria-pressed="true">명예의 전당</button><button type="button" data-v="stu" aria-pressed="false">학생별 기록</button></div></div>
     <div class="bookbar" id="bookBar" hidden></div>
+    <div class="row" id="fSchool" style="margin-top:12px;gap:10px" hidden></div>
     <div id="fFame">
       <div class="row" style="margin-top:14px"><span class="sp"></span><div class="seg" id="fSort"><button type="button" data-v="date" aria-pressed="true">최근순</button><button type="button" data-v="cpm" aria-pressed="false">타수순</button></div></div>
       <div class="champ" id="fTop"></div>
@@ -420,6 +421,8 @@ td .bar{width:100%;min-width:70px}
     <h2 class="ttl" id="tsTitle">시험 만들기</h2>
     <p class="lead">시험 내용을 고르고 방을 만들면 방 번호와 학생용 링크가 나와요.</p>
     <div class="tset"><div id="teachPick"></div><aside class="preview"><h3>시험지 미리보기</h3><div class="pv" id="teachPv"></div></aside></div>
+    <label class="f" for="tSchool">학교·반 <span class="small" style="font-weight:400">명예의 전당에서 학교별로 나눠 볼 때 써요</span></label>
+    <input type="text" id="tSchool" maxlength="20" list="tSchoolList" autocomplete="off" placeholder="예: 천안초 6-2" style="max-width:360px"><datalist id="tSchoolList"></datalist>
     <p class="err" id="tErr" role="alert"></p>
     <div class="row"><button class="btn pri lg" type="button" id="makeRoom">방 만들기</button><button class="btn lg" type="button" id="reopenRoom" hidden>이전 방 다시 열기</button><button class="btn lg" type="button" id="backRoom" hidden>방으로 돌아가기</button></div>
   </section>
@@ -941,8 +944,9 @@ async function makeRoom(test,code){
     if(!code){ for(let k=0;k<20;k++){ const c=String(100000+Math.floor(Math.random()*900000)); if(!(await Net.get(`rooms/${c}/info`))){code=c;break} } }
     const old=await Net.get(`rooms/${code}/info`);
     if(old&&old.owner!==uid){err.textContent='이 방은 다른 기기에서 만든 방이라 열 수 없어요. 새 방을 만들어 주세요.';return}
-    if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,created:Net.now()});
-    else if(test) await Net.update(`rooms/${code}/info`,{test,status:'wait'});
+    const school=$('#tSchool').value.trim(); store.set('taja-school',school);
+    if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,school,created:Net.now()});
+    else if(test) await Net.update(`rooms/${code}/info`,{test,school,status:'wait'});
     store.set('taja-myroom',code); TR.changing=null; openRoom(code); Book.start().then(famePublish);
   }catch(x){ err.textContent='방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.' }
   finally{ $('#makeRoom').disabled=false }
@@ -989,6 +993,8 @@ function drawRoom(){
   if(st==='run'&&all.length&&doneN===all.length) endTest();
 }
 function endTest(){ if(TR.info?.status==='run') Net.update(`rooms/${TR.code}/info`,{status:'end',endAt:Net.now()}) }
+function fillSchools(){ $('#tSchoolList').innerHTML=schoolsOf().map(x=>`<option value="${esc(x)}">`).join(''); if(!$('#tSchool').value) $('#tSchool').value=store.get('taja-school','') }
+fillSchools();
 $('#makeRoom').onclick=()=>makeRoom(buildTest(pick.teach),TR.changing||null);
 $('#backRoom').onclick=()=>{ const c=TR.changing; TR.changing=null; if(c) openRoom(c) };
 $('#reopenRoom').onclick=async()=>{ const c=store.get('taja-myroom',null); if(!c) return; await ready(); const i=await Net.get(`rooms/${c}/info`); if(!i){$('#tErr').textContent='이전 방이 없어요. 새로 만들어 주세요.';return} makeRoom(null,c) };
@@ -1027,7 +1033,10 @@ const roundKey=(code,info)=>code+'#'+(info.created||0)+'#'+info.round;
 const nkey=n=>String(n).trim().replace(/[.#$\[\]\/]/g,'_')||'_';
 function fameList(){ return store.get('taja-fame',[]) }
 function histList(){ return store.get('taja-hist',[]) }
-function histByName(){ const m={}; histList().forEach(h=>h.res.forEach(r=>{(m[nkey(r.name)]=m[nkey(r.name)]||{name:r.name,rows:[]}).rows.push({k:h.k,d:h.date,ts:h.ts,t:h.title,n:h.n,r:r.rank,c:r.cpm,a:r.acc,o:r.typos,x:r.done?1:0})})); Object.values(m).forEach(v=>v.rows.sort((a,b)=>a.ts-b.ts)); return m }
+let fameSchool='';
+function schoolsOf(){ const seen=new Map(); histList().concat(fameList()).forEach(x=>{ if(x.school&&!seen.has(x.school)) seen.set(x.school,x.ts||0) }); return [...seen.keys()] }
+const inSchool=x=>!fameSchool||x.school===fameSchool;
+function histByName(){ const m={}; histList().filter(inSchool).forEach(h=>h.res.forEach(r=>{(m[nkey(r.name)]=m[nkey(r.name)]||{name:r.name,rows:[]}).rows.push({k:h.k,d:h.date,ts:h.ts,t:h.title,n:h.n,r:r.rank,c:r.cpm,a:r.acc,o:r.typos,x:r.done?1:0})})); Object.values(m).forEach(v=>v.rows.sort((a,b)=>a.ts-b.ts)); return m }
 function famePublish(){ if(!TR.code) return; const hb=histByName(), hist={}; Object.entries(hb).forEach(([k,v])=>{hist[k]=v.rows.slice(-20)}); Net.update(`rooms/${TR.code}/info`,{fame:fameList().slice(0,40),hist}) }
 const today=()=>{const d=new Date();return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
 function recordChampion(info){
@@ -1035,13 +1044,13 @@ function recordChampion(info){
   const r=ranked(TR.players,info.round);
   const hist=histList();
   if(r.length&&!hist.some(h=>h.k===key)){
-    const h={k:key,date,ts,title:info.test.title,kind:info.test.kind,n:r.length,res:r.map((p,i)=>({name:p.name,rank:i+1,cpm:+p.cpm||0,acc:+p.acc||0,typos:+p.typos||0,time:+p.time||0,done:p.state==='done'}))};
+    const h={k:key,date,ts,school:info.school||'',title:info.test.title,kind:info.test.kind,n:r.length,res:r.map((p,i)=>({name:p.name,rank:i+1,cpm:+p.cpm||0,acc:+p.acc||0,typos:+p.typos||0,time:+p.time||0,done:p.state==='done'}))};
     hist.unshift(h); store.set('taja-hist',hist); Book.queue('hist',key,h); changed=true;
   }
   const list=fameList(); const done=r.filter(p=>p.state==='done');
   if(done.length&&!list.some(f=>f.key===key||f.key.startsWith(key+'-'))){
     const top=done.filter(p=>(p.cpm||0)===(done[0].cpm||0)&&(p.acc||0)===(done[0].acc||0));
-    top.forEach((p,i)=>{const f={key:key+(i?'-'+i:''),name:p.name,cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts}; list.unshift(f); Book.queue('fame',f.key,f)});
+    top.forEach((p,i)=>{const f={key:key+(i?'-'+i:''),name:p.name,school:info.school||'',cpm:+p.cpm||0,acc:+p.acc||0,title:info.test.title,kind:info.test.kind,date,ts}; list.unshift(f); Book.queue('fame',f.key,f)});
     store.set('taja-fame',list); changed=true;
   }
   if(changed){ famePublish(); Book.flush() }
@@ -1101,7 +1110,7 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
   /* 선생님이 정한 이름 + 비밀번호로 기록장 열기 (없으면 새로 만듦). 같은 이름·비밀번호면 어느 컴퓨터에서든 같은 기록장 */
   async open(nm,pw){
     nm=String(nm||'').trim(); pw=String(pw||'').trim(); this.err='';
-    if(!nm){ this.err='기록장 이름을 넣어 주세요.'; return drawBook() }
+    if(!nm){ this.err='선생님 이름을 넣어 주세요.'; return drawBook() }
     if(pw.length<4){ this.err='비밀번호는 4글자 이상으로 정해 주세요.'; return drawBook() }
     const id=await bookIdOf(nm,pw);
     if(id===this.id&&this.state==='on'){ this.ui=''; return drawBook() }
@@ -1120,26 +1129,27 @@ const Book={id:store.get('taja-book',null),meta:null,off:null,state:'off',ui:'',
   use(id){ this.off&&this.off(); this.off=null; this.id=id; this.meta=null; this.ui=''; store.set('taja-book',id); store.set('taja-fame',[]); store.set('taja-hist',[]); store.set('taja-moved',true); this.state='off'; refreshFame(); this.start().then(famePublish) },
   del(key){ const k=fbKey(key); store.set('taja-fame',fameList().filter(f=>f.key!==key)); this.queue('fame',k,null); this.flush(); famePublish(); refreshFame() }
 };
-function bookLabel(){ const m=Book.meta||{}; return m.auto||!m.name?'<b>이 컴퓨터의 기록장</b>':'<b>'+esc(m.name)+'</b>' }
+function bookTitle(n){ n=String(n||'').trim(); return !n?'':/선생님$/.test(n)?n+'의 기록장':n+' 선생님의 기록장' }
+function bookLabel(){ const m=Book.meta||{}; return m.auto||!m.name?'<b>이 컴퓨터의 기록장</b>':'<b>'+esc(bookTitle(m.name))+'</b>' }
 function drawBookLine(){ const el=$('#trBook'); if(!el) return;
-  el.innerHTML=Book.state==='on'?(Book.meta&&Book.meta.auto?'기록은 이 컴퓨터의 기록장에 쌓여요. 명예의 전당에서 기록장 이름과 비밀번호를 정하면 다른 컴퓨터에서도 볼 수 있어요.':'명예의 전당·학생별 기록은 기록장 '+bookLabel()+'에 계속 쌓여요.'):Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
+  el.innerHTML=Book.state==='on'?(Book.meta&&Book.meta.auto?'기록은 이 컴퓨터의 기록장에 쌓여요. 명예의 전당에서 선생님 이름과 비밀번호를 정하면 다른 컴퓨터에서도 볼 수 있어요.':'명예의 전당·학생별 기록은 '+bookLabel()+'에 계속 쌓여요.'+(TR.info&&TR.info.school?' 학교·반: <b>'+esc(TR.info.school)+'</b>':'')):Book.state==='err'?'기록장에 연결하지 못해서 지금 기록은 이 컴퓨터에만 저장돼요.':'' }
 function drawBook(){
   drawBookLine();
   const bar=$('#bookBar'); if(!bar) return;
   const student=Room.code&&!Room.teacher; bar.hidden=!!student; if(student) return;
   bar.classList.toggle('bad',Book.state==='err');
   const auto=Book.state==='on'&&Book.meta&&Book.meta.auto;
-  const form=`<input type="text" class="bnm" id="bkName" maxlength="30" placeholder="기록장 이름 (예: 묵은지)" aria-label="기록장 이름" autocomplete="off"><input type="password" class="bnm bpw" id="bkPw" maxlength="30" placeholder="비밀번호 (4글자 이상)" aria-label="기록장 비밀번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.ui==='open'?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
+  const form=`<input type="text" class="bnm" id="bkName" maxlength="30" placeholder="선생님 이름 (예: 묵은지)" aria-label="선생님 이름" autocomplete="off"><input type="password" class="bnm bpw" id="bkPw" maxlength="30" placeholder="비밀번호 (4글자 이상)" aria-label="기록장 비밀번호" autocomplete="off"><button class="btn pri" type="button" data-bk="go">열기</button>${Book.ui==='open'?'<button class="btn" type="button" data-bk="cancel">취소</button>':''}`;
   const err=Book.err?`<span class="msg" style="color:var(--bad);font-weight:700">${esc(Book.err)}</span>`:'';
   const note=Book.notice?`<span class="msg" style="color:var(--ink);font-weight:700">${esc(Book.notice)}</span>`:'';
   const demo=Net.demo?'<span class="msg">미리보기 모드라 이 브라우저 안에만 저장돼요. 사이트 주소에서는 인터넷에 저장돼요.</span>':'';
   let h;
-  if(Book.ui==='open') h=`<span>기록장 이름과 비밀번호를 넣어 주세요. 처음 쓰는 이름이면 새로 만들어져요.</span>${form}${err}`;
-  else if(auto) h=`<span>기록장 이름과 비밀번호를 정해 두면 다른 컴퓨터에서도 그대로 이어서 볼 수 있어요. 지금까지 기록도 함께 옮겨져요.</span>${form}${err}${demo}`;
-  else if(Book.state==='on') h=`<span>기록장</span><span class="bid">${esc(Book.meta?.name||'')}</span><span class="sp"></span><button class="btn" type="button" data-bk="open">다른 기록장 열기</button>${note}<span class="msg">기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 이름과 비밀번호만 넣으면 돼요.</span>${demo}`;
+  if(Book.ui==='open') h=`<span>선생님 이름과 비밀번호를 넣어 주세요. 선생님마다 기록장이 따로 생기고, 처음 쓰는 이름이면 새로 만들어져요.</span>${form}${err}`;
+  else if(auto) h=`<span>선생님 이름과 비밀번호를 정해 두면 선생님 기록장이 생겨서 다른 컴퓨터에서도 그대로 이어서 볼 수 있어요. 지금까지 기록도 함께 옮겨져요.</span>${form}${err}${demo}`;
+  else if(Book.state==='on') h=`<span class="bid">${esc(bookTitle(Book.meta?.name||''))}</span><span class="sp"></span><button class="btn" type="button" data-bk="open">다른 기록장 열기</button>${note}<span class="msg">기록은 인터넷에 저장돼서 계속 쌓여요. 다른 컴퓨터에서는 이 이름과 비밀번호만 넣으면 돼요.</span>${demo}`;
   else if(Book.state==='wait') h='<span>기록장에 연결하는 중...</span>';
   else if(Book.state==='err') h=`<span>기록장에 연결하지 못했어요. 지금 기록은 이 컴퓨터에만 저장되고, 연결되면 자동으로 올라가요.</span><span class="sp"></span><button class="btn" type="button" data-bk="retry">다시 연결</button>`;
-  else h=`<span>기록장 이름과 비밀번호를 정해 주세요. 어느 컴퓨터에서든 같은 이름과 비밀번호를 넣으면 기록이 이어져요.</span>${form}${err}`;
+  else h=`<span>선생님 이름과 비밀번호를 정해 주세요. 선생님마다 기록장이 따로 생겨요. 어느 컴퓨터에서든 같은 이름과 비밀번호를 넣으면 기록이 이어져요.</span>${form}${err}`;
   bar.innerHTML=h;
 }
 $('#bookBar').addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(!b) return; const a=b.dataset.bk;
@@ -1149,29 +1159,37 @@ $('#bookBar').addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'
   if(a==='retry'){Book.state='off';Book.start()} });
 $('#bookBar').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='bkName'||e.target.id==='bkPw')) Book.open($('#bkName').value,$('#bkPw').value) });
 function refreshFame(){ drawBook(); if(!$('#v-fame').hidden) renderFame(); if(TR.code&&!$('#v-troom').hidden) drawRoom() }
+function drawSchoolBar(){
+  const list=schoolsOf(); if(fameSchool&&!list.includes(fameSchool)) fameSchool='';
+  const bar=$('#fSchool'); bar.hidden=!list.length;
+  bar.innerHTML=list.length?`<span class="small" style="font-weight:700">학교·반</span><div class="seg">${['',...list].map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="${x===fameSchool}">${x?esc(x):'전체'}</button>`).join('')}</div>`:'';
+}
 function renderFame(){
+  drawSchoolBar();
   document.querySelectorAll('#fTab button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameTab)));
   $('#fFame').hidden=fameTab!=='fame'; $('#fStu').hidden=fameTab!=='stu';
   if(fameTab==='stu') return renderStu();
   $('#fTitle').textContent='명예의 전당';
   const own=fameList(); const fromRoom=!own.length&&Room.info?.fame?Room.info.fame:null;
-  const list=(fromRoom||own).slice();
+  const list=(fromRoom||own).filter(inSchool);
   $('#fTools').hidden=!own.length;
   $('#fLead').textContent=fromRoom?'우리 반 선생님이 기록한 1등들이에요.':'시험이 끝나면 1등 기록이 자동으로 올라가요.';
   document.querySelectorAll('#fSort button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fameSort)));
+  if(!list.length&&fameSchool){ $('#fTop').hidden=true; $('#fList').innerHTML='<div class="empty">'+esc(fameSchool)+'에서 올라온 1등 기록이 아직 없어요.</div>'; return }
   if(!list.length){ $('#fTop').hidden=true; $('#fList').innerHTML='<div class="empty">아직 기록이 없어요.<br>선생님 화면에서 시험을 끝내면 1등 학생이 여기에 올라가요.</div>'; return }
   const best=list.slice().sort((a,b)=>b.cpm-a.cpm||b.acc-a.acc)[0];
   $('#fTop').hidden=false;
   $('#fTop').innerHTML=`<img src="assets/best.png" alt=""><div><small>최고 기록 보유자</small><div class="nm">${esc(best.name)}</div><div class="rec">${esc(best.date)} · ${esc(best.title)} · 정확도 ${+best.acc}%</div></div><div class="v">${+best.cpm}<span>타/분</span></div>`;
+  const showSch=!fameSchool&&list.some(f=>f.school);
   if(fameSort==='cpm') list.sort((a,b)=>b.cpm-a.cpm||b.acc-a.acc); else list.sort((a,b)=>(b.ts||0)-(a.ts||0));
-  $('#fList').innerHTML=`<div class="tbl"><table><thead><tr><th style="width:56px"></th><th>날짜</th><th>이름</th><th>시험</th><th class="n">타수</th><th class="n">정확도</th>${fromRoom?'':'<th style="width:44px"></th>'}</tr></thead><tbody>${
-    list.map((f,i)=>`<tr><td><span class="${fameSort==='cpm'&&i<3?'medal m'+(i+1):'crown'}">${fameSort==='cpm'?i+1:'1'}</span></td><td class="num">${esc(f.date)}</td><td><b>${esc(f.name)}</b></td><td>${esc(f.title)}</td><td class="n"><b>${+f.cpm}</b></td><td class="n">${+f.acc}%</td>${fromRoom?'':`<td><button class="xbtn" type="button" data-del="${esc(f.key)}" aria-label="${esc(f.name)} 기록 지우기">×</button></td>`}</tr>`).join('')
+  $('#fList').innerHTML=`<div class="tbl"><table><thead><tr><th style="width:56px"></th><th>날짜</th>${showSch?'<th>학교·반</th>':''}<th>이름</th><th>시험</th><th class="n">타수</th><th class="n">정확도</th>${fromRoom?'':'<th style="width:44px"></th>'}</tr></thead><tbody>${
+    list.map((f,i)=>`<tr><td><span class="${fameSort==='cpm'&&i<3?'medal m'+(i+1):'crown'}">${fameSort==='cpm'?i+1:'1'}</span></td><td class="num">${esc(f.date)}</td>${showSch?`<td>${esc(f.school||'')}</td>`:''}<td><b>${esc(f.name)}</b></td><td>${esc(f.title)}</td><td class="n"><b>${+f.cpm}</b></td><td class="n">${+f.acc}%</td>${fromRoom?'':`<td><button class="xbtn" type="button" data-del="${esc(f.key)}" aria-label="${esc(f.name)} 기록 지우기">×</button></td>`}</tr>`).join('')
   }</tbody></table></div>`;
 }
 let stuPick=null;
 function diffTag(v,unit){ if(v==null||!isFinite(v)||v===0) return ''; return v>0?`<span class="up">▲${v}${unit}</span>`:`<span class="dn">▼${-v}${unit}</span>` }
 function renderStu(){
-  const own=histList().length?histByName():null;
+  const own=histList().length?histByName():null; if(own&&!Object.keys(own).length){ $('#stuPickRow').hidden=true; $('#fLead').textContent=''; $('#stuBody').innerHTML='<div class="empty">'+esc(fameSchool)+' 학생 기록이 아직 없어요.</div>'; return }
   const mine=!own&&Room.code&&!Room.teacher&&Room.info?.hist?Room.info.hist[nkey(Room.name)]:null;
   $('#fTitle').textContent=own?'학생별 기록':'나의 기록';
   $('#stuPickRow').hidden=!own;
@@ -1197,12 +1215,13 @@ function renderStu(){
         return `<tr><td class="num">${esc(r.d)} <span class="small">${r.ts?new Date(r.ts).toTimeString().slice(0,5):''}</span></td><td>${esc(r.t)}${r.x?'':' <span class="small">(미제출)</span>'}</td><td class="n"><b>${+r.r}</b> / ${+r.n}</td><td><div class="cbar"><b class="num" style="min-width:3.2em">${+r.c||0}</b><div class="bar"><i style="width:${best?Math.round((+r.c||0)/best*100):0}%"></i></div></div></td><td class="n">${prev?diffTag((+r.c||0)-(+prev.c||0),'타')||'<span class="small">같음</span>':'<span class="small">첫 기록</span>'}</td><td class="n">${+r.a||0}%</td></tr>`}).join('')
     }</tbody></table></div>`;
 }
+$('#fSchool').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameSchool=b.dataset.v;stuPick=null;renderFame()};
 $('#fTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameTab=b.dataset.v;renderFame()};
 $('#stuSel').onchange=e=>{stuPick=e.target.value;renderStu()};
-$('#stuCopy').onclick=()=>{ const rows=[['날짜','이름','시험','등수','참여 인원','타수','정확도','오타']]; histList().slice().reverse().forEach(h=>h.res.forEach(r=>rows.push([h.date,r.name,h.title,r.rank,h.n,r.cpm,r.acc+'%',r.typos]))); copyText(rows.map(x=>x.join('\t')).join('\n'),$('#stuCopy'),'전체 기록 복사') };
+$('#stuCopy').onclick=()=>{ const rows=[['날짜','학교·반','이름','시험','등수','참여 인원','타수','정확도','오타']]; histList().filter(inSchool).slice().reverse().forEach(h=>h.res.forEach(r=>rows.push([h.date,h.school||'',r.name,h.title,r.rank,h.n,r.cpm,r.acc+'%',r.typos]))); copyText(rows.map(x=>x.join('\t')).join('\n'),$('#stuCopy'),'전체 기록 복사') };
 $('#fSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;fameSort=b.dataset.v;renderFame()};
 $('#fList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;Book.del(b.dataset.del)};
-$('#fCopy').onclick=()=>copyText(['날짜\t이름\t시험\t타수\t정확도'].concat(fameList().map(f=>[f.date,f.name,f.title,f.cpm,f.acc+'%'].join('\t'))).join('\n'),$('#fCopy'),'기록 복사');
+$('#fCopy').onclick=()=>copyText(['날짜\t학교·반\t이름\t시험\t타수\t정확도'].concat(fameList().filter(inSchool).map(f=>[f.date,f.school||'',f.name,f.title,f.cpm,f.acc+'%'].join('\t'))).join('\n'),$('#fCopy'),'기록 복사');
 
 /* ===== 시작 ===== */
 const q=new URLSearchParams(location.search); const qr=(q.get('room')||'').replace(/\D/g,'').slice(0,6);
