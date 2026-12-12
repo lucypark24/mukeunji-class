@@ -47,10 +47,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .fly img{height:26px}
 @keyframes fly{to{transform:translateY(-90px);opacity:0}}
 /* 가게 */
-.store{padding:14px;gap:8px;overflow:auto}
+.store{padding:14px;gap:10px;overflow:auto}
 .store h2{margin:2px 6px 4px;font:400 22px/1.2 "Jua"}
-.it{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:8px 10px;background:#FFFCF5;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
-.it img{width:56px;height:56px;object-fit:contain}
+.it{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#FFFCF5;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.it>img{width:78px;height:78px;object-fit:contain}
 .it b{display:block;font:400 19px/1.2 "Jua"}
 .it small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
 .it .cost{display:flex;align-items:center;gap:4px;font:400 20px/1 "Jua";color:var(--ink)}
@@ -65,6 +65,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 .screen{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:rgba(251,246,234,.78)}
 .card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 14px 36px rgba(61,42,33,.15);max-width:min(92vw,480px)}
 .card img{height:150px}
+.endpics{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.endpics img{height:140px}
 .card h2{margin:6px 0;font:400 34px/1.2 "Jua"}
 .card p{margin:4px 0 14px;color:var(--soft)}
 .big{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;border:0;background:var(--lav);color:#fff;font:400 22px/1 "Jua";box-shadow:0 5px 0 #141F42;cursor:pointer}
@@ -85,8 +87,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
   <button class="rice" id="rice" type="button" aria-label="떡 치기"><img src="assets/tk-rice.webp" alt=""></button><div class="tip">떡을 콕콕 누르면 엽전이 생겨요</div></section>
  <section class="panel store"><h2>떡집 살림</h2><div id="items"></div></section>
  <div class="say" id="say"></div>
- <div class="screen" id="start"><div class="card"><img src="assets/tk-shop1.webp" alt="초가 떡집"><h2>도령의 떡집 키우기</h2><p>떡을 콕콕 눌러 엽전을 모으고, 떡집 살림을 사서 저절로 떡이 팔리게 해요.<br>초가 떡집을 <b>큰 한옥 떡집</b>으로 키우면 성공!</p><button class="big" id="go" type="button">떡집 열기</button><p style="margin:12px 0 0;font-size:14px" id="bestline"></p></div></div>
- <div class="screen" id="end" hidden><div class="card"><img src="assets/tk-shop3.webp" alt="큰 한옥 떡집"><h2 id="endt">큰 한옥 떡집 완성!</h2><div class="stats"><span>걸린 시간<b id="e1">0:00</b></span><span>떡 누른 횟수<b id="e2">0</b></span><span>산 살림<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/tk-drmae.webp" alt="떡메 치는 마우스도령"><h2>도령의 떡집 키우기</h2><p>떡을 콕콕 눌러 엽전을 모으고, 떡집 살림을 사서 저절로 떡이 팔리게 해요.<br>초가 떡집을 <b>큰 한옥 떡집</b>으로 키우면 성공!</p><button class="big" id="go" type="button">떡집 열기</button><p style="margin:12px 0 0;font-size:14px" id="bestline"></p></div></div>
+ <div class="screen" id="end" hidden><div class="card"><div class="endpics"><img src="assets/tk-shop3.webp" alt="큰 한옥 떡집"><img src="assets/tk-drcoin.webp" alt="엽전 세는 마우스도령"></div><h2 id="endt">큰 한옥 떡집 완성!</h2><div class="stats"><span>걸린 시간<b id="e1">0:00</b></span><span>떡 누른 횟수<b id="e2">0</b></span><span>산 살림<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
 </div>
 <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 <script>
@@ -102,11 +104,11 @@ const showBest=()=>{$('bestline').textContent=best?`가장 빠른 기록 ${fmt(b
 const LEVELS=[{n:'초가 떡집',img:'tk-shop1',at:0},{n:'기와 떡집',img:'tk-shop2',at:800},{n:'큰 한옥 떡집',img:'tk-shop3',at:10000}];
 // 살림: 누를 때 더(click) 또는 1초마다 저절로(auto)
 const ITEMS=[
- {id:'mae',n:'튼튼한 떡메',d:'떡 한 번 누를 때 엽전 +1',img:'dr-thumb',cost:15,grow:1.55,click:1},
- {id:'friend',n:'도령 친구',d:'1초마다 엽전 +1',img:'dr-yay',cost:25,grow:1.45,auto:1},
- {id:'jg',n:'장금이 도우미',d:'1초마다 엽전 +5',img:'jg-hi',cost:110,grow:1.45,auto:5},
- {id:'siru',n:'큰 시루',d:'1초마다 엽전 +15',img:'tk-rice',cost:380,grow:1.4,auto:15},
- {id:'cart',n:'떡 배달 수레',d:'1초마다 엽전 +40',img:'dr-laptop',cost:1000,grow:1.4,auto:40}
+ {id:'mae',n:'튼튼한 떡메',d:'떡 한 번 누를 때 엽전 +1',img:'tk-mae',cost:15,grow:1.55,click:1},
+ {id:'maet',n:'맷돌',d:'콩가루를 갈아요. 1초마다 엽전 +1',img:'tk-maet',cost:25,grow:1.45,auto:1},
+ {id:'jg',n:'코딩장금이 도우미',d:'1초마다 엽전 +5',img:'tk-jg',cost:110,grow:1.45,auto:5},
+ {id:'siru',n:'찜기 시루',d:'1초마다 엽전 +15',img:'tk-siru',cost:380,grow:1.4,auto:15},
+ {id:'cart',n:'떡 배달 수레',d:'1초마다 엽전 +40',img:'tk-cart',cost:1000,grow:1.4,auto:40}
 ];
 let coins=0,total=0,power=1,auto=0,lv=0,clicks=0,bought=0,own={},cost={},t0=0,tick=0,playing=false,acc=0;
 $('items').innerHTML=ITEMS.map(it=>`<button class="it" type="button" data-id="${it.id}"><img src="assets/${it.img}.webp" alt=""><span><b>${it.n}</b><small>${it.d}</small></span><span><span class="cost"><img src="assets/tk-coin.webp" alt="엽전"><i></i></span><span class="own"></span></span></button>`).join('');
