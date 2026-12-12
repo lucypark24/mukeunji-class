@@ -534,7 +534,7 @@ function joinSay(t,img){ $('#joinSay').textContent=t; $('#joinImg').src='assets/
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(!b) return; if(b.dataset.go==='tsetup'&&TR.code&&!$('#v-troom').hidden) return; if(b.dataset.go==='tsetup'&&TR.code&&!$('#v-fame').hidden&&leaveHook){show('troom');drawRoom();return} if(b.dataset.go!=='tsetup') TR.changing=null; go(b.dataset.go)});
 
 /* ===== 시험 고르기 ===== */
-const pick={solo:store.get('taja-pick-solo',{kind:'long',src:'t0',limit:0,count:20,order:0}),teach:store.get('taja-pick-teach',{kind:'long',src:'t0',limit:0,count:20,order:0})};
+const pick={solo:store.get('taja-pick2-solo',{kind:'word',src:'s1',limit:0,count:20,order:0}),teach:store.get('taja-pick2-teach',{kind:'word',src:'s1',limit:0,count:20,order:0})};
 function renderPicker(sel,who){
   const p=pick[who], box=$(sel), L=p.kind==='long';
   const srcs=L?allTexts():allWords();
@@ -542,7 +542,7 @@ function renderPicker(sel,who){
   const cur=srcs.find(s=>s.id===p.src);
   box.innerHTML=`
    <label class="f">종류</label>
-   <div class="seg" data-k="kind"><button type="button" data-v="long" aria-pressed="${L}">긴 글</button><button type="button" data-v="word" aria-pressed="${!L}">낱말</button></div>
+   <div class="seg" data-k="kind"><button type="button" data-v="word" aria-pressed="${!L}">낱말</button><button type="button" data-v="long" aria-pressed="${L}">긴 글</button></div>
    <label class="f" for="${who}Src">${L?'지문':'낱말 묶음'}</label>
    <div class="row"><select id="${who}Src" style="flex:1 1 220px;width:auto">${srcOptions(srcs,p.src,L)}</select>
      <button class="btn lav" type="button" id="${who}Add">${L?'지문 직접 넣기':'낱말 문제 내기'}</button>${cur&&cur.id.startsWith('c')?`<button class="btn" type="button" id="${who}Edit">고치기</button><button class="btn ghost" type="button" id="${who}Del">지우기</button>`:''}</div>
@@ -557,7 +557,7 @@ function renderPicker(sel,who){
    ${cur&&cur.mix?'':`<label class="f">순서</label>`}<div class="seg" data-k="order"${cur&&cur.mix?' hidden':''}><button type="button" data-v="0" aria-pressed="${!p.order}">섞어서</button><button type="button" data-v="1" aria-pressed="${!!p.order}">넣은 순서대로</button></div>`:''}
    <label class="f">시간</label>
    <div class="seg" data-k="limit">${LIMITS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${p.limit===v}">${l}</button>`).join('')}</div>`;
-  const sv=()=>store.set('taja-pick-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
+  const sv=()=>store.set('taja-pick2-'+who,p), redo=()=>{sv();renderPicker(sel,who)};
   const key=L?'taja-custom':'taja-custom-words', mine=()=>store.get(key,[]);
   box.querySelectorAll('.seg').forEach(seg=>seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=seg.dataset.k;p[k]=k==='kind'?b.dataset.v:+b.dataset.v;redo()});
   const prev=$('#'+who+'Prev'), ed=$('#'+who+'New'), nt=$('#'+who+'NT'), nb=$('#'+who+'NB'), cnt=$('#'+who+'Cnt');
