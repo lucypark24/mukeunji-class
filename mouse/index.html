@@ -237,6 +237,14 @@ main{flex:1;min-height:0;position:relative}
 
 /* 5. 끌어서 놓기 */
 .ball{position:absolute;width:clamp(56px,5.4vw,84px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 6px 12px rgba(74,59,92,.18);cursor:grab;touch-action:none;z-index:2}
+.ball.dor{background:none;box-shadow:none;border-radius:0;width:clamp(80px,7.5vw,120px);height:auto;aspect-ratio:auto;filter:drop-shadow(0 6px 8px rgba(74,59,92,.2));user-select:none;-webkit-user-drag:none}
+.ball.dor.drag{box-shadow:none;filter:drop-shadow(0 14px 16px rgba(74,59,92,.3))}
+.hakdang{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:clamp(240px,26vw,360px);display:flex;flex-direction:column;align-items:center;border-radius:24px;padding:8px 8px 12px;transition:transform .15s,background .15s}
+.hakdang>img{width:100%;display:block;pointer-events:none}
+.hakdang>b{margin-top:6px;background:#6B3F22;color:#FFE9B8;font:400 22px/1 "Song Myung",serif;padding:7px 18px;border-radius:8px;border:2px solid #3D2A21}
+.hakdang.over{background:rgba(46,138,87,.14);transform:translateX(-50%) scale(1.04)}
+.hakdang .got{display:flex;gap:2px;min-height:44px;margin-top:-4px}
+.hakdang .got img{width:44px;height:44px;object-fit:contain}
 .ball.drag{cursor:grabbing;z-index:10;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),0 14px 24px rgba(74,59,92,.28);transform:translate(-50%,-50%) scale(1.1)}
 .ball.back{transition:left .3s,top .3s}
 .baskets{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:clamp(14px,3vw,50px);padding:0 20px}
@@ -372,8 +380,8 @@ const STAGES=[
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
  {id:'paint',t:'도령 색칠하기',d:'왼쪽 위 예시를 보고, 오른쪽 클릭 메뉴로 색을 골라 똑같이 칠해요.',how:'예시와 같은 곳에서 오른쪽 클릭, 같은 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:16,
   rules:['왼쪽 위 예시 그림을 잘 봐요.','칠할 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍", 메뉴에서 같은 색을 왼쪽 버튼으로 골라요.','예시와 똑같이 다 칠하면 통과! 틀리면 다시 칠하면 돼요.']},
- {id:'drag',t:'끌어서 놓기',d:'공을 꾹 누른 채 끌어서 같은 색 바구니에 넣어요.',how:'공을 누른 채로 끌어서, 같은 색 바구니에 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:9,
-  rules:['공 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니까지 옮겨요.','바구니 위에서 손가락을 떼면 쏙! 다른 색이면 제자리로 돌아가요.']},
+ {id:'drag',t:'끌어서 놓기',d:'공은 같은 색 바구니에, 흩어진 마우스도령은 학당으로 끌어서 옮겨요.',how:'누른 채로 끌어서 바구니나 학당 위에서 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:12,
+  rules:['공이나 도령 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니나 학당까지 옮겨요.','위에서 손가락을 떼면 쏙! 맞는 곳이 아니면 제자리로 돌아가요.']},
  {id:'wheel',t:'휠 굴리기',d:'화면을 위아래로, 옆으로 움직이며 숫자를 1부터 차례로 찾아요.',how:'첫 화면은 휠로 위아래, 다음 화면은 Shift + 휠로 옆으로 움직여요.',c:'#E6F0FF',k:'#4C6FD9',n:8,
   rules:['휠을 아래로 굴리면 화면이 내려가고, 위로 굴리면 올라가요.','Shift를 누른 채 휠을 굴리면 화면이 옆으로 움직여요. 아래 막대를 끌어도 돼요.','세로 1~4, 가로 1~4를 차례로 찾아 누르면 통과!']},
  {id:'path',t:'길 따라가기',d:'출발점을 누르고, 길 밖으로 나가지 않게 도착점까지 움직여요.',how:'초록 출발점을 누른 뒤, 길 안에서 빨간 도착점까지 움직이세요.',c:'#FFE9DA',k:'#D9682B',n:3,
@@ -722,31 +730,49 @@ const PLAY={
 
  /* 5. 끌어서 놓기 */
  drag(s){
-  const keys=['red','blue','yellow'];
-  const bks=document.createElement('div');bks.className='baskets';
-  bks.innerHTML=keys.map(k=>`<div class="bk" data-k="${k}" style="--c:${COLORS[k][1]}"><div class="got"></div>${COLORS[k][0]} 바구니</div>`).join('');
-  arena.appendChild(bks);
-  const W=arena.clientWidth,H=arena.clientHeight,top=H-bks.offsetHeight-40;
-  const list=shuffle([...keys,...keys,...keys]);let n=0;
-  // 공 자리: 겹치지 않게 격자에 흩어 놓기
-  const cols=Math.min(9,Math.max(5,Math.floor(W/140))),rows=Math.ceil(list.length/cols);
-  const cells=shuffle([...Array(cols*Math.max(rows,2)).keys()]).slice(0,list.length);
-  list.forEach((k,i)=>{
-   const b=document.createElement('div');b.className='ball';b.style.background=COLORS[k][1];b.dataset.k=k;
-   const c=cells[i],cx=c%cols,cy=Math.floor(c/cols),rs=Math.max(rows,2);
-   const x=(cx+.5)/cols*W+rnd(-20,20),y=40+(cy+.5)/rs*(top-60)+rnd(-14,14);
-   b.style.left=x+'px';b.style.top=y+'px';b.dataset.x=x;b.dataset.y=y;
-   arena.appendChild(b);
-   let ox=0,oy=0,on=false;
-   b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();on=true;b.setPointerCapture(e.pointerId);b.classList.remove('back');b.classList.add('drag');const r=arena.getBoundingClientRect();ox=e.clientX-r.left-parseFloat(b.style.left);oy=e.clientY-r.top-parseFloat(b.style.top)};
-   b.onpointermove=e=>{if(!on)return;const r=arena.getBoundingClientRect();b.style.left=(e.clientX-r.left-ox)+'px';b.style.top=(e.clientY-r.top-oy)+'px';
-     bks.querySelectorAll('.bk').forEach(t=>{const q=t.getBoundingClientRect();t.classList.toggle('over',e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)})};
-   b.onpointerup=b.onpointercancel=e=>{if(!on)return;on=false;b.classList.remove('drag');
-     const t=bks.querySelector('.bk.over');bks.querySelectorAll('.bk').forEach(x=>x.classList.remove('over'));
-     if(t&&t.dataset.k===k){b.remove();t.querySelector('.got').insertAdjacentHTML('beforeend','<i></i>');n++;count(n,s.n);good();if(n>=s.n)setTimeout(()=>finish(s),350)}
-     else{if(t){say(`${COLORS[k][0]} 바구니에 넣어요`);bad()}b.classList.add('back');b.style.left=b.dataset.x+'px';b.style.top=b.dataset.y+'px'}};
-  });
-  startClock();
+  let n=0;
+  // 누른 채 끌어서 놓기: el을 끌고, 놓은 자리 대상(targets 중 .over)을 onDrop에 넘김
+  const draggable=(el,targets,onDrop)=>{let ox=0,oy=0,on=false;
+   el.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();on=true;el.setPointerCapture(e.pointerId);el.classList.remove('back');el.classList.add('drag');const r=arena.getBoundingClientRect();ox=e.clientX-r.left-parseFloat(el.style.left);oy=e.clientY-r.top-parseFloat(el.style.top)};
+   el.onpointermove=e=>{if(!on)return;const r=arena.getBoundingClientRect();el.style.left=(e.clientX-r.left-ox)+'px';el.style.top=(e.clientY-r.top-oy)+'px';
+     targets().forEach(t=>{const q=t.getBoundingClientRect();t.classList.toggle('over',e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)})};
+   el.onpointerup=el.onpointercancel=e=>{if(!on)return;on=false;el.classList.remove('drag');
+     const t=targets().find(x=>x.classList.contains('over'));targets().forEach(x=>x.classList.remove('over'));
+     if(!onDrop(t)){el.classList.add('back');el.style.left=el.dataset.x+'px';el.style.top=el.dataset.y+'px'}}};
+  const spots=(cnt,W,top,avoid)=>{const cols=Math.min(9,Math.max(4,Math.floor(W/150))),rs=Math.max(Math.ceil(cnt/cols),2);
+   let cells=[...Array(cols*rs).keys()];if(avoid)cells=cells.filter(avoid(cols,rs));
+   return shuffle(cells).slice(0,cnt).map(c=>[(c%cols+.5)/cols*W+rnd(-20,20),40+(Math.floor(c/cols)+.5)/rs*(top-60)+rnd(-14,14)])};
+  const first=()=>{
+   const keys=['red','blue','yellow'];
+   const bks=document.createElement('div');bks.className='baskets';
+   bks.innerHTML=keys.map(k=>`<div class="bk" data-k="${k}" style="--c:${COLORS[k][1]}"><div class="got"></div>${COLORS[k][0]} 바구니</div>`).join('');
+   arena.appendChild(bks);
+   const W=arena.clientWidth,H=arena.clientHeight,top=H-bks.offsetHeight-40;
+   const list=shuffle([...keys,...keys]),pos=spots(list.length,W,top);let m=0;
+   list.forEach((k,i)=>{
+    const b=document.createElement('div');b.className='ball';b.style.background=COLORS[k][1];b.dataset.k=k;
+    const [x,y]=pos[i];b.style.left=x+'px';b.style.top=y+'px';b.dataset.x=x;b.dataset.y=y;arena.appendChild(b);
+    draggable(b,()=>[...bks.querySelectorAll('.bk')],t=>{
+     if(t&&t.dataset.k===k){b.remove();t.querySelector('.got').insertAdjacentHTML('beforeend','<i></i>');n++;m++;count(n,s.n);good();if(m>=list.length)setTimeout(second,500);return true}
+     if(t){say(`${COLORS[k][0]} 바구니에 넣어요`);bad()}return false});
+   });
+  };
+  const second=()=>{
+   arena.innerHTML=`<div class="hakdang"><img src="assets/hakdang.webp" alt="학당"><div class="got"></div><b>마우스 학당</b></div>`;
+   const hk=arena.querySelector('.hakdang'),W=arena.clientWidth,H=arena.clientHeight;
+   const DR=['cheer','laptop','point','think','thumb','yay'];
+   // 학당이 있는 가운데 아래는 비워 두고 흩어 놓기
+   const pos=spots(DR.length,W,H-30,(cols,rs)=>c=>{const cx=(c%cols+.5)/cols,cy=(Math.floor(c/cols)+.5)/rs;return !(cy>.45&&Math.abs(cx-.5)<.3)});
+   DR.forEach((d,i)=>{
+    const im=document.createElement('img');im.src=`assets/dr-${d}.webp`;im.alt='마우스도령';im.className='ball dor';im.draggable=false;
+    const [x,y]=pos[i];im.style.left=x+'px';im.style.top=y+'px';im.dataset.x=x;im.dataset.y=y;arena.appendChild(im);
+    draggable(im,()=>[hk],t=>{
+     if(!t)return false;im.remove();hk.querySelector('.got').insertAdjacentHTML('beforeend',`<img src="assets/dr-${d}.webp" alt="">`);
+     n++;count(n,s.n);good();if(n>=s.n){say('모두 학당에 왔어요!');setTimeout(()=>finish(s),600)}return true});
+   });
+   say('이번엔 도령들을 학당으로!');
+  };
+  first();startClock();
  },
 
  /* 6. 휠: 1화면 세로, 2화면 가로 */
