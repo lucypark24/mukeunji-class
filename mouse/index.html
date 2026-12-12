@@ -224,6 +224,8 @@ main{flex:1;min-height:0;position:relative}
 .paint .pv canvas,.paint .pv img{position:absolute;inset:0;width:100%;height:100%}
 .paint .pv img{pointer-events:none}
 .paint .pdone{align-self:flex-end;margin-bottom:24px}
+.paint .pex{position:absolute;left:clamp(8px,2vw,28px);top:8px;width:clamp(150px,17vw,250px);background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 8px 4px;text-align:center;font:400 16px/1.2 "Jua";color:var(--soft);box-shadow:0 6px 16px rgba(61,42,33,.1)}
+.paint .pex img{width:100%;display:block}
 .cmenu.cols{display:grid;grid-template-columns:1fr 1fr;min-width:300px}
 .cmenu.cols button{font-size:16px;padding:8px 10px}
 
@@ -353,8 +355,8 @@ const STAGES=[
   rules:['폴더 위에 화살표를 올려요.','마우스를 움직이지 말고 "딸깍딸깍" 빠르게 두 번!','한 번만 누르면 파랗게 고르기만 돼요. 폴더 8개를 모두 열어요.']},
  {id:'right',t:'오른쪽 클릭',d:'오른쪽 버튼으로 메뉴를 열고, 말한 색을 골라 칠해요.',how:'그림 위에서 오른쪽 버튼을 누르고, 메뉴에서 색을 고르세요.',c:'#FFF1C2',k:'#B7820A',n:6,
   rules:['그림 위에서 오른쪽 버튼을 한 번 눌러요.','작은 메뉴가 나오면, 위에 적힌 색을 왼쪽 버튼으로 골라요.','그림 6개를 모두 칠하면 통과!']},
- {id:'paint',t:'도령 색칠하기',d:'오른쪽 클릭 메뉴에서 색을 골라 마우스도령을 칠해요.',how:'칠할 곳에서 오른쪽 클릭, 메뉴에서 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:8,
-  rules:['칠하고 싶은 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍".','열린 메뉴에서 마음에 드는 색을 왼쪽 버튼으로 골라요.','서로 다른 곳 8군데를 칠하면 통과! 더 칠해도 좋아요.']},
+ {id:'paint',t:'도령 색칠하기',d:'왼쪽 위 예시를 보고, 오른쪽 클릭 메뉴로 색을 골라 똑같이 칠해요.',how:'예시와 같은 곳에서 오른쪽 클릭, 같은 색을 고르세요.',c:'#FFEFF3',k:'#D2557A',n:16,
+  rules:['왼쪽 위 예시 그림을 잘 봐요.','칠할 곳에 화살표를 올리고 오른쪽 버튼을 "딸깍", 메뉴에서 같은 색을 왼쪽 버튼으로 골라요.','예시와 똑같이 다 칠하면 통과! 틀리면 다시 칠하면 돼요.']},
  {id:'drag',t:'끌어서 놓기',d:'공을 꾹 누른 채 끌어서 같은 색 바구니에 넣어요.',how:'공을 누른 채로 끌어서, 같은 색 바구니에 놓으세요.',c:'#DDF5E6',k:'#2E8A57',n:9,
   rules:['공 위에서 왼쪽 버튼을 꾹 누르고 있어요.','누른 채로 마우스를 움직여 바구니까지 옮겨요.','바구니 위에서 손가락을 떼면 쏙! 다른 색이면 제자리로 돌아가요.']},
  {id:'wheel',t:'휠 굴리기',d:'휠을 굴려 화면을 위아래로 움직이며 숫자를 1부터 차례로 찾아요.',how:'휠을 굴려 숫자를 찾고, 1부터 차례로 누르세요.',c:'#E6F0FF',k:'#4C6FD9',n:6,
@@ -611,9 +613,10 @@ const PLAY={
 
  /* 오른쪽 클릭 2: 도령 색칠하기 */
  paint(s){
-  const PAL=[['빨강','#F2665E'],['주황','#F59A3C'],['노랑','#F5CF4A'],['연두','#9CD86A'],['초록','#3DB57E'],['하늘','#7EC8F2'],['남색','#2E4A8F'],['분홍','#F7A8C4'],['보라','#A58BE0'],['갈색','#A9714B'],['회색','#B9B4BF'],['하양','#FFFFFF']];
+  const PAL=[['남색','#2E3A8F'],['황금','#F7D22E'],['분홍','#FFB0B0'],['아이보리','#FFF6DA'],['크림','#FCEFEA'],['빨강','#F25C5D'],['하늘','#7EC8F2'],['초록','#3DB57E'],['주황','#F59A3C'],['보라','#A58BE0'],['갈색','#A9714B'],['검정','#2B2B33']];
+  const TGT=[[0.6, 0.1013, "남색"], [0.555, 0.1888, "황금"], [0.2575, 0.2875, "분홍"], [0.4813, 0.26, "남색"], [0.7963, 0.385, "분홍"], [0.705, 0.4138, "황금"], [0.4838, 0.5125, "빨강"], [0.2875, 0.6138, "아이보리"], [0.3875, 0.675, "남색"], [0.5288, 0.675, "남색"], [0.7238, 0.7037, "분홍"], [0.6412, 0.7412, "아이보리"], [0.46, 0.7538, "황금"], [0.3187, 0.835, "남색"], [0.5563, 0.8475, "남색"], [0.37, 0.85, "황금"]];let want=null;const right=new Set();
   const box=document.createElement('div');box.className='paint';
-  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button>';
+  box.innerHTML='<div class="pv"><canvas width="800" height="800"></canvas><img src="assets/paint-lines.webp" alt="마우스도령 색칠 그림"></div><button class="big sub pdone" type="button" hidden>다 칠했어요</button><div class="pex"><img src="assets/paint-example.webp" alt="색칠 예시">예시</div>';
   arena.appendChild(box);
   const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),img=box.querySelector('img'),done=box.querySelector('.pdone');
   const N=800;let lab=null,outside=-1,painted=new Set(),menu=null,img2=null;
@@ -629,6 +632,7 @@ const PLAY={
        if(y<N-1){const m=c+N;if(lab[m]===-1&&!wall(m)){lab[m]=id;q[tl++]=m}}}
      id++}
    outside=lab[0];img2=ctx.createImageData(N,N);
+   want=new Map();TGT.forEach(([fx,fy,c])=>{const L=lab[Math.floor(fy*N)*N+Math.floor(fx*N)];if(L>=0)want.set(L,c)});
   };
   if(img.complete)img.onload();
   const at=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
@@ -644,13 +648,17 @@ const PLAY={
   cv.oncontextmenu=e=>{e.preventDefault();closeMenu();const L=at(e);
    if(L<0||L===outside){say('도령 그림 안쪽에서 오른쪽 클릭해요');return}
    const r=arena.getBoundingClientRect();menu=document.createElement('div');menu.className='cmenu cols';
-   menu.innerHTML=PAL.map(([n,c])=>`<button type="button" data-c="${c}"><i style="background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${n}</button>`).join('');
+   menu.innerHTML=PAL.map(([n,c])=>`<button type="button" data-c="${c}" data-n="${n}"><i style="background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${n}</button>`).join('');
    arena.appendChild(menu);let x=e.clientX-r.left,y=e.clientY-r.top;
    if(x+menu.offsetWidth>r.width-8)x=r.width-menu.offsetWidth-8;if(y+menu.offsetHeight>r.height-8)y=r.height-menu.offsetHeight-8;
    menu.style.left=x+'px';menu.style.top=y+'px';tick();
    menu.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();closeMenu();fill(L,b.dataset.c);
-     if(!painted.has(L)){painted.add(L);const k=Math.min(painted.size,s.n);count(k,s.n);good();
-       if(painted.size===s.n){done.hidden=false;say('통과! 더 칠하고 다 칠했어요를 눌러요')}}else tick()})};
+     painted.add(L);const need=want&&want.get(L);
+     if(!need){tick()}
+     else if(need===b.dataset.n){right.add(L);good()}
+     else{right.delete(L);bad();say(`예시를 봐요. 여기는 ${need}${/[가-힣]/.test(need.slice(-1))&&(need.charCodeAt(need.length-1)-44032)%28?'이에요':'예요'}`)}
+     count(right.size,want.size);
+     if(right.size===want.size){say('예시와 똑같아요!');setTimeout(()=>finish(s,{extra:`<span><small>칠한 곳</small>${painted.size}군데</span>`}),700)}})};
   cv.onmousedown=e=>{if(e.button===0&&!menu){say('색칠은 오른쪽 버튼으로!')}};
   const md=e=>{if(menu&&!e.target.closest('.cmenu'))closeMenu()};arena.addEventListener('mousedown',md);
   done.onclick=()=>finish(s,{extra:`<span><small>칠한 곳</small>${painted.size}군데</span>`});
