@@ -168,6 +168,17 @@ section{padding:40px 0 56px}
 .a-dsgn .go{background:#B8342A;color:#FFF6EC}
 .a-dsgn .chips a{color:#2F5C9E;font-weight:700}
 .a-dsgn .chips a:hover{background:#2F5C9E;color:#fff}
+/* 우리 고장 AI 미술관: 하얀 전시장 벽 + 금빛 액자 */
+.a-town{--bg:#F3EFE7;--ink2:#23252B;--tint:rgba(176,132,58,.16);grid-column:1/-1;border:2px solid #E2DACB;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:28px;align-items:center;padding:26px 30px}
+.a-town h3{font-family:"Song Myung","Jua",serif;font-size:30px}
+.a-town h3 br{display:none}
+.a-town .top{flex-direction:row-reverse;align-items:center;gap:18px}
+.a-town .kind{color:#7A5A22}
+.a-town .tframe{width:118px;height:92px;flex:none;padding:7px;background:linear-gradient(135deg,#8C6526,#E2C27A 35%,#9C7330 55%,#D9B56A 80%,#8C6526);box-shadow:0 8px 16px rgba(35,37,43,.18)}
+.a-town .tframe img{width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0;background:linear-gradient(180deg,#F6D9A8,#E7A07A);box-shadow:inset 0 0 0 3px #F7F1E4;filter:none}
+.a-town p{max-width:44em}
+.a-town .go{margin:0;align-self:center;background:#A63A2B;color:#FFF6EC}
+@media(max-width:960px){.a-town{display:flex}.a-town .top{flex-direction:row;justify-content:space-between}.a-town h3 br{display:inline}.a-town .go{margin-top:auto;align-self:flex-start}}
 .a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7)}
 .a-song p{max-width:40em}
 .a-song .staff{max-width:none}
@@ -323,6 +334,7 @@ footer .r{margin-left:auto}
           <button type="button" data-f="class" aria-pressed="false">수업 진행</button>
           <button type="button" data-f="make" aria-pressed="false">만들기 · AI</button>
           <button type="button" data-f="play" aria-pressed="false">함께 놀이</button>
+          <button type="button" data-f="town" aria-pressed="false">우리 고장</button>
         </div>
       </div>
       <div class="bento">
@@ -447,6 +459,15 @@ footer .r{margin-left:auto}
             <a href="designer/safety.html" target="_blank" rel="noopener">디지털 안전 캐릭터</a>
           </div>
           <a class="go" href="designer/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="app a-town" data-k="town">
+          <div class="top">
+            <div><span class="kind">우리 고장 · AI 미술</span><h3>우리 고장 <br>AI 미술관</h3></div>
+            <div class="tframe" aria-hidden="true"><img src="gojang/assets/paint.webp" alt=""></div>
+          </div>
+          <p>우리 고장의 자랑거리, 계절과 장면, 화풍을 골라 AI 그림 주문서를 만들고, 완성한 작품을 우리 반 미술관에 걸어요.</p>
+          <a class="go" href="gojang/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
       </div>
