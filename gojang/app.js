@@ -175,13 +175,14 @@ FIELDS.forEach(id=>$(id).addEventListener('input',paint));
 /* ===== 값 모으기 ===== */
 function vals(){
   const town=typeof S.town==='number'?TOWNS[S.town].full:S.town==='own'?txt('townOwn'):'';
+  const tshort=typeof S.town==='number'?TOWNS[S.town].name:town;
   const places=S.places.map(placeOf).filter(Boolean).map(p=>({n:p[0],d:p[1]}));
   if(txt('placeOwn'))places.push({n:txt('placeOwn'),d:txt('placeDesc')});places.splice(2);
   const colors=S.colors.map(i=>COLORS[i][0]);if(txt('colorOwn'))colors.push(txt('colorOwn'));
   const st=S.style==='own'?(txt('styleOwn')?[txt('styleOwn'),'']:null):S.style!==null?STYLES[S.style]:null;
   const story=S.story==='own'?txt('storyOwn'):S.story!==null?STORIES[S.story][1]:'';
   const lay=S.layout==='own'?(txt('layoutOwn')?[txt('layoutOwn'),txt('layoutOwn')]:null):LAYOUTS[S.layout]||null;
-  return{town,places,season:S.season!==null?SEASONS[S.season]:'',time:S.time!==null?TIMES[S.time]:null,story,style:st,
+  return{town,tshort,places,season:S.season!==null?SEASONS[S.season]:'',time:S.time!==null?TIMES[S.time]:null,story,style:st,
     mood:S.mood!==null?MOODS[S.mood]:'',colors,layout:lay,poster:S.layout===POSTER,title:txt('title'),idea:txt('idea')};
 }
 const doneOf=v=>[!!v.town,v.places.length>0,!!(v.season&&v.time&&v.story),!!v.style,!!(v.mood||v.colors.length),!!(v.title||v.idea)];
@@ -199,7 +200,8 @@ function build(v,html){
   t+='[작품 제목] '+(v.title?'"'+m(v.title)+'"':'그림에 어울리는 제목을 지어 줘')+'\n';
   if(v.idea)t+='[나의 아이디어] '+m(v.idea)+'\n';
   t+='\n꼭 지켜 줘\n'
-   +'- 그릴 곳의 생김새 설명을 잘 살려서, 보는 사람이 우리 고장인 걸 알아볼 수 있게 그려 줘.\n'
+   +(v.places.length?'- 먼저 '+v.places.map(p=>'('+(v.tshort?v.tshort+' ':'')+p.n+')').join(', ')+'의 이미지 검색을 해 보고, 보는 사람이 우리 고장인 걸 알아볼 수 있게 그려 줘.\n':'')
+   +'- 검색이 안 되면 위에 쓴 생김새 설명을 따라 그려 줘.\n'
    +(v.places.length>1?'- 두 곳을 한 그림 안에 자연스럽게 어울리게 담아 줘.\n':'')
    +'- 화풍의 붓 터치와 색 느낌을 그림 전체에 살려 줘.\n'
    +(v.poster&&v.title?'- 제목 "'+v.title+'"는 한글 그대로, 글자와 띄어쓰기를 하나도 바꾸지 말고 크고 또렷하게 넣어 줘. 제목 말고 다른 글자는 넣지 마.\n':'- 그림 속에 글씨는 넣지 마.\n')
