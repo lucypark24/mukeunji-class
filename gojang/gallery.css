@@ -1,0 +1,47 @@
+/* 우리 고장 AI 미술관: 미술관 색 (base.css 위에 덮어씀)
+   VOICE: 하얀 전시장 벽, 금빛 액자, 짙은 먹색 글씨.
+   COLOUR: 벽 #F3EFE7, 종이 #FFFDF8, 먹 #23252B, 금 #B0843A, 적 #A63A2B, 청 #2C4A7C, 녹 #2E6E5C */
+:root{--hanji:#F3EFE7;--paper:#FFFDF8;--ink:#23252B;--soft:#5E5A55;--line:#E2DACB;
+  --red:#A63A2B;--blue:#2C4A7C;--green:#2E6E5C;--yel:#B0843A;--gold:#B0843A}
+body{background-image:none;background-color:var(--hanji)}
+.obang{height:6px;background:linear-gradient(90deg,#8C6526,#D9B56A 30%,#8C6526 60%,#D9B56A 85%,#8C6526)}
+.order::before{height:6px;background:linear-gradient(90deg,#8C6526,#D9B56A 40%,#8C6526)}
+.nav{background:rgba(243,239,231,.94)}
+.nav .hidelogo{margin-left:6px}
+.seal{background:var(--ink);color:#F3E3BF;transform:none;border-radius:4px;letter-spacing:.08em}
+
+/* 첫 부분: 금빛 액자 속 우리 고장 풍경 */
+.mhero .kick{color:var(--gold)}
+.frame{position:relative;width:min(270px,100%);aspect-ratio:4/3;margin:0 auto;padding:14px;background:linear-gradient(135deg,#8C6526,#E2C27A 35%,#9C7330 55%,#D9B56A 80%,#8C6526);box-shadow:0 14px 30px rgba(35,37,43,.22),inset 0 0 0 2px rgba(255,255,255,.35)}
+.frame .canvas{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#F6D9A8 0%,#F3B98A 45%,#E7A07A 60%);box-shadow:inset 0 0 0 6px #F7F1E4}
+.frame .sun{position:absolute;left:62%;top:18%;width:44px;height:44px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 0 10px rgba(255,241,201,.35)}
+.frame .hill{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0}
+.frame .h1{bottom:-35%;height:80%;background:#7FA36B}
+.frame .h2{bottom:-50%;height:80%;left:30%;background:#5E8A58}
+.frame .h3{bottom:-62%;height:80%;right:40%;background:#D8B04A}
+.frame img.who{position:absolute;right:4%;bottom:0;height:88%;filter:drop-shadow(0 6px 8px rgba(35,37,43,.2))}
+.mstage{height:auto;display:flex;align-items:center;padding:6px 0}
+.plate{display:block;margin:10px auto 0;width:max-content;max-width:100%;background:#FFFDF8;border:1px solid var(--line);padding:4px 12px;font-size:12.5px;color:var(--soft);letter-spacing:.04em}
+
+/* 1번 고장 카드 */
+.towns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard .full{font-size:13px;font-weight:700;color:var(--c)}
+.tcard b{font-size:24px}
+
+/* 설명은 번호 붙은 짧은 줄, 크고 진하게 */
+.lines{margin:0 0 14px 52px;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:4px}
+.lines li{counter-increment:l;font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lines li::before{content:counter(l)". ";color:var(--c)}
+.descbox{margin-top:8px}
+.descbox textarea{min-height:64px}
+.placeinfo{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.placeinfo div{background:var(--t);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--soft)}
+.placeinfo b{color:var(--c);margin-right:6px}
+
+/* 미술관에 걸기 */
+.part.fixp{background:rgba(255,253,248,.7)}
+.part.up{background:rgba(226,218,203,.35)}
+.btn.red{box-shadow:0 6px 16px rgba(166,58,43,.25)}
+footer .gold{width:24px;height:24px;border:4px solid var(--gold);background:#F6D9A8}
+
+@media(max-width:760px){.mstage{display:none}.towns{grid-template-columns:1fr 1fr}.lines{margin-left:0}.lines li{white-space:normal}}

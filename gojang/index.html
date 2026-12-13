@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 고장</title>
+<meta name="description" content="우리 고장을 알아보고 표현하는 수업 앱 모음. 우리 고장 AI 미술관에서 고장의 자랑거리를 AI 그림으로 그려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="우리 고장">
+<meta property="og:description" content="우리 고장을 알아보고 표현하는 수업 앱 모음.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="../assets/copyright.css">
+<script defer src="../assets/analytics.js"></script>
+<style>
+.hub{padding:34px 0 50px}
+.hub h1{font-size:clamp(38px,5vw,56px);line-height:1.15;margin:12px 0 8px}
+.hub .lead{margin:0 0 26px;color:var(--soft);font-size:18px}
+.menus{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.menu{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:18px 18px 22px;box-shadow:0 10px 24px rgba(35,37,43,.08);transition:transform .2s}
+a.menu:hover{transform:translateY(-4px)}
+.menu .frame{width:100%;aspect-ratio:16/10;padding:10px}
+.menu h2{font-size:30px;line-height:1.2}
+.menu ol{margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:3px}
+.menu ol li{counter-increment:l;font-size:16px;font-weight:700}
+.menu ol li::before{content:counter(l)". ";color:var(--red)}
+.menu .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--red);color:#FFF6EC;font-weight:700;font-size:17px}
+</style>
+</head>
+<body>
+<div class="obang"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.png" alt=""><div><b>우리 고장</b><span>우리 고장을 알아보고 표현해요</span></div></a>
+    <a class="hidelogo" href="../" aria-label="MUKEUNJI 수업 앱" style="margin-left:auto"><img src="../assets/logo-mini.webp" alt=""></a>
+  </div>
+</header>
+
+<main class="hub">
+  <div class="wrap">
+    <h1>우리 고장</h1>
+    <p class="lead">우리 고장을 알아보고, AI와 함께 표현하는 수업 앱이에요.</p>
+    <div class="menus">
+      <a class="menu" href="museum.html">
+        <div class="frame"><div class="canvas"><i class="sun"></i><i class="hill h1"></i><i class="hill h3"></i><i class="hill h2"></i><img class="who" src="assets/paint.webp" alt=""></div></div>
+        <h2>우리 고장 AI 미술관</h2>
+        <ol><li>우리 고장의 자랑거리를 골라요.</li><li>AI 그림 주문서를 만들어요.</li><li>작품을 우리 반 미술관에 걸어요.</li></ol>
+        <span class="go">들어가기</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><i class="gold"></i><span class="myung">우리 고장</span><span>MUKEUNJI</span></div>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+</footer>
+</body>
+</html>
