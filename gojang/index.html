@@ -24,7 +24,7 @@
 .menus{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .menu{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:18px 18px 22px;box-shadow:0 10px 24px rgba(35,37,43,.08);transition:transform .2s}
 a.menu:hover{transform:translateY(-4px)}
-.menu .pic{height:240px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(255,236,190,.3),transparent 70%),var(--night);border-radius:4px;padding-top:14px}.menu .pic img{height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.menu .pic{height:240px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(255,236,190,.3),transparent 70%),var(--night);border-radius:4px;padding-top:14px}.menu .pic{position:relative}.menu .pic img{height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .menu h2{font-size:30px;line-height:1.2}
 .menu ol{margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:3px}
 .menu ol li{counter-increment:l;font-size:16px;font-weight:700}
@@ -57,7 +57,7 @@ a.menu:hover{transform:translateY(-4px)}
 </main>
 
 <footer>
-  <div class="wrap"><i class="gold"></i><span class="myung">우리 고장</span><span>MUKEUNJI</span></div>
+  <div class="wrap"><i class="gold"></i><span class="myung">우리 고장</span><span>MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 </body>
