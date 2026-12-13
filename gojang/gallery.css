@@ -27,7 +27,7 @@ h1,h2,h3{font-weight:700}
 .mhero p{color:#C9CEDC}
 .flow a{background:rgba(255,255,255,.08);border-color:rgba(201,162,74,.45);color:#F2F0EA}
 .flow a:hover{border-color:var(--gold2)}
-.flow b{background:var(--gold)!important;color:var(--night)}
+.flow b{background:var(--gold)!important;color:var(--night)!important;font-weight:700}
 .mstage{height:300px;display:block;position:relative}
 .mstage .spot{position:absolute;left:50%;bottom:18px;width:60%;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%)}
 .mstage img.who{position:absolute;left:50%;bottom:22px;height:280px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
@@ -36,8 +36,15 @@ h1,h2,h3{font-weight:700}
 /* 비법·단계·주문서 */
 .tips{background:#EFECE4;border-bottom:1px solid var(--line)}
 .tip{border-color:var(--line);border-radius:6px}
-.tip .tn{background:var(--night);color:var(--gold2);transform:none;border-radius:4px}
-.tip .tw{background:#E8EEF7;color:var(--blue)}
+.tip{border:1.5px solid var(--gold)}
+.tip .tn{background:linear-gradient(135deg,#D9B65E,#C9A24A);color:var(--night);font:700 15px/1 "Noto Sans KR",sans-serif;transform:none;border-radius:4px;padding:6px 10px}
+.tip .tw{background:#F6EFDD;color:var(--night);font-weight:700}
+.tip h3{color:var(--night)}
+.tip p{color:#3C4357}
+.tip .bad{color:#6E6A64}
+.tip .good{background:#F6EFDD;color:var(--night)}.tip .good b{background:var(--gold)}
+.tips .phead p{color:#3C4357}
+.knotline{margin:24px 0 4px}.part.fixp .knotline,.knotline+.part{margin-top:0}
 .step{border-radius:6px;border-left-width:6px}
 .step:nth-child(6n+1){--c:#4F86C6;--t:#E8EEF7}.step:nth-child(6n+2){--c:#8E2B3F;--t:#F5E7EA}.step:nth-child(6n+3){--c:#4E8A5B;--t:#E7F1E9}
 .step:nth-child(6n+4){--c:#A9842F;--t:#F6EFDD}.step:nth-child(6n+5){--c:#1E2740;--t:#E7E9F0}.step:nth-child(6n+6){--c:#8E2B3F;--t:#F5E7EA}
@@ -80,7 +87,7 @@ h1,h2,h3{font-weight:700}
 .part.up{background:linear-gradient(180deg,var(--night),var(--night2));color:#F2F0EA;border-top:0}
 .part.up .phead p{color:#C9CEDC}
 .part.up .upcard{color:var(--ink);border:0;border-radius:6px}
-.howto li::before{background:var(--night);color:var(--gold2)}
+.howto li::before{background:var(--gold);color:var(--night);font-weight:700}
 .howto em{color:var(--red);background:#F5E7EA}
 .btn.red{background:var(--red);box-shadow:0 6px 16px rgba(142,43,63,.28)}
 .btn[disabled],.btn[aria-disabled="true"]{background:#C9B3B8}
