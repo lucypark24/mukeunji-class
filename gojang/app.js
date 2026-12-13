@@ -71,8 +71,8 @@ const IC_RESET=SVG('<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>');
 
 /* ===== 화면 만들기 ===== */
 const lines=a=>'<ol class="lines">'+a.map(t=>'<li>'+t+'</li>').join('')+'</ol>';
-const DECO={1:'map',4:'brush',5:'palette'};
-const step=(n,id,title,opt,hint,body)=>'<article class="step" id="'+id+'"><div class="shead"><span class="num">'+n+'</span><h2>'+title+'</h2>'+(DECO[n]?'<img class="deco" src="assets/'+DECO[n]+'.webp" alt="">':'')+(opt?'<span class="opt">'+opt+'</span>':'')+'</div>'+lines(hint)+body+'</article>';
+const DECO={1:'assets/map',2:'../assets/icons/deco/gate',3:'../assets/icons/deco/plum-branch',4:'assets/brush',5:'assets/palette',6:'../assets/icons/deco/scroll-brush'};
+const step=(n,id,title,opt,hint,body)=>'<article class="step" id="'+id+'"><div class="shead"><span class="num">'+n+'</span><h2>'+title+'</h2>'+(DECO[n]?'<img class="deco" src="'+DECO[n]+'.webp" alt="">':'')+(opt?'<span class="opt">'+opt+'</span>':'')+'</div>'+lines(hint)+body+'</article>';
 const own=(id,ph,max,hidden,label)=>'<div class="own"'+(hidden?' hidden':'')+' id="'+id+'Box">'+(label?'<label for="'+id+'">'+label+'</label>':'')+'<input id="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'" aria-label="'+(label||'직접 쓰기')+'"></div>';
 
 $('maker').innerHTML=
@@ -99,9 +99,9 @@ $('maker').innerHTML=
  +'<div class="ais"><h3>그림 AI 열기</h3><div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">빙 이미지</a></div>'
  +'<p>새 창에서 열려요. 선생님이 알려 준 앱을 써요. 빙 이미지는 긴 글이 다 안 들어가서 <button type="button" id="copyShort" style="border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer">짧은 주문서 복사</button>를 써요.</p></div>'
 +'</aside></div>'
-+'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/flower-knot.webp" alt=""><img src="../assets/icons/deco/obang-flower.webp" alt=""><img src="../assets/icons/deco/flower-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/painting.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
++'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/endless-knot.webp" alt=""><img src="../assets/icons/deco/flower-pattern.webp" alt=""><img src="../assets/icons/deco/endless-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/painting.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
-+'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/masterpiece.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
++'<section class="part up" id="upload"><div class="lamps" aria-hidden="true"><img src="../assets/icons/deco/red-lantern.webp" alt=""><img src="../assets/icons/deco/square-lantern.webp" alt=""></div><div class="wrap"><div class="phead"><img src="assets/masterpiece.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
  +'<div class="upgrid"><div class="upcard"><h3>올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
   +'<li><b>그림 내려받기</b><span>그림 AI에서 그림을 누르고 <em>다운로드</em> 버튼으로 저장해요.</span></li>'
   +'<li><b>작품 설명 복사하기</b><span>아래 버튼을 누르면 작품 설명판 글이 복사돼요. <em>작품 설명</em>은 내 말로 써요.</span><div class="slot"><div class="sl"><b>작품 설명판</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>'

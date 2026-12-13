@@ -24,7 +24,7 @@
 .menus{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .menu{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:18px 18px 22px;box-shadow:0 10px 24px rgba(35,37,43,.08);transition:transform .2s}
 a.menu:hover{transform:translateY(-4px)}
-.menu .pic{height:240px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(255,236,190,.3),transparent 70%),var(--night);border-radius:4px;padding-top:14px}.menu .pic img{height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.menu .pic{height:240px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(255,236,190,.3),transparent 70%),var(--night);border-radius:4px;padding-top:14px}.menu .pic{position:relative}.menu .pic img{height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}.menu .pic img.c{position:absolute;left:16px;top:16px;height:54px}.menu .pic img.m{position:absolute;right:14px;bottom:10px;height:62px}
 .menu h2{font-size:30px;line-height:1.2}
 .menu ol{margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:3px}
 .menu ol li{counter-increment:l;font-size:16px;font-weight:700}
@@ -47,7 +47,7 @@ a.menu:hover{transform:translateY(-4px)}
     <p class="lead">우리 고장을 알아보고, AI와 함께 표현하는 수업 앱이에요.</p>
     <div class="menus">
       <a class="menu" href="museum.html">
-        <div class="pic"><img src="assets/hero.webp" alt=""></div>
+        <div class="pic"><img class="c" src="../assets/icons/deco/crane.webp" alt=""><img class="m" src="../assets/icons/deco/mountain-cloud.webp" alt=""><img src="assets/hero.webp" alt=""></div>
         <h2>우리 고장 AI 미술관</h2>
         <ol><li>우리 고장의 자랑거리를 골라요.</li><li>AI 그림 주문서를 만들어요.</li><li>작품을 우리 반 미술관에 걸어요.</li></ol>
         <span class="go">들어가기</span>
@@ -57,7 +57,7 @@ a.menu:hover{transform:translateY(-4px)}
 </main>
 
 <footer>
-  <div class="wrap"><i class="gold"></i><span class="myung">우리 고장</span><span>MUKEUNJI</span></div>
+  <div class="wrap"><i class="gold"></i><span class="myung">우리 고장</span><span>MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 </body>
