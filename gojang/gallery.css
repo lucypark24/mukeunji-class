@@ -1,30 +1,65 @@
-/* 우리 고장 AI 미술관: 미술관 색 (base.css 위에 덮어씀)
-   VOICE: 하얀 전시장 벽, 금빛 액자, 짙은 먹색 글씨.
-   COLOUR: 벽 #F3EFE7, 종이 #FFFDF8, 먹 #23252B, 금 #B0843A, 적 #A63A2B, 청 #2C4A7C, 녹 #2E6E5C */
-:root{--hanji:#F3EFE7;--paper:#FFFDF8;--ink:#23252B;--soft:#5E5A55;--line:#E2DACB;
-  --red:#A63A2B;--blue:#2C4A7C;--green:#2E6E5C;--yel:#B0843A;--gold:#B0843A}
+/* 우리 고장 AI 미술관: '밤의 미술관' (base.css 위에 덮어씀)
+   COLOUR: 밤 전시실 남색 #1E2740, 액자 금색 #C9A24A, 갤러리 흰 벽 #F7F5F0,
+           장금이 모자 자주 #8E2B3F, 풍경 초록 #4E8A5B, 하늘 파랑 #4F86C6
+   TYPE: Gowun Batang 제목 + Noto Sans KR 본문 */
+:root{--hanji:#F7F5F0;--paper:#FFFFFF;--ink:#1E2740;--soft:#5C6275;--line:#E4E0D6;
+  --night:#1E2740;--night2:#2A3556;--gold:#C9A24A;--gold2:#E6CB84;
+  --red:#8E2B3F;--blue:#4F86C6;--green:#4E8A5B;--yel:#C9A24A}
 body{background-image:none;background-color:var(--hanji)}
-.obang{height:6px;background:linear-gradient(90deg,#8C6526,#D9B56A 30%,#8C6526 60%,#D9B56A 85%,#8C6526)}
-.order::before{height:6px;background:linear-gradient(90deg,#8C6526,#D9B56A 40%,#8C6526)}
-.nav{background:rgba(243,239,231,.94)}
-.nav .hidelogo{margin-left:6px}
-.seal{background:var(--ink);color:#F3E3BF;transform:none;border-radius:4px;letter-spacing:.08em}
+h1,h2,h3{font-weight:700}
 
-/* 첫 부분: 금빛 액자 속 우리 고장 풍경 */
+/* 위: 금색 선 + 남색 막대 */
+.obang{height:4px;background:linear-gradient(90deg,#8C6A26,var(--gold2) 30%,#8C6A26 60%,var(--gold2) 85%,#8C6A26)}
+.nav{background:rgba(30,39,64,.96);border-bottom:1px solid rgba(201,162,74,.35)}
+.brand b{color:var(--gold2)}
+.brand span{color:#B9C0D4}
+.nav nav a{color:#E8EAF2}
+.nav nav a:hover{background:rgba(255,255,255,.1)}
+.nav .hidelogo{margin-left:6px}
+.seal{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none;transform:none;border-radius:999px;padding:5px 12px;font-size:14px}
+
+/* 첫 화면: 어두운 전시실 + 조명 */
+.mhero{background:radial-gradient(ellipse 50% 90% at 78% 0%,rgba(255,236,190,.28),transparent 70%),linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:#F2F0EA;border-bottom:0}
+.mhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(180deg,#3A3226,#241F18)}
 .mhero .kick{color:var(--gold)}
-.frame{position:relative;width:min(270px,100%);aspect-ratio:4/3;margin:0 auto;padding:14px;background:linear-gradient(135deg,#8C6526,#E2C27A 35%,#9C7330 55%,#D9B56A 80%,#8C6526);box-shadow:0 14px 30px rgba(35,37,43,.22),inset 0 0 0 2px rgba(255,255,255,.35)}
-.frame .canvas{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#F6D9A8 0%,#F3B98A 45%,#E7A07A 60%);box-shadow:inset 0 0 0 6px #F7F1E4}
-.frame .sun{position:absolute;left:62%;top:18%;width:44px;height:44px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 0 10px rgba(255,241,201,.35)}
-.frame .hill{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0}
-.frame .h1{bottom:-35%;height:80%;background:#7FA36B}
-.frame .h2{bottom:-50%;height:80%;left:30%;background:#5E8A58}
-.frame .h3{bottom:-62%;height:80%;right:40%;background:#D8B04A}
-.frame img.who{position:absolute;right:4%;bottom:0;height:88%;filter:drop-shadow(0 6px 8px rgba(35,37,43,.2))}
-.mstage{height:auto;display:flex;align-items:center;padding:6px 0}
-.plate{display:block;margin:10px auto 0;width:max-content;max-width:100%;background:#FFFDF8;border:1px solid var(--line);padding:4px 12px;font-size:12.5px;color:var(--soft);letter-spacing:.04em}
+.mhero h1{color:#FFFFFF}
+.mhero h1 em{color:var(--gold2)}
+.mhero p{color:#C9CEDC}
+.flow a{background:rgba(255,255,255,.08);border-color:rgba(201,162,74,.45);color:#F2F0EA}
+.flow a:hover{border-color:var(--gold2)}
+.flow b{background:var(--gold)!important;color:var(--night)}
+.mstage{height:300px;display:block;position:relative}
+.mstage .spot{position:absolute;left:50%;bottom:18px;width:60%;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%)}
+.mstage img.who{position:absolute;left:50%;bottom:22px;height:280px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.mstage .plate{position:absolute;right:0;bottom:40px;background:#F7F5F0;color:var(--night);border:1px solid var(--gold);padding:4px 12px;font-size:12.5px;letter-spacing:.04em}
+
+/* 비법·단계·주문서 */
+.tips{background:#EFECE4;border-bottom:1px solid var(--line)}
+.tip{border-color:var(--line);border-radius:6px}
+.tip .tn{background:var(--night);color:var(--gold2);transform:none;border-radius:4px}
+.tip .tw{background:#E8EEF7;color:var(--blue)}
+.step{border-radius:6px;border-left-width:6px}
+.step:nth-child(6n+1){--c:#4F86C6;--t:#E8EEF7}.step:nth-child(6n+2){--c:#8E2B3F;--t:#F5E7EA}.step:nth-child(6n+3){--c:#4E8A5B;--t:#E7F1E9}
+.step:nth-child(6n+4){--c:#A9842F;--t:#F6EFDD}.step:nth-child(6n+5){--c:#1E2740;--t:#E7E9F0}.step:nth-child(6n+6){--c:#8E2B3F;--t:#F5E7EA}
+.shead .deco{width:44px;height:44px;transform:none;margin-left:2px}
+.step.done .shead .deco{animation:none}
+.order{border-radius:6px;border:0;box-shadow:0 0 0 1px var(--line),0 16px 34px rgba(30,39,64,.14)}
+.order::before{height:6px;background:linear-gradient(90deg,#8C6A26,var(--gold2) 40%,#8C6A26)}
+.otop{background:var(--night);color:#F2F0EA;padding:12px 18px}
+.otop p{color:#C9CEDC}
+.otop .seal{font-size:12px}
+.bar{padding-top:12px}
+.bar .lbl b{color:var(--red)}
+.track{background:#ECE8DE}
+.track i{background:linear-gradient(90deg,var(--blue),var(--green),var(--gold),var(--red))}
+.prompt{border-radius:4px}
+.prompt mark{background:#F3E3B5}
+.ais{border-radius:6px}
+.ais a{background:#E8EEF7;color:var(--blue)}
 
 /* 1번 고장 카드 */
 .towns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{border-radius:6px}
 .tcard .full{font-size:13px;font-weight:700;color:var(--c)}
 .tcard b{font-size:24px}
 
@@ -35,13 +70,25 @@ body{background-image:none;background-color:var(--hanji)}
 .descbox{margin-top:8px}
 .descbox textarea{min-height:64px}
 .placeinfo{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
-.placeinfo div{background:var(--t);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--soft)}
+.placeinfo div{background:var(--t);border-radius:6px;padding:8px 12px;font-size:14.5px;color:var(--soft)}
 .placeinfo b{color:var(--c);margin-right:6px}
 
-/* 미술관에 걸기 */
-.part.fixp{background:rgba(255,253,248,.7)}
-.part.up{background:rgba(226,218,203,.35)}
-.btn.red{box-shadow:0 6px 16px rgba(166,58,43,.25)}
-footer .gold{width:24px;height:24px;border:4px solid var(--gold);background:#F6D9A8}
+/* 아래: 고치기는 흰 벽, 미술관 걸기는 밤 전시실 */
+.part.fixp{background:#EFECE4}
+.fx{border-radius:6px}
+.fx em{background:#E8EEF7;color:var(--blue)}
+.part.up{background:linear-gradient(180deg,var(--night),var(--night2));color:#F2F0EA;border-top:0}
+.part.up .phead p{color:#C9CEDC}
+.part.up .upcard{color:var(--ink);border:0;border-radius:6px}
+.howto li::before{background:var(--night);color:var(--gold2)}
+.howto em{color:var(--red);background:#F5E7EA}
+.btn.red{background:var(--red);box-shadow:0 6px 16px rgba(142,43,63,.28)}
+.btn[disabled],.btn[aria-disabled="true"]{background:#C9B3B8}
+.slot .sl b{color:var(--red)}.slot .sl button{background:var(--red)}
+.phead img{width:96px}
+footer{background:var(--night);color:#B9C0D4;border-top:0;margin-top:0}
+footer .myung{color:var(--gold2)}
+footer .gold{width:22px;height:22px;border:4px solid var(--gold);background:#4F86C6}
 
+@media(min-width:1200px) and (max-height:820px){.mstage{height:240px}.mstage img.who{height:220px}}
 @media(max-width:760px){.mstage{display:none}.towns{grid-template-columns:1fr 1fr}.lines{margin-left:0}.lines li{white-space:normal}}
