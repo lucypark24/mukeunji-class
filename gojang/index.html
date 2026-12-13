@@ -12,19 +12,19 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="../assets/copyright.css">
 <script defer src="../assets/analytics.js"></script>
 <style>
-.hub{padding:34px 0 50px}
+.hub{padding:34px 0 50px}.hub h1{color:var(--night)}
 .hub h1{font-size:clamp(38px,5vw,56px);line-height:1.15;margin:12px 0 8px}
 .hub .lead{margin:0 0 26px;color:var(--soft);font-size:18px}
 .menus{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .menu{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:18px 18px 22px;box-shadow:0 10px 24px rgba(35,37,43,.08);transition:transform .2s}
 a.menu:hover{transform:translateY(-4px)}
-.menu .frame{width:100%;aspect-ratio:16/10;padding:10px}
+.menu .pic{height:240px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(255,236,190,.3),transparent 70%),var(--night);border-radius:4px;padding-top:14px}.menu .pic img{height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .menu h2{font-size:30px;line-height:1.2}
 .menu ol{margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:3px}
 .menu ol li{counter-increment:l;font-size:16px;font-weight:700}
@@ -47,7 +47,7 @@ a.menu:hover{transform:translateY(-4px)}
     <p class="lead">우리 고장을 알아보고, AI와 함께 표현하는 수업 앱이에요.</p>
     <div class="menus">
       <a class="menu" href="museum.html">
-        <div class="frame"><div class="canvas"><i class="sun"></i><i class="hill h1"></i><i class="hill h3"></i><i class="hill h2"></i><img class="who" src="assets/paint.webp" alt=""></div></div>
+        <div class="pic"><img src="assets/hero.webp" alt=""></div>
         <h2>우리 고장 AI 미술관</h2>
         <ol><li>우리 고장의 자랑거리를 골라요.</li><li>AI 그림 주문서를 만들어요.</li><li>작품을 우리 반 미술관에 걸어요.</li></ol>
         <span class="go">들어가기</span>

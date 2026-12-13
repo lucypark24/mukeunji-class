@@ -63,7 +63,7 @@ const TIPS=[
   ['화가의 붓을 빌리기','"멋있게" 대신 화풍을 콕 집어요.','멋있게 그려 줘','고흐처럼 소용돌이 붓 터치','4'],
   ['한 번에 끝내지 않기','처음 그림은 연습이에요. 고칠 점을 하나씩 이어서 부탁해요.','다 마음에 안 들어, 다시!','은행나무를 더 크게 그려 줘','고치기'],
 ];
-const SAYS=[['think','하나씩 고를 때마다 주문서가 써져요.'],['search','어떤 고장이 그려질까요?'],['search','장면이 보이기 시작해요.'],['thumb','멋진 작품이 되겠어요!'],['thumb','거의 다 왔어요!'],['ai','완성! 복사해서 그림 AI에게 부탁해요.']];
+const SAYS=[['point','하나씩 고를 때마다 주문서가 써져요.'],['painting','어떤 고장이 그려질까요?'],['painting','장면이 보이기 시작해요.'],['clap','멋진 작품이 되겠어요!'],['clap','거의 다 왔어요!'],['shout','완성! 복사해서 그림 AI에게 부탁해요.']];
 const SVG=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const IC_COPY=SVG('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>');
 const IC_SAVE=SVG('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>');
@@ -71,11 +71,12 @@ const IC_RESET=SVG('<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>');
 
 /* ===== 화면 만들기 ===== */
 const lines=a=>'<ol class="lines">'+a.map(t=>'<li>'+t+'</li>').join('')+'</ol>';
-const step=(n,id,title,opt,hint,body)=>'<article class="step" id="'+id+'"><div class="shead"><span class="num">'+n+'</span><h2>'+title+'</h2>'+(opt?'<span class="opt">'+opt+'</span>':'')+'</div>'+lines(hint)+body+'</article>';
+const DECO={1:'map',4:'brush',5:'palette'};
+const step=(n,id,title,opt,hint,body)=>'<article class="step" id="'+id+'"><div class="shead"><span class="num">'+n+'</span><h2>'+title+'</h2>'+(DECO[n]?'<img class="deco" src="assets/'+DECO[n]+'.webp" alt="">':'')+(opt?'<span class="opt">'+opt+'</span>':'')+'</div>'+lines(hint)+body+'</article>';
 const own=(id,ph,max,hidden,label)=>'<div class="own"'+(hidden?' hidden':'')+' id="'+id+'Box">'+(label?'<label for="'+id+'">'+label+'</label>':'')+'<input id="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'" aria-label="'+(label||'직접 쓰기')+'"></div>';
 
 $('maker').innerHTML=
-'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>작품 주문서 잘 쓰는 비법</h2><p>AI 화가는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
+'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="assets/point.webp" alt=""><div><h2>작품 주문서 잘 쓰는 비법</h2><p>AI 화가는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
  +'<div class="tipgrid">'+TIPS.map((t,i)=>'<div class="tip"><div class="th"><span class="tn">비법 '+(i+1)+'</span><span class="tw">'+(t[4]==='고치기'?'고치기에서 써요':t[4]+'번 단계에서 써요')+'</span></div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex"><div class="bad"><b>✕</b>'+esc(t[2])+'</div><div class="good"><b>○</b>'+esc(t[3])+'</div></div></div>').join('')+'</div>'
  +'<div class="tipgo"><a class="btn red" href="#make">비법 알았어요, 설계 시작! <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>'
  +'</div></section>'
@@ -89,7 +90,7 @@ $('maker').innerHTML=
  +step(6,'s6','작품 제목과 그림 모양','',['작품 제목을 지어요.','어떤 모양으로 받을지 골라요.'],'<div class="sub">작품 제목 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="title" maxlength="20" placeholder="예: 노란 터널을 걷는 오후" aria-label="작품 제목"></div><p class="lenwarn" id="lenwarn"></p><div class="sub">그림 모양</div><div class="chips" id="layouts"></div>'+own('layoutOwn','예: 둥근 접시 위에 그린 그림',40,true)+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="예: 하늘에 연이 날고, 강물에 은행잎이 떠내려가요." aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="작품 주문서"><div class="order">'
- +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>작품 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
+ +'<div class="otop"><img id="face" src="assets/point.webp" alt=""><div><h2>작품 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
  +'<div class="bar"><div class="lbl"><span>나의 작품 설계</span><b id="cnt">0 / 6</b></div><div class="track"><i id="fill"></i></div></div>'
  +'<div class="prompt" id="prompt" aria-live="polite"></div>'
  +'<div class="actions"><button class="btn red big" id="copy" type="button" disabled>'+IC_COPY+'<span>주문서 복사하기</span></button>'
@@ -97,15 +98,15 @@ $('maker').innerHTML=
  +'<div class="ais"><h3>그림 AI 열기</h3><div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a href="https://www.bing.com/images/create" target="_blank" rel="noopener">빙 이미지</a></div>'
  +'<p>새 창에서 열려요. 선생님이 알려 준 앱을 써요. 빙 이미지는 긴 글이 다 안 들어가서 <button type="button" id="copyShort" style="border:0;background:none;padding:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer">짧은 주문서 복사</button>를 써요.</p></div>'
 +'</aside></div>'
-+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/guide.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
++'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/painting.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
-+'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/done.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
++'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="assets/masterpiece.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
  +'<div class="upgrid"><div class="upcard"><h3>올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
   +'<li><b>그림 내려받기</b><span>그림 AI에서 그림을 누르고 <em>다운로드</em> 버튼으로 저장해요.</span></li>'
   +'<li><b>작품 설명 복사하기</b><span>아래 버튼을 누르면 작품 설명판 글이 복사돼요. <em>작품 설명</em>은 내 말로 써요.</span><div class="slot"><div class="sl"><b>작품 설명판</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>'
   +'<li><b>패들렛 열고 <em>+</em> 누르기</b><span>제목 칸에 <em>작품 제목과 내 이름</em>을 쓰고, 본문에 복사한 글을 붙여 넣어요.</span></li>'
   +'<li><b>그림 넣고 게시하기</b><span>패들렛의 <em>업로드</em> 버튼으로 그림을 올리고 <em>게시</em>를 눌러요.</span></li>'
- +'</ol></div><div class="upcard upgo"><div class="upface"><img src="assets/hi.webp" alt=""><div><b>우리 반 AI 미술관</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 창에서 열려요.</span></div></div>'
+ +'</ol></div><div class="upcard upgo"><div class="upface"><img src="assets/landscape.webp" alt=""><div><b>우리 반 AI 미술관</b><span>버튼을 누르면 선생님이 열어 둔 오늘의 패들렛이 새 창에서 열려요.</span></div></div>'
   +'<a class="btn red pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true">미술관에 작품 걸기</a><p class="upstate" id="padState"></p>'
   +'<button class="tset" type="button" id="tOpen">오늘의 패들렛 주소 넣기</button></div></div></div></section>'
 +'<dialog class="tdlg" id="tDlg" aria-labelledby="tTitle"><div class="th"><h3 id="tTitle">오늘의 패들렛 주소</h3><button type="button" id="tClose" aria-label="닫기">×</button></div><div class="tb">'
