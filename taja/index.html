@@ -624,12 +624,12 @@ function splitWords(s){return String(s||'').split(/[\s,，、·]+/).map(w=>w.tri
 function allWords(){return STAGESETS.concat(WORDSETS,store.get('taja-custom-words',[]))}
 /* 고른 것으로 시험지 만들기 */
 function buildTest(p){
-  if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit}}
+  if(p.kind==='long'){const s=allTexts().find(x=>x.id===p.src)||TEXTS[0];return {kind:'long',title:s.title,units:toLines(s.body),limit:p.limit||0}}
   const s=allWords().find(x=>x.id===p.src)||STAGESETS.find(x=>x.id==='s1'); const ws=unitsOf(s);
   const mix=a=>p.order&&!s.mix?a.slice():shuffle(a);
   const need=p.limit?Math.max(120,ws.length):(p.count||ws.length);
   let units=[]; while(units.length<need) units=units.concat(mix(ws));
-  return {kind:s.lines?'long':'word',tag:s.lines?'문장 연습':undefined,src:s.id,title:s.title,units:units.slice(0,need),limit:p.limit,count:p.limit?0:need};
+  return {kind:s.lines?'long':'word',tag:s.lines?'문장 연습':null,src:s.id,title:s.title,units:units.slice(0,need),limit:p.limit||0,count:p.limit?0:need};
 }
 function testTags(t){ const a=[t.tag||(t.kind==='long'?'긴 글 검정':'낱말 연습'),t.title]; a.push(t.limit?LIMITS.find(l=>l[0]===t.limit)?.[1]+' 동안':(t.kind==='word'||t.tag?t.units.length+'개':'끝까지')); return a }
 
@@ -840,12 +840,14 @@ const LocalNet={
   async init(){ let u=ss.get('taja-uid'); if(!u){u='u'+Math.random().toString(36).slice(2,10);ss.set('taja-uid',u)} this.uid=u; addEventListener('storage',e=>{if(e.key===this.key)this.fire()}); return u },
   now(){return Date.now()},
   async get(p){return structuredClone(this.at(this.read(),p)??null)},
-  async set(p,v){const db=this.read();this.put(db,p,structuredClone(v));this.write(db)},
-  async update(p,o){const db=this.read();for(const k in o) this.put(db,p+'/'+k,o[k]);this.write(db)},
+  async set(p,v){const db=this.read();this.put(db,p,clean(v));this.write(db)},
+  async update(p,o){const db=this.read();o=clean(o);for(const k in o) this.put(db,p+'/'+k,o[k]);this.write(db)},
   async remove(p){const db=this.read();this.put(db,p,null);this.write(db)},
   on(p,cb){const s={p,cb,last:'\u0000'};this.subs.push(s);this.fire();return ()=>{this.subs=this.subs.filter(x=>x!==s)}},
   fire(){const db=this.read();this.subs.slice().forEach(s=>{const v=this.at(db,s.p)??null,j=JSON.stringify(v);if(j!==s.last){s.last=j;s.cb(structuredClone(v))}})}
 };
+/* Firebase 는 값 안에 undefined 가 있으면 저장을 거부해요 → 보내기 전에 빼기 */
+function clean(v){return v===undefined?null:JSON.parse(JSON.stringify(v))}
 const FireNet={
   demo:false,offset:0,
   async init(){
@@ -861,8 +863,8 @@ const FireNet={
   now(){return Date.now()+this.offset},
   r(p){return this.D.ref(this.db,p)},
   async get(p){return (await this.D.get(this.r(p))).val()},
-  set(p,v){return this.D.set(this.r(p),v)},
-  update(p,o){return this.D.update(this.r(p),o)},
+  set(p,v){return this.D.set(this.r(p),clean(v))},
+  update(p,o){return this.D.update(this.r(p),clean(o))},
   remove(p){return this.D.remove(this.r(p))},
   on(p,cb){return this.D.onValue(this.r(p),s=>cb(s.val()))}
 };
@@ -951,7 +953,7 @@ async function makeRoom(test,code){
     if(!old) await Net.set(`rooms/${code}/info`,{owner:uid,status:'wait',round:0,test,school,created:Net.now()});
     else if(test) await Net.update(`rooms/${code}/info`,{test,school,status:'wait'});
     store.set('taja-myroom',code); TR.changing=null; openRoom(code); Book.start().then(famePublish);
-  }catch(x){ err.textContent='방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.' }
+  }catch(x){ console.error('방 만들기 실패',x); err.textContent='방을 만들지 못했어요. 인터넷 연결을 확인해 주세요.' }
   finally{ $('#makeRoom').disabled=false }
 }
 function openRoom(code){
