@@ -137,6 +137,21 @@ textarea.qs{flex:1;min-height:200px;width:100%;border:2px solid var(--line);bord
 .tbar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--c);width:100%;transition:width .2s linear}
 .qcard{position:relative;padding:clamp(20px,3vh,40px) clamp(20px,3vw,50px);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px);flex:1;min-height:0;overflow:auto;justify-content:center}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tmine{font:700 16px Pretendard;display:flex;align-items:center;gap:6px}
+.tmine input{width:76px;font:700 18px Pretendard;padding:6px 8px;border:2px solid var(--o-blk);border-radius:10px;text-align:center}
+.sbot .note.big{font-size:clamp(18px,1.5vw,26px)}.sbot .note b{font:clamp(24px,2.2vw,38px) Jua;color:var(--o-blk)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.who span{font:700 clamp(17px,1.4vw,24px) Pretendard;padding:7px 16px;border-radius:999px;border:2px dashed #B9B3A6;color:#8A8478;background:#fff}
+.who span.on{border:2px solid var(--o-blk);background:var(--c);color:var(--cf,#fff)}
+.notes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.notes .flash{flex:1;min-width:260px}
+.qcard.rv .qpic{height:clamp(90px,13vh,150px)}
+.okline{font:clamp(26px,2.4vw,40px) Jua;color:var(--o-blk)}.okline b{font-size:1.4em;color:var(--o-blue)}.okline span{font-size:.7em;color:#6B665C}
+.qhead{display:flex;align-items:center;gap:clamp(12px,2vw,30px)}
+.qhead>div{flex:1}
+.qpic{flex:none;height:clamp(120px,19vh,220px);width:auto;object-fit:contain}
+.rulehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.rulehead img{height:110px}
+.pcard img.small{height:min(18vh,130px)}
 .qcard .qno{font:clamp(22px,1.7vw,30px) 'Song Myung',serif;color:var(--ct,var(--c))}
 .qcard .qt{font:clamp(30px,3.4vw,64px)/1.3 Jua;color:var(--dbr);margin:0}
 .chs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px)}
@@ -325,7 +340,7 @@ textarea.qs{border-color:#BDB7AC}
 <body>
 <div id="app">
   <header class="bar">
-    <button class="sign" type="button" id="homeBtn"><img src="assets/s-announce.webp" alt="">코딩장금이 과거시험</button>
+    <button class="sign" type="button" id="homeBtn"><img src="assets/jg-start.webp" alt="">코딩장금이 과거시험</button>
     <div class="sp"></div>
     <span class="pill" id="roomPill" hidden>방 <b id="roomPillCode"></b></span>
     <button class="pill" type="button" id="soundBtn" aria-pressed="true">소리 켬</button>
@@ -337,7 +352,7 @@ textarea.qs{border-color:#BDB7AC}
     <div class="hero">
       <h1>코딩장금이<br><b>과거시험</b></h1>
       <p class="lead">도전 골든벨, OX 퀴즈, 숫자만큼 모여라. 방 번호로 들어와 우리 반 모두 함께 풀어요.</p>
-      <div class="chef"><img src="assets/s-announce.webp" alt="코딩장금이"><div class="bubble">과거 시험장이 열렸어요!<br>장원 급제에 도전해 볼까요?</div></div>
+      <div class="chef"><img src="assets/jg-ox.webp" alt="O와 X 팻말을 든 코딩장금이"><div class="bubble">과거 시험장이 열렸어요!<br>장원 급제에 도전해 볼까요?</div></div>
     </div>
     <div class="choose">
       <button class="opt o1" type="button" data-go="room"><span class="big">1</span><span><h2>방 만들기</h2><p>학생들이 방 번호로 들어와 자기 기기로 풀어요</p></span></button>
@@ -351,7 +366,7 @@ textarea.qs{border-color:#BDB7AC}
   <!-- 학생 입장 -->
   <section class="view" id="v-join" hidden>
     <form class="card joinbox" id="joinForm" autocomplete="off">
-      <img src="assets/hello.webp" alt="">
+      <img src="assets/jg-fight.webp" alt="">
       <h2>시험장에 들어가요</h2>
       <input class="f code" id="jCode" inputmode="numeric" placeholder="방 번호" aria-label="방 번호 4자리" maxlength="4">
       <input class="f" id="jName" placeholder="이름" aria-label="이름" maxlength="10">
@@ -400,7 +415,7 @@ textarea.qs{border-color:#BDB7AC}
         <div class="cap"><span class="qcount" id="sCount">0문제</span> <button class="chip" type="button" id="sClear">모두 지우기</button> <span id="kahootWrap"><button class="chip" type="button" id="sKahoot">카훗 엑셀 불러오기</button> <a class="klink" href="https://kahoot.com/library/quiz-spreadsheet-template/" target="_blank" rel="noopener">카훗 양식 받기</a></span><input type="file" id="sFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
       </div>
       <div class="card" id="moBox" hidden>
-        <h2>숫자만큼 모여라</h2>
+        <div class="rulehead"><h2>숫자만큼 모여라</h2><img src="assets/jg-rules.webp" alt=""></div>
         <ol class="help" style="white-space:normal">
           <li>1. 선생님이 숫자를 고르면 화면에 크게 떠요</li>
           <li>2. 학생은 시간 안에 칸 하나를 골라 들어가요</li>
@@ -414,7 +429,7 @@ textarea.qs{border-color:#BDB7AC}
           <h4>칸 수</h4><div class="seg" id="segRooms"></div>
           <h4>규칙</h4><div class="seg" id="segFit"></div>
         </div>
-        <h4>시간</h4><div class="seg" id="segTime"></div>
+        <h4>시간</h4><div class="trow"><div class="seg" id="segTime"></div><label class="tmine">직접 <input id="sTime" type="number" min="3" max="600" inputmode="numeric"> 초</label></div>
         <div id="orderWrap"><h4>문제 순서</h4><div class="seg" id="segOrder"></div></div>
         <div id="ruleWrap"><h4>방식</h4><div class="seg" id="segRule"></div></div>
         <div class="go">
@@ -713,7 +728,9 @@ function openSetup(g){
     onQs();
   } else onMoNote();
   const times=g==='gb'?[10,20,30,60]:g==='ox'?[5,10,15,20]:[5,10,15,20,30];
-  seg($('#segTime'),times.map(t=>[t,t+'초']),CFG.time[g],v=>{CFG.time[g]=+v;saveCfg()});
+  seg($('#segTime'),times.map(t=>[t,t+'초']),CFG.time[g],v=>{CFG.time[g]=+v;$('#sTime').value=v;saveCfg()});
+  $('#sTime').value=CFG.time[g];
+  $('#sTime').oninput=e=>{ const v=Math.round(+e.target.value); if(!(v>=3&&v<=600)) return; CFG.time[g]=v; saveCfg(); [...$('#segTime').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v))) };
   seg($('#segOrder'),[['seq','차례대로'],['rand','섞어서']],CFG.order,v=>{CFG.order=v;saveCfg()});
   seg($('#segRule'),[['out','탈락','틀리면 구경'],['score','점수','모두 끝까지']],CFG.rule,v=>{CFG.rule=v;saveCfg()});
   panel('hSetup');
@@ -896,18 +913,18 @@ function renderStage(){
     } else {
       const rv=I.status==='reveal';
       const mq=I.src==='quiz'?(I.q||{}):null;
-      body=`<div class="card qcard">`+(mq?`<div class="qno">제 ${I.no} 문 · 답만큼 한 칸에 ${I.fit==='eq'?'딱 맞게':'모여요'}</div><p class="qt">${esc(mq.t)}</p>`+(rv?`<div class="ansline">정답 ${I.n} → 한 칸에 ${I.n}명${I.fit==='eq'?' 딱 맞게':'까지'}</div>${I.ans&&I.ans.ex?`<p class="ex">${esc(I.ans.ex)}</p>`:''}`:''):`<div class="monum"><span>한 칸에</span><b>${I.n}</b><span>${I.fit==='eq'?'명 딱 맞게!':'명까지!'}</span></div>`);
+      body=`<div class="card qcard${rv?' rv':''}">`+(mq?`<div class="qhead"><div><div class="qno">제 ${I.no} 문 · 답만큼 한 칸에 ${I.fit==='eq'?'딱 맞게':'모여요'}</div><p class="qt">${esc(mq.t)}</p></div>${hostPic()}</div>`+(rv?`<div class="ansline">정답 ${I.n} → 한 칸에 ${I.n}명${I.fit==='eq'?' 딱 맞게':'까지'}</div>${I.ans&&I.ans.ex?`<p class="ex">${esc(I.ans.ex)}</p>`:''}`:''):`<div class="monum"><span>한 칸에</span><b>${I.n}</b><span>${I.fit==='eq'?'명 딱 맞게!':'명까지!'}</span></div>`);
       if(host) body+=`<div class="rooms" style="--cols:${I.rooms.length<=4?I.rooms.length:I.rooms.length<=6?3:I.rooms.length===9?3:4}">${roomsHtml(rv)}</div>`;
       if(rv&&host) body+=revealNote();
       body+=counting?`<div class="count3" id="c3">${Math.ceil((I.startAt-now())/1000)}</div>`:'';
       body+='</div>';
-      if(I.status==='q') bot=`${host?`<span class="note">고른 학생 ${al.filter(p=>p.a&&p.a.k===I.k).length} / ${al.length}명</span>`:''}<span class="sp"></span><button class="btn gh" type="button" data-act="close">지금 마감</button>`;
+      if(I.status==='q') bot=`${host?`<span class="note big">고른 학생 <b>${al.filter(p=>p.a&&p.a.k===I.k).length}</b> / ${al.length}명</span>`:''}<span class="sp"></span>${host?'<button class="btn gh" type="button" data-act="more">+10초</button>':''}<button class="btn gh" type="button" data-act="close">지금 마감</button>`;
       if(I.status==='closed') bot=`<span class="note">마감! 결과를 볼까요?</span><span class="sp"></span><button class="btn gh" type="button" data-act="end">끝내기</button><button class="btn big" type="button" data-act="reveal">결과 보기</button>`;
       if(rv) bot=revealBtns(mq?(I.no>=I.total?'결과 보기':'다음 문제'):'다음 판');
     }
   } else {
     const q=I.q||{}; const rv=I.status==='reveal'; const A=I.ans||{};
-    body=`<div class="card qcard"><div class="qno">제 ${I.no} 문</div><p class="qt">${esc(q.t)}</p>`;
+    body=`<div class="card qcard${rv?' rv':''}"><div class="qhead"><div><div class="qno">제 ${I.no} 문</div><p class="qt">${esc(q.t)}</p></div>${hostPic()}</div>`;
     if(q.kind==='mc') body+=`<div class="chs">${q.ch.map((c,i)=>`<div class="ch${rv&&[].concat(A.a).includes(i+1)?' right':''}"><span class="no">${i+1}</span>${esc(c)}</div>`).join('')}</div>`;
     if(q.kind==='ox'){
       const cnt=v=>al.filter(p=>p.a&&p.a.k===I.k&&p.a.v===v).length;
@@ -918,20 +935,39 @@ function renderStage(){
     if(rv&&q.kind==='mc') body+=`<div class="ansline">정답: ${[].concat(A.a).join(', ')}번</div>`;
     if(rv&&A.ex) body+=`<p class="ex">${esc(A.ex)}</p>`;
     if(rv&&host) body+=revealNote()+resultsHtml(q);
+    if(host&&(I.status==='q'||I.status==='closed')&&!counting) body+=whoHtml(al);
     body+=counting?`<div class="count3" id="c3">${Math.ceil((I.startAt-now())/1000)}</div>`:'';
     body+='</div>';
-    if(I.status==='q') bot=`${host?`<span class="note">답한 학생 ${al.filter(p=>p.a&&p.a.k===I.k).length} / ${al.length}명</span>`:''}<span class="sp"></span><button class="btn gh" type="button" data-act="close">지금 마감</button>`;
+    if(I.status==='q') bot=`${host?`<span class="note big">답한 학생 <b>${al.filter(p=>p.a&&p.a.k===I.k).length}</b> / ${al.length}명</span>`:''}<span class="sp"></span>${host?'<button class="btn gh" type="button" data-act="more">+10초</button>':''}<button class="btn gh" type="button" data-act="close">지금 마감</button>`;
     if(I.status==='closed') bot=`<span class="note">마감! 정답을 공개할까요?</span><span class="sp"></span><button class="btn gh" type="button" data-act="end">끝내기</button><button class="btn big" type="button" data-act="reveal">정답 공개</button>`;
     if(rv) bot=revealBtns(I.no>=I.total?'결과 보기':'다음 문제');
   }
   st.innerHTML=top+body+`<div class="sbot">${bot}</div>`;
   tick(true);
 }
+// 시험장 오른쪽 위 장금이: 문제 낼 때·마감·결과에 맞춰 바뀌어요
+function hostPic(){
+  const I=S.info; let f;
+  if(I.status==='q') f=I.game==='gb'?'jg-bell':I.game==='ox'?'jg-ox':'jg-question';
+  else if(I.status==='closed') f='jg-timeup';
+  else if(I.status==='reveal'){ f='jg-right'; if(S.role==='host'&&I.rule==='out'){ if(I.allWrong) f='jg-revive'; else if(alive().length===1) f='jg-last'; else if(Object.values(I.out||{}).some(n=>n===I.no)) f='jg-out' } }
+  return f?`<img class="qpic" src="assets/${f}.webp" alt="">`:'';
+}
+function okLine(){
+  const I=S.info; const r=I.res||{}; const all=Object.keys(r).length; if(!all) return '';
+  const ok=Object.values(r).filter(v=>v===1).length;
+  return `<div class="okline"><b>${ok}</b>명 ${I.game==='mo'?'살아남음':'정답'} <span>/ ${all}명</span></div>`;
+}
+// 답 고른 학생: 이름표에 불이 들어와요 (무엇을 골랐는지는 안 보여요)
+function whoHtml(al){
+  const I=S.info; if(!al.length) return '';
+  return `<div class="who">${al.map(p=>`<span class="${p.a&&p.a.k===I.k?'on':''}">${esc(p.name)}</span>`).join('')}</div>`;
+}
 function revealNote(){
-  const I=S.info; if(I.rule!=='out') return '';
-  if(I.allWrong) return `<div class="flash">모두 틀려서 이번엔 아무도 탈락하지 않아요</div>`;
+  const I=S.info; if(I.rule!=='out') return `<div class="notes">${okLine()}</div>`;
+  if(I.allWrong) return `<div class="notes">${okLine()}<div class="flash">모두 틀려서 이번엔 아무도 탈락하지 않아요</div></div>`;
   const outNow=Object.entries(I.out||{}).filter(([,n])=>n===I.no).length; const left=alive().length;
-  return `<div class="flash">${outNow?`${outNow}명 탈락 · `:''}남은 학생 ${left}명${left===1?' · 장원 급제가 눈앞이에요':''}</div>`;
+  return `<div class="notes">${okLine()}<div class="flash">${outNow?`${outNow}명 탈락 · `:''}남은 학생 ${left}명${left===1?' · 장원 급제가 눈앞이에요':''}</div></div>`;
 }
 function revealBtns(nextLabel){
   const I=S.info, host=S.role==='host';
@@ -954,6 +990,7 @@ $('#hStage').onclick=e=>{
   const r=e.target.closest('[data-res]'); if(r){ toggleRes(r.dataset.res); return }
   const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act, I=S.info;
   if(a==='close') closeQ();
+  if(a==='more'&&I.status==='q'&&I.endAt) setInfo({endAt:Math.max(I.endAt,now())+10000});
   if(a==='reveal') reveal();
   if(a==='revive') reviveAll();
   if(a==='end'){ if(window.confirm('이번 놀이를 끝내고 결과를 볼까요?')) endGame() }
@@ -968,7 +1005,7 @@ function ranking(){
 }
 function renderEnd(){
   const I=S.info, host=S.role==='host', el=$('#hEnd'); paint(el,I.game);
-  let h=`<div class="card endbox"><img src="assets/s-trophy.webp" alt=""><h2>과거 시험 끝!</h2>`;
+  let h=`<div class="card endbox"><img src="assets/${!host?'jg-congrats':I.rule==='out'?'jg-jangwon':'jg-fame'}.webp" alt=""><h2>과거 시험 끝!</h2>`;
   if(host){
     const rk=ranking();
     if(!rk.length) h+='<p class="ex">들어온 학생이 없어요</p>';
@@ -999,7 +1036,7 @@ function tick(force){
     if(c3){ SND.start(); render(); return }
     const t=timeLeft(), el=$('#tm'), bar=$('#tb');
     if(el){ el.textContent=t; el.classList.toggle('hurry',t<=3) }
-    if(bar) bar.style.width=Math.max(0,(I.endAt-now())/(I.time*1000)*100)+'%';
+    if(bar) bar.style.width=Math.max(0,(I.endAt-now())/Math.max(1,I.endAt-I.startAt)*100)+'%';
     if(t!==lastSec){ lastSec=t; if(t<=3&&t>0) SND.tick() }
     if(now()>=I.endAt){ SND.end(); closeQ() }
   }
@@ -1051,10 +1088,10 @@ function renderPlayer(){
   if(sig===S.sig){ if(moCnt&&moCnt!==S.moCnt){ S.moCnt=moCnt; const cnt=roomCounts(); $$('#pRooms em').forEach((e,i)=>e.textContent=(cnt[i]||0)+'명') } return }
   S.sig=sig; S.moCnt=moCnt;
   const G=GAMES[I.game]; const body=$('#pBody'); let h='';
-  if(I.status==='lobby'||I.status==='ready'&&(I.game!=='mo'||I.src==='quiz')){ h=`<img src="assets/hello.webp" alt=""><h2>${esc(S.name)} 님, 어서 와요</h2><p>선생님이 시험을 시작하기를 기다려요</p>` }
-  else if(I.status==='ready'){ h=`<img src="assets/s-think.webp" alt=""><h2>${G.name}</h2><p>선생님이 숫자를 고르고 있어요</p>${out?'<p>탈락했어요. 친구들을 응원해 주세요</p>':''}` }
-  else if(I.status==='end'){ const r=I.res; h=`<img src="assets/grad.webp" alt=""><h2>시험이 끝났어요</h2><p>${I.rule==='out'?(out?'다음 시험에서 장원 급제에 도전해요':'끝까지 살아남았어요. 장원 급제!'):`맞힌 수 ${(I.sc||{})[S.uid]||0}개`}</p><p>칠판에서 결과를 확인해요</p>` }
-  else if(phase==='count'){ h=`<p>${G.name} · ${I.game==='mo'&&I.src!=='quiz'?I.no+'번째 판':`제 ${I.no} 문`}</p><div class="verdict" id="pc3" style="color:var(--br)">${Math.ceil((I.startAt-now())/1000)}</div><p>준비!</p>` }
+  if(I.status==='lobby'||I.status==='ready'&&(I.game!=='mo'||I.src==='quiz')){ h=`<img src="assets/jg-start.webp" alt=""><h2>${esc(S.name)} 님, 어서 와요</h2><p>선생님이 시험을 시작하기를 기다려요</p>` }
+  else if(I.status==='ready'){ h=`<img src="assets/jg-rules.webp" alt=""><h2>${G.name}</h2><p>선생님이 숫자를 고르고 있어요</p>${out?'<p>탈락했어요. 친구들을 응원해 주세요</p>':''}` }
+  else if(I.status==='end'){ const r=I.res; h=`<img src="assets/${I.rule==='out'?(out?'jg-fight':'jg-jangwon'):'jg-fame'}.webp" alt=""><h2>시험이 끝났어요</h2><p>${I.rule==='out'?(out?'다음 시험에서 장원 급제에 도전해요':'끝까지 살아남았어요. 장원 급제!'):`맞힌 수 ${(I.sc||{})[S.uid]||0}개`}</p><p>칠판에서 결과를 확인해요</p>` }
+  else if(phase==='count'){ h=`<img src="assets/jg-focus.webp" alt=""><p>${G.name} · ${I.game==='mo'&&I.src!=='quiz'?I.no+'번째 판':`제 ${I.no} 문`}</p><div class="verdict" id="pc3" style="color:var(--br)">${Math.ceil((I.startAt-now())/1000)}</div><p>준비!</p>` }
   else if(phase==='open'||phase==='closed'){
     const lock=phase==='closed'||out; const q=I.q||{};
     if(I.game==='mo'){
@@ -1067,20 +1104,27 @@ function renderPlayer(){
       if(q.kind==='mc') h+=`<div class="pchs">${q.ch.map((c,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${+mine===i+1}" ${lock?'disabled':''}><span class="no">${i+1}</span>${esc(c)}</button>`).join('')}</div>`;
       if(q.kind==='short') h+=`<form class="pshort" id="pShort"><input id="pIn" maxlength="30" placeholder="정답을 써요" value="${esc(mine||'')}" ${lock?'disabled':''} autocomplete="off"><button class="btn big" type="submit" ${lock?'disabled':''}>${mine?'다시 내기':'답 내기'}</button></form>`;
     }
-    h+=out?`<p>탈락했어요. 구경하며 친구들을 응원해요</p>`:phase==='closed'?`<p class="sent">마감! 칠판을 봐요</p>`:`${mine!=null?`<p class="sent">${I.game==='mo'?'칸에 들어갔어요. 시간 안에 바꿀 수 있어요':'답을 냈어요. 시간 안에 바꿀 수 있어요'}</p>`:''}<div class="ptimer" id="ptm">${timeLeft()}초</div>`;
+    h+=out?`<p>탈락했어요. 구경하며 친구들을 응원해요</p>`:phase==='closed'?`<img class="small" src="assets/${mine==null?'jg-timeup':'jg-think'}.webp" alt=""><p class="sent">${mine==null?'시간이 끝났어요':'마감! 칠판을 봐요'}</p>`:`${mine!=null?`<p class="sent">${I.game==='mo'?'칸에 들어갔어요. 시간 안에 바꿀 수 있어요':'답을 냈어요. 시간 안에 바꿀 수 있어요'}</p>`:''}<div class="ptimer" id="ptm">${timeLeft()}초</div>`;
   }
   else if(I.status==='reveal'){
     const r=I.res?.[S.uid];
-    if(r==null) h=`<img src="assets/s-think.webp" alt=""><h2>${out?'구경 중이에요':'결과 발표'}</h2><p>칠판을 봐요</p>`;
+    if(r==null) h=`<img src="assets/jg-think.webp" alt=""><h2>${out?'구경 중이에요':'결과 발표'}</h2><p>칠판을 봐요</p>`;
     else {
       const A=I.ans||{}; const ansTxt=I.game==='mo'?(I.src==='quiz'?`정답 ${I.n} · 한 칸에 ${I.n}명`:''):A.kind==='mc'?`정답: ${[].concat(A.a).join(', ')}번`:A.kind==='ox'?`정답: ${A.a}`:`정답: ${A.all||A.a}`;
-      h=`<img src="assets/${r===1?'s-thumb':'s-think'}.webp" alt=""><div class="verdict ${r===1?'ok':'ng'}">${I.game==='mo'?(r===1?'살았어요!':'아쉬워요'):(r===1?'정답!':'오답')}</div>${ansTxt?`<h2>${esc(ansTxt)}</h2>`:''}`;
+      h=`<img src="assets/${studentPic(r,out)}.webp" alt=""><div class="verdict ${r===1?'ok':'ng'}">${I.game==='mo'?(r===1?'살았어요!':'아쉬워요'):(r===1?'정답!':'오답')}</div>${ansTxt?`<h2>${esc(ansTxt)}</h2>`:''}`;
       if(I.rule==='out') h+=`<p>${I.allWrong?'모두 틀려서 이번엔 아무도 탈락하지 않아요':out?'탈락했어요. 다음 시험에서 다시 도전해요':'다음 문제도 살아남아요'}</p>`;
       else h+=`<p>맞힌 수 ${(I.sc||{})[S.uid]||0}개</p>`;
     }
   }
   body.innerHTML=h;
   const f=$('#pShort'); if(f){ f.onsubmit=e=>{ e.preventDefault(); const v=$('#pIn').value.trim().slice(0,30); if(!v) return; answer(v) }; if(phase==='open'&&!out&&mine==null) setTimeout(()=>$('#pIn')?.focus(),50) }
+}
+function studentPic(r,out){
+  const I=S.info;
+  if(I.rule==='out'&&I.allWrong) return 'jg-revive';
+  if(r===1) return I.q?.kind==='ox'?'jg-o':'jg-right';
+  if(out) return 'jg-out';
+  return I.q?.kind==='ox'?'jg-xsign':'jg-wrong';
 }
 function roomCounts(){ const I=S.info, c={}; Object.entries(S.players||{}).forEach(([id,p])=>{ if(isOut(id)) return; const a=p&&p.a; if(a&&a.k===I.k&&a.v!=null) c[a.v]=(c[a.v]||0)+1 }); return c }
 $('#pBody').onclick=e=>{
