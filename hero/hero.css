@@ -48,6 +48,7 @@ img{max-width:100%}
 .shead .num{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--jok);color:#fff;font:700 28px/1 "Gowun Batang",serif;box-shadow:0 0 0 5px rgba(17,128,140,.18)}
 .shead h2{font:700 clamp(28px,3.2vw,38px)/1.2 "Gowun Batang",serif;color:var(--deep);margin:4px 0 10px}
 .shead .side{margin-left:auto;width:120px;flex:none}
+.shead .side.lg{width:190px;margin-top:-20px}
 .lines{margin:0;padding:0;list-style:none;counter-reset:l}
 .lines li{counter-increment:l;font-size:18px;font-weight:700;white-space:nowrap}
 .lines li::before{content:counter(l)". ";color:var(--red)}
