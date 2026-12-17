@@ -100,6 +100,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--jok)}
 /* 3 프롬프트 */
 .pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 .pbox{background:#fff;border:2px solid var(--jok);border-radius:16px;padding:16px 18px}
+.todo{font-size:15px;font-weight:700;color:var(--red)}
 .ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.ptop b{font-size:18px;color:var(--deep)}
 .pbox textarea{font-size:15.5px;line-height:1.65;resize:vertical;background:#FBFEFE}
 #prompt{min-height:320px}

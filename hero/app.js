@@ -2,7 +2,7 @@
 (function(){
 const $=id=>document.getElementById(id);
 const P=window.HERO_PEOPLE;
-const SAVE='mk-hero-v1', PAD='mk-hero-padlet';
+const SAVE='mk-hero-v2', PAD='mk-hero-padlet';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 받침에 따라 조사 고르기: j('이순신','은는') → '이순신은' */
@@ -25,12 +25,13 @@ const EMPS=[
   {k:'경험',t:'인물의 경험으로 위로',d:'인물이 겪은 어려움을 쉬운 예로 들려줘요.',p:'위로가 필요하면 인물이 겪은 어려움을 역사 사실 안에서 쉬운 예로 들려줘.'},
   {k:'방법',t:'함께 방법 찾기',d:'해결 방법을 하나씩 같이 생각해요.',p:'고민을 들으면 해결 방법을 한 가지씩 함께 생각해 봐.'}];
 const BASE_RULES=[
+  '대화를 시작하기 전에 {name}에 대해 인터넷에서 믿을 만한 자료(박물관, 기념관, 백과사전 등)를 찾아보고, 실제 성격과 말버릇, 했던 일을 캐릭터의 성격과 말투에 반영해. 찾은 내용도 확실하지 않으면 지어내지 마.',
   '역사적 사실과 상상 속 이야기를 구분해. 상상한 내용은 "상상해 보면"이라고 먼저 말해.',
   '확실하지 않은 사실은 지어내지 말고 "그건 잘 모르겠어요. 함께 찾아봐요."라고 말해.',
   '이름, 학교, 주소, 전화번호 같은 개인정보는 묻지 마.',
   '사용자가 불편하다고 하면 대화를 멈추고 선생님에게 도움을 요청하도록 안내해.',
   '전쟁이나 다툼 이야기는 무섭지 않게, 쉬운 말로 해.'];
-const BASE_SHOW=['사실과 상상 구분하기','모르는 건 지어내지 않기','개인정보 묻지 않기','불편하면 멈추고 선생님께','무서운 이야기는 쉽고 부드럽게'];
+const BASE_SHOW=['인터넷에서 찾아보고 성격에 반영','사실과 상상 구분하기','모르는 건 지어내지 않기','개인정보 묻지 않기','불편하면 멈추고 선생님께','무서운 이야기는 쉽고 부드럽게'];
 const OPT_RULES=[
   {k:'short',t:'두세 문장으로 짧게',p:'한 번에 두세 문장 이내로 짧게 답해.',on:true},
   {k:'oneq',t:'질문은 한 번에 하나',p:'질문은 한 번에 하나만 해.',on:true},
@@ -67,23 +68,23 @@ const SCHK=['실제 역사와 상상 설정을 구분했나요?','캐릭터의 �
 /* ---------- 상태 ---------- */
 const S=Object.assign({
   pid:'yisunsin', custom:{name:'',place:'',facts:''},
-  form:'로봇', formC:'', role:'', roleFor:'',
-  traits:null, traitC:'', tone:'존댓말', toneC:'', emp:'알아주기', empC:'',
+  form:'', formC:'', role:'', roleFor:'',
+  traits:null, traitC:'', tone:'', toneC:'', emp:'', empC:'',
   opts:null, fixes:[], edited:null,
   checks:{}, fixOpen:null, before:'', after:'',
   idea:'time', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
 },(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
-if(!S.opts){S.opts={};OPT_RULES.forEach(o=>S.opts[o.k]=o.on)}
+if(!S.opts)S.opts={};
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
 
 function person(){if(S.pid==='custom'){const c=S.custom;return{id:'custom',name:c.name.trim()||'나만의 인물',place:c.place.trim(),title:'',years:'',facts:c.facts.split('\n').map(s=>s.trim()).filter(Boolean),role:(c.name.trim()||'역사 인물')+' 이야기를 들려주는 역사 안내 로봇',traits:['따뜻한','지혜로운','용감한'],qs:['어떤 일을 했는지 알려 주세요.','가장 힘들었던 때는 언제예요?','나에게 해 주고 싶은 말이 있어요?'],spot:c.place.trim()||'그 시대'}}
   return P.find(p=>p.id===S.pid)||P[0]}
 function setHeroName(){const e=$('heroName');if(e)e.textContent=bot()}
-function form(){return S.form==='직접'?(S.formC.trim()||'로봇'):S.form}
+function form(){return S.form==='직접'?(S.formC.trim()||'로봇'):(S.form||'로봇')}
 function bot(){return form()+' '+person().name}
 function fill(s){const p=person(),b=bot();
   return s.replace(/\{(bot|name|spot)\}(\{(은는|이가|을를|과와|으로로)\})?/g,(m,w,_,pair)=>{const v=w==='bot'?b:w==='name'?p.name:p.spot;return pair?j(v,pair):v})}
-function traits(){if(!S.traits)S.traits=person().traits.slice();return S.traits}
+function traits(){if(!S.traits)S.traits=[];return S.traits}
 
 /* ---------- 1 인물 ---------- */
 function card(p){return `<button type="button" class="pc${S.pid===p.id?' on':''}" data-pid="${p.id}" aria-pressed="${S.pid===p.id}">
@@ -115,13 +116,13 @@ document.addEventListener('input',e=>{const t=e.target;
 function chip(group,val,label,on,extra){return `<button type="button" class="chip${on?' on':''}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${extra||''}</button>`}
 function renderDesign(){
   const p=person(),tr=traits();
-  const role=S.role||p.role;
+  const role=p.role;
   $('design').innerHTML=`
   <div class="drow"><div class="dl"><span class="dn">1</span><b>역할</b><span>누구인가요?</span></div><div class="dr">
     <div class="chips">${FORMS.map(f=>chip('form',f,f,S.form===f)).join('')}${chip('form','직접','직접 쓰기',S.form==='직접')}</div>
     ${S.form==='직접'?`<input class="din" id="formC" maxlength="12" value="${esc(S.formC)}" placeholder="예: 홀로그램">`:''}
     <div class="botname" id="botName"></div>
-    <label class="dlab">하는 일<input class="din" id="role" maxlength="60" value="${esc(role)}"></label></div></div>
+    <label class="dlab">하는 일<input class="din" id="role" maxlength="60" value="${esc(S.role)}" placeholder="예: ${esc(role)}"></label></div></div>
   <div class="drow"><div class="dl"><span class="dn">2</span><b>성격</b><span>어떤 태도인가요? (3개까지)</span></div><div class="dr">
     <div class="chips">${TRAITS.map(t=>chip('trait',t,t,tr.includes(t))).join('')}</div>
     <input class="din" id="traitC" maxlength="30" value="${esc(S.traitC)}" placeholder="직접 쓰기 (예: 장난을 좋아하는)"></div></div>
@@ -140,30 +141,28 @@ function renderDesign(){
 }
 function renderDesignHead(){const el=$('botName');if(el)el.innerHTML=`챗봇 이름: <b>${esc(bot())}</b>`}
 document.addEventListener('click',e=>{const c=e.target.closest('.chip[data-g]');if(!c)return;const g=c.dataset.g,v=c.dataset.v;
-  if(g==='form')S.form=v;
+  if(g==='form')S.form=S.form===v?'':v;
   else if(g==='trait'){const t=traits();const i=t.indexOf(v);if(i>=0)t.splice(i,1);else{if(t.length>=3){toast('성격은 3개까지 골라요.');return}t.push(v)}}
-  else if(g==='tone')S.tone=v;
-  else if(g==='emp')S.emp=v;
+  else if(g==='tone')S.tone=S.tone===v?'':v;
+  else if(g==='emp')S.emp=S.emp===v?'':v;
   else if(g==='opt')S.opts[v]=!S.opts[v];
   renderDesign();setHeroName();renderPrompt();renderChecks();renderStory(true);save();
-  if(['form','tone','emp'].includes(g)&&v==='직접'){const id={form:'formC',tone:'toneC',emp:'empC'}[g];$(id)&&$(id).focus()}});
+  if(['form','tone','emp'].includes(g)&&v==='직접'&&S[g]==='직접'){const id={form:'formC',tone:'toneC',emp:'empC'}[g];$(id)&&$(id).focus()}});
 document.addEventListener('input',e=>{const t=e.target;const m={formC:'formC',role:'role',traitC:'traitC',toneC:'toneC',empC:'empC'};
   if(m[t.id]){S[m[t.id]]=t.value;if(t.id==='formC'){renderDesignHead();setHeroName();renderStory(true)}renderPrompt();save()}});
 
 /* ---------- 3 프롬프트 ---------- */
 function buildPrompt(){
   const p=person(),b=bot(),tr=traits().slice();if(S.traitC.trim())tr.push(S.traitC.trim());
-  const tone=S.tone==='직접'?(S.toneC.trim()||'친절한 존댓말로 말해.'):TONES.find(t=>t.k===S.tone).p;
-  const emp=S.emp==='직접'?(S.empC.trim()||'사용자의 감정을 먼저 살펴.'):EMPS.find(t=>t.k===S.emp).p;
-  const rules=BASE_RULES.concat(OPT_RULES.filter(o=>S.opts[o.k]).map(o=>o.p)).concat(S.fixes);
+  const tone=S.tone==='직접'?S.toneC.trim():S.tone?TONES.find(t=>t.k===S.tone).p:'';
+  const emp=S.emp==='직접'?S.empC.trim():S.emp?EMPS.find(t=>t.k===S.emp).p:'';
+  const rules=BASE_RULES.map(r=>r.replace('{name}',p.name)).concat(OPT_RULES.filter(o=>S.opts[o.k]).map(o=>o.p)).concat(S.fixes);
   const facts=p.facts.length?p.facts:['(조사한 역사 사실을 여기에 써 주세요.)'];
   return `너는 '${b}'${j(b,'이라는').slice(b.length)} 역사 학습용 가상 캐릭터야. 실제 ${j(p.name,'이가')} 아니라, 역사에서 영감을 얻은 ${form()}임을 분명히 해.
 
 [캐릭터 설정]
 - 역할: ${S.role.trim()||p.role}. ${p.name}의 이야기를 들려주고 대화 상대가 되어 줘.
-- 성격: ${tr.join(', ')||'따뜻한'}
-- 말투: ${tone}
-- 공감 방식: ${emp}
+${[tr.length?'- 성격: '+tr.join(', '):'',tone?'- 말투: '+tone:'',emp?'- 공감 방식: '+emp:''].filter(Boolean).join('\n')}
 
 [알고 있는 역사 사실]
 ${facts.map(f=>'- '+f).join('\n')}
@@ -171,9 +170,11 @@ ${facts.map(f=>'- '+f).join('\n')}
 [대화 규칙]
 ${rules.map(r=>'- '+r).join('\n')}
 
-지금부터 ${b} 모드로 계속 대답해 줘. 먼저 짧게 자기소개를 하고, 나에게 질문 하나를 해 줘.`}
+지금부터 ${b} 모드로 계속 대답해 줘. 먼저 짧게 자기소개를 하고, 나에게 질문 하나를 해 줘.`.replace(/\n{3,}/g,'\n\n')}
 function renderPrompt(){
   const ta=$('prompt');
+  const todo=[!S.form&&'모습',!(traits().length||S.traitC.trim())&&'성격',!S.tone&&'말투',!S.emp&&'공감 방식'].filter(Boolean);
+  $('pTodo').textContent=todo.length?'2단계에서 아직 안 고른 것: '+todo.join(', '):'';
   if(S.edited!=null){ta.value=S.edited;$('pEdited').hidden=false;$('pReset').hidden=false}
   else{ta.value=buildPrompt();$('pEdited').hidden=true;$('pReset').hidden=true}
   ta.style.height='auto';ta.style.height=Math.max(320,ta.scrollHeight+4)+'px';
@@ -234,7 +235,7 @@ function renderSPrompt(){const b=bot(),p=person(),x=idea();const fr=S.frame;cons
 조건
 - 제목 아래에 "상상 이야기"라고 표시해 줘.
 - ${p.name}에 대한 실제 역사 사실은 바꾸지 말고, 상상한 부분과 구분해 줘.
-- ${b}의 성격(${traits().join(', ')})과 말투가 이야기에서도 이어지게 해 줘.
+- ${b}의 성격${traits().length?'('+traits().join(', ')+')':''}과 말투가 이야기에서도 이어지게 해 줘.
 - 시작·문제·선택·마무리가 드러나게 3~5문장으로 써 줘.
 - 쉬운 말로 써 줘.`;
   grow($('sprompt'));renderPost()}
