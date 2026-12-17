@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역사 영웅 챗봇 만들기</title>
+<meta name="description" content="천안·아산의 역사 인물과 우리나라 영웅을 골라 챗봇 프롬프트를 설계하고, Gemini와 대화해 보며 고친 뒤, 대화로 이야기를 완성해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="역사 영웅 챗봇 만들기">
+<meta property="og:description" content="역사 인물을 닮은 로봇 챗봇을 설계하고, 대화하고, 이야기로 완성해요.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="../assets/copyright.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.png" alt=""><div><b>역사 영웅 챗봇 만들기</b><span>설계하고, 대화하고, 이야기로 완성해요</span></div></a>
+    <nav aria-label="단계 바로가기">
+      <a href="#s1"><b>1</b>인물</a><a href="#s2"><b>2</b>설계</a><a href="#s3"><b>3</b>대화</a><a href="#s4"><b>4</b>점검</a><a href="#s5"><b>5</b>이야기</a>
+    </nav>
+    <a class="hidelogo" href="../" aria-label="MUKEUNJI 수업 앱"><img src="../assets/logo-mini.webp" alt=""></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="htxt">
+      <span class="kick">AI 캐릭터 챗봇 수업</span>
+      <h1>역사 영웅 <em>챗봇</em> 만들기</h1>
+      <p>역사 인물에게서 영감을 얻은 <b>로봇 친구</b>를 설계해요. 진짜 인물이 아니라, 역사를 알려 주는 가상 캐릭터예요.</p>
+      <ol class="flow">
+        <li><a href="#s1"><b>1</b>인물 고르기</a></li>
+        <li><a href="#s2"><b>2</b>캐릭터 설계</a></li>
+        <li><a href="#s3"><b>3</b>Gemini와 대화</a></li>
+        <li><a href="#s4"><b>4</b>점검하고 고치기</a></li>
+        <li><a href="#s5"><b>5</b>이야기 완성</a></li>
+      </ol>
+    </div>
+    <div class="hpic" aria-hidden="true">
+      <div class="bub b1">안녕! 나는 <span id="heroName">로봇 이순신</span>이야.</div>
+      <div class="bub b2 me">발표가 걱정돼요.</div>
+      <img src="assets/robot.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- 1 인물 -->
+  <section class="step" id="s1">
+    <div class="wrap">
+      <div class="shead"><span class="num">1</span><div><h2>인물 고르기</h2>
+        <ol class="lines"><li>대화하고 싶은 인물을 하나 골라요.</li><li>아래 '역사 사실'은 챗봇이 꼭 지킬 내용이에요.</li></ol></div></div>
+      <h3 class="grp">천안 · 아산의 역사 인물</h3>
+      <div class="people" id="pLocal"></div>
+      <h3 class="grp">우리나라의 영웅</h3>
+      <div class="people" id="pNation"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+
+  <!-- 2 설계 -->
+  <section class="step alt" id="s2">
+    <div class="wrap">
+      <div class="shead"><span class="num">2</span><div><h2>캐릭터 설계하기</h2>
+        <ol class="lines"><li>다섯 가지를 정해요: 역할, 성격, 말투, 공감 방식, 대화 규칙.</li><li>구체적으로 정할수록 챗봇이 한결같이 말해요.</li></ol></div>
+        <img class="side" src="assets/think2.webp" alt=""></div>
+      <div class="design" id="design"></div>
+    </div>
+  </section>
+
+  <!-- 3 프롬프트 + 대화 -->
+  <section class="step" id="s3">
+    <div class="wrap">
+      <div class="shead"><span class="num">3</span><div><h2>프롬프트 완성하고 대화하기</h2>
+        <ol class="lines"><li>프롬프트를 복사해요.</li><li>Gemini를 열고 붙여 넣어 보내요.</li><li>첫 질문을 하고 대화해 봐요.</li></ol></div>
+        <img class="side" src="assets/ai2.webp" alt=""></div>
+      <div class="pgrid">
+        <div class="pbox">
+          <div class="ptop"><b>내 챗봇 프롬프트</b><span id="pEdited" class="tag" hidden>직접 고친 글</span></div>
+          <textarea id="prompt" spellcheck="false" aria-label="챗봇 프롬프트"></textarea>
+          <div class="btns">
+            <button class="btn main" type="button" data-copy="prompt">프롬프트 복사</button>
+            <button class="btn ghost" type="button" id="pReset" hidden>설계대로 다시 만들기</button>
+          </div>
+        </div>
+        <div class="open">
+          <h4>AI 열기</h4>
+          <a class="btn ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
+          <a class="btn ai2" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">구글 AI 모드 열기</a>
+          <p class="note">Gemini가 열리지 않으면 구글 AI 모드를 써요.</p>
+          <h4>첫 질문 고르기</h4>
+          <p class="note">누르면 복사돼요. 대화창에 붙여 넣어요.</p>
+          <div class="qs" id="qs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 점검 -->
+  <section class="step alt" id="s4">
+    <div class="wrap">
+      <div class="shead"><span class="num">4</span><div><h2>대화를 점검하고 고치기</h2>
+        <ol class="lines"><li>챗봇의 답을 네 가지로 살펴봐요.</li><li>아쉬운 것은 <b>한 번에 하나씩</b> 고쳐요.</li><li>고친 뒤 같은 질문을 다시 해서 비교해요.</li></ol></div>
+        <img class="side" src="assets/think.webp" alt=""></div>
+      <div class="checks" id="checks"></div>
+      <div class="more">
+        <h4>이런 일도 있었나요?</h4>
+        <div class="issues" id="issues"></div>
+      </div>
+      <div class="fixbox" id="fixbox" hidden></div>
+      <div class="cmp">
+        <label><b>고치기 전 답변</b><textarea id="before" placeholder="챗봇의 답을 붙여 넣어요." rows="4"></textarea></label>
+        <label><b>고친 뒤 답변</b><textarea id="after" placeholder="같은 질문을 다시 해서 받은 답을 붙여 넣어요." rows="4"></textarea></label>
+      </div>
+      <div class="fixed" id="fixed"></div>
+    </div>
+  </section>
+
+  <!-- 5 이야기 -->
+  <section class="step" id="s5">
+    <div class="wrap">
+      <div class="shead"><span class="num">5</span><div><h2>대화로 이야기 완성하기</h2>
+        <ol class="lines"><li>이야기 방법을 하나 골라요.</li><li>대화에서 얻은 생각으로 네 칸을 채워요.</li><li>AI 초안을 받고, 내 말로 고쳐 완성해요.</li><li>패들렛에 올려 서로 나눠요.</li></ol></div>
+        <img class="side" src="assets/book.webp" alt=""></div>
+
+      <h3 class="sub"><b>1</b>이야기 방법 고르기</h3>
+      <div class="ideas" id="ideas"></div>
+
+      <h3 class="sub"><b>2</b>이야기 뼈대 채우기</h3>
+      <div class="frame" id="frame"></div>
+
+      <h3 class="sub"><b>3</b>AI에게 초안 부탁하기</h3>
+      <div class="pbox">
+        <div class="ptop"><b>이야기 프롬프트</b><span class="note">챗봇과 대화하던 창에 이어서 보내도 좋아요.</span></div>
+        <textarea id="sprompt" readonly rows="10" aria-label="이야기 프롬프트"></textarea>
+        <div class="btns">
+          <button class="btn main" type="button" data-copy="sprompt">이야기 프롬프트 복사</button>
+          <a class="btn ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
+        </div>
+      </div>
+
+      <h3 class="sub"><b>4</b>내 말로 고쳐 완성하기</h3>
+      <div class="mine">
+        <label><b>제목</b><input id="stitle" maxlength="40" placeholder="이야기를 궁금하게 하는 짧은 제목"></label>
+        <label><b>이야기</b> <span class="cnt" id="scnt">0문장</span><textarea id="sbody" rows="7" placeholder="AI 초안을 그대로 쓰지 말고, 내 생각과 표현을 더해 3~5문장으로 써요."></textarea></label>
+        <div class="chk" id="schk"></div>
+      </div>
+
+      <h3 class="sub"><b>5</b>패들렛에 올리기</h3>
+      <div class="share">
+        <div class="pbox">
+          <div class="ptop"><b>패들렛에 올릴 글</b></div>
+          <textarea id="post" readonly rows="8" aria-label="패들렛에 올릴 글"></textarea>
+          <div class="btns">
+            <button class="btn main" type="button" data-copy="post">글 복사</button>
+            <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener">패들렛 열기</a>
+            <button class="btn ghost" type="button" id="padSet">패들렛 주소 넣기</button>
+          </div>
+          <div class="padin" id="padIn" hidden>
+            <input id="padUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="오늘의 패들렛 주소">
+            <button class="btn main" type="button" id="padSave">저장</button>
+          </div>
+          <p class="note" id="padMsg"></p>
+        </div>
+        <img class="side big" src="assets/shout.webp" alt="">
+      </div>
+
+      <div class="reset"><button class="btn ghost" type="button" id="resetAll">처음부터 다시</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>역사 영웅 챗봇 만들기</span><span>MUKEUNJI</span></div>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="people.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
