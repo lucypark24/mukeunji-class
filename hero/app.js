@@ -78,6 +78,7 @@ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localSto
 
 function person(){if(S.pid==='custom'){const c=S.custom;return{id:'custom',name:c.name.trim()||'나만의 인물',place:c.place.trim(),title:'',years:'',facts:c.facts.split('\n').map(s=>s.trim()).filter(Boolean),role:(c.name.trim()||'역사 인물')+' 이야기를 들려주는 역사 안내 로봇',traits:['따뜻한','지혜로운','용감한'],qs:['어떤 일을 했는지 알려 주세요.','가장 힘들었던 때는 언제예요?','나에게 해 주고 싶은 말이 있어요?'],spot:c.place.trim()||'그 시대'}}
   return P.find(p=>p.id===S.pid)||P[0]}
+function setHeroName(){const e=$('heroName');if(e)e.textContent=bot()}
 function form(){return S.form==='직접'?(S.formC.trim()||'로봇'):S.form}
 function bot(){return form()+' '+person().name}
 function fill(s){const p=person(),b=bot();
@@ -102,13 +103,13 @@ function renderPeople(){
     <p class="fsub">챗봇이 지킬 역사 사실</p><ol class="flist">${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ol>
     <p class="note">이 밖의 이야기는 상상이에요. 챗봇도 상상한 것은 상상이라고 말하게 설계해요.</p>`;
   }
-  $('heroName').textContent=bot();
+  setHeroName();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;
   if(S.pid!==b.dataset.pid){S.pid=b.dataset.pid;S.traits=null;S.role='';S.edited=null}
   renderAll();save()});
 document.addEventListener('input',e=>{const t=e.target;
-  if(t.id==='cName'||t.id==='cPlace'||t.id==='cFacts'){S.custom[{cName:'name',cPlace:'place',cFacts:'facts'}[t.id]]=t.value;$('heroName').textContent=bot();renderDesignHead();renderPrompt();renderQs();renderStory(true);save()}});
+  if(t.id==='cName'||t.id==='cPlace'||t.id==='cFacts'){S.custom[{cName:'name',cPlace:'place',cFacts:'facts'}[t.id]]=t.value;setHeroName();renderDesignHead();renderPrompt();renderQs();renderStory(true);save()}});
 
 /* ---------- 2 설계 ---------- */
 function chip(group,val,label,on,extra){return `<button type="button" class="chip${on?' on':''}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${extra||''}</button>`}
@@ -144,10 +145,10 @@ document.addEventListener('click',e=>{const c=e.target.closest('.chip[data-g]');
   else if(g==='tone')S.tone=v;
   else if(g==='emp')S.emp=v;
   else if(g==='opt')S.opts[v]=!S.opts[v];
-  renderDesign();$('heroName').textContent=bot();renderPrompt();renderChecks();renderStory(true);save();
+  renderDesign();setHeroName();renderPrompt();renderChecks();renderStory(true);save();
   if(['form','tone','emp'].includes(g)&&v==='직접'){const id={form:'formC',tone:'toneC',emp:'empC'}[g];$(id)&&$(id).focus()}});
 document.addEventListener('input',e=>{const t=e.target;const m={formC:'formC',role:'role',traitC:'traitC',toneC:'toneC',empC:'empC'};
-  if(m[t.id]){S[m[t.id]]=t.value;if(t.id==='formC'){renderDesignHead();$('heroName').textContent=bot();renderStory(true)}renderPrompt();save()}});
+  if(m[t.id]){S[m[t.id]]=t.value;if(t.id==='formC'){renderDesignHead();setHeroName();renderStory(true)}renderPrompt();save()}});
 
 /* ---------- 3 프롬프트 ---------- */
 function buildPrompt(){

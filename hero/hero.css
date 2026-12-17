@@ -34,8 +34,8 @@ img{max-width:100%}
 .flow a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:16px;padding:9px 16px 9px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 .flow a:hover{background:rgba(255,255,255,.2)}
 .flow b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--deep)}
-.hpic{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:330px}
-.hpic img{width:260px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.hpic{position:relative;display:flex;justify-content:center;align-items:center}
+.hpic img{width:100%;max-width:520px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
 .bub{position:absolute;background:#fff;color:var(--ink);font-weight:700;font-size:17px;padding:12px 18px;border-radius:20px;box-shadow:0 8px 18px rgba(0,0,0,.2);white-space:nowrap}
 .bub.b1{top:6px;left:0;border-bottom-left-radius:4px}
 .bub.b1 span{color:var(--jok)}
@@ -177,7 +177,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-we
 @media(max-width:1000px){
   .nav nav{display:none}.hidelogo{margin-left:auto}
   .hero .wrap,.pgrid{grid-template-columns:1fr}
-  .hpic{min-height:300px}
   .checks,.ideas,.frame{grid-template-columns:1fr 1fr}
   .drow{grid-template-columns:1fr;gap:8px}
   .dl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.dl .dn{margin:0}
