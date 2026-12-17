@@ -195,6 +195,19 @@ section{padding:40px 0 56px}
 .a-draw .chips a{background:#fff;color:#9A3B22}
 .a-draw .chips a:hover{background:#FF7A5C;color:#fff}
 
+/* 코딩장금이 과거시험: 오방색(흑 바탕 + 청·적·황·백 띠) */
+.a-gwageo{--bg:#1B1A1E;--ink2:#FFFFFF;--tint:rgba(255,255,255,.12);grid-column:1/-1;padding-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-gwageo::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#1D4E9E 0 40px,#C8202F 40px 80px,#F4B400 80px 120px,#fff 120px 160px)}
+.a-gwageo h3{font-family:"Song Myung","Jua",serif;font-size:30px}
+.a-gwageo .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
+.a-gwageo .top img{width:104px;margin:0}
+.a-gwageo p{grid-column:2;grid-row:1;max-width:44em}
+.a-gwageo .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.a-gwageo .steps8 span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;color:#fff}
+.a-gwageo .steps8 span:nth-child(1){background:#F4B400;color:#1B1A1E}.a-gwageo .steps8 span:nth-child(2){background:#1D4E9E}.a-gwageo .steps8 span:nth-child(3){background:#C8202F}
+.a-gwageo .steps8 b{font:400 14px/1 "Jua";margin-right:5px}
+.a-gwageo .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#F4B400;color:#1B1A1E}
+@media(max-width:960px){.a-gwageo{display:flex}.a-gwageo .top{flex-direction:row;justify-content:space-between}.a-gwageo .go{margin-top:auto;align-self:flex-start}}
 /* 마우스도령의 마우스 학당: 특수키 학당과 짝, 크림 한지 + 단청 띠 + 남색 */
 .a-mouse{--bg:#FBF6EA;--ink2:#23356B;--tint:#E4E8F4;grid-column:1/-1;padding-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
 .a-mouse::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px)}
@@ -441,6 +454,15 @@ footer .r{margin-left:auto}
           <a class="go" href="campaign/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
+        <article class="app a-gwageo" data-k="play">
+          <div class="top">
+            <div><span class="kind">함께 놀이 · 방 번호</span><h3>코딩장금이 과거시험</h3></div>
+            <img src="gwageo/assets/jg-ox.webp" alt="">
+          </div>
+          <p>방 번호·QR로 들어와 우리 반이 함께 풀어요. 끝까지 살아남으면 장원 급제! 기기가 없으면 칠판 하나로도 해요.</p>
+          <div class="steps8" aria-hidden="true"><span><b>1</b>도전 골든벨</span><span><b>2</b>OX 퀴즈</span><span><b>3</b>숫자만큼 모여라</span></div>
+          <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
         <article class="app a-mouse" data-k="class">
           <div class="top">
             <div><span class="kind">수업 진행 · 정보</span><h3>마우스도령의<br>마우스 학당</h3></div>
