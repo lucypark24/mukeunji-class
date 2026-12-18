@@ -74,7 +74,7 @@ const S=Object.assign({
   traits:null, traitC:'', tone:'', toneC:'', emp:'', empC:'',
   opts:null, fixes:[], edited:null,
   checks:{}, fixOpen:null, before:'', after:'',
-  idea:'time', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
+  idea:'time', mood:'', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
 },(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
 if(!S.opts)S.opts={};
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
@@ -228,22 +228,33 @@ function renderStory(soft){
   if(!soft||!$('f_start'))$('frame').innerHTML=FRAME.map((f,i)=>`<label class="fr"><span class="frh"><span class="fn">${i+1}</span><b>${f.t}</b><em>${f.q}</em></span>
     <textarea id="f_${f.k}" rows="2" placeholder="${esc(fill(h[i]))}">${esc(S.frame[f.k]||'')}</textarea></label>`).join('');
   else FRAME.forEach((f,i)=>{$('f_'+f.k).placeholder=fill(h[i])});
-  renderSPrompt();
+  renderMoods();renderSPrompt();
 }
+const MOODS=['가슴 뭉클한 감동','두근두근 모험','웃음 가득 유쾌함','신비로운 판타지','따뜻한 우정'];
+function renderMoods(){$('moods').innerHTML=MOODS.map(m=>`<button type="button" class="chip${S.mood===m?' on':''}" data-mood="${esc(m)}" aria-pressed="${S.mood===m}">${esc(m)}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;S.mood=S.mood===b.dataset.mood?'':b.dataset.mood;renderMoods();renderSPrompt();save()});
 function renderSPrompt(){const b=bot(),p=person(),x=idea();const fr=S.frame;const v=k=>(fr[k]||'').trim()||'(대화에서 떠오른 내용으로 정해 줘)';
-  $('sprompt').value=`${j(b,'과와')} 내가 함께 나오는 짧은 이야기를 써 줘.
-- 이야기 방법: ${fill(x.t)} (${fill(x.d)})
+  const tr=traits().slice();if(S.traitC.trim())tr.push(S.traitC.trim());
+  $('sprompt').value=`${j(b,'과와')} 내가 주인공인 이야기를 써 줘. 실력 있는 이야기 작가처럼 생생하고 멋지게 써 줘.
+
+[이야기 재료]
+- 이야기 방법: ${fill(x.t)} (${fill(x.d)})${S.mood?'\n- 분위기: '+S.mood:''}
 - 시작: ${v('start')}
 - 문제: ${v('problem')}
 - 선택: ${v('choice')}
 - 마무리: ${v('end')}
 
-조건
-- 제목 아래에 "상상 이야기"라고 표시해 줘.
-- ${p.name}에 대한 실제 역사 사실은 바꾸지 말고, 상상한 부분과 구분해 줘.
-- ${b}의 성격${traits().length?'('+traits().join(', ')+')':''}과 말투가 이야기에서도 이어지게 해 줘.
-- 시작·문제·선택·마무리가 드러나게 3~5문장으로 써 줘.
-- 쉬운 말로 써 줘.`;
+[이렇게 써 줘]
+- 궁금증이 생기는 멋진 제목을 하나 붙여 줘.
+- 시작·문제·선택·마무리 네 장면으로 나누고, 장면마다 3~4문장으로 써 줘.
+- 장면마다 보이는 것, 들리는 것, 냄새나 바람 같은 감각 묘사를 넣어서 ${(x.k==='time'||x.k==='whatif')&&p.spot?p.spot+'에':'그 장소에'} 있는 것처럼 느끼게 해 줘.
+- ${p.name}의 대사를 큰따옴표로 두세 번 넣고, ${tr.length?'성격('+tr.join(', ')+')과 ':''}말투가 대사에 드러나게 해 줘.
+- 나의 마음이 어떻게 바뀌는지(예: 걱정에서 용기로) 보여 줘.
+- 선택 장면에는 손에 땀을 쥐는 순간을 하나 넣어 줘.
+- 마무리는 교훈을 설명하지 말고, ${p.name}의 한마디나 마지막 장면으로 여운이 남게 끝내 줘.
+- ${p.name}에 대한 실제 역사 사실은 바꾸지 마.
+- 쉬운 낱말로 써 줘.
+- 맨 끝에 이 이야기를 3~5문장으로 줄인 '짧은 이야기'도 따로 써 줘.`;
   grow($('sprompt'));renderPost()}
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;S.idea=b.dataset.idea;renderStory(true);save()});
@@ -259,20 +270,105 @@ function renderPost(){$('post').value=`${S.title.trim()||'(제목)'}
 
 ${S.body.trim()||'(내 이야기)'}
 
-함께한 챗봇: ${bot()} (역사에서 영감을 얻은 가상 캐릭터)
-이 이야기는 상상 이야기예요.`;grow($('post'))}
+함께한 챗봇: ${bot()}`;grow($('post'))}
 
 /* ---------- 패들렛 ---------- */
-function cleanUrl(u){u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}}
-function padUrl(){try{return localStorage.getItem(PAD)||''}catch(e){return''}}
-function renderPad(){const u=padUrl();const a=$('padGo');a.href=u||'#';a.classList.toggle('off',!u);
-  $('padMsg').textContent=u?'선생님이 알려 준 패들렛이 열려요.':'선생님이 알려 준 패들렛 주소를 먼저 넣어요.';$('padSet').textContent=u?'주소 바꾸기':'패들렛 주소 넣기'}
-$('padGo').addEventListener('click',e=>{if(!padUrl()){e.preventDefault();$('padIn').hidden=false;$('padUrl').focus()}});
-$('padSet').addEventListener('click',()=>{$('padIn').hidden=!$('padIn').hidden;$('padUrl').value=padUrl();if(!$('padIn').hidden)$('padUrl').focus()});
-$('padSave').addEventListener('click',()=>{const u=cleanUrl($('padUrl').value);if(!u){toast('주소를 확인해 주세요.');return}
-  try{localStorage.setItem(PAD,u)}catch(e){}$('padIn').hidden=true;renderPad();toast(/padlet\./i.test(u)?'패들렛 주소를 넣었어요.':'넣었어요. 패들렛 주소가 맞는지 한 번 확인해 주세요.')});
-$('padUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('padSave').click()});
-{const q=new URLSearchParams(location.search).get('pad');const u=cleanUrl(q);if(u){try{localStorage.setItem(PAD,u)}catch(e){}}}
+/* 패들렛 주소는 선생님 칸에서 (동화 공방과 같은 방식, Firebase books/hr{6자리}) */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDyZoYZVophM2sSCTTgVqNwM1OQuh3a2wY",authDomain:"mukeunji-taja.firebaseapp.com",databaseURL:"https://mukeunji-taja-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mukeunji-taja",storageBucket:"mukeunji-taja.firebasestorage.app",messagingSenderId:"539401630232",appId:"1:539401630232:web:9591ab8017fd938bb0c96d"};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const FireNet={async init(){const V='https://www.gstatic.com/firebasejs/10.14.1/';let A,Au,D;
+    try{[A,Au,D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')])}catch(e){const x=new Error('noload');x.noload=true;throw x}
+    const app=A.initializeApp(FIREBASE_CONFIG,'hero');const auth=Au.getAuth(app);await Au.signInAnonymously(auth);this.D=D;this.db=D.getDatabase(app)},
+  r(p){return this.D.ref(this.db,p)},async get(p){return (await this.D.get(this.r(p))).val()},
+  set(p,v){return this.D.set(this.r(p),v)},remove(p){return this.D.remove(this.r(p))},
+  on(p,cb){return this.D.onValue(this.r(p),x=>cb(x.val()),()=>cb(undefined))}};
+/* 미리보기(localhost)에서 Firebase를 못 불러오면 이 브라우저 안에서만 이어지는 가짜 저장소 */
+const LocalNet={K:'mk-hero-localnet',subs:[],async init(){addEventListener('storage',e=>{if(e.key===this.K)this.fire()})},
+  db(){return ls.get(this.K)||{}},at(o,p){return p.split('/').reduce((x,k)=>x==null?null:x[k],o)},
+  put(p,v){const o=this.db(),ks=p.split('/');let x=o;ks.slice(0,-1).forEach(k=>{x=x[k]=x[k]||{}});if(v==null)delete x[ks.at(-1)];else x[ks.at(-1)]=v;ls.set(this.K,o);this.fire()},
+  async get(p){return this.at(this.db(),p)??null},async set(p,v){this.put(p,JSON.parse(JSON.stringify(v)))},async remove(p){this.put(p,null)},
+  on(p,cb){const s={p,cb};this.subs.push(s);cb(this.at(this.db(),p)??null);return ()=>{this.subs=this.subs.filter(x=>x!==s)}},
+  fire(){this.subs.slice().forEach(s=>s.cb(this.at(this.db(),s.p)??null))}};
+let Net=FireNet,netReady=null;
+function ready(){if(!netReady)netReady=Net.init().catch(e=>{netReady=null;
+    if(e&&e.noload&&Net===FireNet&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){Net=LocalNet;return ready()}throw e});return netReady}
+const plain=o=>JSON.parse(JSON.stringify(o));
+function cleanUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch(e){return ''}}
+const shortUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\./,'')+x.pathname).slice(0,60)}catch(e){return u}};
+async function roomOf(nm,pw){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hero-room|'+nm.replace(/\s+/g,'').toLowerCase()+'|'+pw)));
+  let n=0;for(let i=0;i<6;i++)n=(n*256+h[i])%1000000;return String(n).padStart(6,'0')}
+const ROOM_KEY='mk-hero-room',TEACH_KEY='mk-hero-teacher';
+const book=n=>'books/hr'+n;
+const Room={num:'',now:null,off:null,
+  join(n,quiet){n=String(n||'').replace(/\D/g,'');if(n.length!==6){$('roomErr').textContent='우리 반 번호 6자리를 넣어 주세요.';return}
+    $('roomErr').textContent='';this.num=n;ls.set(ROOM_KEY,n);this.off&&this.off();this.now=null;this.paint('여는 중…');
+    ready().then(()=>{this.off=Net.on(book(n)+'/now',v=>{if(v===undefined){this.paint('불러오지 못했어요. 인터넷을 확인해 주세요.');return}this.now=v&&v.url?v:null;this.paint()})})
+      .catch(()=>this.paint('연결하지 못했어요. 인터넷을 확인해 주세요.'));if(!quiet)toast(n+'번 반에 들어왔어요.')},
+  leave(){this.off&&this.off();this.off=null;this.num='';this.now=null;ls.set(ROOM_KEY,null);this.paint();$('roomNum').value='';$('roomNum').focus()},
+  paint(msg){const a=$('padGo'),st=$('padState'),local=(localStorage.getItem(PAD)||'');
+    const url=this.now?this.now.url:(!this.num&&local?local:'');
+    $('roomIn').hidden=!!this.num||!!local;$('roomChange').hidden=!this.num;
+    if(url){a.href=url;a.setAttribute('aria-disabled','false')}else{a.href='#';a.setAttribute('aria-disabled','true')}
+    if(msg)st.textContent=msg;
+    else if(this.now)st.innerHTML='우리 반 '+this.num+'번 · 지금 열린 패들렛: <b>'+esc(this.now.label||shortUrl(this.now.url))+'</b>';
+    else if(this.num)st.textContent='우리 반 '+this.num+'번 · 선생님이 아직 패들렛을 열지 않았어요. 잠시 기다려요.';
+    else if(local)st.innerHTML='오늘의 패들렛: <b>'+esc(shortUrl(local))+'</b>';
+    else st.textContent='선생님이 알려 준 우리 반 번호를 넣으면 버튼이 열려요.'}};
+function renderPad(){Room.paint()}
+$('padGo').addEventListener('click',e=>{if($('padGo').getAttribute('aria-disabled')==='true'){e.preventDefault();toast(Room.num?'선생님이 패들렛을 열 때까지 기다려요.':'먼저 우리 반 번호를 넣어 주세요.')}});
+$('roomGo').addEventListener('click',()=>Room.join($('roomNum').value));
+$('roomNum').addEventListener('keydown',e=>{if(e.key==='Enter')Room.join($('roomNum').value)});
+$('roomChange').addEventListener('click',()=>Room.leave());
+const Tch={num:'',pads:{},now:null,offs:[],
+  show(){const on=!!this.num;$('tLogin').hidden=on;$('tMain').hidden=!on;if(on){$('tNum').textContent=this.num;this.draw()}},
+  async login(nm,pw,keep){nm=String(nm||'').trim();pw=String(pw||'');const m=$('tErr');m.classList.remove('ok');
+    if(!nm){m.textContent='선생님 이름을 넣어 주세요.';$('tName').focus();return}
+    if(pw.length<4){m.textContent='비밀번호는 4글자 이상으로 정해 주세요.';$('tPw').focus();return}
+    m.textContent='여는 중…';
+    try{await ready();const n=await roomOf(nm,pw);const meta=await Net.get(book(n)+'/meta');
+      if(meta&&meta.app&&meta.app!=='hero'){m.textContent='이 이름과 비밀번호는 쓸 수 없어요. 다른 비밀번호로 정해 주세요.';return}
+      if(!meta)await Net.set(book(n)+'/meta',{app:'hero',created:Date.now()});
+      this.num=n;ls.set(TEACH_KEY,keep?{nm,pw}:null);m.textContent='';this.listen();this.show();
+      if(Room.num!==n){localStorage.removeItem(PAD);Room.join(n,true)}}
+    catch(e){m.textContent='연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}},
+  listen(){this.offs.forEach(f=>f&&f());const p=book(this.num);
+    this.offs=[Net.on(p+'/pads',v=>{this.pads=v||{};this.draw()}),Net.on(p+'/now',v=>{this.now=v||null;this.draw()})]},
+  logout(){this.offs.forEach(f=>f&&f());this.offs=[];this.num='';ls.set(TEACH_KEY,null);$('tPw').value='';this.show()},
+  draw(){const ul=$('tPads');const ks=Object.keys(this.pads).sort((a,b)=>(this.pads[b].at||0)-(this.pads[a].at||0));
+    ul.innerHTML=ks.length?ks.map(k=>{const d=this.pads[k],on=this.now&&this.now.url===d.url;
+      return '<li class="'+(on?'on':'')+'"><div><b>'+esc(d.label||'패들렛')+'</b><span>'+esc(shortUrl(d.url))+'</span></div>'
+        +(on?'<em>학생들에게 열림</em><button type="button" class="btn ghost" data-stop>닫기</button>':'<button type="button" class="btn main" data-open="'+k+'">지금 열기</button>')
+        +'<button type="button" class="tdel" data-del="'+k+'">지우기</button></li>'}).join('')
+      :'<li class="empty">아직 넣은 패들렛이 없어요. 위에 이름과 주소를 넣어 주세요.</li>'},
+  async add(){const m=$('tMsg'),u=cleanUrl($('tUrl').value),label=$('tLabel').value.trim();m.classList.remove('ok');
+    if(!u){m.textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';$('tUrl').focus();return}
+    const k='p'+Date.now().toString(36),d=plain({label:label||shortUrl(u),url:u,at:Date.now()});
+    try{await Net.set(book(this.num)+'/pads/'+k,d);if(!this.now)await Net.set(book(this.num)+'/now',d);
+      m.classList.add('ok');m.textContent=/padlet\./i.test(u)?'넣었어요.':'넣었어요. 패들렛 주소가 맞는지 한 번 확인해 주세요.';$('tUrl').value='';$('tLabel').value='';$('tLabel').focus()}
+    catch(e){m.textContent='저장하지 못했어요. 인터넷을 확인해 주세요.'}},
+  async open(k){const d=this.pads[k];if(!d)return;try{await Net.set(book(this.num)+'/now',plain({label:d.label,url:d.url,at:Date.now()}));toast('\''+(d.label||'패들렛')+'\'을 학생들에게 열었어요.')}catch(e){toast('바꾸지 못했어요. 인터넷을 확인해 주세요.')}},
+  async stop(){try{await Net.remove(book(this.num)+'/now');toast('학생 버튼을 닫았어요.')}catch(e){}},
+  async del(k){const d=this.pads[k];if(!d)return;
+    if(this._del!==k){this._del=k;setTimeout(()=>{if(this._del===k)this._del=null},3000);toast('한 번 더 누르면 지워져요.');return}this._del=null;
+    try{await Net.remove(book(this.num)+'/pads/'+k);if(this.now&&this.now.url===d.url)await Net.remove(book(this.num)+'/now')}catch(e){toast('지우지 못했어요.')}}};
+$('tOpen').addEventListener('click',()=>{Tch.show();$('tDlg').showModal();if(!Tch.num)$('tName').focus()});
+$('tClose').addEventListener('click',()=>$('tDlg').close());
+$('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
+$('tLog').addEventListener('click',()=>Tch.login($('tName').value,$('tPw').value,$('tKeep').checked));
+$('tPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('tLog').click()});
+$('tSave').addEventListener('click',()=>Tch.add());
+$('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')Tch.add()});
+$('tOut').addEventListener('click',()=>Tch.logout());
+$('tLink').addEventListener('click',()=>copy(location.origin+location.pathname+'?room='+Tch.num,'학생용 주소를 복사했어요.'));
+$('tPads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open)Tch.open(b.dataset.open);else if(b.dataset.del)Tch.del(b.dataset.del);else if('stop' in b.dataset)Tch.stop()});
+{const q=new URLSearchParams(location.search),pad=cleanUrl(q.get('pad')),rm=(q.get('room')||'').replace(/\D/g,'');
+  if(pad){try{localStorage.setItem(PAD,pad)}catch(e){}}
+  const saved=rm.length===6?rm:(ls.get(ROOM_KEY)||'');
+  if(saved){$('roomNum').value=saved;Room.join(saved,true)}
+  const t=ls.get(TEACH_KEY);if(t&&t.nm){$('tName').value=t.nm;$('tPw').value=t.pw;Tch.login(t.nm,t.pw,true)}}
+
 
 /* ---------- 복사·알림·다시 ---------- */
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
