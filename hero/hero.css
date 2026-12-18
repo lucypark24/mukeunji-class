@@ -144,28 +144,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--jok)}
 .sub{display:flex;align-items:center;gap:10px;font:700 22px/1.3 "Gowun Batang",serif;color:var(--deep);margin:28px 0 12px}
 .sub:first-of-type{margin-top:0}
 .sub b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:900 17px/1 "Noto Sans KR"}
-.moodh{margin:16px 0 8px}
-.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.idea{text-align:left;display:flex;flex-direction:column;gap:4px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;cursor:pointer}
-.idea:hover{border-color:var(--jok)}
-.idea .in{font-weight:900;color:var(--red)}
-.idea b{font:700 20px/1.3 "Gowun Batang",serif;color:var(--deep)}
-.idea span:last-child{font-size:15px;color:var(--soft)}
-.idea.on{background:var(--jok);border-color:var(--jok)}.idea.on b,.idea.on span{color:#fff}.idea.on .in{color:var(--gold)}
-.frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
-.fr{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
-.frh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.frh .fn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:900;font-size:14px}
-.frh b{font-size:19px;color:var(--deep)}.frh em{font-style:normal;font-size:14px;color:var(--soft);width:100%}
-.fr textarea{font-size:15.5px;min-height:96px}
-.mine{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
-.mine label{display:flex;flex-direction:column;gap:6px}
-.mine label b{font-size:17px;color:var(--deep)}
-.cnt{align-self:flex-end;font-size:14px;font-weight:700;color:var(--soft);margin-top:-26px}
-.cnt.good{color:var(--green)}.cnt.over{color:var(--red)}
-.chk{display:flex;flex-direction:column;gap:6px}
-.chk label{flex-direction:row;align-items:center;gap:10px;font-weight:700;cursor:pointer}
-.chk input{width:22px;height:22px;accent-color:var(--green);flex:none}
 .share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 .share .big{width:170px}
 .reset{text-align:center;margin-top:36px}
@@ -179,17 +157,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-we
 @media(max-width:1000px){
   .nav nav{display:none}.hidelogo{margin-left:auto}
   .hero .wrap,.pgrid{grid-template-columns:1fr}
-  .checks,.ideas,.frame{grid-template-columns:1fr 1fr}
+  .checks{grid-template-columns:1fr 1fr}
   .drow{grid-template-columns:1fr;gap:8px}
   .dl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.dl .dn{margin:0}
 }
 @media(max-width:640px){
-  .checks,.ideas,.frame,.cmp,.cust{grid-template-columns:1fr}
+  .checks,.cmp,.cust,.bcwrap{grid-template-columns:1fr}
   .shead .side,.share .big{display:none}.share{grid-template-columns:1fr}
   .lines li{white-space:normal}
   .bub{font-size:15px}.bub.me{display:none}
   .people{grid-template-columns:1fr 1fr}.pc b{font-size:22px}
 }
+/* 5 내 챗봇 그리기 */
+.styles{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:16px;padding:18px 22px;border:1px solid var(--line)}
+.sgrp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.sgl{font-weight:700;color:var(--red);font-size:15px;padding-top:9px}
+.styles .din{margin-left:132px;max-width:420px}
+.bcwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.bcin{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
+.bcin label{display:flex;flex-direction:column;gap:6px}.bcin label b{font-size:17px;color:var(--deep)}
+.bfile input{padding:8px;border-style:dashed;cursor:pointer}
+.bcard{background:var(--paper);border:10px solid var(--deep);border-radius:24px;overflow:hidden;box-shadow:0 12px 26px rgba(11,59,68,.2)}
+.bct{background:var(--jok);color:var(--gold);font-weight:700;padding:10px 18px}
+.bpic{margin:16px auto 0;width:240px;height:240px;border-radius:16px;background:var(--sky);display:grid;place-items:center;overflow:hidden;text-align:center;color:var(--soft);font-weight:700;font-size:15px}
+.bpic img{width:100%;height:100%;object-fit:cover}
+.bname{display:block;text-align:center;font:700 28px/1.3 "Gowun Batang",serif;color:var(--deep);margin:14px 12px 6px}
+.bcard dl{margin:0 18px 10px;display:flex;flex-direction:column;gap:4px}
+.bcard dl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:6px;font-size:15px}
+.bcard dt{font-weight:700;color:var(--red)}.bcard dd{margin:0}
+.bq{margin:6px 18px 18px;text-align:center;font:700 18px/1.4 "Gowun Batang",serif;color:var(--deep)}
+.next{display:flex;align-items:center;gap:16px;margin-top:28px;background:var(--sky);border-radius:16px;padding:16px 20px}
+.next b{font-size:17px;color:var(--deep)}.next p{margin:2px 0 0;font-size:15px;color:var(--soft)}.next .btn{margin-left:auto;flex:none}
+@media(max-width:640px){.bcwrap{grid-template-columns:1fr}.bcard{max-width:380px;width:100%;margin:0 auto}.sgrp{grid-template-columns:1fr}.styles .din{margin-left:0}.next{flex-direction:column;align-items:flex-start}.next .btn{margin-left:0}}
+
 /* 우리 반 번호 · 선생님 칸 */
 .roomin[hidden],.tset[hidden],#tLogin[hidden],#tMain[hidden]{display:none!important}
 .roomin{display:flex;flex-direction:column;gap:6px;margin-top:8px}

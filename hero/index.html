@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>역사 영웅 챗봇 만들기</title>
-<meta name="description" content="천안·아산의 역사 인물과 우리나라 영웅을 골라 챗봇 프롬프트를 설계하고, Gemini와 대화해 보며 고친 뒤, 대화로 이야기를 완성해요.">
+<meta name="description" content="천안·아산의 역사 인물과 우리나라 영웅을 골라 챗봇 프롬프트를 설계하고, Gemini와 대화해 보며 고친 뒤, 내 챗봇을 그려 소개해요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MUKEUNJI 수업">
 <meta property="og:title" content="역사 영웅 챗봇 만들기">
-<meta property="og:description" content="역사 인물을 닮은 로봇 챗봇을 설계하고, 대화하고, 이야기로 완성해요.">
+<meta property="og:description" content="역사 인물을 닮은 로봇 챗봇을 설계하고, 대화하고, 그려서 소개해요.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,9 @@
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="favicon.png" alt=""><div><b>역사 영웅 챗봇 만들기</b><span>설계하고, 대화하고, 이야기로 완성해요</span></div></a>
+    <a class="brand" href="#top"><img src="favicon.png" alt=""><div><b>역사 영웅 챗봇 만들기</b><span>설계하고, 대화하고, 그려서 소개해요</span></div></a>
     <nav aria-label="단계 바로가기">
-      <a href="#s1"><b>1</b>인물</a><a href="#s2"><b>2</b>설계</a><a href="#s3"><b>3</b>대화</a><a href="#s4"><b>4</b>점검</a><a href="#s5"><b>5</b>이야기</a>
+      <a href="#s1"><b>1</b>인물</a><a href="#s2"><b>2</b>설계</a><a href="#s3"><b>3</b>대화</a><a href="#s4"><b>4</b>점검</a><a href="#s5"><b>5</b>그리기</a>
     </nav>
     <a class="hidelogo" href="../" aria-label="MUKEUNJI 수업 앱"><img src="../assets/logo-mini.webp" alt=""></a>
   </div>
@@ -39,7 +39,7 @@
         <li><a href="#s2"><b>2</b>캐릭터 설계</a></li>
         <li><a href="#s3"><b>3</b>Gemini와 대화</a></li>
         <li><a href="#s4"><b>4</b>점검하고 고치기</a></li>
-        <li><a href="#s5"><b>5</b>이야기 완성</a></li>
+        <li><a href="#s5"><b>5</b>내 챗봇 그리기</a></li>
       </ol>
     </div>
     <div class="hpic" aria-hidden="true">
@@ -120,43 +120,46 @@
     </div>
   </section>
 
-  <!-- 5 이야기 -->
+  <!-- 5 그리기 -->
   <section class="step" id="s5">
     <div class="wrap">
-      <div class="shead"><span class="num">5</span><div><h2>대화로 이야기 완성하기</h2>
-        <ol class="lines"><li>이야기 방법을 하나 골라요.</li><li>대화에서 얻은 생각으로 네 칸을 채워요.</li><li>AI 초안을 받고, 내 말로 고쳐 완성해요.</li><li>패들렛에 올려 서로 나눠요.</li></ol></div>
-        <img class="side lg" src="assets/write.webp" alt=""></div>
+      <div class="shead"><span class="num">5</span><div><h2>내 챗봇 그리기</h2>
+        <ol class="lines"><li>내가 설계한 챗봇의 모습을 정해요.</li><li>그림 프롬프트로 AI에게 그려 달라고 해요.</li><li>그림을 넣어 챗봇 소개 카드를 만들어요.</li><li>패들렛에 올려 친구 챗봇을 구경해요.</li></ol></div>
+        <img class="side lg" src="assets/robot.webp" alt=""></div>
 
-      <h3 class="sub"><b>1</b>이야기 방법 고르기</h3>
-      <div class="ideas" id="ideas"></div>
+      <h3 class="sub"><b>1</b>챗봇 모습 정하기</h3>
+      <div class="design" id="dlook"></div>
 
-      <p class="dsub moodh">이야기 분위기 <span class="note">(골라도 되고, 안 골라도 돼요)</span></p>
-      <div class="chips" id="moods"></div>
+      <h3 class="sub"><b>2</b>그림체 고르기</h3>
+      <div class="styles" id="styles"></div>
 
-      <h3 class="sub"><b>2</b>이야기 뼈대 채우기</h3>
-      <div class="frame" id="frame"></div>
-
-      <h3 class="sub"><b>3</b>AI에게 초안 부탁하기</h3>
+      <h3 class="sub"><b>3</b>AI에게 그려 달라고 하기</h3>
       <div class="pbox">
-        <div class="ptop"><b>이야기 프롬프트</b><span class="note">챗봇과 대화하던 창에 이어서 보내도 좋아요.</span></div>
-        <textarea id="sprompt" readonly rows="10" aria-label="이야기 프롬프트"></textarea>
+        <div class="ptop"><b>그림 프롬프트</b><span class="note">2단계 설계(모습·성격·하는 일)가 자동으로 들어가요.</span></div>
+        <textarea id="iprompt" readonly rows="12" aria-label="그림 프롬프트"></textarea>
         <div class="btns">
-          <button class="btn main" type="button" data-copy="sprompt">이야기 프롬프트 복사</button>
+          <button class="btn main" type="button" data-copy="iprompt">그림 프롬프트 복사</button>
           <a class="btn ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
         </div>
+        <ol class="lines sm"><li>마음에 안 들면 "투구를 더 크게 그려 줘"처럼 한 가지씩 고쳐 달라고 해요.</li><li>다 그렸으면 그림을 내려받아요.</li></ol>
       </div>
 
-      <h3 class="sub"><b>4</b>내 말로 고쳐 완성하기</h3>
-      <div class="mine">
-        <label><b>제목</b><input id="stitle" maxlength="40" placeholder="이야기를 궁금하게 하는 짧은 제목"></label>
-        <label><b>이야기</b> <span class="cnt" id="scnt">0문장</span><textarea id="sbody" rows="7" placeholder="AI 초안을 그대로 쓰지 말고, 내 생각과 표현을 더해 3~5문장으로 써요."></textarea></label>
-        <div class="chk" id="schk"></div>
+      <h3 class="sub"><b>4</b>챗봇 소개 카드 만들기</h3>
+      <div class="bcwrap">
+        <div class="bcin">
+          <label class="bfile"><b>AI가 그린 그림 넣기</b><span class="note">내려받은 그림 파일을 골라요. 이 컴퓨터 안에서만 쓰여요.</span>
+            <input type="file" id="bimg" accept="image/*"></label>
+          <label><b>대표 말 한마디</b><input id="bline" maxlength="40" placeholder="예: 걱정 마, 함께라면 할 수 있어!"></label>
+          <label><b>이렇게 그렸어요</b><textarea id="bwhy" rows="3" maxlength="120" placeholder="예: 용감한 성격이 보이게 두 팔을 힘차게 들었어요."></textarea></label>
+          <div class="btns"><button class="btn main" type="button" id="bsave">카드 그림 저장</button><button class="btn ghost" type="button" id="bclear" hidden>그림 빼기</button></div>
+        </div>
+        <div class="bcard" id="bcard"></div>
       </div>
 
       <h3 class="sub"><b>5</b>패들렛에 올리기</h3>
       <div class="share">
         <div class="pbox">
-          <div class="ptop"><b>패들렛에 올릴 글</b></div>
+          <div class="ptop"><b>패들렛에 올릴 글</b><span class="note">저장한 카드 그림도 함께 올려요.</span></div>
           <textarea id="post" readonly rows="8" aria-label="패들렛에 올릴 글"></textarea>
           <div class="btns">
             <button class="btn main" type="button" data-copy="post">글 복사</button>
@@ -170,6 +173,8 @@
         </div>
         <img class="side big" src="assets/shout.webp" alt="">
       </div>
+
+      <div class="next"><div><b>이 챗봇이 나오는 이야기를 쓰고 싶다면</b><p>코딩장금이 동화 공방에서 내 챗봇을 주인공으로 동화를 만들어 봐요.</p></div><a class="btn ghost" href="../story/" target="_blank" rel="noopener">동화 공방 열기</a></div>
 
       <div class="reset"><button class="btn ghost" type="button" id="resetAll">처음부터 다시</button></div>
     </div>
