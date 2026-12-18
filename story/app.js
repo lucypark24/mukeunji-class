@@ -153,6 +153,7 @@ $('aiText').value=S.ai;
 $('aiText').addEventListener('input',e=>{S.ai=e.target.value;save()});
 let splitWarn=0;
 $('split').addEventListener('click',()=>{const txt=$('aiText').value.trim();if(!txt){toast('먼저 AI 동화를 붙여 넣어요.');return}
+  if(/\[이야기 설계도\]|너는 그림책 작가야/.test(txt)){$('splitMsg')?($('splitMsg').textContent='이건 AI에게 보낸 프롬프트예요. AI가 써 준 동화를 붙여 넣어요.'):0;toast('이건 프롬프트예요. AI가 써 준 동화를 붙여 넣어요.');return}
   if(S.sents.some(s=>s.t!==s.o)&&Date.now()-splitWarn>4000){splitWarn=Date.now();toast('고친 문장이 지워져요. 다시 나누려면 한 번 더 눌러요.');return}
   const r=parseAI(txt);S.sents=r.sents;if(r.title&&!S.title.trim()){S.title=r.title;document.querySelectorAll('.titleIn').forEach(i=>i.value=r.title);renderCover()}
   $('splitMsg').textContent=`${r.sents.length}문장으로 나눴어요.`+(r.marks?'':' (장면 표시가 없어서 4단계에서 고르게 나눠요.)');
