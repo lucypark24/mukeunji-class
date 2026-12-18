@@ -49,6 +49,7 @@ img{max-width:100%}
 .shead h2{font:700 clamp(28px,3.2vw,38px)/1.2 "Gowun Batang",serif;color:var(--deep);margin:4px 0 10px}
 .shead .side{margin-left:auto;width:120px;flex:none}
 .shead .side.lg{width:190px;margin-top:-20px}
+.shead .side.wide{width:250px;margin-top:-10px}
 .lines{margin:0;padding:0;list-style:none;counter-reset:l}
 .lines li{counter-increment:l;font-size:18px;font-weight:700;white-space:nowrap}
 .lines li::before{content:counter(l)". ";color:var(--red)}
