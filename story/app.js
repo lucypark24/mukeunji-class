@@ -7,7 +7,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 
 const READERS=['유치원 동생','초등 저학년','초등 고학년','중학생','어른'];
 const MOODS=['따뜻한','신나는','웃긴','신비로운','감동적인','모험 가득한'];
-const SCENE=[{k:'시작',q:'주인공과 장소를 소개해요'},{k:'문제',q:'어떤 일이 생겼나요?'},{k:'선택',q:'주인공은 어떻게 했나요?'},{k:'마무리',q:'어떻게 끝나고 무엇을 느꼈나요?'}];
+const SCENE=[{k:'시작',q:'주인공과 장소를 소개해요',f:'설레고 호기심 가득한 표정'},{k:'문제',q:'어떤 일이 생겼나요?',f:'깜짝 놀라거나 걱정스러운 표정'},{k:'선택',q:'주인공은 어떻게 했나요?',f:'굳게 결심한 표정과 힘찬 몸짓'},{k:'마무리',q:'어떻게 끝나고 무엇을 느꼈나요?',f:'환하게 웃는 기쁜 표정'}];
 const STYLE_GROUPS=[
   {g:'그림책 느낌',l:[
     {k:'동화책',p:'따뜻하고 포근한 클래식 동화책 일러스트 그림체'},
@@ -204,7 +204,8 @@ function imgPrompt(i){const sc=S.scenes[i];const what=(sc.see.trim()||sc.t.trim(
 - 장면: ${what}
 ${S.place.trim()?'- 배경: '+S.place.trim()+'\n':''}- 그림체: ${st||'따뜻한 그림책 그림체'}
 - 가로로 넓은 그림으로, 글자나 말풍선은 넣지 마.
-${layP()?'- '+layP()+'\n':''}- 네 장면 모두 주인공의 얼굴, 옷, 색깔을 똑같이 그려 줘.`}
+- 표정과 몸짓: 장면 글의 감정이 잘 보이게 크게 표현해 줘 (예: ${SCENE[i].f}).
+${layP()?'- '+layP()+'\n':''}- 주인공의 생김새, 옷, 색깔은 다른 장면과 같게 하고, 표정과 자세는 장면마다 다르게 그려 줘.`}
 function layP(){return (LAYS.find(l=>l.k===S.lay)||{}).p||''}
 function renderLays(){$('lays').innerHTML=LAYS.map(l=>`<button type="button" class="chip${S.lay===l.k?' on':''}" data-lay="${l.k}" aria-pressed="${S.lay===l.k}">${l.t}</button>`).join('');
   $('layNote').textContent=(LAYS.find(l=>l.k===S.lay)||{}).d||''}
