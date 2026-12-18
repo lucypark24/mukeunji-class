@@ -38,6 +38,15 @@ const STYLE_GROUPS=[
     {k:'한지 그림',p:'한지 결이 느껴지는 부드러운 그림체'},
     {k:'오방색',p:'빨강·파랑·노랑·흰색·검정 오방색이 어우러진 전통 그림체'}]}];
 const STYLES=STYLE_GROUPS.flatMap(x=>x.l);
+const LAYS=[
+  {k:'over-b',t:'그림 아래쪽에 얹기',d:'그림 아래쪽 4분의 1을 비워 달라고 해서, 그 자리에 글을 얹어요.',p:'그림 아래쪽 4분의 1은 글을 넣을 수 있게 땅이나 물처럼 단순하게 비워 줘.'},
+  {k:'over-t',t:'그림 위쪽에 얹기',d:'그림 위쪽 4분의 1을 비워 달라고 해서, 하늘 자리에 글을 얹어요.',p:'그림 위쪽 4분의 1은 글을 넣을 수 있게 하늘처럼 단순하게 비워 줘.'},
+  {k:'band',t:'그림 밑에 글 띠',d:'그림은 그대로 두고, 그림 밑에 글 띠를 붙여요.',p:''},
+  {k:'side',t:'책처럼 옆에',d:'왼쪽은 그림, 오른쪽은 글로 펼친 책처럼 보여요.',p:''}];
+const FONTS={dodum:{n:'동화체',css:'"Gowun Dodum"',w:'400'},gaegu:{n:'손글씨체',css:'"Gaegu"',w:'700'},jua:{n:'둥근체',css:'"Jua"',w:'400'},batang:{n:'바탕체',css:'"Gowun Batang"',w:'700'}};
+const SIZES={s:{n:'작게',k:.033},m:{n:'보통',k:.041},l:{n:'크게',k:.05}};
+const TPOS={top:'위',middle:'가운데',bottom:'아래',none:'제목 상자 없이 (AI가 그린 제목 쓰기)'};
+const TCOLS={cream:{n:'크림',bg:'rgba(255,251,242,.93)',fg:'#1F4D3A',sub:'#EE7B2C'},forest:{n:'숲 초록',bg:'rgba(31,77,58,.9)',fg:'#FFFBF2',sub:'#FFD45C'},tang:{n:'귤색',bg:'rgba(238,123,44,.93)',fg:'#FFFFFF',sub:'#FFF3DA'},night:{n:'밤하늘',bg:'rgba(30,39,64,.9)',fg:'#FFD45C',sub:'#FFFFFF'}};
 const TOOLS=['Gemini','ChatGPT','Bing 이미지','직접 그림'];
 const CHECKS=[
   {k:'mine',t:'내 생각',q:'내가 정한 주인공·문제·해결이 그대로 들어갔나요?',self:'빠진 내 생각을 문장에 직접 넣어요.',fix:'내가 정한 설계도(주인공, 문제, 해결)를 바꾸지 말고 그대로 살려서 다시 써 줘.'},
@@ -55,7 +64,8 @@ function j(w,pair){const t=String(w).trim();const c=t.charCodeAt(t.length-1);let
 /* ---------- 상태 ---------- */
 const BLANK={topic:'',topicC:'',name:'',look:'',place:'',problem:'',solve:'',lesson:'',reader:'',mood:'',
   edited:null,ai:'',sents:[],checks:{},fixOpen:null,style:'',styleC:'',
-  scenes:[{t:'',see:''},{t:'',see:''},{t:'',see:''},{t:'',see:''}],title:'',author:'',tools:[]};
+  scenes:[{t:'',see:''},{t:'',see:''},{t:'',see:''},{t:'',see:''}],title:'',author:'',tools:[],
+  lay:'over-b',font:'dodum',size:'m',tpos:'top',tcol:'cream',coverSee:'',coverAI:false};
 const S=Object.assign(JSON.parse(JSON.stringify(BLANK)),(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
 let IM=(()=>{try{return JSON.parse(localStorage.getItem(IMG))||{}}catch(e){return{}}})();
@@ -150,7 +160,7 @@ $('aiText').addEventListener('input',e=>{S.ai=e.target.value;save()});
 let splitWarn=0;
 $('split').addEventListener('click',()=>{const txt=$('aiText').value.trim();if(!txt){toast('먼저 AI 동화를 붙여 넣어요.');return}
   if(S.sents.some(s=>s.t!==s.o)&&Date.now()-splitWarn>4000){splitWarn=Date.now();toast('고친 문장이 지워져요. 다시 나누려면 한 번 더 눌러요.');return}
-  const r=parseAI(txt);S.sents=r.sents;if(r.title&&!S.title.trim()){S.title=r.title;$('title').value=r.title}
+  const r=parseAI(txt);S.sents=r.sents;if(r.title&&!S.title.trim()){S.title=r.title;document.querySelectorAll('.titleIn').forEach(i=>i.value=r.title);renderCover()}
   $('splitMsg').textContent=`${r.sents.length}문장으로 나눴어요.`+(r.marks?'':' (장면 표시가 없어서 4단계에서 고르게 나눠요.)');
   renderSents();renderPost();save();$('checks').scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -200,8 +210,26 @@ function imgPrompt(i){const sc=S.scenes[i];const what=(sc.see.trim()||sc.t.trim(
 - 장면: ${what}
 ${S.place.trim()?'- 배경: '+S.place.trim()+'\n':''}- 그림체: ${st||'따뜻한 그림책 그림체'}
 - 가로로 넓은 그림으로, 글자나 말풍선은 넣지 마.
-- 네 장면 모두 주인공의 얼굴, 옷, 색깔을 똑같이 그려 줘.`}
+${layP()?'- '+layP()+'\n':''}- 네 장면 모두 주인공의 얼굴, 옷, 색깔을 똑같이 그려 줘.`}
+function layP(){return (LAYS.find(l=>l.k===S.lay)||{}).p||''}
+function renderLays(){$('lays').innerHTML=LAYS.map(l=>`<button type="button" class="chip${S.lay===l.k?' on':''}" data-lay="${l.k}" aria-pressed="${S.lay===l.k}">${l.t}</button>`).join('');
+  $('layNote').textContent=(LAYS.find(l=>l.k===S.lay)||{}).d||''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;S.lay=b.dataset.lay;renderLays();renderScenes(true);save()});
+function coverPrompt(){const name=S.name.trim()||'주인공',look=S.look.trim(),st=styleP(),t=S.title.trim();
+  const what=S.coverSee.trim()||`${j(name,'이가')}${S.place.trim()?' '+S.place.trim()+'에서':''} 밝게 웃고 있는 모습`;
+  const tl=S.coverAI&&t?`- 그림 위쪽에 "${t}"라는 제목 글씨를 크고 또박또박한 한글로 넣어 줘. 글자는 한 글자도 틀리지 않게 정확히 써 줘. 다른 글자는 넣지 마.`:'- 그림 위쪽 3분의 1은 제목을 넣을 수 있게 하늘처럼 단순하게 비워 줘. 글자는 넣지 마.';
+  return `동화 그림책의 표지 그림을 그려 줘.${t?' 책 제목은 "'+t+'"이야.':''}
+- 주인공: ${name}${look?'. 생김새: '+look:''}
+- 표지 모습: ${what}
+- 그림체: ${st||'따뜻한 그림책 그림체'}
+${tl}
+- 앞에서 그린 장면들과 똑같은 주인공 모습으로 그려 줘.`}
+function renderCover(){$('coverIp').textContent=coverPrompt();$('coverSee').value=S.coverSee;$('coverAI').checked=!!S.coverAI}
+$('coverSee').addEventListener('input',e=>{S.coverSee=e.target.value;$('coverIp').textContent=coverPrompt();save()});
+$('coverAI').addEventListener('change',e=>{S.coverAI=e.target.checked;if(S.coverAI&&S.title.trim().length>12)toast('제목이 12자보다 길면 AI가 글자를 틀리기 쉬워요.');if(S.coverAI&&S.tpos!=='none'){S.tpos='none';renderDeco()}if(!S.coverAI&&S.tpos==='none'){S.tpos='top';renderDeco()}$('coverIp').textContent=coverPrompt();save()});
+$('coverCopy').addEventListener('click',()=>copy(coverPrompt(),'표지 그림 프롬프트를 복사했어요.'));
 function renderScenes(soft){const el=$('scenes');
+  if($('coverIp'))$('coverIp').textContent=coverPrompt();
   if(soft&&el.querySelector('[data-sc]')){S.scenes.forEach((s,i)=>{el.querySelector(`[data-ip="${i}"]`).textContent=imgPrompt(i)});return}
   el.innerHTML=S.scenes.map((s,i)=>`<div class="scn"><div class="sch2"><span class="fn">${i+1}</span><b>${i+1}장 ${SCENE[i].k}</b><em>${SCENE[i].q}</em></div>
     <label><span>장면 글</span><textarea data-sc="${i}" data-k="t" rows="3" placeholder="이 장면의 이야기">${esc(s.t)}</textarea></label>
@@ -243,10 +271,17 @@ document.addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]')
 document.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');putImg(d.dataset.drop,e.dataTransfer.files[0])});
 
+function renderDeco(){
+  $('fonts').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button type="button" class="chip${S.font===k?' on':''}" data-font="${k}" style="font-family:${f.css.replace(/"/g,"'")};font-weight:${f.w};font-size:18px">${f.n}</button>`).join('');
+  $('sizes').innerHTML=Object.entries(SIZES).map(([k,f])=>`<button type="button" class="chip${S.size===k?' on':''}" data-size="${k}">${f.n}</button>`).join('');
+  $('tposes').innerHTML=Object.entries(TPOS).map(([k,n])=>`<button type="button" class="chip${S.tpos===k?' on':''}" data-tpos="${k}">${n}</button>`).join('');
+  $('tcols').innerHTML=Object.entries(TCOLS).map(([k,c])=>`<button type="button" class="chip sw${S.tcol===k?' on':''}" data-tcol="${k}"><i style="background:${c.bg}"></i>${c.n}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-font],[data-size],[data-tpos],[data-tcol]');if(!b)return;
+  for(const k of ['font','size','tpos','tcol'])if(b.dataset[k])S[k]=b.dataset[k];renderDeco();save()});
 function renderTools(){$('tools').innerHTML=TOOLS.map(t=>`<button type="button" class="chip${S.tools.includes(t)?' on':''}" data-tool="${t}" aria-pressed="${S.tools.includes(t)}">${t}</button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;const t=b.dataset.tool;S.tools=S.tools.includes(t)?S.tools.filter(x=>x!==t):S.tools.concat(t);renderTools();renderPost();save()});
-$('title').value=S.title;$('author').value=S.author;
-$('title').addEventListener('input',e=>{S.title=e.target.value;renderSlots();renderPost();save()});
+document.querySelectorAll('.titleIn').forEach(i=>i.value=S.title);$('author').value=S.author;
+document.addEventListener('input',e=>{if(!e.target.classList.contains('titleIn'))return;S.title=e.target.value;document.querySelectorAll('.titleIn').forEach(i=>{if(i!==e.target)i.value=S.title});$('coverIp').textContent=coverPrompt();renderSlots();renderPost();save()});
 $('author').addEventListener('input',e=>{S.author=e.target.value;renderPost();save()});
 
 function renderPost(){const ed=S.sents.filter(s=>s.sc!==-2&&s.t!==s.o).length;
@@ -260,15 +295,61 @@ ${body}
 그림 만든 도구: ${S.tools.length?S.tools.join(', '):'(그림을 만든 도구)'}`;grow($('post'))}
 
 /* 그림책 보기 */
-let pg=0;
-function pages(){const cover=IM.cover||IM['0']||'';
-  return [{cover:1,img:cover},...S.scenes.map((s,i)=>({img:IM[String(i)]||'',n:i+1,t:s.t.trim()})),{end:1}]}
-function showPage(){const P=pages();pg=Math.max(0,Math.min(P.length-1,pg));const p=P[pg];const v=$('bView');
-  if(p.cover)v.innerHTML=`<div class="pcover">${p.img?`<img src="${p.img}" alt="">`:''}<div class="ct"><h2>${esc(S.title.trim()||'제목 없는 그림책')}</h2><p>${esc(S.author.trim()||'')}</p></div></div>`;
-  else if(p.end)v.innerHTML=`<div class="pend"><h2>끝</h2><p>${esc(S.title.trim()||'')}</p><p class="cr">글 · ${esc(S.author.trim()||'지은이')}${S.tools.length?'<br>그림 · '+esc(S.tools.join(', ')):''}</p><img src="assets/win.webp" alt=""></div>`;
-  else v.innerHTML=`<div class="pin${p.img?'':' noimg'}">${p.img?`<div class="pimg"><img src="${p.img}" alt="${p.n}장 그림"></div>`:''}<div class="ptxt"><span class="pn">${p.n}</span><p>${esc(p.t||'(4단계에서 장면 글을 써요)')}</p></div></div>`;
-  $('bPage').textContent=pg===0?'표지':p.end?'끝':`${p.n} / 4`;
-  $('bPrev').disabled=pg===0;$('bNext').disabled=pg===P.length-1}
+function pages(){return [{cover:1,img:IM.cover||IM['0']||''},...S.scenes.map((s,i)=>({img:IM[String(i)]||'',n:i+1,t:s.t.trim()})),{end:1}]}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function wrapText(g,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';
+  par.split(/\s+/).filter(Boolean).forEach(w=>{const t=line?line+' '+w:w;if(g.measureText(t).width<=maxW){line=t;return}
+    if(line)out.push(line);line='';
+    if(g.measureText(w).width<=maxW){line=w;return}
+    for(const ch of w){if(g.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}});
+  if(line)out.push(line)});return out.length?out:['']}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function coverDraw(g,img,x,y,w,h){const k=Math.max(w/img.width,h/img.height),iw=img.width*k,ih=img.height*k;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);g.restore()}
+function textBlock(g,lines,cx,y,lh){lines.forEach((l,i)=>g.fillText(l,cx,y+lh*(i+.5)))}
+async function drawPage(p){const W=1600,f=FONTS[S.font]||FONTS.dodum,fs=Math.round(W*(SIZES[S.size]||SIZES.m).k);
+  try{await Promise.all([document.fonts.load(`${f.w} 40px ${f.css}`),document.fonts.load('700 40px "Gaegu"'),document.fonts.load('400 40px "Gowun Dodum"')])}catch(e){}
+  const c=document.createElement('canvas'),g=c.getContext('2d');const img=p.img?await loadImg(p.img).catch(()=>null):null;
+  const ink='#24302A',paper='#FFFBF2';g.textAlign='center';g.textBaseline='middle';
+  const setF=(sz,ff,w)=>{g.font=`${w} ${sz}px ${ff}`;g.textAlign='center';g.textBaseline='middle'};
+  if(p.cover){const H=img?Math.round(W*img.height/img.width):1200;c.width=W;c.height=H;
+    if(img)g.drawImage(img,0,0,W,H);else{g.fillStyle='#2F7A52';g.fillRect(0,0,W,H)}
+    const tc=TCOLS[S.tcol]||TCOLS.cream,title=S.title.trim()||'제목 없는 그림책',au=S.author.trim();
+    if(S.tpos!=='none'||!img){const ts=Math.round(W*.075),as=Math.round(W*.03);setF(ts,'"Gaegu"','700');
+      const L=wrapText(g,title,W*.74),lh=ts*1.15,pad=ts*.45,bh=L.length*lh+(au?as*1.7:0)+pad*2,bw=Math.min(W*.86,Math.max(...L.map(l=>g.measureText(l).width))+pad*3);
+      const pos=S.tpos==='none'?'top':S.tpos,by=pos==='top'?H*.06:pos==='bottom'?H-bh-H*.06:(H-bh)/2;
+      g.fillStyle=tc.bg;rrect(g,(W-bw)/2,by,bw,bh,28);g.fill();
+      g.fillStyle=tc.fg;textBlock(g,L,W/2,by+pad,lh);
+      if(au){setF(as,'"Gowun Dodum"','400');g.fillStyle=tc.sub;g.fillText(au,W/2,by+pad+L.length*lh+as*.85)}}
+    else if(au){const as=Math.round(W*.028);setF(as,'"Gowun Dodum"','400');const tw=g.measureText(au).width+as*1.6;g.fillStyle='rgba(255,251,242,.9)';rrect(g,W-tw-30,H-as*2.2-30,tw,as*2.2,as);g.fill();g.fillStyle=ink;g.fillText(au,W-tw/2-30,H-as*1.1-30)}
+    return c}
+  if(p.end){c.width=W;c.height=1000;g.fillStyle=paper;g.fillRect(0,0,W,1000);
+    setF(200,'"Gaegu"','700');g.fillStyle='#1F4D3A';g.fillText('끝',W/2,330);
+    setF(56,f.css,f.w);g.fillStyle=ink;g.fillText(S.title.trim(),W/2,520);
+    setF(40,'"Gowun Dodum"','400');g.fillStyle='#5A6A60';g.fillText('글 · '+(S.author.trim()||'지은이'),W/2,620);
+    if(S.tools.length)g.fillText('그림 · '+S.tools.join(', '),W/2,690);
+    const w=await loadImg('assets/win.webp').catch(()=>null);if(w){const h=200,ww=w.width*h/w.height;g.drawImage(w,(W-ww)/2,750,ww,h)}
+    return c}
+  const text=p.t||'(4단계에서 장면 글을 써요)';
+  if(S.lay==='side'){const H=1000,iw=img?Math.round(W*.6):0;c.width=W;c.height=H;g.fillStyle=paper;g.fillRect(0,0,W,H);
+    if(img)coverDraw(g,img,0,0,iw,H);
+    const s2=Math.round(fs*.95);setF(s2,f.css,f.w);const L=wrapText(g,text,(W-iw)*.8),lh=s2*1.6;g.fillStyle=ink;textBlock(g,L,iw+(W-iw)/2,(H-L.length*lh)/2,lh);
+    setF(34,'"Gaegu"','700');g.fillStyle='#EE7B2C';g.fillText(String(p.n),iw+(W-iw)/2,H-50);return c}
+  setF(fs,f.css,f.w);const L=wrapText(g,text,W*.84),lh=fs*1.55,pad=fs*.8,bh=L.length*lh+pad*2;
+  if(!img){const H=Math.max(900,bh+200);c.width=W;c.height=H;g.fillStyle=paper;g.fillRect(0,0,W,H);setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,(H-L.length*lh)/2,lh);return c}
+  const IH=Math.round(W*img.height/img.width);
+  if(S.lay==='band'){c.width=W;c.height=IH+bh;g.drawImage(img,0,0,W,IH);g.fillStyle=paper;g.fillRect(0,IH,W,bh);setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,IH+pad,lh);return c}
+  c.width=W;c.height=IH;g.drawImage(img,0,0,W,IH);setF(fs,f.css,f.w);const m=W*.025,bw=Math.min(W-m*2,Math.max(...L.map(l=>g.measureText(l).width))+pad*3),by=S.lay==='over-t'?m:IH-bh-m;
+  g.fillStyle='rgba(255,251,242,.9)';rrect(g,(W-bw)/2,by,bw,bh,24);g.fill();setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,by+pad,lh);return c}
+let pg=0,drawTok=0,curCanvas=null;
+async function showPage(){const P=pages();pg=Math.max(0,Math.min(P.length-1,pg));const p=P[pg];const tok=++drawTok;
+  $('bPage').textContent=pg===0?'표지':p.end?'끝':`${p.n} / 4`;$('bPrev').disabled=pg===0;$('bNext').disabled=pg===P.length-1;
+  const c=await drawPage(p);if(tok!==drawTok)return;curCanvas=c;c.className='bcan';const v=$('bView');v.innerHTML='';v.appendChild(c)}
+function pageName(p){return p.cover?'0_cover':p.end?'5_end':p.n+'_scene'}
+function fileBase(){return 'storybook'}
+function download(c,name){return new Promise(ok=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok()},'image/png'))}
+$('bSave').addEventListener('click',async()=>{const p=pages()[pg];const c=curCanvas||await drawPage(p);await download(c,`${fileBase()}_${pageName(p)}.png`);toast('그림 파일로 저장했어요.')});
+$('saveAll').addEventListener('click',async()=>{if(!S.scenes.some(s=>s.t.trim())){toast('4단계에서 장면 글을 먼저 써요.');return}
+  toast('표지부터 끝까지 6장을 저장해요.');for(const p of pages()){const c=await drawPage(p);await download(c,`${fileBase()}_${pageName(p)}.png`);await new Promise(r=>setTimeout(r,350))}});
 $('openBook').addEventListener('click',()=>{if(!S.scenes.some(s=>s.t.trim())){toast('4단계에서 장면 글을 먼저 써요.');return}pg=0;$('book').hidden=false;document.body.style.overflow='hidden';showPage();$('bNext').focus()});
 function closeBook(){if(document.fullscreenElement)document.exitFullscreen();$('book').hidden=true;document.body.style.overflow=''}
 $('bClose').addEventListener('click',closeBook);
@@ -321,5 +402,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if
   if(e.target.id==='zoom'||e.target.id==='zoomX')$('zoom').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').hidden=true});
 
-renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();renderEx();
+renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();renderEx();renderLays();renderCover();renderDeco();
 })();
