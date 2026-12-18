@@ -319,3 +319,5 @@ dialog.tdlg::backdrop{background:rgba(20,40,30,.45)}
 .tdel{border:0;background:none;color:var(--soft);font-size:13px;cursor:pointer;text-decoration:underline}
 .tpads li.empty{justify-content:center;color:var(--soft);font-size:14px;border-style:dashed}
 @media(max-width:560px){.tadd{grid-template-columns:1fr}}
+.dex{margin:0 0 6px;font-size:14.5px;color:var(--soft);line-height:1.6}
+.dex b{display:inline-block;margin-right:8px;padding:1px 10px;border-radius:999px;background:var(--mist);color:var(--forest);font-size:13px}

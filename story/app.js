@@ -90,9 +90,10 @@ function renderDesign(){
   const tp=topic()||{heroes:[],places:[],problems:[],solves:[],lessons:[]};
   if(!S.topic){$('design').innerHTML=`<p class="empty">1단계에서 주제를 먼저 골라요.</p>`;return}
   $('design').innerHTML=
-  row(1,'주인공','누가 나오나요?',(tp.heroes.length?chips('name',tp.heroes,'n'):'')+
-    `<label class="dlab">이름<input class="din" data-in="name" maxlength="40" value="${esc(S.name)}" placeholder="예: 용감한 아기 고양이 나비"></label>
-     <label class="dlab">생김새 <em>그림에서 주인공이 늘 같은 모습으로 나오게 해요.</em><textarea class="din" data-in="look" rows="2" maxlength="160" placeholder="예: 노란 털에 파란 목도리를 두른 아기 고양이, 눈이 크고 동그랗다">${esc(S.look)}</textarea></label>`)+
+  row(1,'주인공','누가 나오나요?',
+    (tp.heroes.length?`<p class="dex"><b>예시</b>${tp.heroes.map(h=>esc(h.n)).join(' · ')}</p>`:'')+
+    `<label class="dlab">이름<input class="din" data-in="name" maxlength="40" value="${esc(S.name)}" placeholder="예: ${esc((tp.heroes[0]||{n:'용감한 아기 고양이 나비'}).n)}"></label>
+     <label class="dlab">생김새 <em>그림에서 주인공이 늘 같은 모습으로 나오게 해요.</em><textarea class="din" data-in="look" rows="2" maxlength="160" placeholder="예: ${esc((tp.heroes[0]||{look:'노란 털에 파란 목도리를 두른 아기 고양이, 눈이 크고 동그랗다'}).look)}">${esc(S.look)}</textarea></label>`)+
   row(2,'배경','언제, 어디인가요?',chips('place',tp.places)+inp('place','직접 쓰기 (예: 비 오는 날의 학교 운동장)'))+
   row(3,'문제','어떤 일이 생기나요?',chips('problem',tp.problems)+inp('problem','직접 쓰기',120))+
   row(4,'해결','주인공은 어떻게 하나요?',chips('solve',tp.solves)+inp('solve','직접 쓰기',120))+
