@@ -34,8 +34,8 @@ img{max-width:100%}
 .flow a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:16px;padding:9px 16px 9px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 .flow a:hover{background:rgba(255,255,255,.2)}
 .flow b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--deep)}
-.hpic{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:330px}
-.hpic img{width:260px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.hpic{position:relative;display:flex;justify-content:center;align-items:center}
+.hpic img{width:100%;max-width:520px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
 .bub{position:absolute;background:#fff;color:var(--ink);font-weight:700;font-size:17px;padding:12px 18px;border-radius:20px;box-shadow:0 8px 18px rgba(0,0,0,.2);white-space:nowrap}
 .bub.b1{top:6px;left:0;border-bottom-left-radius:4px}
 .bub.b1 span{color:var(--jok)}
@@ -48,6 +48,7 @@ img{max-width:100%}
 .shead .num{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--jok);color:#fff;font:700 28px/1 "Gowun Batang",serif;box-shadow:0 0 0 5px rgba(17,128,140,.18)}
 .shead h2{font:700 clamp(28px,3.2vw,38px)/1.2 "Gowun Batang",serif;color:var(--deep);margin:4px 0 10px}
 .shead .side{margin-left:auto;width:120px;flex:none}
+.shead .side.lg{width:190px;margin-top:-20px}
 .lines{margin:0;padding:0;list-style:none;counter-reset:l}
 .lines li{counter-increment:l;font-size:18px;font-weight:700;white-space:nowrap}
 .lines li::before{content:counter(l)". ";color:var(--red)}
@@ -99,6 +100,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--jok)}
 /* 3 프롬프트 */
 .pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 .pbox{background:#fff;border:2px solid var(--jok);border-radius:16px;padding:16px 18px}
+.todo{font-size:15px;font-weight:700;color:var(--red)}
 .ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.ptop b{font-size:18px;color:var(--deep)}
 .pbox textarea{font-size:15.5px;line-height:1.65;resize:vertical;background:#FBFEFE}
 #prompt{min-height:320px}
@@ -177,7 +179,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-we
 @media(max-width:1000px){
   .nav nav{display:none}.hidelogo{margin-left:auto}
   .hero .wrap,.pgrid{grid-template-columns:1fr}
-  .hpic{min-height:300px}
   .checks,.ideas,.frame{grid-template-columns:1fr 1fr}
   .drow{grid-template-columns:1fr;gap:8px}
   .dl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.dl .dn{margin:0}
