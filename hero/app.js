@@ -239,7 +239,6 @@ function renderSPrompt(){const b=bot(),p=person(),x=idea();const fr=S.frame;cons
 - 마무리: ${v('end')}
 
 조건
-- 제목 아래에 "상상 이야기"라고 표시해 줘.
 - ${p.name}에 대한 실제 역사 사실은 바꾸지 말고, 상상한 부분과 구분해 줘.
 - ${b}의 성격${traits().length?'('+traits().join(', ')+')':''}과 말투가 이야기에서도 이어지게 해 줘.
 - 시작·문제·선택·마무리가 드러나게 3~5문장으로 써 줘.
@@ -259,8 +258,7 @@ function renderPost(){$('post').value=`${S.title.trim()||'(제목)'}
 
 ${S.body.trim()||'(내 이야기)'}
 
-함께한 챗봇: ${bot()} (역사에서 영감을 얻은 가상 캐릭터)
-이 이야기는 상상 이야기예요.`;grow($('post'))}
+함께한 챗봇: ${bot()}`;grow($('post'))}
 
 /* ---------- 패들렛 ---------- */
 function cleanUrl(u){u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}}
