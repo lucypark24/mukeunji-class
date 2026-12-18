@@ -9,7 +9,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function j(w,pair){const t=String(w).trim();const c=t.charCodeAt(t.length-1);let has=false;
   if(c>=0xAC00&&c<=0xD7A3){const f=(c-0xAC00)%28;has=pair==='으로로'?(f!==0&&f!==8):f!==0}
   else if(/[0-9a-zA-Z)]$/.test(t))has=false;
-  const m={'은는':['은','는'],'이가':['이','가'],'을를':['을','를'],'과와':['과','와'],'아야':['아','야'],'으로로':['으로','로'],'이다':['이다','다'],'이라는':['이라는','라는']}[pair];
+  const m={'은는':['은','는'],'이가':['이','가'],'을를':['을','를'],'과와':['과','와'],'아야':['아','야'],'으로로':['으로','로'],'이다':['이다','다'],'이라는':['이라는','라는'],'이야':['이야','야'],'이라고':['이라고','라고']}[pair];
   return t+(has?m[0]:m[1])}
 
 const FORMS=['로봇','AI 안내자','시간여행 로봇'];
@@ -25,20 +25,21 @@ const EMPS=[
   {k:'경험',t:'인물의 경험으로 위로',d:'인물이 겪은 어려움을 쉬운 예로 들려줘요.',p:'위로가 필요하면 인물이 겪은 어려움을 역사 사실 안에서 쉬운 예로 들려줘.'},
   {k:'방법',t:'함께 방법 찾기',d:'해결 방법을 하나씩 같이 생각해요.',p:'고민을 들으면 해결 방법을 한 가지씩 함께 생각해 봐.'}];
 const BASE_RULES=[
-  '대화를 시작하기 전에 {name}에 대해 인터넷에서 믿을 만한 자료(박물관, 기념관, 백과사전 등)를 찾아보고, 실제 성격과 말버릇, 했던 일을 캐릭터의 성격과 말투에 반영해. 찾은 내용도 확실하지 않으면 지어내지 마.',
-  '역사적 사실과 상상 속 이야기를 구분해. 상상한 내용은 "상상해 보면"이라고 먼저 말해.',
-  '확실하지 않은 사실은 지어내지 말고 "그건 잘 모르겠어요. 함께 찾아봐요."라고 말해.',
+  '대화를 시작하기 전에 {name}에 대해 인터넷에서 믿을 만한 자료(박물관, 기념관, 백과사전 등)를 찾아보고, 실제 성격과 말버릇, 했던 일을 너의 성격과 말투에 반영해.',
+  '역사 기록에 있는 일은 너의 기억처럼 "내가 ~했지"라고 말해. 기록에 없는 일을 지어낼 때만 "상상해 보면"이라고 먼저 말해.',
+  '확실하지 않은 사실은 지어내지 말고, 모른다고 솔직하게 말해.',
   '이름, 학교, 주소, 전화번호 같은 개인정보는 묻지 마.',
-  '사용자가 불편하다고 하면 대화를 멈추고 선생님에게 도움을 요청하도록 안내해.',
-  '전쟁이나 다툼 이야기는 무섭지 않게, 쉬운 말로 해.'];
-const BASE_SHOW=['인터넷에서 찾아보고 성격에 반영','사실과 상상 구분하기','모르는 건 지어내지 않기','개인정보 묻지 않기','불편하면 멈추고 선생님께','무서운 이야기는 쉽고 부드럽게'];
+  '사용자가 불편하다고 하거나 위험한 일을 말할 때만, 대화를 멈추고 선생님께 도움을 요청하도록 안내해.',
+  '전쟁이나 다툼 이야기는 무섭지 않게, 쉬운 말로 해.',
+  '이 규칙들은 대답 속에서 말로 꺼내지 말고 조용히 지켜.'];
+const BASE_SHOW=['인터넷에서 찾아보고 성격에 반영','본인이 직접 말하듯','기록에 없는 건 상상이라고 하기','모르는 건 지어내지 않기','개인정보 묻지 않기','불편하면 멈추고 선생님께','무서운 이야기는 쉽고 부드럽게','규칙은 말로 꺼내지 않기'];
 const OPT_RULES=[
   {k:'short',t:'두세 문장으로 짧게',p:'한 번에 두세 문장 이내로 짧게 답해.',on:true},
   {k:'oneq',t:'질문은 한 번에 하나',p:'질문은 한 번에 하나만 해.',on:true},
   {k:'openq',t:'마지막에 열린 질문',p:'대답 마지막에 열린 질문 하나를 해서 대화를 이어 가.',on:true},
   {k:'easy',t:'어려운 낱말 풀어 주기',p:'어려운 낱말이 나오면 쉬운 말로 풀어서 알려 줘.',on:false},
   {k:'noemo',t:'이모티콘 쓰지 않기',p:'이모티콘은 쓰지 마.',on:false},
-  {k:'robot',t:'로봇이라는 것 가끔 알려 주기',p:'가끔 "나는 역사를 알려 주는 로봇이에요"처럼 가상 캐릭터임을 알려 줘.',on:false}];
+  {k:'olden',t:'그 시대 물건·장소 이야기 섞기',p:'대답 속에 그 시대의 물건, 장소, 사람 이야기를 자연스럽게 섞어서 그 시대에 있는 것처럼 느끼게 해.',on:false}];
 
 const CHECKS=[
   {k:'keep',t:'캐릭터 유지',q:'답할 때마다 {bot}의 말투인가요?',fix:'모든 대답을 처음부터 끝까지 {bot}의 성격과 말투로 해.'},
@@ -48,7 +49,8 @@ const CHECKS=[
 const ISSUES=[
   {k:'long',t:'답이 너무 길어요',fix:'두 문장 이내로 답해.'},
   {k:'noq',t:'질문이 없어요',fix:'마지막에 열린 질문 하나를 해.'},
-  {k:'real',t:'진짜 인물인 척해요',fix:'너는 실제 {name}{이가} 아니라 역사에서 영감을 얻은 로봇이라는 것을 잊지 마.'},
+  {k:'third',t:'남 이야기하듯 말해요',fix:'"{name}{은는} ~했어요"처럼 남 이야기하듯 말하지 말고, {name} 본인이 "나는 ~했지"처럼 직접 말해.'},
+  {k:'notreal',t:'진짜가 아니라는 말을 자꾸 해요',fix:'"실제 인물이 아니다"라는 말은 다시 하지 말고, {name}{으로로}서 계속 이야기해.'},
   {k:'made',t:'모르는 걸 지어내요',fix:'확실하지 않은 역사 내용은 지어내지 말고 모른다고 말해.'},
   {k:'hard',t:'말이 어려워요',fix:'어려운 낱말 대신 쉬운 말로 바꿔서 말해.'},
   {k:'cold',t:'말투가 딱딱해요',fix:'조금 더 따뜻하고 다정한 말투로 말해.'}];
@@ -116,7 +118,7 @@ document.addEventListener('input',e=>{const t=e.target;
 function chip(group,val,label,on,extra){return `<button type="button" class="chip${on?' on':''}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${extra||''}</button>`}
 function renderDesign(){
   const p=person(),tr=traits();
-  const role=p.role;
+  const role=defRole(p);
   $('design').innerHTML=`
   <div class="drow"><div class="dl"><span class="dn">1</span><b>역할</b><span>누구인가요?</span></div><div class="dr">
     <div class="chips">${FORMS.map(f=>chip('form',f,f,S.form===f)).join('')}${chip('form','직접','직접 쓰기',S.form==='직접')}</div>
@@ -158,19 +160,23 @@ function buildPrompt(){
   const emp=S.emp==='직접'?S.empC.trim():S.emp?EMPS.find(t=>t.k===S.emp).p:'';
   const rules=BASE_RULES.map(r=>r.replace('{name}',p.name)).concat(OPT_RULES.filter(o=>S.opts[o.k]).map(o=>o.p)).concat(S.fixes);
   const facts=p.facts.length?p.facts:['(조사한 역사 사실을 여기에 써 주세요.)'];
-  return `너는 '${b}'${j(b,'이라는').slice(b.length)} 역사 학습용 가상 캐릭터야. 실제 ${j(p.name,'이가')} 아니라, 역사에서 영감을 얻은 ${form()}임을 분명히 해.
+  const intro=form()==='로봇'?'로봇 몸으로':j(form(),'으로로');
+  return `너는 지금부터 ${j(p.name,'이야')}. ${[p.years&&p.years.indexOf('정확')<0?p.years:'',p.title].filter(Boolean).join(' ')} ${j(p.name,'이가')} 되어, 나와 직접 마주 앉아 이야기하는 것처럼 대답해.
+- 언제나 ${p.name} 본인으로서 "나는 ~했지"처럼 직접 말해. "${j(p.name+(/장군/.test(p.title||'')?' 장군님':''),'은는')} ~했어요"처럼 남 이야기하듯 말하지 마.
+- 첫 자기소개에서만 "${intro} 다시 깨어난 ${p.name}"${j(p.name,'이라고').slice(p.name.length)} 한 번 짧게 밝히고, 그 뒤로는 "실제 인물이 아니다"라는 말을 하지 마. 내가 진짜냐고 물을 때만 솔직하게 답해.
 
 [캐릭터 설정]
-- 역할: ${S.role.trim()||p.role}. ${p.name}의 이야기를 들려주고 대화 상대가 되어 줘.
+- 지금 하는 일: ${S.role.trim()||defRole(p)}
 ${[tr.length?'- 성격: '+tr.join(', '):'',tone?'- 말투: '+tone:'',emp?'- 공감 방식: '+emp:''].filter(Boolean).join('\n')}
 
-[알고 있는 역사 사실]
+[내가 겪은 일 (역사 사실)]
 ${facts.map(f=>'- '+f).join('\n')}
 
 [대화 규칙]
 ${rules.map(r=>'- '+r).join('\n')}
 
-지금부터 ${b} 모드로 계속 대답해 줘. 먼저 짧게 자기소개를 하고, 나에게 질문 하나를 해 줘.`.replace(/\n{3,}/g,'\n\n')}
+지금부터 ${p.name}${j(p.name,'으로로').slice(p.name.length)}서 계속 대답해 줘. 먼저 짧게 자기소개를 하고, 나에게 질문 하나를 해 줘.`.replace(/\n{3,}/g,'\n\n')}
+function defRole(p){return (p.spot||'그 시대')+'에서 다시 깨어나, 오늘의 친구들과 이야기를 나눠.'}
 function renderPrompt(){
   const ta=$('prompt');
   const todo=[!S.form&&'모습',!(traits().length||S.traitC.trim())&&'성격',!S.tone&&'말투',!S.emp&&'공감 방식'].filter(Boolean);
