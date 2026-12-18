@@ -42,7 +42,7 @@
         <li><a href="#s5"><b>5</b>그림책 완성</a></li>
       </ol>
     </div>
-    <div class="hpic" aria-hidden="true"><img src="assets/write.webp" alt=""></div>
+    <div class="hpic" aria-hidden="true"><img src="assets/hero.webp" alt=""></div>
   </div>
 </section>
 
@@ -123,6 +123,17 @@
         <textarea id="look2" rows="2" placeholder="2단계 주인공에서 생김새를 쓰면 여기에도 나와요."></textarea>
       </div>
 
+
+      <div class="exs">
+        <div class="exh"><b>예시</b><span>생김새 문장을 네 장면에 똑같이 넣었더니, 북극곰 포근이가 끝까지 같은 모습으로 나왔어요.</span></div>
+        <div class="exg">
+          <button type="button" data-zoom="assets/ex1.webp"><img src="assets/ex1.webp" alt="1장 시작: 개울가에 놀러 온 포근이" loading="lazy"><span><b>1</b>시작</span></button>
+          <button type="button" data-zoom="assets/ex2.webp"><img src="assets/ex2.webp" alt="2장 문제: 쓰레기 가득한 개울을 보고 걱정하는 포근이" loading="lazy"><span><b>2</b>문제</span></button>
+          <button type="button" data-zoom="assets/ex3.webp"><img src="assets/ex3.webp" alt="3장 선택: 친구들과 쓰레기를 줍는 포근이" loading="lazy"><span><b>3</b>선택</span></button>
+          <button type="button" data-zoom="assets/ex4.webp"><img src="assets/ex4.webp" alt="4장 마무리: 깨끗해진 개울에서 기뻐하는 포근이" loading="lazy"><span><b>4</b>마무리</span></button>
+        </div>
+      </div>
+
       <h3 class="sub"><b>1</b>그림체 고르기</h3>
       <div class="chips" id="styles"></div>
 
@@ -199,6 +210,8 @@
     <button type="button" class="bnav next" id="bNext" aria-label="다음 장">&#8250;</button>
   </div>
 </div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="크게 보기"><img id="zoomImg" alt=""><button type="button" class="bbtn" id="zoomX">닫기</button></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

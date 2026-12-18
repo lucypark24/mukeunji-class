@@ -9,6 +9,8 @@ const READERS=['유치원 동생','초등 저학년','초등 고학년','중학�
 const MOODS=['따뜻한','신나는','웃긴','신비로운','감동적인','모험 가득한'];
 const SCENE=[{k:'시작',q:'주인공과 장소를 소개해요'},{k:'문제',q:'어떤 일이 생겼나요?'},{k:'선택',q:'주인공은 어떻게 했나요?'},{k:'마무리',q:'어떻게 끝나고 무엇을 느꼈나요?'}];
 const STYLES=[
+  {k:'동화책',p:'따뜻하고 포근한 클래식 동화책 일러스트 그림체'},
+  {k:'만화',p:'선이 또렷하고 색이 밝은 만화 그림체'},
   {k:'수채화',p:'부드럽고 맑은 수채화 그림책 그림체'},
   {k:'색연필',p:'따뜻한 색연필 그림책 그림체'},
   {k:'크레파스',p:'아이가 그린 듯한 크레파스 그림체'},
@@ -280,6 +282,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
   copy($(id).value,{prompt:'프롬프트를 복사했어요. AI에 붙여 넣어요.',post:'패들렛에 올릴 글을 복사했어요.'}[id])});
 let resetT=0;$('resetAll').addEventListener('click',e=>{if(Date.now()-resetT>3000){resetT=Date.now();e.target.textContent='한 번 더 누르면 그림까지 지워져요';setTimeout(()=>e.target.textContent='처음부터 다시',3000);return}
   try{localStorage.removeItem(SAVE);localStorage.removeItem(IMG)}catch(x){}location.href=location.pathname});
+
+/* 예시 크게 보기 */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){$('zoomImg').src=b.dataset.zoom;$('zoomImg').alt=b.querySelector('img').alt;$('zoom').hidden=false;return}
+  if(e.target.id==='zoom'||e.target.id==='zoomX')$('zoom').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').hidden=true});
 
 renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();
 })();

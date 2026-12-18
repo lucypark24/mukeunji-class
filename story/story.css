@@ -36,7 +36,7 @@ img{max-width:100%}
 .flow a:hover{background:rgba(255,255,255,.2)}
 .flow b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--forest)}
 .hpic{display:flex;justify-content:center}
-.hpic img{width:100%;max-width:460px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
+.hpic img{width:100%;max-width:560px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
 
 /* 단계 */
 .step{padding:56px 0}
@@ -161,6 +161,19 @@ textarea{resize:vertical}
 .aiimg b{font:700 24px/1 "Gaegu",sans-serif;color:var(--forest);margin-right:6px}
 .aiimg .btn{min-height:42px;font-size:15px;padding:0 18px}
 
+.exs{margin-top:14px;background:#fff;border-radius:16px;padding:16px 20px;border:1px solid var(--line)}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}
+.exh b{font:700 26px/1 "Gaegu",sans-serif;color:var(--tang)}.exh span{font-weight:700;color:var(--forest)}
+.exg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.exg button{border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
+.exg img{display:block;width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.exg button:hover img{border-color:var(--leaf)}
+.exg span{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;color:var(--forest)}
+.exg span b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);font-size:13px}
+.zoom{position:fixed;inset:0;z-index:70;background:rgba(15,25,20,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.zoom .bbtn{position:absolute;top:14px;right:16px}
+
 /* 5 그림책 */
 .cover{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line);margin-bottom:14px}
 .cover label,.made{display:flex;flex-direction:column;gap:6px}
@@ -221,6 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-we
   .checks{grid-template-columns:repeat(3,minmax(0,1fr))}
   .scenes{grid-template-columns:1fr 1fr}
   .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .exg{grid-template-columns:1fr 1fr}
   .drow,.look{grid-template-columns:1fr;gap:8px}
   .dl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.dl .dn{margin:0}
   .pin{flex-direction:column}.pin .pimg{flex:1.2}
