@@ -169,6 +169,16 @@ section{padding:40px 0 56px}
 .a-dsgn .chips a{color:#2F5C9E;font-weight:700}
 .a-dsgn .chips a:hover{background:#2F5C9E;color:#fff}
 /* 우리 고장 AI 미술관: 하얀 전시장 벽 + 금빛 액자 */
+.a-story{--bg:#1F4D3A;--ink2:#FFFBF2;--tint:rgba(255,212,92,.16);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center;padding:26px 30px}
+.a-story .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}.a-story .top img{width:104px;margin:0}
+.a-story h3{font-family:"Gaegu","Jua",sans-serif;font-size:36px;color:#fff}.a-story h3 br{display:none}
+.a-story .kind{color:#FFD45C}
+.a-story p{grid-column:2;grid-row:1;max-width:44em}
+.a-story .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.a-story .steps8 span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff}
+.a-story .steps8 b{color:#FFD45C;margin-right:4px}
+.a-story .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#EE7B2C;color:#fff}
+@media(max-width:960px){.a-story{display:flex}.a-story .top{flex-direction:row;justify-content:space-between}.a-story h3 br{display:inline}.a-story .go{margin-top:auto;align-self:flex-start}}
 .a-town{--bg:#1E2740;--ink2:#F2F0EA;--tint:rgba(201,162,74,.18);grid-column:1/-1;border:0;background-image:radial-gradient(ellipse 30% 120% at 8% 0%,rgba(255,236,190,.22),transparent 70%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center;padding:26px 30px}
 .a-town .top{grid-row:1/3}.a-town p{grid-column:2;grid-row:1}.a-town .chips{grid-column:2;grid-row:2}.a-town .go{grid-column:3;grid-row:1/3}
 .a-town .chips a{color:#E6CB84;font-weight:700}.a-town .chips a:hover{background:#C9A24A;color:#1E2740}
@@ -482,6 +492,16 @@ footer .r{margin-left:auto}
             <a href="designer/safety.html" target="_blank" rel="noopener">디지털 안전 캐릭터</a>
           </div>
           <a class="go" href="designer/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="app a-story" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · AI 글쓰기</span><h3>코딩장금이 <br>동화 공방</h3></div>
+            <img src="story/assets/read.webp" alt="">
+          </div>
+          <p>주제를 고르고 이야기 설계도로 동화 프롬프트를 만들어요. AI가 쓴 동화를 점검해 내 말로 고치고, 4장면 그림을 만들어 넘겨 보는 그림책으로 완성해요.</p>
+          <div class="steps8" aria-hidden="true"><span><b>1</b>주제</span><span><b>2</b>이야기 설계도</span><span><b>3</b>AI 동화 점검</span><span><b>4</b>4장면 그림</span><span><b>5</b>그림책 완성</span></div>
+          <a class="go" href="story/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
 
         <article class="app a-town" data-k="town">
