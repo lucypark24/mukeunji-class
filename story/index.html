@@ -115,7 +115,7 @@
   <section class="step alt" id="s4">
     <div class="wrap">
       <div class="shead"><span class="num">4</span><div><h2>4장면 그림 만들기</h2>
-        <ol class="lines"><li>그림체와 글 넣을 자리를 골라요.</li><li>장면마다 그림 프롬프트를 복사해 그림을 만들어요.</li><li>표지 그림도 만들어요.</li></ol></div>
+        <ol class="lines"><li>그림체와 글 넣을 자리를 골라요.</li><li>장면마다 그림 프롬프트를 복사해 그림을 만들어요.</li><li>표지는 5단계에서 만들어요.</li></ol></div>
         <img class="side" src="assets/paint.webp" alt=""></div>
 
       <div class="look">
@@ -140,19 +140,6 @@
       <h3 class="sub"><b>3</b>네 장면 <button class="btn ghost sm" type="button" id="fillScenes">고친 동화로 채우기</button></h3>
       <div class="scenes" id="scenes"></div>
 
-      <h3 class="sub"><b>4</b>표지 그림</h3>
-      <div class="cvp">
-        <div class="cvl">
-          <label><span>제목</span><input class="titleIn" maxlength="40" placeholder="읽고 싶어지는 짧은 제목"></label>
-          <label><span>표지에 담을 모습 <em>비우면 주인공이 이야기 속 장소에 있는 모습</em></span><textarea id="coverSee" rows="2" placeholder="예: 포근이가 깨끗한 개울 앞에서 친구들과 손을 흔드는 모습"></textarea></label>
-          <label class="ck2"><input type="checkbox" id="coverAI"><span>제목 글씨도 AI에게 그려 달라고 하기 <em>12자 안쪽이 좋아요. 글자가 틀리면 다시 부탁하거나, 앱이 얹는 제목을 써요.</em></span></label>
-        </div>
-        <div class="cvr">
-          <pre class="ip" id="coverIp"></pre>
-          <button class="btn main" type="button" id="coverCopy">표지 그림 프롬프트 복사</button>
-        </div>
-      </div>
-
       <div class="aiimg">
         <b>그림 AI 열기</b>
         <a class="btn ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
@@ -167,26 +154,50 @@
   <section class="step" id="s5">
     <div class="wrap">
       <div class="shead"><span class="num">5</span><div><h2>그림책 완성하기</h2>
-        <ol class="lines"><li>제목과 지은이를 쓰고, 그림을 넣어요.</li><li>글씨체와 표지를 꾸며요. 글은 앱이 그림에 얹어 줘요.</li><li>넘겨 보며 읽고, 그림 파일로 저장해 패들렛에 올려요.</li></ol></div>
+        <ol class="lines"><li>제목을 정하고 표지 그림을 만들어요.</li><li>표지와 1~4장 그림을 넣어요.</li><li>그림을 저장해 캔바에서 글을 넣고 그림책을 완성해요.</li></ol></div>
         <img class="side" src="assets/win.webp" alt=""></div>
 
+      <h3 class="sub"><b>1</b>표지 만들기</h3>
       <div class="cover">
         <label><b>제목</b><input id="title" class="titleIn" maxlength="40" placeholder="읽고 싶어지는 짧은 제목"></label>
         <label><b>지은이</b><input id="author" maxlength="20" placeholder="예: 3모둠 별빛 작가"></label>
         <div class="made"><b>그림을 만든 도구</b><div class="chips" id="tools"></div></div>
       </div>
-      <div class="slots" id="slots"></div>
-      <div class="deco">
-        <div class="drow2"><b>글씨체</b><div class="chips" id="fonts"></div></div>
-        <div class="drow2"><b>글씨 크기</b><div class="chips" id="sizes"></div></div>
-        <div class="drow2"><b>표지 제목 자리</b><div class="chips" id="tposes"></div></div>
-        <div class="drow2"><b>표지 제목 상자 색</b><div class="chips" id="tcols"></div></div>
+      <div class="cvp">
+        <div class="cvl">
+          <label><span>표지에 담을 모습 <em>비우면 주인공이 이야기 속 장소에 있는 모습</em></span><textarea id="coverSee" rows="2" placeholder="예: 포근이가 깨끗한 개울 앞에서 친구들과 손을 흔드는 모습"></textarea></label>
+          <label class="ck2"><input type="checkbox" id="coverAI"><span>제목 글씨도 AI에게 그려 달라고 하기 <em>12자 안쪽이 좋아요. 체크하지 않으면 제목 자리를 비워 두고, 캔바에서 제목을 넣어요.</em></span></label>
+        </div>
+        <div class="cvr">
+          <pre class="ip" id="coverIp"></pre>
+          <button class="btn main" type="button" id="coverCopy">표지 그림 프롬프트 복사</button>
+        </div>
       </div>
+
+      <div class="aiimg">
+        <b>그림 AI 열기</b>
+        <a class="btn ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+        <a class="btn ai2" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="btn ai2" href="https://www.bing.com/images/create" target="_blank" rel="noopener">Bing 이미지</a>
+        <span class="note">4장면을 그린 대화창에 이어서 보내면 주인공 모습이 같게 나와요.</span>
+      </div>
+
+      <h3 class="sub"><b>2</b>그림 넣기</h3>
+      <div class="slots" id="slots"></div>
       <p class="note">그림은 이 기기에만 저장돼요. 다른 사람에게 보이지 않아요.</p>
 
+      <h3 class="sub"><b>3</b>캔바에서 글 넣기</h3>
+      <div class="cva">
+        <ol class="lines"><li>그림 모두 저장을 눌러 표지와 1~4장 그림을 내려받아요.</li><li>캔바에서 프레젠테이션(16:9)을 만들고 그림을 한 장씩 넣어요.</li><li>아래 글 복사로 장마다 글을 붙여 넣고, 글씨체와 색을 꾸며요.</li><li>공유에서 PDF로 내려받아 패들렛에 올려요.</li></ol>
+        <div class="btns">
+          <button class="btn main" type="button" id="saveAll">그림 모두 저장</button>
+          <a class="btn cv" href="https://www.canva.com/" target="_blank" rel="noopener">캔바 열기</a>
+        </div>
+        <div class="ctexts" id="ctexts"></div>
+      </div>
+
       <div class="btns center">
-        <button class="btn main big" type="button" id="openBook">그림책 넘겨 보기</button>
-        <button class="btn ghost big" type="button" id="saveAll">모든 장 그림 파일로 저장</button>
+        <button class="btn ghost big" type="button" id="openBook">캔바 가기 전에 넘겨 보기</button>
       </div>
 
       <h3 class="sub"><b>+</b>패들렛에 올리기</h3>
@@ -221,7 +232,6 @@
 <div class="book" id="book" hidden role="dialog" aria-modal="true" aria-label="그림책 보기">
   <div class="bbar">
     <span id="bPage"></span>
-    <button type="button" class="bbtn" id="bSave">이 장 저장</button>
     <button type="button" class="bbtn" id="bFull">전체 화면</button>
     <button type="button" class="bbtn" id="bClose">닫기</button>
   </div>

@@ -188,9 +188,6 @@ textarea{resize:vertical}
 .ck2 input{width:22px;height:22px;flex:none;accent-color:var(--leaf);margin-top:2px}
 .ck2 span{display:flex;flex-direction:column}
 .cvr{display:flex;flex-direction:column;gap:8px}
-.deco{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:16px;padding:16px 20px;border:1px solid var(--line);margin-top:12px}
-.drow2{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
-.drow2>b{font-size:16px;color:var(--forest)}
 .chip.sw{display:inline-flex;align-items:center;gap:8px}
 .chip.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
 .bcan{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:block}
@@ -262,10 +259,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-we
 }
 @media(max-width:640px){
   .topics,.checks,.scenes,.fxw,.cover,.cvp{grid-template-columns:1fr}
-  .drow2{grid-template-columns:1fr;gap:4px}
   .slots{grid-template-columns:1fr 1fr}
   .shead .side{display:none}
   .lines li{white-space:normal}
   .bnav{width:44px;height:44px;font-size:28px}
   .bstage{padding:0 4px 10px;gap:4px}
 }
+.cva{background:#fff;border-radius:16px;padding:18px 20px;border:2px solid var(--leaf)}
+.cva .btns{margin:12px 0 14px}
+.btn.cv{background:#7D2AE8}
+.ctexts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ctx{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ctx b{color:var(--forest);font-size:15px}
+.ctx p{margin:0;flex:1;font-size:14px;line-height:1.55}
+.ctx em{font-style:normal;color:var(--soft)}
+@media(max-width:900px){.ctexts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ctexts{grid-template-columns:1fr}}
