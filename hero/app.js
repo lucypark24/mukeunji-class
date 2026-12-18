@@ -55,17 +55,6 @@ const ISSUES=[
   {k:'hard',t:'말이 어려워요',fix:'어려운 낱말 대신 쉬운 말로 바꿔서 말해.'},
   {k:'cold',t:'말투가 딱딱해요',fix:'조금 더 따뜻하고 다정한 말투로 말해.'}];
 
-const IDEAS=[
-  {k:'time',t:'시간여행 이야기',d:'내가 {name}의 시대로 가서 함께 문제를 풀어요.',
-   h:['나는 {spot}{으로로} 시간여행을 떠났다.','그곳에서 {name}에게 어려운 일이 생겼다.','나는 {bot}에게 배운 대로 ○○ 하기로 했다.','돌아와서 나는 이렇게 깨달았다. ○○']},
-  {k:'visit',t:'{bot}, 우리 동네에 오다',d:'로봇 {name}{이가} 오늘의 우리 학교와 동네에 찾아와요.',
-   h:['어느 날 {bot}{이가} 우리 학교에 나타났다.','그런데 우리 반(동네)에 ○○ 문제가 생겼다.','{bot}{은는} ○○한 성격대로 방법을 떠올렸고, 나도 함께했다.','{bot}{은는} 떠나며 우리에게 ○○라고 말했다.']},
-  {k:'worry',t:'고민 해결 이야기',d:'챗봇에게 털어놓은 내 고민을 {bot}{과와} 함께 풀어요.',
-   h:['나는 ○○ 때문에 걱정이 많았다.','○○ 날이 다가오자 더 걱정이 커졌다.','{bot}의 말을 떠올리며 나는 ○○ 해 보기로 했다.','그 뒤로 나는 ○○ 마음이 들었다.']},
-  {k:'whatif',t:'만약에 이야기',d:'역사 속 그 장면에 내가 있었다면 어떤 선택을 할까요?',
-   h:['나는 {spot}의 그날, 그 자리에 서 있었다.','{name}{은는} 어려운 선택을 해야 했다.','내가 그 자리에 있었다면 나는 ○○ 했을 것이다.','그 상상으로 나는 ○○ 마음을 알게 되었다.']}];
-const FRAME=[{k:'start',t:'시작',q:'주인공과 장소'},{k:'problem',t:'문제',q:'무슨 일이 생겼나요?'},{k:'choice',t:'선택',q:'주인공은 어떻게 했나요?'},{k:'end',t:'마무리',q:'무엇을 배우거나 느꼈나요?'}];
-const SCHK=['실제 역사와 상상 설정을 구분했나요?','캐릭터의 성격과 말투가 이야기에서도 이어지나요?','AI 초안에 나의 표현과 아이디어를 더했나요?'];
 
 /* ---------- 상태 ---------- */
 const S=Object.assign({
@@ -74,7 +63,7 @@ const S=Object.assign({
   traits:null, traitC:'', tone:'', toneC:'', emp:'', empC:'',
   opts:null, fixes:[], edited:null,
   checks:{}, fixOpen:null, before:'', after:'',
-  idea:'time', mood:'', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
+  draw:null
 },(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
 if(!S.opts)S.opts={};
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
@@ -112,7 +101,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)retu
   if(S.pid!==b.dataset.pid){S.pid=b.dataset.pid;S.traits=null;S.role='';S.edited=null}
   renderAll();save()});
 document.addEventListener('input',e=>{const t=e.target;
-  if(t.id==='cName'||t.id==='cPlace'||t.id==='cFacts'){S.custom[{cName:'name',cPlace:'place',cFacts:'facts'}[t.id]]=t.value;setHeroName();renderDesignHead();renderPrompt();renderQs();renderStory(true);save()}});
+  if(t.id==='cName'||t.id==='cPlace'||t.id==='cFacts'){S.custom[{cName:'name',cPlace:'place',cFacts:'facts'}[t.id]]=t.value;setHeroName();renderDesignHead();renderPrompt();renderQs();renderDraw(true);save()}});
 
 /* ---------- 2 설계 ---------- */
 function chip(group,val,label,on,extra){return `<button type="button" class="chip${on?' on':''}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${extra||''}</button>`}
@@ -148,10 +137,10 @@ document.addEventListener('click',e=>{const c=e.target.closest('.chip[data-g]');
   else if(g==='tone')S.tone=S.tone===v?'':v;
   else if(g==='emp')S.emp=S.emp===v?'':v;
   else if(g==='opt')S.opts[v]=!S.opts[v];
-  renderDesign();setHeroName();renderPrompt();renderChecks();renderStory(true);save();
+  renderDesign();setHeroName();renderPrompt();renderChecks();renderDraw(true);save();
   if(['form','tone','emp'].includes(g)&&v==='직접'&&S[g]==='직접'){const id={form:'formC',tone:'toneC',emp:'empC'}[g];$(id)&&$(id).focus()}});
 document.addEventListener('input',e=>{const t=e.target;const m={formC:'formC',role:'role',traitC:'traitC',toneC:'toneC',empC:'empC'};
-  if(m[t.id]){S[m[t.id]]=t.value;if(t.id==='formC'){renderDesignHead();setHeroName();renderStory(true)}renderPrompt();save()}});
+  if(m[t.id]){S[m[t.id]]=t.value;if(t.id==='formC'){renderDesignHead();setHeroName();renderDraw(true)}renderPrompt();save()}});
 
 /* ---------- 3 프롬프트 ---------- */
 function buildPrompt(){
@@ -220,57 +209,132 @@ document.addEventListener('click',e=>{const t=e.target;
   const rm=t.closest('[data-rm]');if(rm){const f=S.fixes.splice(+rm.dataset.rm,1)[0];if(S.edited!=null)S.edited=S.edited.replace('\n- '+f,'');renderPrompt();renderChecks();save()}});
 ['before','after'].forEach(id=>{$(id).value=S[id]||'';$(id).addEventListener('input',e=>{S[id]=e.target.value;save()})});
 
-/* ---------- 5 이야기 ---------- */
-function idea(){return IDEAS.find(i=>i.k===S.idea)||IDEAS[0]}
-function renderStory(soft){
-  $('ideas').innerHTML=IDEAS.map((x,i)=>`<button type="button" class="idea${S.idea===x.k?' on':''}" data-idea="${x.k}" aria-pressed="${S.idea===x.k}"><span class="in">${i+1}</span><b>${esc(fill(x.t))}</b><span>${esc(fill(x.d))}</span></button>`).join('');
-  const h=idea().h;
-  if(!soft||!$('f_start'))$('frame').innerHTML=FRAME.map((f,i)=>`<label class="fr"><span class="frh"><span class="fn">${i+1}</span><b>${f.t}</b><em>${f.q}</em></span>
-    <textarea id="f_${f.k}" rows="2" placeholder="${esc(fill(h[i]))}">${esc(S.frame[f.k]||'')}</textarea></label>`).join('');
-  else FRAME.forEach((f,i)=>{$('f_'+f.k).placeholder=fill(h[i])});
-  renderMoods();renderSPrompt();
-}
-const MOODS=['가슴 뭉클한 감동','두근두근 모험','웃음 가득 유쾌함','신비로운 판타지','따뜻한 우정'];
-function renderMoods(){$('moods').innerHTML=MOODS.map(m=>`<button type="button" class="chip${S.mood===m?' on':''}" data-mood="${esc(m)}" aria-pressed="${S.mood===m}">${esc(m)}</button>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;S.mood=S.mood===b.dataset.mood?'':b.dataset.mood;renderMoods();renderSPrompt();save()});
-function renderSPrompt(){const b=bot(),p=person(),x=idea();const fr=S.frame;const v=k=>(fr[k]||'').trim()||'(대화에서 떠오른 내용으로 정해 줘)';
-  const tr=traits().slice();if(S.traitC.trim())tr.push(S.traitC.trim());
-  $('sprompt').value=`${j(b,'과와')} 내가 주인공인 이야기를 써 줘. 실력 있는 이야기 작가처럼 생생하고 멋지게 써 줘.
+/* ---------- 5 내 챗봇 그리기 ---------- */
+const POSES=['반갑게 손을 흔드는','활짝 웃는','씩씩하게 서 있는','생각에 잠긴','무언가를 알려 주는'];
+const STYLE_GROUPS=[
+  {g:'그림책 느낌',l:[
+    {k:'동화책',p:'따뜻하고 포근한 클래식 동화책 일러스트 그림체'},
+    {k:'수채화',p:'부드럽고 맑은 수채화 그림책 그림체'},
+    {k:'색연필',p:'따뜻한 색연필 그림책 그림체'},
+    {k:'크레파스',p:'아이가 그린 듯한 크레파스 그림체'},
+    {k:'파스텔',p:'뽀송하고 부드러운 파스텔 그림체'},
+    {k:'구아슈',p:'색이 진하고 포근한 구아슈 물감 그림체'},
+    {k:'유화',p:'붓 자국이 살아 있는 따뜻한 유화 그림체'},
+    {k:'연필 스케치',p:'연필로 그린 듯한 부드러운 스케치 그림체'}]},
+  {g:'만들기 느낌',l:[
+    {k:'종이 콜라주',p:'색종이를 오려 붙인 콜라주 그림체'},
+    {k:'페이퍼 컷',p:'종이를 여러 겹 오려 쌓은 입체 페이퍼 컷 그림체'},
+    {k:'점토 인형',p:'말랑한 점토로 빚은 클레이 인형 그림체'},
+    {k:'펠트 인형',p:'폭신한 펠트 천으로 만든 인형 그림체'},
+    {k:'판화',p:'굵은 선과 단순한 색의 판화 그림체'},
+    {k:'자수',p:'실로 한 땀 한 땀 수놓은 자수 그림체'}]},
+  {g:'만화 느낌',l:[
+    {k:'만화',p:'선이 또렷하고 색이 밝은 만화 그림체'},
+    {k:'웹툰',p:'깔끔한 선과 밝은 색의 웹툰 그림체'},
+    {k:'3D 애니메이션',p:'귀여운 3D 애니메이션 그림체'},
+    {k:'손그림 애니메이션',p:'따뜻한 손그림 2D 애니메이션 그림체'},
+    {k:'귀여운 스티커',p:'흰 테두리가 있는 귀여운 스티커 그림체'},
+    {k:'픽셀 아트',p:'게임 같은 픽셀 아트 그림체'}]},
+  {g:'우리 전통',l:[
+    {k:'수묵 담채',p:'은은한 한국 전통 수묵 담채화 그림체'},
+    {k:'민화',p:'선명한 색과 정겨운 모양의 한국 민화 그림체'},
+    {k:'한지 그림',p:'한지 결이 느껴지는 부드러운 그림체'},
+    {k:'오방색',p:'빨강·파랑·노랑·흰색·검정 오방색이 어우러진 전통 그림체'}]}];
+const STYLES=STYLE_GROUPS.flatMap(x=>x.l);
+function D(){if(!S.draw)S.draw={look:'',pose:'',poseC:'',bg:'',style:'',styleC:'',line:'',why:''};return S.draw}
+function bgs(){return [person().spot||'그 시대의 장소','오늘의 우리 교실','단순한 한 가지 색 배경']}
+function trList(){const tr=traits().slice();if(S.traitC.trim())tr.push(S.traitC.trim());return tr}
+function toneLabel(){return S.tone==='직접'?S.toneC.trim():S.tone?TONES.find(t=>t.k===S.tone).t:''}
+function renderDraw(soft){const d=D(),p=person();
+  if(!soft||!$('dLook')){
+    $('dlook').innerHTML=`
+  <div class="drow"><div class="dl"><span class="dn">1</span><b>옷차림·물건</b><span>무엇을 입고 들었나요?</span></div><div class="dr">
+    <textarea class="din" id="dLook" rows="2" maxlength="80"></textarea>
+    <p class="dd">비워 두면 ${esc(p.name)}에게 어울리는 모습이 들어가요.</p></div></div>
+  <div class="drow"><div class="dl"><span class="dn">2</span><b>표정·자세</b><span>어떤 모습으로 서 있나요?</span></div><div class="dr">
+    <div class="chips" id="dPose"></div><input class="din" id="dPoseC" maxlength="30" placeholder="직접 쓰기 (예: 두 팔을 번쩍 든)"></div></div>
+  <div class="drow"><div class="dl"><span class="dn">3</span><b>배경</b><span>어디에 있나요?</span></div><div class="dr">
+    <div class="chips" id="dBg"></div></div></div>`;
+    $('dLook').value=d.look;$('dPoseC').value=d.poseC;}
+  $('dLook').placeholder=p.look?'예: '+p.look:'예: 그 시대 옷차림과 상징이 되는 물건';
+  $('dPose').innerHTML=POSES.map(x=>`<button type="button" class="chip${d.pose===x?' on':''}" data-pose="${esc(x)}" aria-pressed="${d.pose===x}">${esc(x)}</button>`).join('');
+  $('dBg').innerHTML=bgs().map(x=>`<button type="button" class="chip${d.bg===x?' on':''}" data-bg="${esc(x)}" aria-pressed="${d.bg===x}">${esc(x)}</button>`).join('');
+  renderStyles();renderIPrompt();renderCard();renderPost()}
+function styleP(){const d=D(),s=STYLES.find(x=>x.k===d.style);return d.style==='직접'?d.styleC.trim():s?s.p:''}
+function renderStyles(){const d=D();
+  $('styles').innerHTML=STYLE_GROUPS.map(G=>`<div class="sgrp"><span class="sgl">${G.g}</span><div class="chips">${G.l.map(s=>`<button type="button" class="chip${d.style===s.k?' on':''}" data-st="${s.k}" aria-pressed="${d.style===s.k}">${esc(s.k)}</button>`).join('')}</div></div>`).join('')+
+  `<div class="sgrp"><span class="sgl">내가 정하기</span><div class="chips"><button type="button" class="chip${d.style==='직접'?' on':''}" data-st="직접" aria-pressed="${d.style==='직접'}">직접 쓰기</button></div></div>`+
+  (d.style==='직접'?`<input class="din" id="styleC" maxlength="60" value="${esc(d.styleC)}" placeholder="예: 동글동글한 스티커 그림체">`:'')}
+function formDesc(){const p=person(),f=S.form==='직접'?S.formC.trim():S.form;
+  if(f==='AI 안내자')return '은은하게 빛나는 홀로그램처럼 떠 있는 AI 안내자';
+  if(f==='시간여행 로봇')return '시계 톱니와 빛나는 계기판이 달린 시간여행 로봇';
+  if(f&&f!=='로봇')return f;
+  return '둥글고 친근한 로봇 몸에 '+p.name+'의 옷차림을 입힌 로봇'}
+function iprompt(){const d=D(),p=person(),tr=trList();
+  const look=d.look.trim()||p.look||p.name+'의 시대에 어울리는 옷차림';
+  const pose=[d.pose,d.poseC.trim()].filter(Boolean).join(', ');
+  const st=styleP();
+  return `역사 인물 ${p.name}에게서 영감을 얻은 챗봇 캐릭터 '${bot()}'${j(bot(),'을를').slice(bot().length)} 그려 줘.
 
-[이야기 재료]
-- 이야기 방법: ${fill(x.t)} (${fill(x.d)})${S.mood?'\n- 분위기: '+S.mood:''}
-- 시작: ${v('start')}
-- 문제: ${v('problem')}
-- 선택: ${v('choice')}
-- 마무리: ${v('end')}
+[캐릭터]
+- 모습: ${formDesc()}
+- 옷차림·물건: ${look}
+${tr.length?'- 성격: '+tr.join(', ')+' (표정과 자세에 드러나게)\n':''}${pose?'- 표정·자세: '+pose+'\n':''}- 하는 일: ${S.role.trim()||defRole(p)}
 
-[이렇게 써 줘]
-- 궁금증이 생기는 멋진 제목을 하나 붙여 줘.
-- 시작·문제·선택·마무리 네 장면으로 나누고, 장면마다 3~4문장으로 써 줘.
-- 장면마다 보이는 것, 들리는 것, 냄새나 바람 같은 감각 묘사를 넣어서 ${(x.k==='time'||x.k==='whatif')&&p.spot?p.spot+'에':'그 장소에'} 있는 것처럼 느끼게 해 줘.
-- ${p.name}의 대사를 큰따옴표로 두세 번 넣고, ${tr.length?'성격('+tr.join(', ')+')과 ':''}말투가 대사에 드러나게 해 줘.
-- 나의 마음이 어떻게 바뀌는지(예: 걱정에서 용기로) 보여 줘.
-- 선택 장면에는 손에 땀을 쥐는 순간을 하나 넣어 줘.
-- 마무리는 교훈을 설명하지 말고, ${p.name}의 한마디나 마지막 장면으로 여운이 남게 끝내 줘.
-- ${p.name}에 대한 실제 역사 사실은 바꾸지 마.
-- 쉬운 낱말로 써 줘.
-- 맨 끝에 이 이야기를 3~5문장으로 줄인 '짧은 이야기'도 따로 써 줘.`;
-  grow($('sprompt'));renderPost()}
+[그림]
+${st?'- 그림체: '+st+'\n':''}- 배경: ${d.bg||'캐릭터가 잘 보이는 단순한 배경'}
+- 캐릭터 하나만, 머리부터 발끝까지 전신으로 가운데에 크게 그려 줘.
+- 실제 인물 사진처럼 그리지 말고, 친근하고 귀여운 캐릭터로 그려 줘.
+- 그림 안에 글자는 넣지 마.
+- 정사각형 그림으로 만들어 줘.`}
+function renderIPrompt(){$('iprompt').value=iprompt();grow($('iprompt'))}
+document.addEventListener('click',e=>{const t=e.target,d=D();
+  const po=t.closest('[data-pose]');if(po){d.pose=d.pose===po.dataset.pose?'':po.dataset.pose;renderDraw(true);save();return}
+  const bg=t.closest('[data-bg]');if(bg){d.bg=d.bg===bg.dataset.bg?'':bg.dataset.bg;renderDraw(true);save();return}
+  const st=t.closest('[data-st]');if(st){d.style=d.style===st.dataset.st?'':st.dataset.st;renderStyles();renderIPrompt();save();if(d.style==='직접')$('styleC').focus()}});
+document.addEventListener('input',e=>{const t=e.target,d=D();const m={dLook:'look',dPoseC:'poseC',styleC:'styleC'};
+  if(m[t.id]){d[m[t.id]]=t.value;renderIPrompt();save()}});
+
+/* 소개 카드 */
+const IMGK='mk-hero-img';let cardImg=(()=>{try{return localStorage.getItem(IMGK)||''}catch(e){return''}})();
+function cardRows(){return [['성격',trList().join(', ')],['말투',toneLabel()],['하는 일',S.role.trim()||defRole(person())]].filter(r=>r[1])}
+function renderCard(){const d=D();
+  $('bcard').innerHTML=`<div class="bct">${esc(form())}</div>
+    <div class="bpic">${cardImg?`<img src="${cardImg}" alt="내 챗봇 그림">`:'<span>AI가 그린 그림을<br>왼쪽에서 넣어요</span>'}</div>
+    <b class="bname">${esc(bot())}</b>
+    <dl>${cardRows().map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+    ${d.line.trim()?`<p class="bq">"${esc(d.line.trim())}"</p>`:''}`;
+  $('bclear').hidden=!cardImg}
+$('bline').value=D().line;$('bwhy').value=D().why;
+$('bline').addEventListener('input',e=>{D().line=e.target.value;renderCard();renderPost();save()});
+$('bwhy').addEventListener('input',e=>{D().why=e.target.value;renderPost();save()});
+$('bimg').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    cardImg=c.toDataURL('image/jpeg',.86);try{localStorage.setItem(IMGK,cardImg)}catch(err){}renderCard();toast('그림을 넣었어요.')};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+$('bclear').addEventListener('click',()=>{cardImg='';try{localStorage.removeItem(IMGK)}catch(e){}renderCard()});
+function wrapText(x,t,maxW){const out=[];let line='';for(const w of t.split(/\s+/)){const n=line?line+' '+w:w;if(x.measureText(n).width>maxW&&line){out.push(line);line=w}else line=n}if(line)out.push(line);return out}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+async function saveCard(){try{await document.fonts.ready}catch(e){}
+  const W=1080,Hh=1440,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+  x.fillStyle='#0B3B44';x.fillRect(0,0,W,Hh);x.fillStyle='#F6FBFA';rr(x,40,40,W-80,Hh-80,44);x.fill();
+  x.fillStyle='#11808C';rr(x,40,40,W-80,110,44);x.fill();x.fillRect(40,110,W-80,40);
+  x.fillStyle='#FFCF4D';x.font='700 40px "Noto Sans KR",sans-serif';x.textBaseline='middle';x.fillText(form(),90,97);
+  x.fillStyle='#fff';x.font='700 30px "Noto Sans KR",sans-serif';x.textAlign='right';x.fillText('역사 영웅 챗봇',W-90,97);x.textAlign='left';
+  const P0=190,S0=640,X0=(W-S0)/2;x.fillStyle='#DDF2F0';rr(x,X0,P0,S0,S0,30);x.fill();
+  if(cardImg){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=cardImg});
+    const k=Math.max(S0/im.width,S0/im.height),w=im.width*k,h=im.height*k;x.save();rr(x,X0,P0,S0,S0,30);x.clip();x.drawImage(im,X0+(S0-w)/2,P0+(S0-h)/2,w,h);x.restore()}
+  else{x.fillStyle='#4F6669';x.font='700 34px "Noto Sans KR",sans-serif';x.textAlign='center';x.fillText('그림을 넣으면 여기에 나와요',W/2,P0+S0/2);x.textAlign='left'}
+  let y=P0+S0+80;x.fillStyle='#0B3B44';x.font='700 68px "Gowun Batang",serif';x.textAlign='center';x.fillText(bot(),W/2,y);x.textAlign='left';y+=70;
+  x.font='500 34px "Noto Sans KR",sans-serif';
+  for(const [k,v] of cardRows()){x.fillStyle='#F0603F';x.font='700 32px "Noto Sans KR",sans-serif';x.fillText(k,110,y);
+    x.fillStyle='#16282C';x.font='500 32px "Noto Sans KR",sans-serif';const ls=wrapText(x,v,W-360).slice(0,2);ls.forEach((l,i)=>x.fillText(l,280,y+i*44));y+=44*ls.length+16}
+  const q=D().line.trim();if(q){y+=20;x.fillStyle='#0B3B44';x.font='700 40px "Gowun Batang",serif';x.textAlign='center';
+    wrapText(x,'"'+q+'"',W-200).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,y+i*54));x.textAlign='left'}
+  const a=document.createElement('a');a.download=bot().replace(/\s+/g,'_')+'_소개카드.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('카드 그림을 저장했어요. 패들렛에 함께 올려요.')}
+$('bsave').addEventListener('click',()=>{if(!cardImg){toast('먼저 AI가 그린 그림을 넣어요.');return}saveCard()});
+function renderPost(){const d=D();$('post').value=[bot(),...cardRows().map(r=>r[0]+': '+r[1]),d.line.trim()?'대표 말: "'+d.line.trim()+'"':'',d.why.trim()?'이렇게 그렸어요: '+d.why.trim():''].filter(Boolean).join('\n');grow($('post'))}
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;S.idea=b.dataset.idea;renderStory(true);save()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('f_')){S.frame[t.id.slice(2)]=t.value;renderSPrompt();save()}});
-function sentences(s){return (s.trim().match(/[^.!?。…]+[.!?。…]+["'”’)]*|[^.!?。…]+$/g)||[]).filter(x=>x.trim().length>1).length}
-function renderMine(){const n=sentences(S.body);const c=$('scnt');c.textContent=n+'문장';c.className='cnt'+(n>=3&&n<=5?' good':n>5?' over':'');
-  $('schk').innerHTML=SCHK.map((q,i)=>`<label><input type="checkbox" data-sc="${i}" ${S.schk.includes(i)?'checked':''}><span>${esc(q)}</span></label>`).join('');renderPost()}
-$('stitle').value=S.title;$('sbody').value=S.body;
-$('stitle').addEventListener('input',e=>{S.title=e.target.value;renderPost();save()});
-$('sbody').addEventListener('input',e=>{S.body=e.target.value;const n=sentences(S.body);const c=$('scnt');c.textContent=n+'문장';c.className='cnt'+(n>=3&&n<=5?' good':n>5?' over':'');renderPost();save()});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.sc!=null){const i=+t.dataset.sc;S.schk=S.schk.filter(x=>x!==i);if(t.checked)S.schk.push(i);save()}});
-function renderPost(){$('post').value=`${S.title.trim()||'(제목)'}
-
-${S.body.trim()||'(내 이야기)'}
-
-함께한 챗봇: ${bot()}`;grow($('post'))}
 
 /* ---------- 패들렛 ---------- */
 /* 패들렛 주소는 선생님 칸에서 (동화 공방과 같은 방식, Firebase books/hr{6자리}) */
@@ -376,12 +440,12 @@ function copy(text,msg){const done=()=>toast(msg||'복사했어요.');
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>fallback(text,done));else fallback(text,done)}
 function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('복사가 안 돼요. 글을 직접 골라 복사해 주세요.')}ta.remove()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const id=b.dataset.copy;
-  const msg={prompt:'프롬프트를 복사했어요. Gemini에 붙여 넣어요.',sprompt:'이야기 프롬프트를 복사했어요.',post:'패들렛에 올릴 글을 복사했어요.'}[id];
-  if(id==='post'&&!S.body.trim()){toast('먼저 4번에 내 이야기를 써요.');return}
+  const msg={prompt:'프롬프트를 복사했어요. Gemini에 붙여 넣어요.',iprompt:'그림 프롬프트를 복사했어요. Gemini에 붙여 넣어요.',post:'패들렛에 올릴 글을 복사했어요.'}[id];
+  if(id==='post'&&!D().line.trim()){toast('먼저 4번에 대표 말 한마디를 써요.');return}
   copy($(id).value,msg)});
 let resetT=0;$('resetAll').addEventListener('click',e=>{if(Date.now()-resetT>3000){resetT=Date.now();e.target.textContent='한 번 더 누르면 지워져요';setTimeout(()=>e.target.textContent='처음부터 다시',3000);return}
-  try{localStorage.removeItem(SAVE)}catch(x){}location.href=location.pathname});
+  try{localStorage.removeItem(SAVE);localStorage.removeItem('mk-hero-img')}catch(x){}location.href=location.pathname});
 
-function renderAll(){renderPeople();renderDesign();renderPrompt();renderQs();renderChecks();renderStory();renderMine()}
+function renderAll(){renderPeople();renderDesign();renderPrompt();renderQs();renderChecks();renderDraw()}
 renderAll();renderPad();
 })();
