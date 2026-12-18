@@ -74,7 +74,7 @@ const S=Object.assign({
   traits:null, traitC:'', tone:'', toneC:'', emp:'', empC:'',
   opts:null, fixes:[], edited:null,
   checks:{}, fixOpen:null, before:'', after:'',
-  idea:'time', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
+  idea:'time', mood:'', frame:{start:'',problem:'',choice:'',end:''}, title:'', body:'', schk:[]
 },(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
 if(!S.opts)S.opts={};
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
@@ -228,21 +228,33 @@ function renderStory(soft){
   if(!soft||!$('f_start'))$('frame').innerHTML=FRAME.map((f,i)=>`<label class="fr"><span class="frh"><span class="fn">${i+1}</span><b>${f.t}</b><em>${f.q}</em></span>
     <textarea id="f_${f.k}" rows="2" placeholder="${esc(fill(h[i]))}">${esc(S.frame[f.k]||'')}</textarea></label>`).join('');
   else FRAME.forEach((f,i)=>{$('f_'+f.k).placeholder=fill(h[i])});
-  renderSPrompt();
+  renderMoods();renderSPrompt();
 }
+const MOODS=['가슴 뭉클한 감동','두근두근 모험','웃음 가득 유쾌함','신비로운 판타지','따뜻한 우정'];
+function renderMoods(){$('moods').innerHTML=MOODS.map(m=>`<button type="button" class="chip${S.mood===m?' on':''}" data-mood="${esc(m)}" aria-pressed="${S.mood===m}">${esc(m)}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;S.mood=S.mood===b.dataset.mood?'':b.dataset.mood;renderMoods();renderSPrompt();save()});
 function renderSPrompt(){const b=bot(),p=person(),x=idea();const fr=S.frame;const v=k=>(fr[k]||'').trim()||'(대화에서 떠오른 내용으로 정해 줘)';
-  $('sprompt').value=`${j(b,'과와')} 내가 함께 나오는 짧은 이야기를 써 줘.
-- 이야기 방법: ${fill(x.t)} (${fill(x.d)})
+  const tr=traits().slice();if(S.traitC.trim())tr.push(S.traitC.trim());
+  $('sprompt').value=`${j(b,'과와')} 내가 주인공인 이야기를 써 줘. 실력 있는 이야기 작가처럼 생생하고 멋지게 써 줘.
+
+[이야기 재료]
+- 이야기 방법: ${fill(x.t)} (${fill(x.d)})${S.mood?'\n- 분위기: '+S.mood:''}
 - 시작: ${v('start')}
 - 문제: ${v('problem')}
 - 선택: ${v('choice')}
 - 마무리: ${v('end')}
 
-조건
-- ${p.name}에 대한 실제 역사 사실은 바꾸지 말고, 상상한 부분과 구분해 줘.
-- ${b}의 성격${traits().length?'('+traits().join(', ')+')':''}과 말투가 이야기에서도 이어지게 해 줘.
-- 시작·문제·선택·마무리가 드러나게 3~5문장으로 써 줘.
-- 쉬운 말로 써 줘.`;
+[이렇게 써 줘]
+- 궁금증이 생기는 멋진 제목을 하나 붙여 줘.
+- 시작·문제·선택·마무리 네 장면으로 나누고, 장면마다 3~4문장으로 써 줘.
+- 장면마다 보이는 것, 들리는 것, 냄새나 바람 같은 감각 묘사를 넣어서 ${(x.k==='time'||x.k==='whatif')&&p.spot?p.spot+'에':'그 장소에'} 있는 것처럼 느끼게 해 줘.
+- ${p.name}의 대사를 큰따옴표로 두세 번 넣고, ${tr.length?'성격('+tr.join(', ')+')과 ':''}말투가 대사에 드러나게 해 줘.
+- 나의 마음이 어떻게 바뀌는지(예: 걱정에서 용기로) 보여 줘.
+- 선택 장면에는 손에 땀을 쥐는 순간을 하나 넣어 줘.
+- 마무리는 교훈을 설명하지 말고, ${p.name}의 한마디나 마지막 장면으로 여운이 남게 끝내 줘.
+- ${p.name}에 대한 실제 역사 사실은 바꾸지 마.
+- 쉬운 낱말로 써 줘.
+- 맨 끝에 이 이야기를 3~5문장으로 줄인 '짧은 이야기'도 따로 써 줘.`;
   grow($('sprompt'));renderPost()}
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;S.idea=b.dataset.idea;renderStory(true);save()});
