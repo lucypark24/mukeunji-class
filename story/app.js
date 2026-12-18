@@ -74,8 +74,8 @@ function renderTopics(){
   if(tp&&tp.note){n.hidden=false;n.textContent=tp.note}else n.hidden=true;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(!b)return;const v=b.dataset.topic;
-  if(S.topic!==v){S.topic=v;['name','look','place','problem','solve','lesson'].forEach(k=>S[k]='');S.edited=null}
-  renderTopics();renderDesign();renderPrompt();save();
+  if(S.topic!==v){S.topic=v;S.ex='';['name','look','place','problem','solve','lesson'].forEach(k=>S[k]='');S.edited=null}
+  renderTopics();renderDesign();renderPrompt();renderEx();save();
   if(v==='custom'){const i=$('topicC');i&&i.focus()}else $('s2').scrollIntoView({behavior:'smooth'})});
 
 /* ---------- 2 설계도 ---------- */
@@ -303,10 +303,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 let resetT=0;$('resetAll').addEventListener('click',e=>{if(Date.now()-resetT>3000){resetT=Date.now();e.target.textContent='한 번 더 누르면 그림까지 지워져요';setTimeout(()=>e.target.textContent='처음부터 다시',3000);return}
   try{localStorage.removeItem(SAVE);localStorage.removeItem(IMG)}catch(x){}location.href=location.pathname});
 
+/* 4장면 예시 */
+const EXAMPLES=[
+  {k:'bear',t:'북극곰 포근이 (환경)',line:'생김새 문장을 네 장면에 똑같이 넣었더니, 북극곰 포근이가 끝까지 같은 모습으로 나왔어요.',img:'ex',
+   cap:['개울가에 놀러 온 포근이','쓰레기 가득한 개울을 보고 걱정하는 포근이','친구들과 쓰레기를 줍는 포근이','깨끗해진 개울에서 기뻐하는 포근이']},
+  {k:'yi',t:'로봇 이순신 (우리 고장 영웅)',line:'로봇 이순신의 생김새 문장(남색 갑옷, 붉은 술 투구, 거북선 무늬)을 똑같이 넣었더니, 네 장면 모두 같은 로봇이 나왔어요.',img:'yi',
+   cap:['우리 학교에 나타난 로봇 이순신','학예회 준비로 다투는 친구들','작은 배들이 함께 가는 그림으로 힘 모으기','함께 무대에 선 친구들과 로봇 이순신']}];
+function exKey(){return S.ex||(S.topic==='hero'?'yi':'bear')}
+function renderEx(){const x=EXAMPLES.find(e=>e.k===exKey());
+  $('exTabs').innerHTML=EXAMPLES.map(e=>`<button type="button" class="chip${e.k===x.k?' on':''}" data-ex="${e.k}" aria-pressed="${e.k===x.k}">${esc(e.t)}</button>`).join('');
+  $('exLine').textContent=x.line;
+  $('exGrid').innerHTML=x.cap.map((c,i)=>`<button type="button" data-zoom="assets/${x.img}${i+1}.webp"><img src="assets/${x.img}${i+1}.webp" alt="${i+1}장 ${SCENE[i].k}: ${esc(c)}" loading="lazy"><span><b>${i+1}</b>${SCENE[i].k}</span></button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;S.ex=b.dataset.ex;renderEx();save()});
+
 /* 예시 크게 보기 */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){$('zoomImg').src=b.dataset.zoom;$('zoomImg').alt=b.querySelector('img').alt;$('zoom').hidden=false;return}
   if(e.target.id==='zoom'||e.target.id==='zoomX')$('zoom').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').hidden=true});
 
-renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();
+renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();renderEx();
 })();

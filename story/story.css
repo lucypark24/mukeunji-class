@@ -166,7 +166,8 @@ textarea{resize:vertical}
 .aiimg .btn{min-height:42px;font-size:15px;padding:0 18px}
 
 .exs{margin-top:14px;background:#fff;border-radius:16px;padding:16px 20px;border:1px solid var(--line)}
-.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}
+.exh{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+.exl{margin:0 0 10px;font-weight:700;color:var(--forest)}
 .exh b{font:700 26px/1 "Gaegu",sans-serif;color:var(--tang)}.exh span{font-weight:700;color:var(--forest)}
 .exg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .exg button{border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
