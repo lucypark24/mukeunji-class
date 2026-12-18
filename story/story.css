@@ -146,7 +146,11 @@ textarea{resize:vertical}
 .look{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:2px solid var(--sun);border-radius:16px;padding:16px 20px}
 .look b{display:block;font:700 26px/1.1 "Gaegu",sans-serif;color:var(--forest)}
 .look .note{display:block}
+#styles{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 #styles .din{max-width:360px}
+.sgrp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.sgl{font:700 22px/1.1 "Gaegu",sans-serif;color:var(--tang)}
+@media(max-width:640px){.sgrp{grid-template-columns:1fr;gap:4px}}
 .scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .scn{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
 .sch2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

@@ -8,16 +8,36 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const READERS=['유치원 동생','초등 저학년','초등 고학년','중학생','어른'];
 const MOODS=['따뜻한','신나는','웃긴','신비로운','감동적인','모험 가득한'];
 const SCENE=[{k:'시작',q:'주인공과 장소를 소개해요'},{k:'문제',q:'어떤 일이 생겼나요?'},{k:'선택',q:'주인공은 어떻게 했나요?'},{k:'마무리',q:'어떻게 끝나고 무엇을 느꼈나요?'}];
-const STYLES=[
-  {k:'동화책',p:'따뜻하고 포근한 클래식 동화책 일러스트 그림체'},
-  {k:'만화',p:'선이 또렷하고 색이 밝은 만화 그림체'},
-  {k:'수채화',p:'부드럽고 맑은 수채화 그림책 그림체'},
-  {k:'색연필',p:'따뜻한 색연필 그림책 그림체'},
-  {k:'크레파스',p:'아이가 그린 듯한 크레파스 그림체'},
-  {k:'종이 콜라주',p:'색종이를 오려 붙인 콜라주 그림체'},
-  {k:'3D 애니메이션',p:'귀여운 3D 애니메이션 그림체'},
-  {k:'수묵 담채',p:'은은한 한국 전통 수묵 담채화 그림체'},
-  {k:'픽셀 아트',p:'게임 같은 픽셀 아트 그림체'}];
+const STYLE_GROUPS=[
+  {g:'그림책 느낌',l:[
+    {k:'동화책',p:'따뜻하고 포근한 클래식 동화책 일러스트 그림체'},
+    {k:'수채화',p:'부드럽고 맑은 수채화 그림책 그림체'},
+    {k:'색연필',p:'따뜻한 색연필 그림책 그림체'},
+    {k:'크레파스',p:'아이가 그린 듯한 크레파스 그림체'},
+    {k:'파스텔',p:'뽀송하고 부드러운 파스텔 그림체'},
+    {k:'구아슈',p:'색이 진하고 포근한 구아슈 물감 그림체'},
+    {k:'유화',p:'붓 자국이 살아 있는 따뜻한 유화 그림체'},
+    {k:'연필 스케치',p:'연필로 그린 듯한 부드러운 스케치 그림체'}]},
+  {g:'만들기 느낌',l:[
+    {k:'종이 콜라주',p:'색종이를 오려 붙인 콜라주 그림체'},
+    {k:'페이퍼 컷',p:'종이를 여러 겹 오려 쌓은 입체 페이퍼 컷 그림체'},
+    {k:'점토 인형',p:'말랑한 점토로 빚은 클레이 인형 그림체'},
+    {k:'펠트 인형',p:'폭신한 펠트 천으로 만든 인형 그림체'},
+    {k:'판화',p:'굵은 선과 단순한 색의 판화 그림체'},
+    {k:'자수',p:'실로 한 땀 한 땀 수놓은 자수 그림체'}]},
+  {g:'만화 느낌',l:[
+    {k:'만화',p:'선이 또렷하고 색이 밝은 만화 그림체'},
+    {k:'웹툰',p:'깔끔한 선과 밝은 색의 웹툰 그림체'},
+    {k:'3D 애니메이션',p:'귀여운 3D 애니메이션 그림체'},
+    {k:'손그림 애니메이션',p:'따뜻한 손그림 2D 애니메이션 그림체'},
+    {k:'귀여운 스티커',p:'흰 테두리가 있는 귀여운 스티커 그림체'},
+    {k:'픽셀 아트',p:'게임 같은 픽셀 아트 그림체'}]},
+  {g:'우리 전통',l:[
+    {k:'수묵 담채',p:'은은한 한국 전통 수묵 담채화 그림체'},
+    {k:'민화',p:'선명한 색과 정겨운 모양의 한국 민화 그림체'},
+    {k:'한지 그림',p:'한지 결이 느껴지는 부드러운 그림체'},
+    {k:'오방색',p:'빨강·파랑·노랑·흰색·검정 오방색이 어우러진 전통 그림체'}]}];
+const STYLES=STYLE_GROUPS.flatMap(x=>x.l);
 const TOOLS=['Gemini','ChatGPT','Bing 이미지','직접 그림'];
 const CHECKS=[
   {k:'mine',t:'내 생각',q:'내가 정한 주인공·문제·해결이 그대로 들어갔나요?',self:'빠진 내 생각을 문장에 직접 넣어요.',fix:'내가 정한 설계도(주인공, 문제, 해결)를 바꾸지 말고 그대로 살려서 다시 써 줘.'},
@@ -168,8 +188,8 @@ document.addEventListener('click',e=>{const u=e.target.closest('[data-undo]');if
 function renderLook(){const t=$('look2');if(document.activeElement!==t)t.value=S.look;grow(t);renderScenes(true)}
 $('look2').addEventListener('input',e=>{S.look=e.target.value;grow(e.target);renderScenes(true);save()});
 function styleP(){const s=STYLES.find(x=>x.k===S.style);return S.style==='직접'?S.styleC.trim():s?s.p:''}
-function renderStyles(){$('styles').innerHTML=STYLES.map(s=>`<button type="button" class="chip${S.style===s.k?' on':''}" data-st="${s.k}" aria-pressed="${S.style===s.k}">${esc(s.k)}</button>`).join('')+
-  `<button type="button" class="chip${S.style==='직접'?' on':''}" data-st="직접" aria-pressed="${S.style==='직접'}">직접 쓰기</button>`+
+function renderStyles(){$('styles').innerHTML=STYLE_GROUPS.map(G=>`<div class="sgrp"><span class="sgl">${G.g}</span><div class="chips">${G.l.map(s=>`<button type="button" class="chip${S.style===s.k?' on':''}" data-st="${s.k}" aria-pressed="${S.style===s.k}">${esc(s.k)}</button>`).join('')}</div></div>`).join('')+
+  `<div class="sgrp"><span class="sgl">내가 정하기</span><div class="chips"><button type="button" class="chip${S.style==='직접'?' on':''}" data-st="직접" aria-pressed="${S.style==='직접'}">직접 쓰기</button></div></div>`+
   (S.style==='직접'?`<input class="din" id="styleC" maxlength="60" value="${esc(S.styleC)}" placeholder="예: 동글동글한 스티커 그림체">`:'')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;S.style=S.style===b.dataset.st?'':b.dataset.st;renderStyles();renderScenes(true);save();if(S.style==='직접')$('styleC').focus()});
 document.addEventListener('input',e=>{if(e.target.id==='styleC'){S.styleC=e.target.value;renderScenes(true);save()}});
