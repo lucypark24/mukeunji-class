@@ -154,14 +154,13 @@
   <section class="step" id="s5">
     <div class="wrap">
       <div class="shead"><span class="num">5</span><div><h2>그림책 완성하기</h2>
-        <ol class="lines"><li>제목을 정하고 표지 그림을 만들어요.</li><li>표지와 1~4장 그림을 넣어요.</li><li>그림을 저장해 캔바에서 글을 넣고 그림책을 완성해요.</li></ol></div>
+        <ol class="lines"><li>제목을 정하고 표지 그림을 만들어요.</li><li>AI가 그린 표지와 1~4장 그림을 내 컴퓨터에 저장해요.</li><li>캔바에서 그림과 글을 넣어 그림책을 완성해요.</li></ol></div>
         <img class="side" src="assets/win.webp" alt=""></div>
 
       <h3 class="sub"><b>1</b>표지 만들기</h3>
       <div class="cover">
         <label><b>제목</b><input id="title" class="titleIn" maxlength="40" placeholder="읽고 싶어지는 짧은 제목"></label>
         <label><b>지은이</b><input id="author" maxlength="20" placeholder="예: 3모둠 별빛 작가"></label>
-        <div class="made"><b>그림을 만든 도구</b><div class="chips" id="tools"></div></div>
       </div>
       <div class="cvp">
         <div class="cvl">
@@ -182,39 +181,29 @@
         <span class="note">4장면을 그린 대화창에 이어서 보내면 주인공 모습이 같게 나와요.</span>
       </div>
 
-      <h3 class="sub"><b>2</b>그림 넣기</h3>
-      <div class="slots" id="slots"></div>
-      <p class="note">그림은 이 기기에만 저장돼요. 다른 사람에게 보이지 않아요.</p>
-
-      <h3 class="sub"><b>3</b>캔바에서 글 넣기</h3>
+      <h3 class="sub"><b>2</b>캔바에서 그림책 만들기</h3>
       <div class="cva">
-        <ol class="lines"><li>그림 모두 저장을 눌러 표지와 1~4장 그림을 내려받아요.</li><li>캔바에서 프레젠테이션(16:9)을 만들고 그림을 한 장씩 넣어요.</li><li>아래 글 복사로 장마다 글을 붙여 넣고, 글씨체와 색을 꾸며요.</li><li>공유에서 PDF로 내려받아 패들렛에 올려요.</li></ol>
+        <ol class="lines"><li>그림 AI에서 표지와 1~4장 그림을 내려받아요.</li><li>캔바에서 새 디자인을 만들고 그림을 한 장씩 올려요.</li><li>아래 글 복사로 장마다 글을 붙여 넣고, 글씨체와 색을 꾸며요.</li><li>공유에서 PDF로 내려받아 패들렛에 올려요.</li></ol>
         <div class="btns">
-          <button class="btn main" type="button" id="saveAll">그림 모두 저장</button>
           <a class="btn cv" href="https://www.canva.com/" target="_blank" rel="noopener">캔바 열기</a>
         </div>
         <div class="ctexts" id="ctexts"></div>
       </div>
 
-      <div class="btns center">
-        <button class="btn ghost big" type="button" id="openBook">캔바 가기 전에 넘겨 보기</button>
-      </div>
-
       <h3 class="sub"><b>+</b>패들렛에 올리기</h3>
       <div class="share">
         <div class="pbox">
-          <div class="ptop"><b>패들렛에 올릴 글</b><span class="note">그림은 패들렛에 파일로 따로 올려요.</span></div>
+          <div class="ptop"><b>패들렛에 올릴 글</b><span class="note">캔바에서 내려받은 그림책 PDF도 함께 올려요.</span></div>
           <textarea id="post" readonly rows="10" aria-label="패들렛에 올릴 글"></textarea>
           <div class="btns">
             <button class="btn main" type="button" data-copy="post">글 복사</button>
-            <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener">패들렛 열기</a>
-            <button class="btn ghost" type="button" id="padSet">패들렛 주소 넣기</button>
+            <a class="btn pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true">패들렛 열기</a>
           </div>
-          <div class="padin" id="padIn" hidden>
-            <input id="padUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="오늘의 패들렛 주소">
-            <button class="btn main" type="button" id="padSave">저장</button>
-          </div>
-          <p class="note" id="padMsg"></p>
+          <p class="note" id="padState"></p>
+          <div class="roomin" id="roomIn"><label for="roomNum">선생님이 알려 준 <b>우리 반 번호</b></label>
+            <div class="rrow"><input id="roomNum" inputmode="numeric" maxlength="6" placeholder="6자리 숫자" autocomplete="off"><button class="btn ghost" type="button" id="roomGo">들어가기</button></div>
+            <p class="terr" id="roomErr"></p></div>
+          <div class="ufoot"><button class="tset" type="button" id="roomChange" hidden>우리 반 번호 바꾸기</button><button class="tset" type="button" id="tOpen">선생님 칸</button></div>
         </div>
       </div>
 
@@ -228,21 +217,18 @@
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 
-<!-- 그림책 보기 -->
-<div class="book" id="book" hidden role="dialog" aria-modal="true" aria-label="그림책 보기">
-  <div class="bbar">
-    <span id="bPage"></span>
-    <button type="button" class="bbtn" id="bFull">전체 화면</button>
-    <button type="button" class="bbtn" id="bClose">닫기</button>
-  </div>
-  <div class="bstage">
-    <button type="button" class="bnav prev" id="bPrev" aria-label="앞 장">&#8249;</button>
-    <div class="bpage" id="bView"></div>
-    <button type="button" class="bnav next" id="bNext" aria-label="다음 장">&#8250;</button>
-  </div>
-</div>
-
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="크게 보기"><img id="zoomImg" alt=""><button type="button" class="bbtn" id="zoomX">닫기</button></div>
+
+<dialog class="tdlg" id="tDlg" aria-labelledby="tTitle"><div class="th"><h3 id="tTitle">선생님 칸</h3><button type="button" id="tClose" aria-label="닫기">×</button></div><div class="tb">
+  <div id="tLogin"><p>선생님 이름과 비밀번호로 우리 반을 열어요. 같은 이름과 비밀번호면 어느 컴퓨터에서나 같은 반 번호가 나와요.</p>
+    <input id="tName" placeholder="선생님 이름 (예: 묵은지 선생님)" autocomplete="off"><input id="tPw" type="password" placeholder="비밀번호 (4글자 이상)" autocomplete="new-password" style="margin-top:8px">
+    <label class="tkeep"><input type="checkbox" id="tKeep" checked> 이 컴퓨터에서 기억하기</label><p class="terr" id="tErr"></p>
+    <div class="trow"><button class="btn main" type="button" id="tLog">우리 반 열기</button></div></div>
+  <div id="tMain" hidden><div class="tnum"><span>우리 반 번호</span><b id="tNum"></b><em>학생들에게 이 번호를 알려 주세요</em></div>
+    <div class="trow"><button class="btn ghost" type="button" id="tLink">학생용 주소 복사</button><button class="btn ghost" type="button" id="tOut">선생님 칸 나가기</button></div>
+    <h4>패들렛 넣기</h4><div class="tadd"><input id="tLabel" placeholder="이름 (예: 6-2)" maxlength="20" autocomplete="off"><input id="tUrl" type="url" inputmode="url" placeholder="https://padlet.com/..." aria-label="패들렛 주소" autocomplete="off"><button class="btn main" type="button" id="tSave">넣기</button></div><p class="terr" id="tMsg"></p>
+    <h4>내 패들렛</h4><p><b>지금 열기</b>를 누르면 학생 화면의 '패들렛 열기' 버튼이 바로 그 패들렛으로 바뀌어요.</p><ul class="tpads" id="tPads"></ul></div>
+</div></dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

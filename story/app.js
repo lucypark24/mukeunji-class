@@ -42,11 +42,6 @@ const LAYS=[
   {k:'over-b',t:'그림 아래쪽 비우기',d:'그림 아래쪽 4분의 1을 비워 달라고 해요. 캔바에서 그 자리에 글을 얹어요.',p:'그림 아래쪽 4분의 1은 글을 넣을 수 있게 땅이나 물처럼 단순하게 비워 줘.'},
   {k:'over-t',t:'그림 위쪽 비우기',d:'그림 위쪽 4분의 1을 비워 달라고 해요. 캔바에서 하늘 자리에 글을 얹어요.',p:'그림 위쪽 4분의 1은 글을 넣을 수 있게 하늘처럼 단순하게 비워 줘.'},
   {k:'band',t:'비우지 않기',d:'그림은 꽉 채워 그리고, 캔바에서 그림 옆이나 밑에 글을 넣어요.',p:''}];
-const FONTS={dodum:{n:'동화체',css:'"Gowun Dodum"',w:'400'},gaegu:{n:'손글씨체',css:'"Gaegu"',w:'700'},jua:{n:'둥근체',css:'"Jua"',w:'400'},batang:{n:'바탕체',css:'"Gowun Batang"',w:'700'}};
-const SIZES={s:{n:'작게',k:.033},m:{n:'보통',k:.041},l:{n:'크게',k:.05}};
-const TPOS={top:'위',middle:'가운데',bottom:'아래',none:'제목 상자 없이 (AI가 그린 제목 쓰기)'};
-const TCOLS={cream:{n:'크림',bg:'rgba(255,251,242,.93)',fg:'#1F4D3A',sub:'#EE7B2C'},forest:{n:'숲 초록',bg:'rgba(31,77,58,.9)',fg:'#FFFBF2',sub:'#FFD45C'},tang:{n:'귤색',bg:'rgba(238,123,44,.93)',fg:'#FFFFFF',sub:'#FFF3DA'},night:{n:'밤하늘',bg:'rgba(30,39,64,.9)',fg:'#FFD45C',sub:'#FFFFFF'}};
-const TOOLS=['Gemini','ChatGPT','Bing 이미지','직접 그림'];
 const CHECKS=[
   {k:'mine',t:'내 생각',q:'내가 정한 주인공·문제·해결이 그대로 들어갔나요?',self:'빠진 내 생각을 문장에 직접 넣어요.',fix:'내가 정한 설계도(주인공, 문제, 해결)를 바꾸지 말고 그대로 살려서 다시 써 줘.'},
   {k:'word',t:'알맞은 표현',q:'읽을 사람에게 쉽고, 거칠거나 무서운 말이 없나요?',self:'어려운 낱말은 쉬운 말로, 긴 문장은 둘로 나눠요.',fix:'{reader}{이가} 읽기 쉽게 짧은 문장과 쉬운 낱말로 바꿔 줘. 무섭거나 거친 말은 빼 줘.'},
@@ -64,12 +59,10 @@ function j(w,pair){const t=String(w).trim();const c=t.charCodeAt(t.length-1);let
 const BLANK={topic:'',topicC:'',name:'',look:'',place:'',problem:'',solve:'',lesson:'',reader:'',mood:'',
   edited:null,ai:'',sents:[],checks:{},fixOpen:null,style:'',styleC:'',
   scenes:[{t:'',see:''},{t:'',see:''},{t:'',see:''},{t:'',see:''}],title:'',author:'',tools:[],
-  lay:'over-b',font:'dodum',size:'m',tpos:'top',tcol:'cream',coverSee:'',coverAI:false};
+  lay:'over-b',coverSee:'',coverAI:false};
 const S=Object.assign(JSON.parse(JSON.stringify(BLANK)),(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}})());
 if(!['over-b','over-t','band'].includes(S.lay))S.lay='band';
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
-let IM=(()=>{try{return JSON.parse(localStorage.getItem(IMG))||{}}catch(e){return{}}})();
-function saveImgs(){try{localStorage.setItem(IMG,JSON.stringify(IM));return true}catch(e){return false}}
 
 function topic(){return T.find(t=>t.id===S.topic)||null}
 function topicName(){return S.topic==='custom'?(S.topicC.trim()||'내가 정한 주제'):(topic()||{}).t||''}
@@ -97,9 +90,10 @@ function renderDesign(){
   const tp=topic()||{heroes:[],places:[],problems:[],solves:[],lessons:[]};
   if(!S.topic){$('design').innerHTML=`<p class="empty">1단계에서 주제를 먼저 골라요.</p>`;return}
   $('design').innerHTML=
-  row(1,'주인공','누가 나오나요?',(tp.heroes.length?chips('name',tp.heroes,'n'):'')+
-    `<label class="dlab">이름<input class="din" data-in="name" maxlength="40" value="${esc(S.name)}" placeholder="예: 용감한 아기 고양이 나비"></label>
-     <label class="dlab">생김새 <em>그림에서 주인공이 늘 같은 모습으로 나오게 해요.</em><textarea class="din" data-in="look" rows="2" maxlength="160" placeholder="예: 노란 털에 파란 목도리를 두른 아기 고양이, 눈이 크고 동그랗다">${esc(S.look)}</textarea></label>`)+
+  row(1,'주인공','누가 나오나요?',
+    (tp.heroes.length?`<p class="dex"><b>예시</b>${tp.heroes.map(h=>esc(h.n)).join(' · ')}</p>`:'')+
+    `<label class="dlab">이름<input class="din" data-in="name" maxlength="40" value="${esc(S.name)}" placeholder="예: ${esc((tp.heroes[0]||{n:'용감한 아기 고양이 나비'}).n)}"></label>
+     <label class="dlab">생김새 <em>그림에서 주인공이 늘 같은 모습으로 나오게 해요.</em><textarea class="din" data-in="look" rows="2" maxlength="160" placeholder="예: ${esc((tp.heroes[0]||{look:'노란 털에 파란 목도리를 두른 아기 고양이, 눈이 크고 동그랗다'}).look)}">${esc(S.look)}</textarea></label>`)+
   row(2,'배경','언제, 어디인가요?',chips('place',tp.places)+inp('place','직접 쓰기 (예: 비 오는 날의 학교 운동장)'))+
   row(3,'문제','어떤 일이 생기나요?',chips('problem',tp.problems)+inp('problem','직접 쓰기',120))+
   row(4,'해결','주인공은 어떻게 하나요?',chips('solve',tp.solves)+inp('solve','직접 쓰기',120))+
@@ -159,6 +153,7 @@ $('aiText').value=S.ai;
 $('aiText').addEventListener('input',e=>{S.ai=e.target.value;save()});
 let splitWarn=0;
 $('split').addEventListener('click',()=>{const txt=$('aiText').value.trim();if(!txt){toast('먼저 AI 동화를 붙여 넣어요.');return}
+  if(/\[이야기 설계도\]|너는 그림책 작가야/.test(txt)){$('splitMsg')?($('splitMsg').textContent='이건 AI에게 보낸 프롬프트예요. AI가 써 준 동화를 붙여 넣어요.'):0;toast('이건 프롬프트예요. AI가 써 준 동화를 붙여 넣어요.');return}
   if(S.sents.some(s=>s.t!==s.o)&&Date.now()-splitWarn>4000){splitWarn=Date.now();toast('고친 문장이 지워져요. 다시 나누려면 한 번 더 눌러요.');return}
   const r=parseAI(txt);S.sents=r.sents;if(r.title&&!S.title.trim()){S.title=r.title;document.querySelectorAll('.titleIn').forEach(i=>i.value=r.title);renderCover()}
   $('splitMsg').textContent=`${r.sents.length}문장으로 나눴어요.`+(r.marks?'':' (장면 표시가 없어서 4단계에서 고르게 나눠요.)');
@@ -226,7 +221,7 @@ ${tl}
 - 앞에서 그린 장면들과 똑같은 주인공 모습으로 그려 줘.`}
 function renderCover(){$('coverIp').textContent=coverPrompt();$('coverSee').value=S.coverSee;$('coverAI').checked=!!S.coverAI}
 $('coverSee').addEventListener('input',e=>{S.coverSee=e.target.value;$('coverIp').textContent=coverPrompt();save()});
-$('coverAI').addEventListener('change',e=>{S.coverAI=e.target.checked;if(S.coverAI&&S.title.trim().length>12)toast('제목이 12자보다 길면 AI가 글자를 틀리기 쉬워요.');S.tpos=S.coverAI?'none':'top';$('coverIp').textContent=coverPrompt();save()});
+$('coverAI').addEventListener('change',e=>{S.coverAI=e.target.checked;if(S.coverAI&&S.title.trim().length>12)toast('제목이 12자보다 길면 AI가 글자를 틀리기 쉬워요.');$('coverIp').textContent=coverPrompt();save()});
 $('coverCopy').addEventListener('click',()=>copy(coverPrompt(),'표지 그림 프롬프트를 복사했어요.'));
 function renderScenes(soft){const el=$('scenes');
   if($('coverIp'))$('coverIp').textContent=coverPrompt();
@@ -238,7 +233,7 @@ function renderScenes(soft){const el=$('scenes');
     <button class="btn main" type="button" data-ipc="${i}">${i+1}장 그림 프롬프트 복사</button></div>`).join('');
   el.querySelectorAll('textarea').forEach(grow)}
 document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.sc;if(i==null)return;S.scenes[+i][e.target.dataset.k]=e.target.value;grow(e.target);
-  $('scenes').querySelector(`[data-ip="${i}"]`).textContent=imgPrompt(+i);renderSlots(true);renderPost();save()});
+  $('scenes').querySelector(`[data-ip="${i}"]`).textContent=imgPrompt(+i);renderPost();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ipc]');if(!b)return;const i=+b.dataset.ipc;
   if(!S.scenes[i].t.trim()&&!S.scenes[i].see.trim()){toast('장면 글을 먼저 써요.');return}
   copy(imgPrompt(i),`${i+1}장 그림 프롬프트를 복사했어요.`)});
@@ -249,32 +244,11 @@ $('fillScenes').addEventListener('click',()=>{const ss=S.sents.filter(s=>s.sc!==
   const g=[[],[],[],[]];
   if(ss.some(s=>s.sc>=0)){let cur=0;ss.forEach(s=>{if(s.sc>=0)cur=s.sc;g[cur].push(s.t.trim())})}
   else{const per=Math.ceil(ss.length/4);ss.forEach((s,k)=>g[Math.min(3,Math.floor(k/per))].push(s.t.trim()))}
-  g.forEach((x,i)=>S.scenes[i].t=x.join(' '));renderScenes();renderSlots(true);renderPost();save();toast('고친 동화로 네 장면을 채웠어요.')});
+  g.forEach((x,i)=>S.scenes[i].t=x.join(' '));renderScenes();renderPost();save();toast('고친 동화로 네 장면을 채웠어요.')});
 
 /* ---------- 5 그림책 ---------- */
-const SLOTS=[{k:'cover',t:'표지'},{k:'0',t:'1장 시작'},{k:'1',t:'2장 문제'},{k:'2',t:'3장 선택'},{k:'3',t:'4장 마무리'}];
-function renderSlots(soft){const el=$('slots');
-  el.innerHTML=SLOTS.map(s=>{const src=IM[s.k];const txt=s.k==='cover'?(S.title.trim()||'제목을 써요'):(S.scenes[+s.k].t.trim()||'4단계에서 장면 글을 써요');
-    return `<div class="slot${src?' has':''}" data-drop="${s.k}"><b>${s.t}</b>
-      <label class="pic">${src?`<img src="${src}" alt="${esc(s.t)} 그림">`:`<span>그림 넣기<small>${s.k==='cover'?'비우면 1장 그림':'눌러서 고르거나 끌어다 놓기'}</small></span>`}
-      <input type="file" accept="image/*" data-file="${s.k}" hidden></label>
-      <p>${esc(txt)}</p>${src?`<button type="button" class="x" data-rmimg="${s.k}">그림 빼기</button>`:''}</div>`}).join('')}
-function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{
-  const M=1100,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
-async function putImg(k,file){if(!file||!/^image\//.test(file.type)){toast('그림 파일을 골라요.');return}
-  try{const d=await shrink(file);const old=IM[k];IM[k]=d;if(!saveImgs()){IM[k]=old;if(!old)delete IM[k];toast('기기 저장 공간이 부족해요. 다른 그림을 빼고 다시 넣어요.');return}renderSlots();toast('그림을 넣었어요.')}
-  catch(e){toast('이 그림은 넣을 수 없어요. 다른 파일로 해 봐요.')}}
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.file;if(k==null)return;putImg(k,e.target.files[0]);e.target.value=''});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rmimg]');if(!b)return;delete IM[b.dataset.rmimg];saveImgs();renderSlots()});
-document.addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
-document.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
-document.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');putImg(d.dataset.drop,e.dataTransfer.files[0])});
-
-function renderTools(){$('tools').innerHTML=TOOLS.map(t=>`<button type="button" class="chip${S.tools.includes(t)?' on':''}" data-tool="${t}" aria-pressed="${S.tools.includes(t)}">${t}</button>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;const t=b.dataset.tool;S.tools=S.tools.includes(t)?S.tools.filter(x=>x!==t):S.tools.concat(t);renderTools();renderPost();save()});
 document.querySelectorAll('.titleIn').forEach(i=>i.value=S.title);$('author').value=S.author;
-document.addEventListener('input',e=>{if(!e.target.classList.contains('titleIn'))return;S.title=e.target.value;document.querySelectorAll('.titleIn').forEach(i=>{if(i!==e.target)i.value=S.title});$('coverIp').textContent=coverPrompt();renderSlots();renderPost();save()});
+document.addEventListener('input',e=>{if(!e.target.classList.contains('titleIn'))return;S.title=e.target.value;document.querySelectorAll('.titleIn').forEach(i=>{if(i!==e.target)i.value=S.title});$('coverIp').textContent=coverPrompt();renderPost();save()});
 $('author').addEventListener('input',e=>{S.author=e.target.value;renderPost();save()});
 
 function renderPost(){if($('ctexts'))renderCanva();const ed=S.sents.filter(s=>s.sc!==-2&&s.t!==s.o).length;
@@ -284,88 +258,108 @@ function renderPost(){if($('ctexts'))renderCanva();const ed=S.sents.filter(s=>s.
 
 ${body}
 
-글: AI 초안을 점검하고 ${ed?ed+'문장을 ':''}내 말로 고쳤어요.
-그림 만든 도구: ${S.tools.length?S.tools.join(', '):'(그림을 만든 도구)'}`;grow($('post'))}
+글: AI 초안을 점검하고 ${ed?ed+'문장을 ':''}내 말로 고쳤어요.`;grow($('post'))}
 
-/* 그림책 보기 */
-function pages(){return [{cover:1,img:IM.cover||IM['0']||''},...S.scenes.map((s,i)=>({img:IM[String(i)]||'',n:i+1,t:s.t.trim()})),{end:1}]}
-function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
-function wrapText(g,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';
-  par.split(/\s+/).filter(Boolean).forEach(w=>{const t=line?line+' '+w:w;if(g.measureText(t).width<=maxW){line=t;return}
-    if(line)out.push(line);line='';
-    if(g.measureText(w).width<=maxW){line=w;return}
-    for(const ch of w){if(g.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}});
-  if(line)out.push(line)});return out.length?out:['']}
-function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function coverDraw(g,img,x,y,w,h){const k=Math.max(w/img.width,h/img.height),iw=img.width*k,ih=img.height*k;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);g.restore()}
-function textBlock(g,lines,cx,y,lh){lines.forEach((l,i)=>g.fillText(l,cx,y+lh*(i+.5)))}
-async function drawPage(p){const W=1600,f=FONTS[S.font]||FONTS.dodum,fs=Math.round(W*(SIZES[S.size]||SIZES.m).k);
-  try{await Promise.all([document.fonts.load(`${f.w} 40px ${f.css}`),document.fonts.load('700 40px "Gaegu"'),document.fonts.load('400 40px "Gowun Dodum"')])}catch(e){}
-  const c=document.createElement('canvas'),g=c.getContext('2d');const img=p.img?await loadImg(p.img).catch(()=>null):null;
-  const ink='#24302A',paper='#FFFBF2';g.textAlign='center';g.textBaseline='middle';
-  const setF=(sz,ff,w)=>{g.font=`${w} ${sz}px ${ff}`;g.textAlign='center';g.textBaseline='middle'};
-  if(p.cover){const H=img?Math.round(W*img.height/img.width):1200;c.width=W;c.height=H;
-    if(img)g.drawImage(img,0,0,W,H);else{g.fillStyle='#2F7A52';g.fillRect(0,0,W,H)}
-    const tc=TCOLS[S.tcol]||TCOLS.cream,title=S.title.trim()||'제목 없는 그림책',au=S.author.trim();
-    if(S.tpos!=='none'||!img){const ts=Math.round(W*.075),as=Math.round(W*.03);setF(ts,'"Gaegu"','700');
-      const L=wrapText(g,title,W*.74),lh=ts*1.15,pad=ts*.45,bh=L.length*lh+(au?as*1.7:0)+pad*2,bw=Math.min(W*.86,Math.max(...L.map(l=>g.measureText(l).width))+pad*3);
-      const pos=S.tpos==='none'?'top':S.tpos,by=pos==='top'?H*.06:pos==='bottom'?H-bh-H*.06:(H-bh)/2;
-      g.fillStyle=tc.bg;rrect(g,(W-bw)/2,by,bw,bh,28);g.fill();
-      g.fillStyle=tc.fg;textBlock(g,L,W/2,by+pad,lh);
-      if(au){setF(as,'"Gowun Dodum"','400');g.fillStyle=tc.sub;g.fillText(au,W/2,by+pad+L.length*lh+as*.85)}}
-    else if(au){const as=Math.round(W*.028);setF(as,'"Gowun Dodum"','400');const tw=g.measureText(au).width+as*1.6;g.fillStyle='rgba(255,251,242,.9)';rrect(g,W-tw-30,H-as*2.2-30,tw,as*2.2,as);g.fill();g.fillStyle=ink;g.fillText(au,W-tw/2-30,H-as*1.1-30)}
-    return c}
-  if(p.end){c.width=W;c.height=1000;g.fillStyle=paper;g.fillRect(0,0,W,1000);
-    setF(200,'"Gaegu"','700');g.fillStyle='#1F4D3A';g.fillText('끝',W/2,330);
-    setF(56,f.css,f.w);g.fillStyle=ink;g.fillText(S.title.trim(),W/2,520);
-    setF(40,'"Gowun Dodum"','400');g.fillStyle='#5A6A60';g.fillText('글 · '+(S.author.trim()||'지은이'),W/2,620);
-    if(S.tools.length)g.fillText('그림 · '+S.tools.join(', '),W/2,690);
-    const w=await loadImg('assets/win.webp').catch(()=>null);if(w){const h=200,ww=w.width*h/w.height;g.drawImage(w,(W-ww)/2,750,ww,h)}
-    return c}
-  const text=p.t||'(4단계에서 장면 글을 써요)';
-  setF(fs,f.css,f.w);const L=wrapText(g,text,W*.84),lh=fs*1.55,pad=fs*.8,bh=L.length*lh+pad*2;
-  if(!img){const H=Math.max(900,bh+200);c.width=W;c.height=H;g.fillStyle=paper;g.fillRect(0,0,W,H);setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,(H-L.length*lh)/2,lh);return c}
-  const IH=Math.round(W*img.height/img.width);
-  if(S.lay==='band'){c.width=W;c.height=IH+bh;g.drawImage(img,0,0,W,IH);g.fillStyle=paper;g.fillRect(0,IH,W,bh);setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,IH+pad,lh);return c}
-  c.width=W;c.height=IH;g.drawImage(img,0,0,W,IH);setF(fs,f.css,f.w);const m=W*.025,bw=Math.min(W-m*2,Math.max(...L.map(l=>g.measureText(l).width))+pad*3),by=S.lay==='over-t'?m:IH-bh-m;
-  g.fillStyle='rgba(255,251,242,.9)';rrect(g,(W-bw)/2,by,bw,bh,24);g.fill();setF(fs,f.css,f.w);g.fillStyle=ink;textBlock(g,L,W/2,by+pad,lh);return c}
-let pg=0,drawTok=0,curCanvas=null;
-async function showPage(){const P=pages();pg=Math.max(0,Math.min(P.length-1,pg));const p=P[pg];const tok=++drawTok;
-  $('bPage').textContent=pg===0?'표지':p.end?'끝':`${p.n} / 4`;$('bPrev').disabled=pg===0;$('bNext').disabled=pg===P.length-1;
-  const c=await drawPage(p);if(tok!==drawTok)return;curCanvas=c;c.className='bcan';const v=$('bView');v.innerHTML='';v.appendChild(c)}
-function pageName(p){return p.cover?'0_cover':p.end?'5_end':p.n+'_scene'}
-function fileBase(){return 'storybook'}
-function download(c,name){return new Promise(ok=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok()},'image/png'))}
-$('saveAll').addEventListener('click',async()=>{const ks=SLOTS.map(x=>x.k).filter(k=>IM[k]);
-  if(!ks.length){toast('2번에 그림을 먼저 넣어요.');return}
-  toast(`그림 ${ks.length}장을 저장해요.`);
-  for(const k of ks){const b=await (await fetch(IM[k])).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);
-    a.download=`storybook_${k==='cover'?'0_cover':(+k+1)+'_scene'}.jpg`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);await new Promise(r=>setTimeout(r,350))}});
 /* 캔바에 붙일 글 */
 function canvaTexts(){return [{t:'표지',v:(S.title.trim()||'')+(S.author.trim()?'\n'+S.author.trim():'')},...S.scenes.map((s,i)=>({t:`${i+1}장 ${SCENE[i].k}`,v:s.t.trim()}))]}
 function renderCanva(){$('ctexts').innerHTML=canvaTexts().map((x,i)=>`<div class="ctx"><b>${x.t}</b><p>${x.v?esc(x.v).replace(/\n/g,'<br>'):'<em>'+(i?'4단계에서 장면 글을 써요':'제목을 써요')+'</em>'}</p><button class="btn ghost sm" type="button" data-ct="${i}">글 복사</button></div>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const x=canvaTexts()[+b.dataset.ct];
   if(!x.v){toast('복사할 글이 아직 없어요.');return}copy(x.v,`${x.t} 글을 복사했어요. 캔바에 붙여 넣어요.`)});
-$('openBook').addEventListener('click',()=>{if(!S.scenes.some(s=>s.t.trim())){toast('4단계에서 장면 글을 먼저 써요.');return}pg=0;$('book').hidden=false;document.body.style.overflow='hidden';showPage();$('bNext').focus()});
-function closeBook(){if(document.fullscreenElement)document.exitFullscreen();$('book').hidden=true;document.body.style.overflow=''}
-$('bClose').addEventListener('click',closeBook);
-$('bPrev').addEventListener('click',()=>{pg--;showPage()});$('bNext').addEventListener('click',()=>{pg++;showPage()});
-$('bFull').addEventListener('click',()=>{const b=$('book');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen()});
-document.addEventListener('keydown',e=>{if($('book').hidden)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();pg++;showPage()}else if(e.key==='ArrowLeft'){pg--;showPage()}else if(e.key==='Escape'&&!document.fullscreenElement)closeBook()});
-{let x0=null;$('bView').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
- $('bView').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){pg+=dx<0?1:-1;showPage()}x0=null})}
-
-/* ---------- 패들렛 ---------- */
-function cleanUrl(u){u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}}
-function padUrl(){try{return localStorage.getItem(PAD)||''}catch(e){return''}}
-function renderPad(){const u=padUrl();const a=$('padGo');a.href=u||'#';a.classList.toggle('off',!u);
-  $('padMsg').textContent=u?'선생님이 알려 준 패들렛이 열려요.':'선생님이 알려 준 패들렛 주소를 먼저 넣어요.';$('padSet').textContent=u?'주소 바꾸기':'패들렛 주소 넣기'}
-$('padGo').addEventListener('click',e=>{if(!padUrl()){e.preventDefault();$('padIn').hidden=false;$('padUrl').focus()}});
-$('padSet').addEventListener('click',()=>{$('padIn').hidden=!$('padIn').hidden;$('padUrl').value=padUrl();if(!$('padIn').hidden)$('padUrl').focus()});
-$('padSave').addEventListener('click',()=>{const u=cleanUrl($('padUrl').value);if(!u){toast('주소를 확인해 주세요.');return}
-  try{localStorage.setItem(PAD,u)}catch(e){}$('padIn').hidden=true;renderPad();toast(/padlet\./i.test(u)?'패들렛 주소를 넣었어요.':'넣었어요. 패들렛 주소가 맞는지 한 번 확인해 주세요.')});
-$('padUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('padSave').click()});
-{const q=new URLSearchParams(location.search).get('pad');const u=cleanUrl(q);if(u){try{localStorage.setItem(PAD,u)}catch(e){}}}
+/* 패들렛 주소는 선생님 칸에서 (gojang과 같은 방식, Firebase books/st{6자리}) */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDyZoYZVophM2sSCTTgVqNwM1OQuh3a2wY",authDomain:"mukeunji-taja.firebaseapp.com",databaseURL:"https://mukeunji-taja-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mukeunji-taja",storageBucket:"mukeunji-taja.firebasestorage.app",messagingSenderId:"539401630232",appId:"1:539401630232:web:9591ab8017fd938bb0c96d"};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const FireNet={async init(){const V='https://www.gstatic.com/firebasejs/10.14.1/';let A,Au,D;
+    try{[A,Au,D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')])}catch(e){const x=new Error('noload');x.noload=true;throw x}
+    const app=A.initializeApp(FIREBASE_CONFIG,'story');const auth=Au.getAuth(app);await Au.signInAnonymously(auth);this.D=D;this.db=D.getDatabase(app)},
+  r(p){return this.D.ref(this.db,p)},async get(p){return (await this.D.get(this.r(p))).val()},
+  set(p,v){return this.D.set(this.r(p),v)},remove(p){return this.D.remove(this.r(p))},
+  on(p,cb){return this.D.onValue(this.r(p),x=>cb(x.val()),()=>cb(undefined))}};
+/* 미리보기(localhost)에서 Firebase를 못 불러오면 이 브라우저 안에서만 이어지는 가짜 저장소 */
+const LocalNet={K:'mk-story-localnet',subs:[],async init(){addEventListener('storage',e=>{if(e.key===this.K)this.fire()})},
+  db(){return ls.get(this.K)||{}},at(o,p){return p.split('/').reduce((x,k)=>x==null?null:x[k],o)},
+  put(p,v){const o=this.db(),ks=p.split('/');let x=o;ks.slice(0,-1).forEach(k=>{x=x[k]=x[k]||{}});if(v==null)delete x[ks.at(-1)];else x[ks.at(-1)]=v;ls.set(this.K,o);this.fire()},
+  async get(p){return this.at(this.db(),p)??null},async set(p,v){this.put(p,JSON.parse(JSON.stringify(v)))},async remove(p){this.put(p,null)},
+  on(p,cb){const s={p,cb};this.subs.push(s);cb(this.at(this.db(),p)??null);return ()=>{this.subs=this.subs.filter(x=>x!==s)}},
+  fire(){this.subs.slice().forEach(s=>s.cb(this.at(this.db(),s.p)??null))}};
+let Net=FireNet,netReady=null;
+function ready(){if(!netReady)netReady=Net.init().catch(e=>{netReady=null;
+    if(e&&e.noload&&Net===FireNet&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){Net=LocalNet;return ready()}throw e});return netReady}
+const plain=o=>JSON.parse(JSON.stringify(o));
+function cleanUrl(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch(e){return ''}}
+const shortUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\./,'')+x.pathname).slice(0,60)}catch(e){return u}};
+async function roomOf(nm,pw){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('story-room|'+nm.replace(/\s+/g,'').toLowerCase()+'|'+pw)));
+  let n=0;for(let i=0;i<6;i++)n=(n*256+h[i])%1000000;return String(n).padStart(6,'0')}
+const ROOM_KEY='mk-story-room',TEACH_KEY='mk-story-teacher';
+const book=n=>'books/st'+n;
+const Room={num:'',now:null,off:null,
+  join(n,quiet){n=String(n||'').replace(/\D/g,'');if(n.length!==6){$('roomErr').textContent='우리 반 번호 6자리를 넣어 주세요.';return}
+    $('roomErr').textContent='';this.num=n;ls.set(ROOM_KEY,n);this.off&&this.off();this.now=null;this.paint('여는 중…');
+    ready().then(()=>{this.off=Net.on(book(n)+'/now',v=>{if(v===undefined){this.paint('불러오지 못했어요. 인터넷을 확인해 주세요.');return}this.now=v&&v.url?v:null;this.paint()})})
+      .catch(()=>this.paint('연결하지 못했어요. 인터넷을 확인해 주세요.'));if(!quiet)toast(n+'번 반에 들어왔어요.')},
+  leave(){this.off&&this.off();this.off=null;this.num='';this.now=null;ls.set(ROOM_KEY,null);this.paint();$('roomNum').value='';$('roomNum').focus()},
+  paint(msg){const a=$('padGo'),st=$('padState'),local=(localStorage.getItem(PAD)||'');
+    const url=this.now?this.now.url:(!this.num&&local?local:'');
+    $('roomIn').hidden=!!this.num||!!local;$('roomChange').hidden=!this.num;
+    if(url){a.href=url;a.setAttribute('aria-disabled','false')}else{a.href='#';a.setAttribute('aria-disabled','true')}
+    if(msg)st.textContent=msg;
+    else if(this.now)st.innerHTML='우리 반 '+this.num+'번 · 지금 열린 패들렛: <b>'+esc(this.now.label||shortUrl(this.now.url))+'</b>';
+    else if(this.num)st.textContent='우리 반 '+this.num+'번 · 선생님이 아직 패들렛을 열지 않았어요. 잠시 기다려요.';
+    else if(local)st.innerHTML='오늘의 패들렛: <b>'+esc(shortUrl(local))+'</b>';
+    else st.textContent='선생님이 알려 준 우리 반 번호를 넣으면 버튼이 열려요.'}};
+function renderPad(){Room.paint()}
+$('padGo').addEventListener('click',e=>{if($('padGo').getAttribute('aria-disabled')==='true'){e.preventDefault();toast(Room.num?'선생님이 패들렛을 열 때까지 기다려요.':'먼저 우리 반 번호를 넣어 주세요.')}});
+$('roomGo').addEventListener('click',()=>Room.join($('roomNum').value));
+$('roomNum').addEventListener('keydown',e=>{if(e.key==='Enter')Room.join($('roomNum').value)});
+$('roomChange').addEventListener('click',()=>Room.leave());
+const Tch={num:'',pads:{},now:null,offs:[],
+  show(){const on=!!this.num;$('tLogin').hidden=on;$('tMain').hidden=!on;if(on){$('tNum').textContent=this.num;this.draw()}},
+  async login(nm,pw,keep){nm=String(nm||'').trim();pw=String(pw||'');const m=$('tErr');m.classList.remove('ok');
+    if(!nm){m.textContent='선생님 이름을 넣어 주세요.';$('tName').focus();return}
+    if(pw.length<4){m.textContent='비밀번호는 4글자 이상으로 정해 주세요.';$('tPw').focus();return}
+    m.textContent='여는 중…';
+    try{await ready();const n=await roomOf(nm,pw);const meta=await Net.get(book(n)+'/meta');
+      if(meta&&meta.app&&meta.app!=='story'){m.textContent='이 이름과 비밀번호는 쓸 수 없어요. 다른 비밀번호로 정해 주세요.';return}
+      if(!meta)await Net.set(book(n)+'/meta',{app:'story',created:Date.now()});
+      this.num=n;ls.set(TEACH_KEY,keep?{nm,pw}:null);m.textContent='';this.listen();this.show();
+      if(Room.num!==n){localStorage.removeItem(PAD);Room.join(n,true)}}
+    catch(e){m.textContent='연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}},
+  listen(){this.offs.forEach(f=>f&&f());const p=book(this.num);
+    this.offs=[Net.on(p+'/pads',v=>{this.pads=v||{};this.draw()}),Net.on(p+'/now',v=>{this.now=v||null;this.draw()})]},
+  logout(){this.offs.forEach(f=>f&&f());this.offs=[];this.num='';ls.set(TEACH_KEY,null);$('tPw').value='';this.show()},
+  draw(){const ul=$('tPads');const ks=Object.keys(this.pads).sort((a,b)=>(this.pads[b].at||0)-(this.pads[a].at||0));
+    ul.innerHTML=ks.length?ks.map(k=>{const d=this.pads[k],on=this.now&&this.now.url===d.url;
+      return '<li class="'+(on?'on':'')+'"><div><b>'+esc(d.label||'패들렛')+'</b><span>'+esc(shortUrl(d.url))+'</span></div>'
+        +(on?'<em>학생들에게 열림</em><button type="button" class="btn ghost" data-stop>닫기</button>':'<button type="button" class="btn main" data-open="'+k+'">지금 열기</button>')
+        +'<button type="button" class="tdel" data-del="'+k+'">지우기</button></li>'}).join('')
+      :'<li class="empty">아직 넣은 패들렛이 없어요. 위에 이름과 주소를 넣어 주세요.</li>'},
+  async add(){const m=$('tMsg'),u=cleanUrl($('tUrl').value),label=$('tLabel').value.trim();m.classList.remove('ok');
+    if(!u){m.textContent='주소가 올바르지 않아요. 패들렛에서 공유 → 링크 복사한 주소를 붙여 넣어요.';$('tUrl').focus();return}
+    const k='p'+Date.now().toString(36),d=plain({label:label||shortUrl(u),url:u,at:Date.now()});
+    try{await Net.set(book(this.num)+'/pads/'+k,d);if(!this.now)await Net.set(book(this.num)+'/now',d);
+      m.classList.add('ok');m.textContent=/padlet\./i.test(u)?'넣었어요.':'넣었어요. 패들렛 주소가 맞는지 한 번 확인해 주세요.';$('tUrl').value='';$('tLabel').value='';$('tLabel').focus()}
+    catch(e){m.textContent='저장하지 못했어요. 인터넷을 확인해 주세요.'}},
+  async open(k){const d=this.pads[k];if(!d)return;try{await Net.set(book(this.num)+'/now',plain({label:d.label,url:d.url,at:Date.now()}));toast('\''+(d.label||'패들렛')+'\'을 학생들에게 열었어요.')}catch(e){toast('바꾸지 못했어요. 인터넷을 확인해 주세요.')}},
+  async stop(){try{await Net.remove(book(this.num)+'/now');toast('학생 버튼을 닫았어요.')}catch(e){}},
+  async del(k){const d=this.pads[k];if(!d)return;
+    if(this._del!==k){this._del=k;setTimeout(()=>{if(this._del===k)this._del=null},3000);toast('한 번 더 누르면 지워져요.');return}this._del=null;
+    try{await Net.remove(book(this.num)+'/pads/'+k);if(this.now&&this.now.url===d.url)await Net.remove(book(this.num)+'/now')}catch(e){toast('지우지 못했어요.')}}};
+$('tOpen').addEventListener('click',()=>{Tch.show();$('tDlg').showModal();if(!Tch.num)$('tName').focus()});
+$('tClose').addEventListener('click',()=>$('tDlg').close());
+$('tDlg').addEventListener('click',e=>{if(e.target===$('tDlg'))$('tDlg').close()});
+$('tLog').addEventListener('click',()=>Tch.login($('tName').value,$('tPw').value,$('tKeep').checked));
+$('tPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('tLog').click()});
+$('tSave').addEventListener('click',()=>Tch.add());
+$('tUrl').addEventListener('keydown',e=>{if(e.key==='Enter')Tch.add()});
+$('tOut').addEventListener('click',()=>Tch.logout());
+$('tLink').addEventListener('click',()=>copy(location.origin+location.pathname+'?room='+Tch.num,'학생용 주소를 복사했어요.'));
+$('tPads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open)Tch.open(b.dataset.open);else if(b.dataset.del)Tch.del(b.dataset.del);else if('stop' in b.dataset)Tch.stop()});
+{const q=new URLSearchParams(location.search),pad=cleanUrl(q.get('pad')),rm=(q.get('room')||'').replace(/\D/g,'');
+  if(pad){try{localStorage.setItem(PAD,pad)}catch(e){}}
+  const saved=rm.length===6?rm:(ls.get(ROOM_KEY)||'');
+  if(saved){$('roomNum').value=saved;Room.join(saved,true)}
+  const t=ls.get(TEACH_KEY);if(t&&t.nm){$('tName').value=t.nm;$('tPw').value=t.pw;Tch.login(t.nm,t.pw,true)}}
 
 /* ---------- 복사·알림·다시 ---------- */
 function grow(t){if(!t)return;t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
@@ -398,5 +392,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if
   if(e.target.id==='zoom'||e.target.id==='zoomX')$('zoom').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').hidden=true});
 
-renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderSlots();renderTools();renderPost();renderPad();renderEx();renderLays();renderCover();renderCanva();
+renderTopics();renderDesign();renderPrompt();renderChecks();renderSents();renderStyles();renderLook();renderScenes();renderPost();renderPad();renderEx();renderLays();renderCover();renderCanva();
 })();
