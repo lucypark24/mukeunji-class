@@ -34,7 +34,7 @@ const GOODS=[
  {id:'cushion',name:'쿠션',area:[215,212,560,560],puff:[495,492,.05]},
  {id:'fan',name:'부채',round:1,area:[209,86,580,560]},
  {id:'grip',name:'그립톡',round:1,area:[145,102,690,563],tilt:.816,print:P(p=>p.ellipse(490,383,414,330,0,0,7))},
- {id:'umb',name:'우산',area:[355,152,290,285],print:P(p=>{p.moveTo(0,0);p.lineTo(0,518);p.lineTo(34,510);p.quadraticCurveTo(160,451,288,457);p.quadraticCurveTo(500,432,712,457);p.quadraticCurveTo(840,451,968,510);p.lineTo(1000,518);p.lineTo(1000,0);p.closePath()})},
+ {id:'umb',name:'우산',area:[270,385,458,458]},
  {id:'tum',name:'텀블러',area:[306,225,360,600],cup:[486,212,28]},
  {id:'pouch',name:'파우치',area:[213,268,560,520],print:P(p=>p.rect(0,234,1000,700))},
 ];
