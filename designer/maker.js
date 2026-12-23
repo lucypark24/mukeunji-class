@@ -364,10 +364,11 @@ $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.querySelecto
 
 /* ===== 자동 저장 (이 노트북에만) ===== */
 const SAVE_KEY='mk-designer-'+M.key+'-v1';let saveT;
-function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{try{const f={};FIELDS.forEach(id=>f[id]=$(id).value);localStorage.setItem(SAVE_KEY,JSON.stringify({S,f}))}catch(e){}},300)}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>{try{const f={};FIELDS.forEach(id=>f[id]=$(id).value);localStorage.setItem(SAVE_KEY,JSON.stringify({S,f,tn:TW&&typeof S.topic==='number'?M.topics[S.topic].ko:undefined}))}catch(e){}},300)}
 function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d||!d.S)return false;
   if(TW){const x=d.S.town;if(x==='own'||(Number.isInteger(x)&&TW[x]))S.town=x;if(Number.isInteger(d.S.gtab)&&townGroups()[d.S.gtab])S.gtab=d.S.gtab}
   const one=(k,len,own)=>{const x=d.S[k];if(x===null||(own&&x==='own')||(Number.isInteger(x)&&x>=0&&x<len))S[k]=x};
+  if(d.tn&&TW){const i=M.topics.findIndex(t=>t.ko===d.tn&&t.town===S.town);d.S.topic=i<0?null:i} // 고장 예시가 늘어도 이름으로 찾아요
   one('topic',M.topics.length,true);if(TW&&(S.town===null||(typeof S.topic==='number'&&M.topics[S.topic].town!==S.town)))S.topic=null;
   const t=typeof S.topic==='number'?M.topics[S.topic]:null;
   one('slogan',t?t.slogans.length:0,true);one('power',t?t.powers.length:0,true);
