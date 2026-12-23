@@ -98,9 +98,9 @@ $('maker').innerHTML=
  +step(1,'s1',M.topicTitle,'hanok/scroll','',M.topicHint||'하나를 고르면 그 주제에 어울리는 구호와 능력이 아래에 나타나요.',(TW?'<div class="sub">우리 고장</div><div class="topics" id="towns"></div>'+own('townOwn',M.townOwnPh,30,true)+'<div class="sub">고장의 자랑거리 <small>하나 골라요</small></div><div class="tabs" role="tablist" id="gtabs"></div>':'')+'<div class="topics" id="topics"></div>'+own('topicOwn',M.topicOwnPh,30,true)+(TW?own('topicDesc',M.topicDescPh,60,true):''))
  +step(2,'s2','캐릭터가 외칠 구호','hanok/janggu','꼭 골라요',M.sloganHint||'그림 속 말풍선에 들어갈 말이에요. 캠페인송 후렴 구호를 그대로 써도 좋아요.','<div id="slogans"><p class="empty">먼저 1번에서 '+W+'를 골라 주세요.</p></div>'+own('sloganOwn',M.sloganPh||'예: 비밀번호는 나만 알기',20,true)+'<p class="lenwarn" id="lenwarn">짧을수록 AI가 글씨를 또렷하게 써요. 12글자 안쪽이 좋아요.</p>')
  +step(3,'s3','무엇을 닮았나요?','hanok/plum','2개까지',M.lookHint||'묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn',M.lookPh||'예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
- +step(4,'s4','성격, 능력, 소품','hanok/lucky-bag','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>'+W+'에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 '+W+'를 골라 주세요.</p></div>'+own('powerOwn',M.powerPh||'예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
+ +step(4,'s4','성격, 능력, 소품','hanok/lucky-bag','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>'+W+'에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 '+W+'를 골라 주세요.</p></div>'+own('powerOwn',M.powerPh||'예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>'+(M.noProps?'안 써도 돼요':'2개까지, 안 골라도 돼요')+'</small></div><div class="chips" id="props"'+(M.noProps?' hidden':'')+'></div>'+own('propOwn',M.propPh||'예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
  +step(5,'s5','색과 그림 스타일','hanok/brush','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,false,true))
- +step(6,'s6','이름과 그림 구성','hanok/inkstone','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="'+esc(M.namePh||'예: 꼭꼭이, 잠금냥')+'" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"'+(LAYOUTS.some(l=>l[2])?'':' hidden')+'><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+(TEXTPOS?'<div id="textBox" hidden><div class="sub">글씨는 어디에 넣을까요? <small>'+"'비우기'"+'는 나중에 내가 글씨를 쓸 자리예요</small></div><div class="chips" id="textpos"></div></div>':'')+(GOODS?'<div id="goodsBox" hidden><div class="sub">어떤 굿즈로 만들까요? <small>한 묶음 골라요</small></div><div class="chips" id="goods"></div>'+own('goodsOwn','예: 우산, 필통, 컵 받침',30,true)+'</div>':'')+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="'+esc(M.ideaPh||'예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요.')+'" aria-label="나의 아이디어"></textarea></div>')
+ +step(6,'s6','이름과 그림 구성','hanok/inkstone','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="'+esc(M.namePh||'예: 꼭꼭이, 잠금냥')+'" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"'+(LAYOUTS.some(l=>l[2])?'':' hidden')+'><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+(TEXTPOS?'<div id="textBox" hidden><div class="sub">글씨는 어디에 넣을까요? <small>'+"'비우기'"+'는 나중에 내가 글씨를 쓸 자리예요</small></div><div class="chips" id="textpos"></div></div>':'')+(M.places?'<div id="bgBox" hidden><div class="sub">어디를 배경으로 할까요? <small>안 고르면 1번 자랑거리가 배경이 돼요</small></div><div class="chips" id="bgs"></div>'+own('bgOwn','예: 우리 학교 앞 은행나무길, 바닷가 등대',30,true)+'</div>':'')+(GOODS?'<div id="goodsBox" hidden><div class="sub">어떤 굿즈로 만들까요? <small>한 묶음 골라요</small></div><div class="chips" id="goods"></div>'+own('goodsOwn','예: 우산, 필통, 컵 받침',30,true)+'</div>':'')+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="'+esc(M.ideaPh||'예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요.')+'" aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
  +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>캐릭터 그림 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
@@ -128,8 +128,8 @@ $('maker').innerHTML=
  +'<div class="trow"><button class="btn red" type="button" id="tSave">저장하기</button><button class="btn line" type="button" id="tClear">주소 지우기</button></div></div></dialog>');
 
 /* ===== 상태 ===== */
-const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null};
-const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','propOwn','colorOwn','styleOwn','layoutOwn','cname','idea'].concat(TW?['townOwn','topicDesc']:[],GOODS?['goodsOwn']:[]);
+const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null,bg:null};
+const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','propOwn','colorOwn','styleOwn','layoutOwn','cname','idea'].concat(TW?['townOwn','topicDesc']:[],GOODS?['goodsOwn']:[],M.places?['bgOwn']:[]);
 const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);let tt;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1700)}
 
@@ -165,8 +165,14 @@ const townGroups=()=>[...new Set(inTown().map(x=>x[0].g))];
 function buildTowns(){if(!TW)return;const el=$('towns');el.innerHTML='';
   TW.map((t,i)=>[i,t.name,t.d]).concat([['own','다른 고장','고장 이름을 직접 써요']]).forEach(([k,n,d])=>{const b=document.createElement('button');b.type='button';b.className='tcard'+(k==='own'?' mine':'');b.dataset.i=k;
     b.innerHTML='<b>'+esc(n)+'</b><span>'+esc(d)+'</span>';
-    b.addEventListener('click',()=>{S.town=(S.town===k)?null:k;S.gtab=0;S.topic=null;S.slogan=null;S.power=null;buildTopics();buildTopic();buildLooks();paint();if(S.town==='own')$('townOwn').focus()});
+    b.addEventListener('click',()=>{S.town=(S.town===k)?null:k;S.gtab=0;S.topic=null;S.slogan=null;S.power=null;S.bg=null;buildBgs();buildTopics();buildTopic();buildLooks();paint();if(S.town==='own')$('townOwn').focus()});
     el.appendChild(b)})}
+/* 고장 배경: M.places(고장) = [[장소, 생김새]]. 고른 장소는 이름으로 기억해요 */
+const bgList=()=>S.town===null?[]:M.places(S.town);
+function buildBgs(){if(!M.places)return;const el=$('bgs');el.innerHTML='';
+  if(S.town===null){el.innerHTML='<p class="empty">1번에서 고장을 고르면 배경이 될 장소가 나와요.</p>';return}
+  bgList().map(x=>x[0]).concat('own').forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip'+(k==='own'?' mine':'');b.dataset.k=k;b.textContent=k==='own'?'직접 쓰기':k;
+    b.addEventListener('click',()=>{S.bg=(S.bg===k)?null:k;paint();if(S.bg==='own')$('bgOwn').focus()});el.appendChild(b)})}
 function buildTopics(){tEl.innerHTML='';
   if(!TW){M.topics.forEach(topicCard);topicMine();return}
   const gt=$('gtabs');gt.innerHTML='';gt.hidden=S.town===null;
@@ -241,6 +247,8 @@ function vals(){
   const goods=GOODS?(S.goods==='own'?txt('goodsOwn'):S.goods!==null?GOODS[S.goods].join(', '):''):'';
   let lay=S.layout==='own'?(txt('layoutOwn')?[txt('layoutOwn'),txt('layoutOwn')]:null):LAYOUTS[S.layout]||null;
   if(lay&&lay[4]==='goods'){lay=lay.slice();lay[1]=lay[1].replace('{굿즈}',goods||'어울리는 기념품 세 가지')}
+  if(lay&&lay[4]==='place'){const n=S.bg==='own'?txt('bgOwn'):S.bg||'',d=(bgList().find(x=>x[0]===S.bg)||[])[1];lay=lay.slice();
+    lay[1]=lay[1].replace('{배경}',n?n+(d?'('+d+')':'')+' 풍경':'고장의 자랑거리가 보이는 풍경')+(n?' 배경이 될 '+n+'도 이미지 검색을 해 보고 그려 줘.':'')}
   let noText=false;
   if(lay&&lay[4]==='text'){const tp=S.textpos!==null?TEXTPOS[S.textpos]:null;lay=lay.slice();lay[1]=lay[1].replace('{글씨}',tp?tp[1]:'구호는 캐릭터와 겹치지 않게 한 줄로 넣어 줘.');noText=!!(tp&&tp[2])}
   const tw=TW?(S.town==='own'?{name:txt('townOwn'),full:txt('townOwn')}:S.town!==null?TW[S.town]:null):null;
@@ -336,6 +344,7 @@ function paint(){
   {const sp=$('stylePicked');sp.innerHTML='';if(typeof S.style==='number'&&STYLES[S.style][2]!==S.stab){sp.append('고른 스타일:');const bb=document.createElement('b');bb.textContent=STYLES[S.style][0]+' ('+STYLE_GROUPS[STYLES[S.style][2]].g+')';sp.appendChild(bb)}}
   paintChips($('layouts'),'layout');$('layoutOwnBox').hidden=S.layout!=='own';
   if(TEXTPOS){$('textBox').hidden=!(typeof S.layout==='number'&&LAYOUTS[S.layout][4]==='text');paintChips($('textpos'),'textpos')}
+  if(M.places){$('bgBox').hidden=!(typeof S.layout==='number'&&LAYOUTS[S.layout][4]==='place');[...$('bgs').children].forEach(b=>b.dataset.k&&b.setAttribute('aria-pressed',b.dataset.k===S.bg));$('bgOwnBox').hidden=S.bg!=='own'}
   if(GOODS){$('goodsBox').hidden=!(typeof S.layout==='number'&&LAYOUTS[S.layout][4]==='goods');paintChips($('goods'),'goods');$('goodsOwnBox').hidden=S.goods!=='own'}
   const v=vals(),d=doneOf(v),n=d.filter(Boolean).length;
   d.forEach((x,i)=>$('s'+(i+1)).classList.toggle('done',x));
@@ -369,8 +378,8 @@ let resetArm=0;
 $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.querySelector('span');
   if(Date.now()-resetArm>3000){resetArm=Date.now();lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='var(--red)';
     setTimeout(()=>{lbl.textContent='처음부터 다시';rb.style.borderColor=''},3000);return}
-  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null});
-  FIELDS.forEach(id=>$(id).value='');buildTopics();buildTopic();buildLooks();buildStyles();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
+  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null,bg:null});
+  FIELDS.forEach(id=>$(id).value='');buildBgs();buildTopics();buildTopic();buildLooks();buildStyles();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 
 /* ===== 자동 저장 (이 노트북에만) ===== */
 const SAVE_KEY='mk-designer-'+M.key+'-v1';let saveT;
@@ -382,11 +391,11 @@ function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   one('topic',M.topics.length,true);if(TW&&(S.town===null||(typeof S.topic==='number'&&M.topics[S.topic].town!==S.town)))S.topic=null;
   const t=typeof S.topic==='number'?M.topics[S.topic]:null;
   one('slogan',t?t.slogans.length:0,true);one('power',t?t.powers.length:0,true);
-  one('tone',TONES.length);one('style',STYLES.length,true);if(Number.isInteger(d.S.stab)&&STYLE_GROUPS[d.S.stab])S.stab=d.S.stab;if(M.layouts&&Number.isInteger(d.S.layout)){const i=LAYOUTS.findIndex(l=>l[0]===d.ln);d.S.layout=i<0?null:i}one('layout',LAYOUTS.length,true);if(TEXTPOS)one('textpos',TEXTPOS.length);if(GOODS)one('goods',GOODS.length,true);if(S.layout===null)S.layout=LAY0;
+  one('tone',TONES.length);one('style',STYLES.length,true);if(Number.isInteger(d.S.stab)&&STYLE_GROUPS[d.S.stab])S.stab=d.S.stab;if(M.layouts&&Number.isInteger(d.S.layout)){const i=LAYOUTS.findIndex(l=>l[0]===d.ln);d.S.layout=i<0?null:i}one('layout',LAYOUTS.length,true);if(M.places&&(d.S.bg==='own'||bgList().some(x=>x[0]===d.S.bg)))S.bg=d.S.bg;if(TEXTPOS)one('textpos',TEXTPOS.length);if(GOODS)one('goods',GOODS.length,true);if(S.layout===null)S.layout=LAY0;
   if(Number.isInteger(d.S.tab)&&LOOKS[d.S.tab])S.tab=d.S.tab;
   if(TW&&t)LOOKS[0].items=t.looks;
   const arr=(k,ok,max)=>{if(Array.isArray(d.S[k]))S[k]=d.S[k].filter(ok).slice(0,max)};
-  arr('looks',x=>typeof x==='string'&&!!lookName(x),2);arr('pers',x=>Number.isInteger(x)&&PERS[x],2);arr('props',x=>Number.isInteger(x)&&PROPS[x],2);arr('colors',x=>Number.isInteger(x)&&COLORS[x],2);
+  arr('looks',x=>typeof x==='string'&&!!lookName(x),2);arr('pers',x=>Number.isInteger(x)&&PERS[x],2);arr('props',x=>!M.noProps&&Number.isInteger(x)&&PROPS[x],2);arr('colors',x=>Number.isInteger(x)&&COLORS[x],2);
   FIELDS.forEach(id=>{if(d.f&&typeof d.f[id]==='string')$(id).value=d.f[id]});
   return S.topic!==null||S.town!==null||FIELDS.some(id=>$(id).value)}catch(e){return false}}
 
@@ -415,5 +424,5 @@ $('tClear').addEventListener('click',()=>{$('tUrl').value='';setPad('');$('tErr'
 paintPad();
 }
 
-const had=loadWork();buildTowns();buildTopics();buildTopic();buildLooks();buildStyles();paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
+const had=loadWork();buildTowns();buildBgs();buildTopics();buildTopic();buildLooks();buildStyles();paint();if(had)toast('지난번에 쓰던 내용을 불러왔어요');
 })();
