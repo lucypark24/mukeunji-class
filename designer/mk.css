@@ -34,4 +34,3 @@ footer{border-top-color:var(--line)}
 
 /* 왼쪽 위 묵은지(팔레트와 붓): 작은 크기에서도 붓이 보이게 조금 키움 */
 .brand img[src*="brand.webp"]{width:52px;height:52px;margin:-6px 0}
-.phead img[src*="tips.webp"],.phead img[src*="up.webp"]{width:104px}

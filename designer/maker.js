@@ -91,7 +91,7 @@ const step=(n,id,title,deco,opt,hint,body)=>'<article class="step" id="'+id+'"><
 const own=(id,ph,max,hidden,label)=>'<div class="own"'+(hidden?' hidden':'')+' id="'+id+'Box">'+(label?'<label for="'+id+'">직접 쓰기</label>':'')+'<input id="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'" aria-label="직접 쓰기"></div>';
 
 $('maker').innerHTML=
-'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="'+ART+'tips.webp" alt=""><div><h2>캐릭터 주문서 잘 쓰는 비법</h2><p>AI는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
+'<section class="tips" id="tips"><div class="wrap"><div class="phead"><img src="'+ART+'guide.webp" alt=""><div><h2>캐릭터 주문서 잘 쓰는 비법</h2><p>AI는 내가 쓴 만큼만 그려요. 설계하기 전에 여섯 가지 비법을 먼저 알아 둬요.</p></div></div>'
  +'<div class="tipgrid">'+TIPS.map((t,i)=>'<div class="tip"><div class="th"><span class="tn">비법 '+(i+1)+'</span><span class="tw">'+(t[4]==='고치기'?'고치기에서 써요':t[4]+'번 단계에서 써요')+'</span></div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="ex"><div class="bad"><b>✕</b>'+esc(t[2])+'</div><div class="good"><b>○</b>'+esc(t[3])+'</div></div></div>').join('')+'</div>'
  +'<div class="tipgo"><a class="btn red" href="#make">비법 알았어요, 설계 시작! <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>'
  +'</div></section>'
@@ -114,7 +114,7 @@ $('maker').innerHTML=
 +'</aside></div>'
 +'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/flower-knot.webp" alt=""><img src="../assets/icons/deco/obang-flower.webp" alt=""><img src="../assets/icons/deco/flower-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="'+ART+'guide.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
-+'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="'+ART+'up.webp" alt=""><div><h2>패들렛에 캐릭터 걸기</h2><p>완성한 캐릭터를 우리 반 패들렛에 걸어요. 친구들 캐릭터에 댓글로 응원해 줘요.</p></div></div>'
++'<section class="part up" id="upload"><div class="wrap"><div class="phead"><img src="'+ART+'done.webp" alt=""><div><h2>패들렛에 캐릭터 걸기</h2><p>완성한 캐릭터를 우리 반 패들렛에 걸어요. 친구들 캐릭터에 댓글로 응원해 줘요.</p></div></div>'
  +'<div class="upgrid"><div class="upcard"><h3><img src="../assets/icons/checklist.webp" alt="">올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
   +'<li><b>그림 내려받기</b><span>그림 AI에서 그림을 누르고 <em>다운로드</em> 버튼으로 노트북에 저장해요.</span></li>'
   +'<li><b>캐릭터 소개 글 복사하기</b><span>아래 버튼을 누르면 이름, '+W+', 구호, 모습이 한 번에 복사돼요.</span><div class="slot"><div class="sl"><b>패들렛에 올릴 글</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>'
