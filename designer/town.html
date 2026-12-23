@@ -84,7 +84,10 @@ const topicsOf=(groups,town)=>groups.flatMap(g=>g.items.map(([ko,d])=>{
   const x=window.TOWN_IDEAS[ko]||window.IDEA_ANY,name=typeof town==='number'?TOWNS[town].name:'';
   return{ko,d,g:g.g,town,looks:x.l,powers:x.p,slogans:x.s.concat(name?[name+' 최고!','놀러 와요, '+name+'!']:['우리 고장 최고!'])}}));
 window.MAKER={
-  key:'town',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,
+  key:'town',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,noProps:true,
+  propPh:'예: 고장 지도가 그려진 가방, 은행잎 배지',
+  /* 배경이 될 장소: 고장의 자랑거리에서 먹거리·특산물만 빼요 */
+  places:t=>(t==='own'?TOWN_ANY:TOWNS[t].groups).filter(g=>!g.g.startsWith('먹거리')).flatMap(g=>g.items).filter(x=>x[0]!=='특산물'),
   towns:TOWNS,
   topics:TOWNS.flatMap((t,i)=>topicsOf(t.groups,i)).concat(topicsOf(TOWN_ANY,'own')),
   topicTitle:'어떤 자랑거리로 만들까요?',
@@ -101,14 +104,14 @@ window.MAKER={
   ideaPh:'예: 머리카락이 은행잎이고, 고장 지도가 그려진 가방을 메고 있어요.',
   introLast:'이 캐릭터가 알리고 싶은 우리 고장의 자랑거리',
   hall:'우리 고장 캐릭터 전시관',
-  /* [이름, AI에게 보낼 설명, 예시 그림 이름(없으면 ''), 'bg'=배경도 그리기, 'goods'=아래에서 굿즈 묶음 고르기, 'text'=글씨 자리 고르기] */
+  /* [이름, AI에게 보낼 설명, 예시 그림 이름(없으면 ''), 'bg'=배경도 그리기, 'goods'=아래에서 굿즈 묶음 고르기, 'text'=글씨 자리 고르기, 'place'=배경이 될 장소 고르기] */
   layouts:[
     ['말풍선','캐릭터 한 명이 구호를 외치는 그림 한 장. 구호는 캐릭터 옆 말풍선 안에 넣어 줘.',''],
     ['관광 안내 포스터','고장에 놀러 오라고 알리는 세로 관광 포스터. 캐릭터가 크게 서서 반갑게 맞이하고, 뒤에는 고장의 자랑거리가 보여. 구호는 맨 위에 제목처럼 크게 한 줄로 넣어 줘.','','bg'],
     ['환영 간판','고장 입구에서 캐릭터가 커다란 나무 환영 간판을 잡고 손을 흔드는 그림. 구호는 간판 안에 크게 넣어 줘.','','bg'],
     ['이모티콘 4개','같은 캐릭터의 이모티콘 4개를 2×2로. 손 흔들며 인사, 엄지 들고 최고, 맛있게 냠냠, 두 팔 벌려 또 와요. 구호는 마지막 이모티콘 하나에만 말풍선으로 넣어 줘.',''],
     ['단색 배경','무늬 없는 연한 한 가지 색 배경 가운데에 캐릭터 한 명만 머리부터 발끝까지 보이게. 배경색은 캐릭터가 잘 보이는 색으로. {글씨}','','','text'],
-    ['우리 고장 배경','캐릭터가 고장의 자랑거리가 보이는 풍경 앞에서 손을 흔드는 그림 한 장. 구호는 위쪽에 한 줄로 넣어 줘.','','bg'],
+    ['우리 고장 배경','{배경} 앞에서 캐릭터가 손을 흔드는 그림 한 장. 구호는 위쪽에 한 줄로 넣어 줘.','','bg','place'],
     ['우리 고장 굿즈','캐릭터가 그려진 굿즈({굿즈})를 나란히 놓은 그림. 모든 굿즈에 같은 캐릭터를 넣고, 구호는 그중 가장 큰 굿즈 하나에만 넣어 줘.','','','goods'],
   ],
   textPos:[
