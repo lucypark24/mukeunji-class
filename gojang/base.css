@@ -48,9 +48,15 @@ button,input,textarea{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#FFF6EC;padding:12px 22px;border-radius:999px;font:500 16px/1.3 "Noto Sans KR";transition:opacity .2s,transform .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1.5px solid var(--line);margin-top:10px}
+footer .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer img{width:30px;height:30px;object-fit:contain}
+footer .myung{font-size:18px;color:var(--ink)}
 
 @media(max-width:760px){.nav nav{display:none}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+footer .fdeco{margin-left:auto;display:flex;gap:8px;align-items:flex-end}
+footer .fdeco img{height:40px;width:auto}
 /* 캐릭터 만들기 메뉴 화면 공통 (safety.html 등) */
 .mhero{position:relative;overflow:hidden;border-bottom:1.5px solid var(--line)}
 .mhero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:center;padding-top:22px;padding-bottom:18px}

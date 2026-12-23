@@ -1,26 +1,11 @@
-/* 모든 앱 공통: 맨 아래 가운데 두 줄
-   첫 줄 = 문구, 둘째 줄 = 저작권 (+ 글자 링크, 메일 봉투)
-   앱마다 다른 것은 색뿐: --ft-bg 바탕, --ft-soft 글
-   한 화면 앱은 첫 화면 안에 class="mk-foot pin" */
-.mk-foot{box-sizing:border-box;display:block;position:relative;margin:0;padding:22px 16px 20px;text-align:center;word-break:keep-all;
-  font:400 14px/1.5 "Noto Sans KR",Pretendard,system-ui,sans-serif;color:var(--ft-soft,var(--soft,inherit));background:var(--ft-bg,none);
-  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.mk-foot p{margin:0}
-.mk-foot .mk-copy{margin-top:4px;font-size:12px;letter-spacing:.01em;color:color-mix(in srgb,currentColor 72%,transparent)}
-.mk-foot .mk-copy a{color:inherit;text-decoration:none;white-space:nowrap}
-.mk-foot .mk-more>*::before{content:"·";margin:0 .5em}
-.mk-foot .mk-copy a:hover{text-decoration:underline;text-underline-offset:3px}
-.mk-foot .mk-copy a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
-.mk-foot .mk-mail{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;padding:3px;margin-left:5px}
-.mk-foot .mk-mail::before{content:none!important}
-.mk-foot .mk-mail img{display:block;width:24px;height:18px;transition:transform .15s}
-.mk-foot .mk-mail:hover img{transform:translateY(-2px)}
-@media(max-width:600px){.mk-foot .mk-more{display:block;margin-top:2px}.mk-foot .mk-more>:first-child::before{content:none}}
-/* 전통 장식(석등·다리·소나무)이 있는 앱: 넓은 화면은 오른쪽, 좁은 화면은 아래 가운데 */
-.mk-foot .mk-deco{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px}
-.mk-foot .mk-deco img{height:40px;width:auto}
-@media(min-width:1000px){.mk-foot .mk-deco{position:absolute;right:max(3.5vw,16px);top:50%;transform:translateY(-50%);margin:0}}
-.mk-foot.pin{position:absolute;left:0;right:0;bottom:0;padding:4px 16px 6px;border:0;background:none;pointer-events:none}
-.mk-foot.pin .mk-copy{margin-top:0}
-.mk-foot.pin a{pointer-events:auto}
-@media print{.mk-foot{display:none}}
+/* 모든 앱 공통: 맨 아래 가운데 문구(mk-say)와 저작권 한 줄(mk-c), 메일 봉투(mk-mail) */
+.mk-copy{display:block;margin:0;padding:6px 12px 14px;text-align:center;word-break:keep-all;font:400 12px/1.4 system-ui,"Noto Sans KR",sans-serif;letter-spacing:.01em;color:inherit;pointer-events:none;user-select:none}
+.mk-copy .mk-say{display:block;font:400 13px/1.5 "Noto Sans KR",Pretendard,system-ui,sans-serif;letter-spacing:0;margin-bottom:2px;opacity:.85}
+.mk-copy .mk-c{opacity:.55}
+.mk-copy .mk-mail{display:inline-block;vertical-align:middle;padding:2px 4px;margin-left:3px;pointer-events:auto}
+.mk-copy .mk-mail img{display:block;width:22px;height:16.5px}
+.mk-copy .mk-mail:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:4px}
+footer .mk-copy{padding:10px 0 0;flex-basis:100%}
+/* 꽉 찬 한 화면 앱(첫 화면 안쪽 아래에 고정) */
+.mk-copy.pin{position:absolute;left:0;right:0;bottom:0;padding:4px 12px 6px}
+@media print{.mk-copy{display:none}}

@@ -60,12 +60,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 <div id="arena">
  <div class="yard" id="yard"></div>
  <div class="say" id="say"></div>
- <div class="screen" id="start"><div class="card"><img src="assets/mole-peek.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><ol class="steps"><li><span>항아리에서 빼꼼 나온 도령을 <b>빠르게 두 번</b> 클릭해요.</span></li><li><span>코딩장금이는 누르면 안 돼요!</span></li><li><span>45초 동안, 갈수록 빨라져요.</span></li></ol><button class="big" id="go" type="button">시작하기</button><p class="best">최고 기록 <b id="best">0</b>명</p></div><footer class="mk-foot pin" style="background:var(--bg)">
-  <p class="mk-name">생각을 현실로, 함께 만드는 디지털 세상</p>
-  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
-</footer></div>
+ <div class="screen" id="start"><div class="card"><img src="assets/mole-peek.webp" alt="마우스도령"><h2>도령 두더지 잡기</h2><ol class="steps"><li><span>항아리에서 빼꼼 나온 도령을 <b>빠르게 두 번</b> 클릭해요.</span></li><li><span>코딩장금이는 누르면 안 돼요!</span></li><li><span>45초 동안, 갈수록 빨라져요.</span></li></ol><button class="big" id="go" type="button">시작하기</button><p class="best">최고 기록 <b id="best">0</b>명</p></div></div>
  <div class="screen" id="end" hidden><div class="card"><img id="endpic" src="assets/dr-yay.webp" alt=""><h2 id="endt">시간 끝!</h2><div class="stats"><span>잡은 도령<b id="e1">0</b></span><span>놓친 도령<b id="e2">0</b></span><span>장금이 누름<b id="e3">0</b></span></div><button class="big" id="again" type="button">다시 하기</button><p style="margin:12px 0 0"><a href="./" style="color:var(--lav)">마우스 학당으로 돌아가기</a></p></div></div>
 </div>
+<p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span></p>
 <script>
 const $=id=>document.getElementById(id);
 let sound=true;try{sound=localStorage.getItem('mkjMouseSound')!=='off'}catch(e){}
