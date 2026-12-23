@@ -17,49 +17,37 @@ const FONTS=[['동글동글','Jua'],['굵직하게','Black Han Sans'],['반듯�
 const SHAPES=[['동그라미','circle'],['꽃','flower'],['하트','heart'],['별','star'],['햇살','sun']];
 const PRAC=[['MUKEUNJI','mk-heart'],['MUKEUNJI','mk-hi'],['마우스도령','dr-yay'],['마우스도령','dr-thumb']];
 
-/* 굿즈: 1000×1000 칸에 그려요.
-   body=바탕(색이 칠해지고 그림이 이 안에만 찍힘), area=[x,y,w,h] 그림 자리, back/front=바탕 앞뒤의 부품 */
+/* 굿즈: 흰 제품 사진 위에 색과 그림을 곱해서 입혀요. 좌표는 모두 1000×1000 칸이에요.
+   사진은 assets/goods/photo/에 세 장씩: {id}=사진과 그림자, {id}-m=색이 묻는 자리(고리·손잡이·카메라·뚜껑은 뺌), {id}-g=반짝임.
+   area=[x,y,w,h] 그림 자리, print=그림이 찍히는 곳(없으면 색이 묻는 자리 전체),
+   cup=[가운데 x, 반지름, 휘는 정도] 둥근 면, puff=[가운데 x, 가운데 y, 정도] 빵빵한 면, tilt=눕힌 면의 세로 비율 */
 const P=f=>{const p=new Path2D();f(p);return p};
 const rr=(x,y,w,h,r)=>P(p=>p.roundRect(x,y,w,h,r));
 const circ=(x,y,r)=>P(p=>p.arc(x,y,r,0,7));
-const metal=(c,p,w)=>{c.lineWidth=w;c.strokeStyle='#8E8A86';c.stroke(p);c.lineWidth=w*.55;c.strokeStyle='#E3E0DC';c.stroke(p)};
-const side=(c,x,w,a=.2)=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(43,35,32,'+a+')');g.addColorStop(.22,'rgba(43,35,32,0)');g.addColorStop(.7,'rgba(43,35,32,0)');g.addColorStop(1,'rgba(43,35,32,'+a*1.1+')');c.fillStyle=g;c.fillRect(0,0,1000,1000)};
-const folds=(c,list,a=.1)=>{c.lineCap='round';list.forEach(([x1,y1,cx,cy,x2,y2,w])=>{c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(cx,cy,x2,y2);c.strokeStyle='rgba(43,35,32,'+a+')';c.lineWidth=w||7;c.stroke()})};
 const GOODS=[
- {id:'mug',name:'머그컵',body:P(p=>{p.moveTo(170,215);p.quadraticCurveTo(430,255,690,215);p.lineTo(678,770);p.quadraticCurveTo(672,815,620,824);p.quadraticCurveTo(430,850,240,824);p.quadraticCurveTo(188,815,182,770);p.closePath()}),area:[215,285,430,500],curve:26,shadow:[430,842,270,26],
-  back(c,col){const h=P(p=>{p.moveTo(676,330);p.bezierCurveTo(880,290,890,690,672,680)});c.lineCap='butt';c.lineWidth=66;c.strokeStyle='rgba(43,35,32,.3)';c.stroke(h);c.lineWidth=60;c.strokeStyle=col;c.stroke(h);c.lineWidth=60;c.strokeStyle='rgba(43,35,32,.09)';c.stroke(h)},
-  shade(c){side(c,170,520,.2);c.fillStyle='rgba(255,255,255,.35)';c.fill(rr(232,290,20,430,10))},
-  front(c,col){c.beginPath();c.ellipse(430,215,260,38,0,0,7);c.fillStyle=col;c.fill();c.fillStyle='rgba(43,35,32,.12)';c.fill();c.lineWidth=8;c.strokeStyle='rgba(255,255,255,.6)';c.stroke();c.lineWidth=2.5;c.strokeStyle='rgba(43,35,32,.28)';c.stroke()}},
- {id:'bag',name:'에코백',body:P(p=>{p.moveTo(205,350);p.lineTo(795,350);p.quadraticCurveTo(806,640,822,900);p.quadraticCurveTo(500,925,178,900);p.quadraticCurveTo(194,640,205,350);p.closePath()}),area:[250,410,500,450],shadow:[500,912,330,24],
-  back(c,col){[[0,'rgba(43,35,32,.16)'],[14,null]].forEach(([d,sh])=>{const h=P(p=>{p.moveTo(355,390);p.bezierCurveTo(360,20+d*2,640,20+d*2,645,390)});c.lineWidth=38;c.strokeStyle='rgba(43,35,32,.25)';c.stroke(h);c.lineWidth=33;c.strokeStyle=col;c.stroke(h);if(sh){c.strokeStyle=sh;c.stroke(h)}})},
-  shade(c){side(c,180,640,.13);folds(c,[[262,890,285,760,250,660],[742,890,712,770,752,640],[420,905,430,850,415,810]],.08);c.setLineDash([12,9]);c.lineWidth=3;c.strokeStyle='rgba(43,35,32,.25)';c.beginPath();c.moveTo(206,386);c.lineTo(794,386);c.stroke();c.setLineDash([])},
-  front(c,col){[355,645].forEach(x=>{c.fillStyle=col;c.fill(rr(x-18,345,36,62,4));c.lineWidth=2.5;c.strokeStyle='rgba(43,35,32,.25)';c.stroke(rr(x-18,345,36,62,4))})}},
- {id:'tee',name:'티셔츠',body:P(p=>{p.moveTo(375,150);p.quadraticCurveTo(500,235,625,150);p.lineTo(745,195);p.quadraticCurveTo(790,215,815,260);p.lineTo(925,440);p.lineTo(795,520);p.lineTo(742,440);p.quadraticCurveTo(738,680,752,890);p.quadraticCurveTo(500,912,248,890);p.quadraticCurveTo(262,680,258,440);p.lineTo(205,520);p.lineTo(75,440);p.lineTo(185,260);p.quadraticCurveTo(210,215,255,195);p.closePath()}),area:[325,285,350,460],shadow:[500,905,280,20],
-  shade(c){side(c,250,500,.12);folds(c,[[258,440,262,360,238,300],[742,440,738,360,762,300],[300,880,330,770,295,680],[700,880,668,770,706,670],[430,895,440,830,425,790]],.12)},
-  front(c,col){c.beginPath();c.moveTo(375,150);c.quadraticCurveTo(500,235,625,150);c.quadraticCurveTo(500,285,375,150);c.fillStyle=col;c.fill();c.fillStyle='rgba(43,35,32,.13)';c.fill();c.lineWidth=2.5;c.strokeStyle='rgba(43,35,32,.3)';c.stroke()}},
- {id:'key',name:'열쇠고리',body:rr(255,350,490,560,70),area:[285,385,430,490],shadow:[500,925,220,16],
-  back(c){metal(c,circ(500,120,72),20)},
-  shade(c){c.fillStyle='rgba(255,255,255,.28)';c.beginPath();c.moveTo(255,350);c.lineTo(480,350);c.lineTo(255,640);c.fill();c.lineWidth=16;c.strokeStyle='rgba(255,255,255,.55)';c.stroke(rr(266,361,468,538,60))},
-  front(c){c.fillStyle='#fff';c.fill(circ(500,335,40));c.lineWidth=4;c.strokeStyle='rgba(43,35,32,.3)';c.stroke(circ(500,335,40));c.fillStyle='#EFE6D3';c.fill(circ(500,335,18));c.stroke(circ(500,335,18));[205,245,285].forEach((y,i)=>metal(c,P(p=>p.ellipse(500,y,i%2?10:17,27,0,0,7)),9))}},
- {id:'pin',name:'배지',round:1,body:circ(500,500,365),area:[165,165,670,670],shadow:[500,880,250,20],
-  shade(c){const g=c.createRadialGradient(500,500,270,500,500,365);g.addColorStop(0,'rgba(43,35,32,0)');g.addColorStop(.8,'rgba(43,35,32,.06)');g.addColorStop(1,'rgba(43,35,32,.32)');c.fillStyle=g;c.fillRect(0,0,1000,1000);c.beginPath();c.arc(500,500,322,3.6,4.6);c.lineCap='round';c.lineWidth=24;c.strokeStyle='rgba(255,255,255,.65)';c.stroke()}},
- {id:'phone',name:'휴대폰 케이스',body:rr(290,80,420,840,74),area:[318,330,364,560],shadow:[500,932,190,16],
-  shade(c){side(c,290,420,.16)},
-  front(c){c.fillStyle='#3A3635';c.fill(rr(318,110,170,178,46));[[362,155],[362,240],[442,198]].forEach(([x,y])=>{c.fillStyle='#1c1a1a';c.fill(circ(x,y,30));c.lineWidth=5;c.strokeStyle='#6d6764';c.stroke(circ(x,y,30));c.fillStyle='#5b7396';c.fill(circ(x-8,y-8,8))})}},
- {id:'cushion',name:'쿠션',body:P(p=>{p.moveTo(125,150);p.quadraticCurveTo(500,215,875,150);p.quadraticCurveTo(905,150,900,185);p.quadraticCurveTo(825,500,900,815);p.quadraticCurveTo(905,850,870,850);p.quadraticCurveTo(500,785,130,850);p.quadraticCurveTo(95,850,100,815);p.quadraticCurveTo(175,500,100,185);p.quadraticCurveTo(95,150,125,150);p.closePath()}),area:[210,215,580,570],shadow:[500,848,350,24],
-  shade(c){const g=c.createRadialGradient(470,440,120,500,500,480);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.5,'rgba(43,35,32,0)');g.addColorStop(1,'rgba(43,35,32,.26)');c.fillStyle=g;c.fillRect(0,0,1000,1000);folds(c,[[130,175,200,225,235,290],[870,175,800,225,765,290],[130,825,200,775,235,715],[870,825,800,775,765,715]],.12)}},
- {id:'fan',name:'부채',round:1,body:circ(500,385,330),area:[205,90,590,590],shadow:[500,968,90,12],
-  back(c){c.fillStyle='#8A5A36';c.fill(rr(476,660,48,300,22));c.fillStyle='rgba(255,255,255,.25)';c.fill(rr(484,680,9,260,5))},
-  shade(c){c.lineWidth=3;c.strokeStyle='rgba(43,35,32,.09)';for(let i=0;i<=16;i++){const a=Math.PI+Math.PI*i/16*1.0;c.beginPath();c.moveTo(500,712);c.lineTo(500+Math.cos(a)*700,712+Math.sin(a)*700);c.stroke()}},
-  front(c){c.lineWidth=13;c.strokeStyle='#8A5A36';c.stroke(circ(500,385,328));c.fillStyle='#B8342A';c.fill(P(p=>{p.moveTo(440,706);p.quadraticCurveTo(500,650,560,706);p.lineTo(540,742);p.lineTo(460,742);p.closePath()}))}},
+ {id:'mug',name:'머그컵',area:[140,270,445,530],cup:[362,300,50],print:P(p=>{p.moveTo(40,150);p.ellipse(362,140,302,52,0,Math.PI,0,true);p.lineTo(664,910);p.lineTo(40,910);p.closePath()})},
+ {id:'bag',name:'에코백',area:[265,430,470,470],print:P(p=>p.rect(200,372,600,600))},
+ {id:'tee',name:'티셔츠',area:[327,235,350,470],print:P(p=>{p.moveTo(0,0);p.lineTo(392,58);p.bezierCurveTo(405,205,595,205,612,58);p.lineTo(1000,0);p.lineTo(1000,1000);p.lineTo(0,1000);p.closePath()})},
+ {id:'key',name:'열쇠고리',area:[322,455,354,480]},
+ {id:'pin',name:'배지',round:1,area:[134,132,704,704]},
+ {id:'phone',name:'휴대폰 케이스',area:[310,320,373,570]},
+ {id:'cushion',name:'쿠션',area:[215,212,560,560],puff:[495,492,.05]},
+ {id:'fan',name:'부채',round:1,area:[209,86,580,560]},
+ {id:'grip',name:'그립톡',round:1,area:[145,102,690,563],tilt:.816,print:P(p=>p.ellipse(490,383,414,330,0,0,7))},
+ {id:'umb',name:'우산',area:[270,385,458,458]},
+ {id:'tum',name:'텀블러',area:[306,225,360,600],cup:[486,212,28]},
+ {id:'pouch',name:'파우치',area:[213,268,560,520],print:P(p=>p.rect(0,234,1000,700))},
 ];
+const PHOTO={};
+GOODS.forEach(g=>{const all=['','-m','-g'].map(k=>{const i=new Image();i.src='assets/goods/photo/'+g.id+k+'.webp';return i});
+  Promise.all(all.map(i=>i.decode())).then(()=>{PHOTO[g.id]=all;paint()}).catch(()=>{})});
 const goodOf=id=>GOODS.find(g=>g.id===id);
 
 /* ===== 상태 ===== */
 const KEY='mk-designer-goods-v1';
 const FRESH=()=>({good:null,cname:'',text:'',font:0,tcolor:INK,shape:null,shcolor:'#F7CF5B',line:false,d:{},ptype:null,psize:1,pcolor:'#F8ECD0',pnames:'',sname:'',cart:[],prod:{},cur:null,smode:'card'});
 let S=FRESH();
-const DEF=g=>({color:'#FFFFFF',mode:'one',x:.5,y:g.round?.47:.45,s:72,r:0,flip:false,tx:.5,ty:g.round?.83:.91,ts:g.round?11:14});
+const DEF=g=>({color:'#FFFFFF',mode:'one',x:.5,y:g.round?.43:.44,s:66,r:0,flip:false,tx:.5,ty:g.round?.87:.93,ts:g.round?11:14});
 const des=id=>S.d[id]||(S.d[id]=DEF(goodOf(id)));
 let src=null,cut=null,chr=null,chrLine=null; // 원본, 배경 지운 그림, 여백 자른 캐릭터, 흰 테두리 캐릭터
 const undo=[];
@@ -126,18 +114,25 @@ function face(c,id,[X,Y,W,H]){const d=des(id),g=goodOf(id),m=Math.min(W,H),hit={
     hit.c=[x,y,...putChar(c,x,y,b,d.r,d.flip)]}
   if(S.text.trim()){const x=X+d.tx*W,y=Y+d.ty*H;hit.t=[x,y,...putText(c,S.text.trim(),x,y,m*d.ts/100,W*(g.round?.78:.98),S.tcolor)]}
   return hit}
-function drawGood(cv,id){const c=cv.getContext('2d'),g=goodOf(id),d=des(id);c.save();c.scale(cv.width/1000,cv.height/1000);
-  if(g.shadow){const [x,y,rx,ry]=g.shadow;c.save();c.filter='blur('+14*cv.width/1000+'px)';c.fillStyle='rgba(43,35,32,.22)';c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill();c.restore()}
-  if(g.back){c.save();g.back(c,d.color);c.restore()}
-  c.fillStyle=d.color;c.fill(g.body);c.save();c.clip(g.body);let hit={};
-  if(chr){if(g.curve){ // 둥근 컵: 세로 띠로 잘라 휘어 보이게
-      const k=cv.width/1000,o=mk(1000*k,1000*k),x=o.getContext('2d');x.scale(k,k);hit=face(x,id,g.area);
-      const cx=g.area[0]+g.area[2]/2,R=260,st=4;for(let sx=170;sx<690;sx+=st){const t=(sx+st/2-cx)/R,dy=g.curve*(1-t*t)-g.curve*.4;c.drawImage(o,sx*k,0,st*k,o.height,sx,dy,st+.6,1000)}}
-    else hit=face(c,id,g.area)}
-  if(g.shade)g.shade(c,d.color);c.restore();
-  c.lineWidth=3;c.strokeStyle='rgba(43,35,32,.3)';c.stroke(g.body);
-  if(g.front){c.save();g.front(c,d.color);c.restore()}
-  c.restore();return hit}
+/* 캔버스를 가는 띠로 잘라 옮겨 그려서 면을 휘어요. f(t)=[원본 자리, 옮길 거리, 늘릴 비율] */
+function strips(o,k,down,f,mid){const n=o.width,r=mk(n,n),x=r.getContext('2d'),st=Math.max(1,Math.round(4*k));
+  for(let a=0;a<n;a+=st){const [from,move,zoom]=f((a+st/2)/k),b=from*k-st/2,z=zoom||1,m=mid*k;
+    if(down)x.drawImage(o,b,0,st,n,a,m-m*z+move*k,st+.6,n*z);else x.drawImage(o,0,b,n,st,m-m*z+move*k,a,n*z,st+.6)}
+  return r}
+/* 굿즈에 입힐 그림 한 장(투명 바탕). 눌러서 옮길 자리도 함께 돌려줘요 */
+function skin(id,n){const g=goodOf(id),k=n/1000;let o=mk(n,n),hit;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.scale(k,k);
+  if(g.tilt){const [X,Y,W,H]=g.area,q=g.tilt;x.translate(0,Y);x.scale(1,q);hit=face(x,id,[X,0,W,H/q]);['c','t'].forEach(i=>{const h=hit[i];if(h){h[1]=Y+h[1]*q;h[3]*=q}})}
+  else hit=face(x,id,g.area);
+  if(g.cup){const [cx,R,bend]=g.cup;o=strips(o,k,1,X=>{const t=Math.max(-.999,Math.min(.999,(X-cx)/R));return [cx+R*Math.asin(t)*.93,bend*(Math.sqrt(1-t*t)-.7)]},0)}
+  if(g.puff){const [cx,cy,a]=g.puff,z=(v,m)=>1-a/2+a*((v-m)/390)**2;o=strips(o,k,0,Y=>[Y,0,z(Y,cy)],cx);o=strips(o,k,1,X=>[X,0,z(X,cx)],cy)}
+  return [o,hit]}
+function drawGood(cv,id){const ph=PHOTO[id];if(!ph)return {};
+  const c=cv.getContext('2d'),g=goodOf(id),n=cv.width,[photo,mask,gloss]=ph,o=mk(n,n),x=o.getContext('2d');let hit={};
+  x.imageSmoothingQuality='high';x.fillStyle=des(id).color;x.fillRect(0,0,n,n);
+  if(chr){const [art,h]=skin(id,n);hit=h;x.save();if(g.print){x.scale(n/1000,n/1000);x.clip(g.print);x.setTransform(1,0,0,1,0,0)}x.drawImage(art,0,0);x.restore()}
+  x.globalCompositeOperation='destination-in';x.drawImage(mask,0,0,n,n);
+  c.save();c.imageSmoothingQuality='high';c.drawImage(photo,0,0,n,n);c.globalCompositeOperation='multiply';c.drawImage(o,0,0);
+  c.globalCompositeOperation='source-over';c.drawImage(gloss,0,0,n,n);c.restore();return hit}
 
 /* ===== 화면: 1 캐릭터 ===== */
 let tool=null;
