@@ -174,6 +174,17 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{
 .board p{margin:0;flex:1;min-width:200px}.board b{font:22px Jua,sans-serif;display:block}
 .board a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:14px;background:#fff;color:#7A2135;text-decoration:none;font:18px Jua,sans-serif}
 @media(max-width:800px){.brag{grid-template-columns:minmax(0,1fr)}}
+#goods{margin-top:56px;scroll-margin-top:24px}
+.goods{margin-bottom:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px 26px}
+.goods h3{font:24px Jua,sans-serif;color:var(--dbr);margin:0 0 10px}
+.goods ol{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.goods li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+.goods li i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--br);color:#fff;font:15px Jua,sans-serif}
+.goods a{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:14px;background:var(--br);color:#fff;text-decoration:none;font:20px Jua,sans-serif;box-shadow:0 4px 0 #4f1321}
+.goods a:hover{filter:brightness(1.12)}.goods a:active{transform:translateY(2px);box-shadow:0 2px 0 #4f1321}
+.goods a:focus-visible{outline:3px solid var(--pu);outline-offset:3px}
+.goods img{width:100%;height:auto;display:block}
+@media(max-width:800px){.goods{grid-template-columns:minmax(0,1fr);padding:20px 18px}.goods img{max-width:260px;margin:0 auto;order:-1}.goods a{width:100%;justify-content:center}}
 footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-top:2px dashed var(--line)}
 /* 전자칠판(넓은 화면): 머리 부분을 낮게, 차림표·주문서가 한 화면에 */
 @media(min-width:1200px){
@@ -217,7 +228,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
     <span class="sign"><i>영업 중</i>MUKEUNJI 캐릭터 수라간</span>
     <h1>나만의 캐릭터를 <br><b>지어 올리옵니다</b></h1>
     <p class="lead">수라상 차림표에서 원하는 재료를 고르면, 코딩장금이가 AI에게 올릴 주문서를 정성껏 써 드려요.</p>
-    <nav class="qnav" aria-label="바로 가기"><a href="#menu-board">차림표</a><a href="#orders">올린 주문서</a><a href="#brag">자랑하기</a><a href="#tips">장금이 비법서</a><a href="#howto">이용 방법</a></nav>
+    <nav class="qnav" aria-label="바로 가기"><a href="#menu-board">차림표</a><a href="#orders">올린 주문서</a><a href="#brag">자랑하기</a><a href="#tips">장금이 비법서</a><a href="#howto">이용 방법</a><a href="#goods">굿즈 만들기</a></nav>
   </div>
   <div class="chef"><div class="bubble">어서 오시옵소서!<br>어떤 캐릭터를 지어 올릴까요?</div><img src="jg/main.webp" alt="코딩장금이"></div>
 </div></header>
@@ -315,6 +326,21 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:13px;border-to
         <li><i>5</i><span>다 만들었으면 AI에 올린 사진과 대화, 기기에 찍어 둔 사진을 꼭 지워요.</span></li>
       </ol>
     </div>
+  </div>
+
+  <div class="secttl" id="goods"><h2>굿즈 만들기</h2><span></span></div>
+  <div class="goods">
+    <div>
+      <h3>내 캐릭터로 머그컵, 에코백, 스티커를 만들어요</h3>
+      <ol>
+        <li><i>1</i><span>AI가 그려 준 내 캐릭터 그림을 기기에 저장해요.</span></li>
+        <li><i>2</i><span>굿즈 디자이너를 열고 저장한 그림을 올려요.</span></li>
+        <li><i>3</i><span>굿즈에 입히고, 도안을 인쇄해서 진짜로 써요.</span></li>
+      </ol>
+      <a href="../designer/goods.html?from=character#bring" target="_blank" rel="noopener">굿즈 만들러 가기</a>
+      <p class="note" style="margin:14px 0 0">배경은 '흰 배경'이나 '파스텔 단색'으로 주문하면 캐릭터만 깨끗하게 오려져요.</p>
+    </div>
+    <img src="../designer/assets/goods/hero.webp" width="863" height="560" loading="lazy" alt="캐릭터를 넣은 에코백, 머그컵, 배지">
   </div>
 </main>
 <footer>MUKEUNJI · 코딩장금이 · 생각을 현실로, 함께 만드는 디지털 세상<p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p></footer>

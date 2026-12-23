@@ -33,7 +33,7 @@
 <div class="obang"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" title="작업실 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 작업실</span></div></a>
+    <a class="brand" href="./" title="작업실 처음으로"><img src="assets/brand.webp" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 작업실</span></div></a>
     <nav aria-label="이 화면 바로가기"><a href="#bring">캐릭터 가져오기</a><a href="#make">굿즈 꾸미기</a><a href="#print">인쇄 도안</a><a href="#shop">굿즈 가게</a></nav>
   </div>
 </header>
@@ -62,7 +62,7 @@
     <p class="hint">캐릭터 그림을 올리면 배경을 알아서 지워요. 그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
     <div class="bgrid">
       <div class="cutbox" id="cutBox">
-        <div class="drop" id="drop"><b>여기에 그림을 끌어다 놓아요</b><span>복사한 그림을 붙여 넣어도 돼요 (Ctrl + V)</span><button class="btn red" type="button" id="pick">그림 파일 고르기</button></div>
+        <div class="drop" id="drop"><b id="dropT">여기에 그림을 끌어다 놓아요</b><span>복사한 그림을 붙여 넣어도 돼요 (Ctrl + V)</span><button class="btn red" type="button" id="pick">그림 파일 고르기</button></div>
         <div class="cutwrap" id="cutWrap" hidden><canvas id="cut" aria-label="배경을 지운 캐릭터"></canvas><i id="cropBox" hidden></i></div>
         <input type="file" id="file" accept="image/*" hidden>
       </div>
@@ -70,8 +70,8 @@
         <div id="noChar">
           <div class="sub" style="margin-top:0">연습용 캐릭터 <small>내 그림이 아직 없을 때</small></div>
           <div class="prac" id="prac"></div>
-          <p class="linkline">내 캐릭터를 먼저 만들까요?<br><a href="town.html">우리 고장 캐릭터 만들기</a> · <a href="safety.html">디지털 안전 캐릭터 만들기</a></p>
-          <p class="note" style="margin-top:8px">그림 구성은 '단색 배경'이 배경 지우기에 가장 좋아요.</p>
+          <p class="linkline" id="mkLink">내 캐릭터를 먼저 만들까요?<br><a href="town.html">우리 고장 캐릭터 만들기</a> · <a href="safety.html">디지털 안전 캐릭터 만들기</a></p>
+          <p class="note" id="mkNote" style="margin-top:8px">그림 구성은 '단색 배경'이 배경 지우기에 가장 좋아요.</p>
         </div>
         <div id="hasChar" hidden>
           <div class="sub" style="margin-top:0">배경 지우기 세기</div>
@@ -167,7 +167,7 @@
       <div class="trow2"><button class="btn red" type="button" id="saveS" disabled>그림 저장</button><button class="btn line" type="button" id="copyS" disabled>소개 글 복사</button></div>
     </div>
     <div class="upcard upgo">
-      <div class="upface"><img src="assets/hi.webp" alt=""><div><b>패들렛에 가게 열기</b><span>저장한 그림과 소개 글을 우리 반 패들렛에 올려요.</span></div></div>
+      <div class="upface"><img src="assets/up.webp" alt=""><div><b>패들렛에 가게 열기</b><span>저장한 그림과 소개 글을 우리 반 패들렛에 올려요.</span></div></div>
       <a class="btn red pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true">패들렛 열기</a><p class="upstate" id="padState"></p>
       <div id="roomSlot"></div>
     </div>
@@ -180,6 +180,14 @@
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 <img id="printImg" alt="">
+<script>
+/* 캐릭터 수라간에서 온 경우: 첫 단계 안내를 수라간에 맞춘다 */
+if(new URLSearchParams(location.search).get('from')==='character'){
+  document.getElementById('dropT').textContent='수라간에서 만든 내 캐릭터 그림을 올려요';
+  document.getElementById('mkLink').innerHTML='아직 캐릭터 그림이 없나요?<br><a href="../character/">캐릭터 수라간에서 주문서 쓰기</a>';
+  document.getElementById('mkNote').textContent="배경 차림에서 '흰 배경'이나 '파스텔 단색'을 고르면 배경이 깨끗하게 지워져요.";
+}
+</script>
 <script src="room.js"></script>
 <script src="goods.js"></script>
 </body>
