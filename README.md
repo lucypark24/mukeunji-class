@@ -16,7 +16,7 @@
 | `keys/` | 코딩장금이의 특수키 학당 (키 살펴보기·연습장, 눌러 보기 수련 17개, 과거 시험 10문제) | `/keys/` |
 | `card/` | 묵은지 선생님 온라인 명함 (강의 분야·자격·경력·연락처, QR) | `/card/` |
 | `account/` | 아이디 쏙쏙 (엑셀·붙여넣기로 명단 넣기 → 학생이 번호를 눌러 아이디·비밀번호 복사. 이 화면에서 쓰기 / 방 번호로 학생 기기에 보내기, 명단은 암호로 잠가 전달하고 방을 닫으면 지움) | `/account/` |
-| `designer/` | 나는야 캐릭터 디자이너! (코딩장금이의 화방. 메뉴 족자 → 디지털 안전 캐릭터 만들기 `safety.html`, 우리 고장 캐릭터 만들기 `town.html`(고장·자랑거리는 `gojang/towns.js`를 같이 쓰고, 자랑거리별 예시는 `town-ideas.js`, 패들렛은 `room.js`의 우리 반 번호). 새 메뉴는 `designer/index.html`의 `MENUS`에 한 줄 + `safety.html`처럼 `window.MAKER` 설정 페이지 하나, 화면·주문서는 `maker.js`가 같이 써요) | `/designer/` |
+| `designer/` | 나는야 캐릭터 디자이너! (묵은지의 화방. 메뉴 족자 → 디지털 안전 캐릭터 만들기 `safety.html`, 우리 고장 캐릭터 만들기 `town.html`(고장·자랑거리는 `gojang/towns.js`를 같이 쓰고, 자랑거리별 예시는 `town-ideas.js`, 패들렛은 `room.js`의 우리 반 번호), 나는야 굿즈 디자이너 `goods.html`(캐릭터 배경 지우기, 굿즈 입히기, A4 인쇄 도안, 굿즈 가게. 굿즈는 `goods.js`의 `GOODS`, 도안은 `SHEETS`에 하나씩 더하기). 새 메뉴는 `designer/index.html`의 `MENUS`에 한 줄 + `safety.html`처럼 `window.MAKER` 설정 페이지 하나, 화면·주문서는 `maker.js`가 같이 써요) | `/designer/` |
 | `mouse/` | 마우스도령의 마우스 학당 (코딩장금이와 짝인 마우스도령 캐릭터, 10단계 마우스 연습: 살펴보기·클릭·웹 페이지 미션·두 번 클릭·오른쪽 클릭·도령 색칠하기·끌어서 놓기·휠·길 따라가기·과거 시험. 기록은 그 컴퓨터 localStorage에만) | `/mouse/` |
 | `gwageo/` | 코딩장금이 과거시험 (방 번호·QR로 함께 푸는 도전 골든벨·OX 퀴즈·숫자만큼 모여라(문제의 답이 모일 인원), 탈락 또는 점수 방식 / 칠판 하나로. draw와 같은 Firebase rooms/{4자리}) | `/gwageo/` |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |

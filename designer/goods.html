@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는야 굿즈 디자이너!</title>
+<meta name="description" content="내가 만든 캐릭터를 머그컵, 에코백, 배지에 입히고, 스티커와 책갈피 도안을 인쇄하고, 우리 반 굿즈 가게를 열어요.">
+<!-- 링크 미리보기(카톡·패들렛): 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함.
+     vercel/workers.dev/GitHub Pages 어느 주소로 공유해도 이 그림은 vercel에서 가져감(학교 차단과 무관, 카톡 서버가 가져감). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="나는야 굿즈 디자이너!">
+<meta property="og:description" content="내가 만든 캐릭터를 머그컵, 에코백, 배지에 입히고, 스티커와 책갈피 도안을 인쇄하고, 우리 반 굿즈 가게를 열어요.">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/designer/og-goods.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="묵은지와 함께하는 나는야 굿즈 디자이너!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mukeunji-class.vercel.app/designer/og-goods.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Jua&family=Black+Han+Sans&family=Gaegu:wght@700&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="designer.css">
+<link rel="stylesheet" href="maker.css">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="goods.css">
+<link rel="stylesheet" href="../assets/copyright.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<div class="obang"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" title="화방 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 화방</span></div></a>
+    <nav aria-label="이 화면 바로가기"><a href="#bring">캐릭터 가져오기</a><a href="#make">굿즈 꾸미기</a><a href="#print">인쇄 도안</a><a href="#shop">굿즈 가게</a></nav>
+  </div>
+</header>
+
+<section class="mhero">
+  <div class="wrap">
+    <div>
+      <div class="top"><span class="seal">굿즈 공방</span><span class="kick">CHARACTER GOODS</span></div>
+      <h1>나는야 <em>굿즈 디자이너!</em></h1>
+      <p>내가 만든 캐릭터를 가져와 굿즈에 입혀요. 인쇄해서 진짜로 쓰고, 우리 반 굿즈 가게도 열어요.</p>
+      <ol class="flow">
+        <li><a href="#bring"><b>1</b>캐릭터 가져오기</a></li>
+        <li><a href="#make"><b>2</b>굿즈에 입히기</a></li>
+        <li><a href="#print"><b>3</b>도안 인쇄하기</a></li>
+        <li><a href="#shop"><b>4</b>굿즈 가게 열기</a></li>
+      </ol>
+    </div>
+    <div class="mstage" aria-hidden="true"><div class="moon"></div><img class="who" src="assets/goods/hero.webp" alt=""></div>
+  </div>
+</section>
+
+<!-- 1 캐릭터 -->
+<section class="wrap gsec" id="bring">
+  <article class="step" style="--c:#2F5C9E;--t:#E7EEF7">
+    <div class="shead"><span class="num">1</span><h2>캐릭터 가져오기</h2></div>
+    <p class="hint">캐릭터 그림을 올리면 배경을 알아서 지워요. 그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
+    <div class="bgrid">
+      <div class="cutbox" id="cutBox">
+        <div class="drop" id="drop"><b>여기에 그림을 끌어다 놓아요</b><span>복사한 그림을 붙여 넣어도 돼요 (Ctrl + V)</span><button class="btn red" type="button" id="pick">그림 파일 고르기</button></div>
+        <div class="cutwrap" id="cutWrap" hidden><canvas id="cut" aria-label="배경을 지운 캐릭터"></canvas><i id="cropBox" hidden></i></div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="tools">
+        <div id="noChar">
+          <div class="sub" style="margin-top:0">연습용 캐릭터 <small>내 그림이 아직 없을 때</small></div>
+          <div class="prac" id="prac"></div>
+          <p class="linkline">내 캐릭터를 먼저 만들까요?<br><a href="town.html">우리 고장 캐릭터 만들기</a> · <a href="safety.html">디지털 안전 캐릭터 만들기</a></p>
+          <p class="note" style="margin-top:8px">그림 구성은 '단색 배경'이 배경 지우기에 가장 좋아요.</p>
+        </div>
+        <div id="hasChar" hidden>
+          <div class="sub" style="margin-top:0">배경 지우기 세기</div>
+          <div class="rng"><span>약하게</span><input type="range" id="tol" min="0" max="100" value="36" aria-label="배경 지우기 세기"><span>세게</span></div>
+          <div class="sub">더 다듬기</div>
+          <div class="chips" id="cutTools">
+            <button type="button" class="chip" data-t="crop">네모로 자르기</button>
+            <button type="button" class="chip" data-t="wand">콕 눌러 지우기</button>
+            <button type="button" class="chip" data-t="erase">지우개</button>
+            <button type="button" class="chip" data-a="solo">큰 그림만 남기기</button>
+          </div>
+          <div class="rng" id="erRow" hidden><span>지우개 작게</span><input type="range" id="er" min="8" max="90" value="30" aria-label="지우개 크기"><span>크게</span></div>
+          <p class="toolsay" id="toolSay"></p>
+          <div class="trow2"><button type="button" class="btn line" id="undo" disabled>되돌리기</button><button type="button" class="btn line" id="again">다른 그림으로</button></div>
+          <div class="sub">캐릭터 이름</div>
+          <div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="예: 은행이" aria-label="캐릭터 이름"></div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 2 꾸미기 -->
+<section class="wrap main gmain" id="make">
+  <div class="steps">
+    <article class="step s2" style="--c:#B8342A;--t:#F8E7E3">
+      <div class="shead"><span class="num">2</span><h2>굿즈 고르기</h2></div>
+      <p class="hint">굿즈마다 따로 꾸밀 수 있어요.</p>
+      <div class="gpick" id="gpick"></div>
+    </article>
+    <article class="step s3" id="deco" style="--c:#2E7D6B;--t:#E3F1EC">
+      <div class="shead"><span class="num">3</span><h2>꾸미기</h2></div>
+      <p class="hint">캐릭터와 글씨는 굿즈 그림에서 손으로 끌어 옮겨요.</p>
+      <div class="sub">굿즈 색</div><div class="cols" id="gcol"></div>
+      <div class="sub">캐릭터</div>
+      <div class="chips" id="cmode"><button type="button" class="chip" data-v="one">하나 크게</button><button type="button" class="chip" data-v="pat">무늬로 가득</button></div>
+      <div class="rng"><span>크기</span><input type="range" id="cs" min="15" max="170" aria-label="캐릭터 크기"></div>
+      <div class="rng"><span>기울기</span><input type="range" id="cr" min="-45" max="45" aria-label="캐릭터 기울기"></div>
+      <div class="chips"><button type="button" class="chip" id="cflip">좌우 뒤집기</button><button type="button" class="chip" id="cline">흰 테두리</button><button type="button" class="chip" id="creset">자리 처음대로</button></div>
+      <div class="sub">캐릭터 뒤 모양 <small>안 골라도 돼요</small></div>
+      <div class="chips" id="shape"></div><div class="cols" id="shcol" hidden></div>
+      <div class="sub">글씨 <small>모든 굿즈에 같이 들어가요</small></div>
+      <div class="own" style="margin-top:0"><input id="gtext" maxlength="14" placeholder="예: 노란 길로 놀러 와요" aria-label="굿즈에 넣을 글씨"></div>
+      <div id="textOpt" hidden>
+        <div class="chips" id="fonts" style="margin-top:12px"></div>
+        <div class="cols" id="tcol"></div>
+        <div class="rng"><span>글씨 크기</span><input type="range" id="ts" min="5" max="34" aria-label="글씨 크기"></div>
+      </div>
+    </article>
+  </div>
+  <aside class="side" id="look" aria-label="굿즈 미리 보기">
+    <div class="order">
+      <div class="gview"><canvas id="view" width="1000" height="1000" aria-label="굿즈 미리 보기"></canvas><p id="viewSay">1번에서 캐릭터를 가져오면 여기에 굿즈가 나와요.</p></div>
+      <div class="actions"><button class="btn red big" type="button" id="cart" disabled>우리 가게에 담기</button><button class="btn line" type="button" id="saveG" disabled>굿즈 그림 저장</button><button class="btn line" type="button" id="reset">처음부터 다시</button></div>
+    </div>
+  </aside>
+</section>
+
+<!-- 3 인쇄 -->
+<section class="part fixp" id="print"><div class="wrap">
+  <div class="phead"><div><h2>진짜로 쓰는 굿즈, 인쇄 도안</h2><p>A4 종이에 인쇄해서 회색 점선을 따라 오려요.</p></div></div>
+  <div class="pgrid">
+    <div class="pset" style="--c:#2F5C9E;--t:#E7EEF7">
+      <div class="sub" style="margin-top:0">무엇을 만들까요?</div><div class="topics ptypes" id="ptypes"></div>
+      <div id="psizeBox" hidden><div class="sub">크기</div><div class="chips" id="psize"></div></div>
+      <div id="pcolBox" hidden><div class="sub">바탕색</div><div class="cols" id="pcol"></div></div>
+      <div id="pnameBox" hidden><div class="sub">이름 <small>한 줄에 한 명, 비워 두면 이름 쓸 줄이 나와요</small></div><div class="own" style="margin-top:0"><textarea id="pnames" rows="4" maxlength="200" placeholder="예:&#10;꼭꼭이 팀장&#10;꼭꼭이 연구원" aria-label="이름표에 넣을 이름"></textarea></div></div>
+      <p class="toolsay" id="psay"></p>
+      <div class="trow2"><button class="btn red" type="button" id="doPrint" disabled>인쇄하기</button><button class="btn line" type="button" id="savePrint" disabled>그림 파일로 저장</button></div>
+      <p class="note">인쇄 창에서 배율을 '100%' 또는 '실제 크기'로 두면 적힌 크기 그대로 나와요. 스티커는 라벨지, 책갈피와 인형은 두꺼운 종이가 좋아요.</p>
+    </div>
+    <div class="paper"><canvas id="sheet" width="840" height="1188" aria-label="인쇄 도안 미리 보기"></canvas></div>
+  </div>
+</div></section>
+
+<!-- 4 가게 -->
+<section class="part up" id="shop"><div class="wrap">
+  <div class="phead"><div><h2>우리 반 굿즈 가게</h2><p>담은 굿즈에 이름과 가격을 붙이고 소개해요. 실제로 돈을 받고 파는 가게는 아니에요.</p></div></div>
+  <div class="sgrid">
+    <div class="upcard" style="--c:#B8342A;--t:#F8E7E3">
+      <div class="sub" style="margin-top:0">가게 이름</div><div class="own" style="margin-top:0"><input id="sname" maxlength="16" placeholder="예: 은행이네 굿즈 가게" aria-label="가게 이름"></div>
+      <div class="sub">담은 굿즈 <small>눌러서 소개를 써요</small></div><div class="cartl" id="cartl"></div>
+      <div id="pform" hidden>
+        <div class="sub">상품 이름</div><div class="own" style="margin-top:0"><input id="pn" maxlength="18" aria-label="상품 이름"></div>
+        <div class="sub">가격</div><div class="own" style="margin-top:0"><input id="pp" maxlength="12" placeholder="예: 3,000원, 칭찬 도장 2개" aria-label="가격"></div>
+        <div class="sub">누구에게 좋은가요?</div><div class="own" style="margin-top:0"><input id="pw" maxlength="30" placeholder="예: 아침마다 우유를 마시는 친구" aria-label="누구에게 좋은가요"></div>
+        <div class="sub">자랑하고 싶은 점</div><div class="own" style="margin-top:0"><textarea id="pg" rows="2" maxlength="60" placeholder="예: 우리 고장 은행잎이 그려져 있어서 마실 때마다 가을이 떠올라요." aria-label="자랑하고 싶은 점"></textarea></div>
+      </div>
+    </div>
+    <div class="sview">
+      <div class="chips" id="smode" style="--c:#B8342A"><button type="button" class="chip" data-v="card">상품 카드</button><button type="button" class="chip" data-v="shelf">가게 진열대</button></div>
+      <canvas id="scard" width="1000" height="1300" aria-label="가게 그림 미리 보기"></canvas>
+      <div class="trow2"><button class="btn red" type="button" id="saveS" disabled>그림 저장</button><button class="btn line" type="button" id="copyS" disabled>소개 글 복사</button></div>
+    </div>
+    <div class="upcard upgo">
+      <div class="upface"><img src="assets/hi.webp" alt=""><div><b>패들렛에 가게 열기</b><span>저장한 그림과 소개 글을 우리 반 패들렛에 올려요.</span></div></div>
+      <a class="btn red pad" id="padGo" href="#" target="_blank" rel="noopener" aria-disabled="true">패들렛 열기</a><p class="upstate" id="padState"></p>
+      <div id="roomSlot"></div>
+    </div>
+  </div>
+</div></section>
+<div id="teachSlot"></div>
+
+<footer>
+  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 굿즈 디자이너!</span><span>묵은지의 화방 · MUKEUNJI</span></div>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+</footer>
+<img id="printImg" alt="">
+<script src="room.js"></script>
+<script src="goods.js"></script>
+</body>
+</html>
