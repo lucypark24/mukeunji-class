@@ -240,7 +240,10 @@ textarea{resize:vertical}
 .pend img{width:150px;margin-top:10px}
 
 footer{background:var(--forest);color:#fff;padding:22px 0 10px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-weight:700;opacity:.9}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px}
+footer .wrap img{width:32px;height:32px;object-fit:contain}
+footer .wrap b{font:700 22px/1.2 "Gaegu",sans-serif}
+footer .wrap span{opacity:.8}
 
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--forest);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .toast.on{opacity:1;transform:translate(-50%,0)}

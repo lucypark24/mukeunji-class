@@ -101,7 +101,7 @@ $('maker').innerHTML=
 +'</aside></div>'
 +'<div class="knotline" aria-hidden="true"><img src="../assets/icons/deco/endless-knot.webp" alt=""><img src="../assets/icons/deco/flower-pattern.webp" alt=""><img src="../assets/icons/deco/endless-knot.webp" alt=""></div>'+'<section class="part fixp" id="fix"><div class="wrap"><div class="phead"><img src="assets/painting.webp" alt=""><div><h2>그림이 마음에 안 들 때</h2><p>처음부터 다시 하지 말고, 같은 대화창에 고치는 말을 이어서 보내요. 눌러서 복사해요.</p></div></div><div class="fixes" id="fixes"></div>'
  +'<p class="note">그림 AI는 선생님과 함께, 선생님이 정해 준 계정으로 써요. 하루에 만들 수 있는 그림 수가 정해져 있으니 한 번에 한 가지씩 부탁해요.</p></div></section>'
-+'<section class="part up" id="upload"><div class="lamps" aria-hidden="true"><img src="../assets/icons/deco/red-lantern.webp" alt=""><img src="../assets/icons/deco/square-lantern.webp" alt=""></div><div class="wrap"><div class="phead"><img src="assets/masterpiece.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
++'<section class="part up" id="upload"><div class="lamps" aria-hidden="true"><img src="../assets/icons/deco/red-lantern.webp" alt=""></div><div class="wrap"><div class="phead"><img src="assets/masterpiece.webp" alt=""><div><h2>우리 반 미술관에 걸기</h2><p>완성한 작품을 패들렛 미술관에 걸어요. 친구 작품에는 감상평을 댓글로 남겨요.</p></div></div>'
  +'<div class="upgrid"><div class="upcard"><h3>올리는 순서</h3><p>그림이 완성되면 아래 순서대로 올려요.</p><ol class="howto">'
   +'<li><b>그림 내려받기</b><span>그림 AI에서 그림을 누르고 <em>다운로드</em> 버튼으로 저장해요.</span></li>'
   +'<li><b>작품 설명 복사하기</b><span>아래 버튼을 누르면 작품 설명판 글이 복사돼요. <em>작품 설명</em>은 내 말로 써요.</span><div class="slot"><div class="sl"><b>작품 설명판</b><button type="button" id="cpPost" disabled>복사</button></div><pre id="postOut"></pre></div></li>'
