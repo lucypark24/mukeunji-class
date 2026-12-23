@@ -11,13 +11,13 @@
 <meta property="og:site_name" content="MUKEUNJI 수업">
 <meta property="og:title" content="우리 고장 캐릭터 만들기 · 나는야 캐릭터 디자이너!">
 <meta property="og:description" content="우리 고장의 자랑거리를 고르고 닮은 모습, 성격, 구호, 하는 일을 정하면 우리 고장 캐릭터 그림 주문서가 완성돼요.">
-<meta property="og:image" content="https://mukeunji-class.vercel.app/designer/og.jpg">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/designer/og-jg.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="묵은지와 함께하는 나는야 캐릭터 디자이너!">
+<meta property="og:image:alt" content="코딩장금이와 함께하는 나는야 캐릭터 디자이너!">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mukeunji-class.vercel.app/designer/og.jpg">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="twitter:image" content="https://mukeunji-class.vercel.app/designer/og-jg.jpg">
+<link rel="icon" type="image/png" href="favicon-jg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
 <div class="obang"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" title="화방 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 화방</span></div></a>
+    <a class="brand" href="./" title="화방 처음으로"><img src="favicon-jg.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>코딩장금이의 화방</span></div></a>
     <nav aria-label="이 화면 바로가기"><a href="#tips">비법</a><a href="#make">설계하기</a><a href="#fix">고치기</a><a href="#upload">패들렛에 걸기</a></nav>
   </div>
 </header>
@@ -71,7 +71,7 @@
 <div id="maker"></div>
 
 <footer>
-  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 캐릭터 디자이너!</span><span>묵은지의 화방 · MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
+  <div class="wrap"><img src="favicon-jg.png" alt=""><span class="myung">나는야 캐릭터 디자이너!</span><span>코딩장금이의 화방 · MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 
@@ -84,7 +84,7 @@ const topicsOf=(groups,town)=>groups.flatMap(g=>g.items.map(([ko,d])=>{
   const x=window.TOWN_IDEAS[ko]||window.IDEA_ANY,name=typeof town==='number'?TOWNS[town].name:'';
   return{ko,d,g:g.g,town,looks:x.l,powers:x.p,slogans:x.s.concat(name?[name+' 최고!','놀러 와요, '+name+'!']:['우리 고장 최고!'])}}));
 window.MAKER={
-  key:'town',art:'assets/jg/',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,noProps:true,
+  key:'town',art:'assets/jg/',icons:['hanok/scroll','hanok/janggu','hanok/plum','hanok/lucky-bag','hanok/brush','hanok/inkstone'],kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,noProps:true,
   propPh:'예: 고장 지도가 그려진 가방, 은행잎 배지',
   /* 배경이 될 장소: 고장의 자랑거리에서 먹거리·특산물만 빼요 */
   places:t=>(t==='own'?TOWN_ANY:TOWNS[t].groups).filter(g=>!g.g.startsWith('먹거리')).flatMap(g=>g.items).filter(x=>x[0]!=='특산물'),

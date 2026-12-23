@@ -5,7 +5,7 @@
 .bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
 .cutbox{min-height:340px;display:grid}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2.5px dashed var(--c);border-radius:18px;background:var(--t);padding:30px 18px;text-align:center}
-.drop b{font:400 25px/1.3 "Song Myung",serif}
+.drop b{font:400 25px/1.3 var(--tf)}
 .drop span{color:var(--soft);font-size:15px}
 .drop .btn{margin-top:8px}
 .over .drop,.over .cutwrap{outline:4px solid var(--yel);outline-offset:3px}
@@ -41,7 +41,7 @@
 .gview{position:relative;padding:8px 12px 0}
 .gview canvas{width:100%;display:block;touch-action:none;cursor:grab;border-radius:12px;background:radial-gradient(circle at 50% 45%,#fff 0%,#F8EFDC 100%)}
 .gview canvas.idle{cursor:default;touch-action:auto}
-.gview p{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 40px;font:400 22px/1.5 "Song Myung",serif;color:var(--soft);pointer-events:none}
+.gview p{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 40px;font:400 22px/1.5 var(--tf);color:var(--soft);pointer-events:none}
 
 .pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
 .pset{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:22px 24px}
@@ -56,7 +56,7 @@
 .cartl .it > button:first-child{border:0;background:none;width:100%;cursor:pointer;font-weight:700;font-size:14.5px;padding:0 0 4px}
 .cartl .it canvas{width:100%;display:block}
 .cartl .it.on{border-color:var(--c);background:var(--t)}
-.cartl .x{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;border:0;background:#EFE3C8;cursor:pointer;font-size:17px;line-height:1}
+.cartl .x{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;border:0;background:var(--tan);cursor:pointer;font-size:17px;line-height:1}
 .cartl .empty{grid-column:1/-1}
 #printImg{display:none}
 

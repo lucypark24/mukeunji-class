@@ -8,7 +8,7 @@ const toastEl=document.createElement('div');toastEl.className='toast';toastEl.se
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2000)}
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 const copyOf=c=>{const d=mk(c.width,c.height);d.getContext('2d').drawImage(c,0,0);return d};
-const INK='#2B2320';
+const INK='#3A2A3C';
 
 /* ===== 고를 것들 ===== */
 const COLORS=[['하양','#FFFFFF'],['크림','#F8ECD0'],['노랑','#F7CF5B'],['분홍','#F5B5C4'],['빨강','#C8423A'],['하늘','#AFD4EE'],['남색','#2B4678'],['연두','#BFDC9A'],['초록','#2E7D6B'],['보라','#B9A2DB'],['검정','#33302F']];
@@ -241,7 +241,7 @@ chips($('psize'),SIZES,(v,i)=>S.psize=i);
 $('pnames').addEventListener('input',()=>{S.pnames=$('pnames').value;paint()});
 function drawSheet(cv){const c=cv.getContext('2d');c.save();c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);const t=SHEETS.find(t=>t.id===S.ptype);
   if(chr&&t){c.scale(cv.width/210,cv.height/297);c.imageSmoothingQuality='high';t.draw(c)}
-  else{c.fillStyle='#8A7B70';c.font='400 34px "Song Myung",serif';c.textAlign='center';c.fillText(chr?'만들 도안을 골라요.':'캐릭터를 가져오면 도안이 나와요.',cv.width/2,cv.height/2)}c.restore()}
+  else{c.fillStyle='#8A7B70';c.font='400 34px '+SONG;c.textAlign='center';c.fillText(chr?'만들 도안을 골라요.':'캐릭터를 가져오면 도안이 나와요.',cv.width/2,cv.height/2)}c.restore()}
 const bigSheet=()=>{const c=mk(2480,3508);drawSheet(c);return c}; // 300dpi
 $('doPrint').addEventListener('click',async()=>{const b=await blobOf(bigSheet()),i=$('printImg'),u=URL.createObjectURL(b);i.src=u;await i.decode();window.print();setTimeout(()=>URL.revokeObjectURL(u),60000)});
 $('savePrint').addEventListener('click',()=>down(bigSheet(),'인쇄도안_'+SHEETS.find(t=>t.id===S.ptype).name));
@@ -250,23 +250,23 @@ $('savePrint').addEventListener('click',()=>down(bigSheet(),'인쇄도안_'+SHEE
 const prod=id=>S.prod[id]||(S.prod[id]={n:'',p:'',w:'',g:''});
 const pname=id=>prod(id).n.trim()||((S.cname.trim()?S.cname.trim()+' ':'')+goodOf(id).name);
 const sname=()=>S.sname.trim()||(S.cname.trim()?S.cname.trim()+'네 굿즈 가게':'우리 반 굿즈 가게');
-function awning(c,w,h){const n=Math.round(w/200)*2+1,k=w/n,col=['#2F5C9E','#FFFBF2','#B8342A','#FFFBF2','#D9961C','#FFFBF2','#2E7D6B','#FFFBF2'];for(let i=0;i<n;i++){c.fillStyle=col[i%8];c.fill(P(p=>{p.rect(i*k,0,k+.5,h);p.moveTo(i*k+k,h);p.arc(i*k+k/2,h,k/2,0,Math.PI)}))}const g=c.createLinearGradient(0,0,0,h+k/2);g.addColorStop(0,'rgba(43,35,32,.18)');g.addColorStop(.4,'rgba(43,35,32,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}
+function awning(c,w,h){const n=Math.round(w/200)*2+1,k=w/n,col=['#C9406D','#FFFFFF','#F0A92E','#FFFFFF','#2A8570','#FFFFFF','#5B5FB5','#FFFFFF'];for(let i=0;i<n;i++){c.fillStyle=col[i%8];c.fill(P(p=>{p.rect(i*k,0,k+.5,h);p.moveTo(i*k+k,h);p.arc(i*k+k/2,h,k/2,0,Math.PI)}))}const g=c.createLinearGradient(0,0,0,h+k/2);g.addColorStop(0,'rgba(43,35,32,.18)');g.addColorStop(.4,'rgba(43,35,32,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}
 function fit(c,t,x,y,px,max,fam,color){c.font='400 '+px+'px '+fam;const w=c.measureText(t).width;if(w>max)c.font='400 '+px*max/w+'px '+fam;c.fillStyle=color;c.textBaseline='middle';c.fillText(t,x,y)}
-const SONG='"Song Myung",serif',JUA='Jua,"Noto Sans KR",sans-serif';
+const SONG='Jua,"Noto Sans KR",sans-serif',JUA='Jua,"Noto Sans KR",sans-serif';
 function para(c,t,x,y,max,lh,lines){let l='',n=0;const out=[];const words=t.replace(/\s+/g,' ').trim().split(' ');
   for(const w of words){let q=l?l+' '+w:w;if(c.measureText(q).width<=max){l=q;continue}if(l)out.push(l);l='';for(const ch of w){if(c.measureText(l+ch).width>max){out.push(l);l=ch}else l+=ch}}
   if(l)out.push(l);out.slice(0,lines).forEach(s=>c.fillText(s,x,y+lh*n++));return n}
 function drawShop(cv){const c=cv.getContext('2d'),shelf=S.smode==='shelf',list=S.cart;const rows=Math.max(1,Math.ceil(list.length/4)),W=shelf?1600:1000,H=shelf?300+rows*470:1300;cv.width=W;cv.height=H;
-  c.fillStyle='#FFFBF2';c.fillRect(0,0,W,H);awning(c,W,80);c.textAlign='center';
+  c.fillStyle='#FFFFFF';c.fillRect(0,0,W,H);awning(c,W,80);c.textAlign='center';
   if(!list.length||!chr){c.font='400 34px '+SONG;c.fillStyle='#8A7B70';c.fillText('굿즈를 꾸미고 가게에 담아요.',W/2,H/2);return}
   fit(c,sname(),W/2,shelf?205:195,shelf?74:60,W-160,SONG,INK);
   if(shelf){const per=Math.min(4,list.length),k=W/ (per<3?3:per);list.forEach((id,i)=>{const r=Math.floor(i/4),inrow=Math.min(4,list.length-r*4),x=W/2+((i%4)-(inrow-1)/2)*k,y=270+r*470;
       if(i%4===0){c.fillStyle='#A9754A';c.fillRect(60,y+318,W-120,24);c.fillStyle='rgba(43,35,32,.2)';c.fillRect(60,y+336,W-120,6)}
-      const o=mk(330,330);drawGood(o,id);c.drawImage(o,x-165,y);c.textAlign='center';fit(c,pname(id),x,y+376,32,k-40,JUA,INK);fit(c,prod(id).p.trim(),x,y+420,28,k-40,JUA,'#B8342A')});return}
-  const id=S.cur,d=prod(id);c.fillStyle='#F6E7C8';c.fill(rr(110,250,780,560,36));const o=mk(540,540);drawGood(o,id);c.drawImage(o,230,258);
+      const o=mk(330,330);drawGood(o,id);c.drawImage(o,x-165,y);c.textAlign='center';fit(c,pname(id),x,y+376,32,k-40,JUA,INK);fit(c,prod(id).p.trim(),x,y+420,28,k-40,JUA,'#C9406D')});return}
+  const id=S.cur,d=prod(id);c.fillStyle='#FCE7EE';c.fill(rr(110,250,780,560,36));const o=mk(540,540);drawGood(o,id);c.drawImage(o,230,258);
   fit(c,pname(id),500,878,64,860,SONG,INK);
-  if(d.p.trim()){c.font='400 42px '+JUA;const w=Math.min(700,c.measureText(d.p.trim()).width)+80;c.fillStyle='#B8342A';c.fill(rr(500-w/2,928,w,72,36));fit(c,d.p.trim(),500,966,42,700,JUA,'#FFF6EC')}
-  let y=1060;c.textAlign='left';[['누구에게',d.w,1],['자랑거리',d.g,3]].forEach(([h,t,l])=>{if(!t.trim())return;c.font='700 27px "Noto Sans KR",sans-serif';c.fillStyle='#2F5C9E';c.textBaseline='middle';c.fillText(h,90,y);c.font='500 32px "Noto Sans KR",sans-serif';c.fillStyle=INK;y+=para(c,t,225,y,690,46,l)*46+16})}
+  if(d.p.trim()){c.font='400 42px '+JUA;const w=Math.min(700,c.measureText(d.p.trim()).width)+80;c.fillStyle='#C9406D';c.fill(rr(500-w/2,928,w,72,36));fit(c,d.p.trim(),500,966,42,700,JUA,'#FFF6EC')}
+  let y=1060;c.textAlign='left';[['누구에게',d.w,1],['자랑거리',d.g,3]].forEach(([h,t,l])=>{if(!t.trim())return;c.font='700 27px "Noto Sans KR",sans-serif';c.fillStyle='#5B5FB5';c.textBaseline='middle';c.fillText(h,90,y);c.font='500 32px "Noto Sans KR",sans-serif';c.fillStyle=INK;y+=para(c,t,225,y,690,46,l)*46+16})}
 $('cart').addEventListener('click',()=>{const id=S.good;if(S.cart.includes(id)){S.cur=id;paint();$('shop').scrollIntoView();return}S.cart.push(id);S.cur=id;paint();toast(goodOf(id).name+' 굿즈를 가게에 담았어요')});
 $('sname').addEventListener('input',()=>{S.sname=$('sname').value;paint()});
 [['pn','n'],['pp','p'],['pw','w'],['pg','g']].forEach(([el,k])=>$(el).addEventListener('input',()=>{prod(S.cur)[k]=$(el).value;paint()}));
@@ -284,7 +284,7 @@ $('saveS').addEventListener('click',()=>down($('scard'),S.smode==='shelf'?sname(
 /* ===== 저장 ===== */
 const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
 async function down(c,name){const u=URL.createObjectURL(await blobOf(c)),a=document.createElement('a');a.href=u;a.download=name.replace(/[\\/:*?"<>|]/g,' ')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast('그림을 저장했어요')}
-$('saveG').addEventListener('click',()=>{const c=mk(1400,1400),x=c.getContext('2d'),o=mk(1400,1400);x.fillStyle='#FBF5E8';x.fillRect(0,0,1400,1400);drawGood(o,S.good);x.drawImage(o,0,0);down(c,pname(S.good))});
+$('saveG').addEventListener('click',()=>{const c=mk(1400,1400),x=c.getContext('2d'),o=mk(1400,1400);x.fillStyle='#FFF3F6';x.fillRect(0,0,1400,1400);drawGood(o,S.good);x.drawImage(o,0,0);down(c,pname(S.good))});
 const DB={open:()=>new Promise((ok,no)=>{const r=indexedDB.open('mk-designer-goods',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
   async run(mode,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('img',mode),q=f(t.objectStore('img'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=()=>{d.close();no(t.error)}})}};
 let imgT;function saveImg(){clearTimeout(imgT);imgT=setTimeout(async()=>{try{if(!cut){await DB.run('readwrite',s=>s.clear());return}const a=await blobOf(src),b=await blobOf(cut);await DB.run('readwrite',s=>s.put([a,b],'char'))}catch(e){}},500)}

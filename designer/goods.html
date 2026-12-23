@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="mk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="maker.css">
 <link rel="stylesheet" href="room.css">
 <link rel="stylesheet" href="goods.css">
+<link rel="stylesheet" href="mk.css">
 <link rel="stylesheet" href="../assets/copyright.css">
 <script defer src="../assets/analytics.js"></script>
 </head>
@@ -32,7 +33,7 @@
 <div class="obang"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" title="화방 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 화방</span></div></a>
+    <a class="brand" href="./" title="작업실 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>묵은지의 작업실</span></div></a>
     <nav aria-label="이 화면 바로가기"><a href="#bring">캐릭터 가져오기</a><a href="#make">굿즈 꾸미기</a><a href="#print">인쇄 도안</a><a href="#shop">굿즈 가게</a></nav>
   </div>
 </header>
@@ -56,7 +57,7 @@
 
 <!-- 1 캐릭터 -->
 <section class="wrap gsec" id="bring">
-  <article class="step" style="--c:#2F5C9E;--t:#E7EEF7">
+  <article class="step" style="--c:var(--c1);--t:var(--t1)">
     <div class="shead"><span class="num">1</span><h2>캐릭터 가져오기</h2></div>
     <p class="hint">캐릭터 그림을 올리면 배경을 알아서 지워요. 그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
     <div class="bgrid">
@@ -96,12 +97,12 @@
 <!-- 2 꾸미기 -->
 <section class="wrap main gmain" id="make">
   <div class="steps">
-    <article class="step s2" style="--c:#B8342A;--t:#F8E7E3">
+    <article class="step s2" style="--c:var(--c2);--t:var(--t2)">
       <div class="shead"><span class="num">2</span><h2>굿즈 고르기</h2></div>
       <p class="hint">굿즈마다 따로 꾸밀 수 있어요.</p>
       <div class="gpick" id="gpick"></div>
     </article>
-    <article class="step s3" id="deco" style="--c:#2E7D6B;--t:#E3F1EC">
+    <article class="step s3" id="deco" style="--c:var(--c3);--t:var(--t3)">
       <div class="shead"><span class="num">3</span><h2>꾸미기</h2></div>
       <p class="hint">캐릭터와 글씨는 굿즈 그림에서 손으로 끌어 옮겨요.</p>
       <div class="sub">굿즈 색</div><div class="cols" id="gcol"></div>
@@ -133,7 +134,7 @@
 <section class="part fixp" id="print"><div class="wrap">
   <div class="phead"><div><h2>진짜로 쓰는 굿즈, 인쇄 도안</h2><p>A4 종이에 인쇄해서 회색 점선을 따라 오려요.</p></div></div>
   <div class="pgrid">
-    <div class="pset" style="--c:#2F5C9E;--t:#E7EEF7">
+    <div class="pset" style="--c:var(--c1);--t:var(--t1)">
       <div class="sub" style="margin-top:0">무엇을 만들까요?</div><div class="topics ptypes" id="ptypes"></div>
       <div id="psizeBox" hidden><div class="sub">크기</div><div class="chips" id="psize"></div></div>
       <div id="pcolBox" hidden><div class="sub">바탕색</div><div class="cols" id="pcol"></div></div>
@@ -150,7 +151,7 @@
 <section class="part up" id="shop"><div class="wrap">
   <div class="phead"><div><h2>우리 반 굿즈 가게</h2><p>담은 굿즈에 이름과 가격을 붙이고 소개해요. 실제로 돈을 받고 파는 가게는 아니에요.</p></div></div>
   <div class="sgrid">
-    <div class="upcard" style="--c:#B8342A;--t:#F8E7E3">
+    <div class="upcard" style="--c:var(--c2);--t:var(--t2)">
       <div class="sub" style="margin-top:0">가게 이름</div><div class="own" style="margin-top:0"><input id="sname" maxlength="16" placeholder="예: 은행이네 굿즈 가게" aria-label="가게 이름"></div>
       <div class="sub">담은 굿즈 <small>눌러서 소개를 써요</small></div><div class="cartl" id="cartl"></div>
       <div id="pform" hidden>
@@ -161,7 +162,7 @@
       </div>
     </div>
     <div class="sview">
-      <div class="chips" id="smode" style="--c:#B8342A"><button type="button" class="chip" data-v="card">상품 카드</button><button type="button" class="chip" data-v="shelf">가게 진열대</button></div>
+      <div class="chips" id="smode" style="--c:var(--c2)"><button type="button" class="chip" data-v="card">상품 카드</button><button type="button" class="chip" data-v="shelf">가게 진열대</button></div>
       <canvas id="scard" width="1000" height="1300" aria-label="가게 그림 미리 보기"></canvas>
       <div class="trow2"><button class="btn red" type="button" id="saveS" disabled>그림 저장</button><button class="btn line" type="button" id="copyS" disabled>소개 글 복사</button></div>
     </div>
@@ -175,7 +176,7 @@
 <div id="teachSlot"></div>
 
 <footer>
-  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 굿즈 디자이너!</span><span>묵은지의 화방 · MUKEUNJI</span></div>
+  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 굿즈 디자이너!</span><span>묵은지의 작업실 · MUKEUNJI</span></div>
   <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
 </footer>
 <img id="printImg" alt="">
