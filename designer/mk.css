@@ -31,3 +31,7 @@ footer{border-top-color:var(--line)}
 .step{border-left-width:1.5px;border-radius:24px}
 .gview canvas{background:radial-gradient(circle at 50% 45%,#fff 0%,#FCEBF0 100%)}
 .tnum b,.tnum span{color:#FFE3A6}
+
+/* 왼쪽 위 묵은지(팔레트와 붓): 작은 크기에서도 붓이 보이게 조금 키움 */
+.brand img[src*="brand.webp"]{width:52px;height:52px;margin:-6px 0}
+.phead img[src*="tips.webp"],.phead img[src*="up.webp"]{width:104px}
