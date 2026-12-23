@@ -93,7 +93,7 @@ h1,h2,h3{font-weight:700}
 .btn[disabled],.btn[aria-disabled="true"]{background:#C9B3B8}
 .slot .sl b{color:var(--red)}.slot .sl button{background:var(--red)}
 .phead img{width:96px}
-.mk-foot{--ft-bg:var(--night);--ft-soft:#B9C0D4;--ft-ink:var(--gold2);--ft-font:"Gowun Batang",serif}
+.mk-foot{--ft-bg:var(--night);--ft-soft:#B9C0D4}
 
 @media(min-width:1200px) and (max-height:820px){.mstage{height:240px}.mstage img.who{height:220px}}
 @media(max-width:760px){.mstage{display:none}.towns{grid-template-columns:1fr 1fr}.lines{margin-left:0}.lines li{white-space:normal}}
