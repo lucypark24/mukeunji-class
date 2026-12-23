@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 고장 캐릭터 만들기 · 나는야 캐릭터 디자이너!</title>
+<meta name="description" content="우리 고장의 자랑거리를 고르고 닮은 모습, 성격, 구호, 색을 정하면 우리 고장 캐릭터 그림 주문서가 완성돼요.">
+<!-- 링크 미리보기(카톡·패들렛): 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함.
+     vercel/workers.dev/GitHub Pages 어느 주소로 공유해도 이 그림은 vercel에서 가져감(학교 차단과 무관, 카톡 서버가 가져감). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="우리 고장 캐릭터 만들기 · 나는야 캐릭터 디자이너!">
+<meta property="og:description" content="우리 고장의 자랑거리를 고르고 닮은 모습, 성격, 구호, 색을 정하면 우리 고장 캐릭터 그림 주문서가 완성돼요.">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/designer/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="코딩장금이와 함께하는 나는야 캐릭터 디자이너!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mukeunji-class.vercel.app/designer/og.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="designer.css">
+<link rel="stylesheet" href="maker.css">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="../assets/copyright.css">
+<script defer src="../assets/analytics.js"></script>
+<style>
+/* 우리 고장 메뉴: 초록이 중심 */
+.mhero h1 em{color:var(--green)}.mhero .seal{background:var(--green)}.mhero .kick{color:var(--green)}
+.mstage .map{position:absolute;left:50%;bottom:0;width:230px;transform:translateX(-118%) rotate(-5deg);filter:drop-shadow(0 6px 10px rgba(43,35,32,.15))}
+.mstage img.who{transform:translateX(-34%)}
+#towns .tcard,#s1 .tcard{justify-content:flex-start}
+#s1 .tcard.mine{justify-content:center}
+#gtabs[hidden]{display:none}
+.topics > .empty{grid-column:1/-1}
+@media(min-width:1200px) and (max-height:820px){.mstage .map{width:180px}}
+</style>
+</head>
+<body>
+<div class="obang"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" title="화방 처음으로"><img src="favicon.png" alt=""><div><b>나는야 캐릭터 디자이너!</b><span>코딩장금이의 화방</span></div></a>
+    <nav aria-label="이 화면 바로가기"><a href="#tips">비법</a><a href="#make">설계하기</a><a href="#fix">고치기</a><a href="#upload">패들렛에 걸기</a></nav>
+  </div>
+</header>
+
+<section class="mhero">
+  <div class="wrap">
+    <div>
+      <div class="top"><span class="seal">우리 고장</span><span class="kick">HOMETOWN CHARACTER</span></div>
+      <h1>우리 고장 <em>캐릭터</em> 만들기</h1>
+      <p>우리 고장의 자랑거리를 닮은 캐릭터를 설계해서 고장을 널리 알려요.</p>
+      <ol class="flow">
+        <li><a href="#tips"><b>1</b>주문서 비법 알기</a></li>
+        <li><a href="#make"><b>2</b>캐릭터 설계하기</a></li>
+        <li><a href="#order"><b>3</b>주문서로 AI 그림 받기</a></li>
+        <li><a href="#upload"><b>4</b>패들렛에 걸기</a></li>
+      </ol>
+    </div>
+    <div class="mstage" aria-hidden="true">
+      <div class="moon"></div>
+      <img class="map" src="../gojang/assets/map.webp" alt="">
+      <img class="who" src="../gojang/assets/clap.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<div id="maker"></div>
+
+<footer>
+  <div class="wrap"><img src="favicon.png" alt=""><span class="myung">나는야 캐릭터 디자이너!</span><span>코딩장금이의 화방 · MUKEUNJI</span><span class="fdeco"><img src="../assets/icons/deco/stone-lantern.webp" alt=""><img src="../assets/icons/deco/bridge.webp" alt=""><img src="../assets/icons/deco/pine.webp" alt=""></span></div>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+</footer>
+
+<script src="../gojang/towns.js"></script>
+<script src="town-ideas.js"></script>
+<script>
+/* 이 메뉴만의 설정. 고장·자랑거리는 ../gojang/towns.js, 자랑거리마다 어울리는 예시는 town-ideas.js */
+(function(){
+const topicsOf=(groups,town)=>groups.flatMap(g=>g.items.map(([ko,d])=>{
+  const x=window.TOWN_IDEAS[ko]||window.IDEA_ANY,name=typeof town==='number'?TOWNS[town].name:'';
+  return{ko,d,g:g.g,town,looks:x.l,powers:x.p,slogans:x.s.concat(name?[name+' 최고!','놀러 와요, '+name+'!']:['우리 고장 최고!'])}}));
+window.MAKER={
+  key:'town',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,
+  towns:TOWNS,
+  topics:TOWNS.flatMap((t,i)=>topicsOf(t.groups,i)).concat(topicsOf(TOWN_ANY,'own')),
+  topicTitle:'어떤 자랑거리로 만들까요?',
+  topicHint:'고장을 고르고, 널리 알리고 싶은 자랑거리를 하나 골라요.',
+  topicOwnPh:'자랑거리 직접 쓰기 (예: 우리 동네 느티나무)',
+  topicDescPh:'어떻게 생겼나요? (예: 오백 살 된 커다란 나무, 아래에 평상이 있어요)',
+  townOwnPh:'고장 이름 쓰기 (예: 공주시, 전주시)',
+  sloganHint:'그림 속에 들어갈 한마디예요. 우리 고장에 오고 싶어지는 말이면 좋아요.',
+  sloganPh:'예: 노란 길로 놀러 와요',
+  lookHint:'자랑거리의 모양을 그대로 쓰거나, 다른 것과 섞어요. (예: 은행잎 + 다람쥐)',
+  lookPh:'예: 은행잎 치마를 입은 꼬마, 배 모양 로봇',
+  powerPh:'예: 손뼉을 치면 온천 김이 폴폴 나와요',
+  namePh:'예: 은행이, 배돌이',
+  ideaPh:'예: 머리카락이 은행잎이고, 고장 지도가 그려진 가방을 메고 있어요.',
+  introLast:'이 캐릭터가 알리고 싶은 우리 고장의 자랑거리',
+  hall:'우리 고장 캐릭터 전시관',
+  layouts:[
+    ['고장 풍경 속에서','캐릭터가 고장의 자랑거리가 보이는 풍경 앞에서 손을 흔드는 그림 한 장. 구호는 위쪽에 한 줄로 넣어 줘.','','bg'],
+    ['고장 기념품','캐릭터가 그려진 기념품(머그컵, 에코백, 열쇠고리)을 나란히 놓은 그림. 구호는 에코백에만 넣어 줘.',''],
+  ],
+  tips:[
+    ['자랑거리의 특징 찾기','색, 모양, 무늬를 먼저 떠올려요. 그 특징이 캐릭터의 몸이 돼요.','우리 고장 캐릭터 그려 줘','은행잎 모양 머리카락, 황금빛 옷','1'],
+    ['글씨는 짧게, 따옴표로','AI는 한글을 자주 틀려요. 짧게 쓰고 따옴표로 묶어요.','고장을 자랑하는 말을 넣어 줘','"노란 길로 놀러 와요" (12자 안쪽)','2'],
+    ['무엇을 닮았는지 분명하게','"귀엽게"보다 "무엇을 닮았는지"를 들어야 AI가 그려요.','귀여운 캐릭터','은행잎 날개를 단 다람쥐','3'],
+    ['성격은 표정과 자세로','착하다는 말은 그림에 안 보여요. 표정과 몸짓을 써요.','착한 캐릭터','다정하게 웃으며 두 팔을 벌린','4'],
+    ['색과 스타일을 콕 집어','고장을 떠올리게 하는 색을 골라요.','예쁘게 그려 줘','노랑·갈색, 수채화 스타일','5'],
+    ['한 번에 끝내지 않기','고칠 점을 한 가지씩 이어서 부탁해요.','다 마음에 안 들어, 다시!','은행잎 무늬를 더 크게 그려 줘','고치기'],
+  ],
+  fixes:{2:['우리 고장인지 모르겠어요','자랑거리의 모양과 색이 더 잘 보이게 해요.',v=>'같은 캐릭터를 그대로 두고 우리 고장의 자랑거리가 더 잘 보이게 고쳐 줘. '+(v.topic?'먼저 ('+(v.tshort&&!v.topic.startsWith(v.tshort)?v.tshort+' ':'')+v.topic+')의 이미지 검색을 다시 해 보고, ':'')+'그 모양과 색, 무늬를 캐릭터의 몸이나 옷에 더 크게 넣어 줘.']}
+};
+})();
+</script>
+<script src="room.js"></script>
+<script src="maker.js"></script>
+</body>
+</html>
