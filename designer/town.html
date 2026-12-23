@@ -63,7 +63,7 @@
     <div class="mstage" aria-hidden="true">
       <div class="moon"></div>
       <img class="map" src="../gojang/assets/map.webp" alt="">
-      <img class="who" src="assets/trip.webp" alt="">
+      <img class="who" src="../gojang/assets/clap.webp" alt="">
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@ const topicsOf=(groups,town)=>groups.flatMap(g=>g.items.map(([ko,d])=>{
   const x=window.TOWN_IDEAS[ko]||window.IDEA_ANY,name=typeof town==='number'?TOWNS[town].name:'';
   return{ko,d,g:g.g,town,looks:x.l,powers:x.p,slogans:x.s.concat(name?[name+' 최고!','놀러 와요, '+name+'!']:['우리 고장 최고!'])}}));
 window.MAKER={
-  key:'town',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,noProps:true,
+  key:'town',art:'assets/jg/',kind:'우리 고장을 알리는 캐릭터',word:'자랑거리',room:true,noPick:true,noProps:true,
   propPh:'예: 고장 지도가 그려진 가방, 은행잎 배지',
   /* 배경이 될 장소: 고장의 자랑거리에서 먹거리·특산물만 빼요 */
   places:t=>(t==='own'?TOWN_ANY:TOWNS[t].groups).filter(g=>!g.g.startsWith('먹거리')).flatMap(g=>g.items).filter(x=>x[0]!=='특산물'),
