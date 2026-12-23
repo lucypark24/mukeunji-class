@@ -6,6 +6,11 @@
 .mk-copy .mk-mail img{display:block;width:22px;height:16.5px}
 .mk-copy .mk-mail:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:4px}
 footer .mk-copy{padding:10px 0 0;flex-basis:100%}
+/* 왼쪽 제목 줄: 앱 얼굴 + 앱 제목 (바닥글이 따로 없는 앱용. 너비는 --row, 옆 여백은 --row-pad, 글꼴은 --row-font) */
+.mk-row{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:var(--row,none);margin:0 auto;padding:0 var(--row-pad,0);font:400 14px/1.5 "Noto Sans KR",Pretendard,system-ui,sans-serif;color:var(--soft,inherit)}
+.mk-row img{width:32px;height:32px;object-fit:contain}
+.mk-row b{font:400 18px/1.3 var(--row-font,"Jua","Noto Sans KR",sans-serif);color:var(--ink,inherit)}
+@media print{.mk-row{display:none}}
 /* 꽉 찬 한 화면 앱(첫 화면 안쪽 아래에 고정) */
 .mk-copy.pin{position:absolute;left:0;right:0;bottom:0;padding:4px 12px 6px}
 @media print{.mk-copy{display:none}}
