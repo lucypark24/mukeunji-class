@@ -68,6 +68,7 @@ const LAYOUTS=[
   ['표정 스티커 4개','같은 캐릭터의 표정이 다른 스티커 4개(기쁨, 놀람, 응원, 단호함)를 2×2로. 구호는 응원 스티커 하나에만 말풍선으로 넣어 줘.','sticker'],
 ];
 if(M.layouts)LAYOUTS.splice(0,LAYOUTS.length,...M.layouts); // 메뉴만의 그림 구성
+const TEXTPOS=M.textPos||null; // 글씨 자리: 구성의 다섯째 값이 'text'면 아래에서 자리를 골라요 [이름, 설명, 글씨 없이 비우기]
 const GOODS=M.goods||null; // 굿즈 묶음: 구성의 다섯째 값이 'goods'면 아래에서 묶음을 골라요
 const LAY0=M.noPick?null:0; // noPick: 그림 구성도 미리 눌러 두지 않아요
 const TIPS=M.tips||[
@@ -99,7 +100,7 @@ $('maker').innerHTML=
  +step(3,'s3','무엇을 닮았나요?','hanok/plum','2개까지',M.lookHint||'묶음을 눌러 골라요. 두 개를 고르면 섞은 모습이 돼요. (예: 자물쇠 + 고양이)','<div class="tabs" role="tablist" id="ltabs"></div><div class="chips" id="looks"></div>'+own('lookOwn',M.lookPh||'예: 택배 상자, 지우개, 우리 학교 은행나무',30,false,true)+'<div class="picked" id="picked"></div>')
  +step(4,'s4','성격, 능력, 소품','hanok/lucky-bag','','성격은 표정과 자세로, 능력과 소품은 몸에 달거나 손에 든 모습으로 그려져요.','<div class="sub">성격 <small>2개까지</small></div><div class="chips" id="pers"></div>'+own('persOwn','예: 겁이 많지만 친구를 위해서는 용감한',30,false,true)+'<div class="sub">특별한 능력 <small>'+W+'에 맞춰 바뀌어요</small></div><div id="powers"><p class="empty">먼저 1번에서 '+W+'를 골라 주세요.</p></div>'+own('powerOwn',M.powerPh||'예: 꼬리를 흔들면 나쁜 댓글이 꽃으로 바뀌어요',40,true)+'<div class="sub">소품 <small>2개까지, 안 골라도 돼요</small></div><div class="chips" id="props"></div>'+own('propOwn','예: 하트 모양 배지, 반짝이는 운동화',30,false,true))
  +step(5,'s5','색과 그림 스타일','hanok/brush','스타일은 꼭','대표 색은 2개까지, 그림 스타일은 하나 골라요.','<div class="sub">대표 색 <small>2개까지</small></div><div class="chips" id="colors"></div>'+own('colorOwn','예: 하늘색과 흰색 줄무늬, 금색 테두리',30,false,true)+'<div class="sub">색 느낌</div><div class="chips" id="tones"></div><div class="sub">그림 스타일 <small>묶음을 눌러 하나 골라요</small></div><div class="tabs" role="tablist" id="stabs"></div><div class="chips" id="styles"></div><p class="picked" id="stylePicked"></p>'+own('styleOwn','예: 동화책 삽화, 색연필 그림, 판화',30,false,true))
- +step(6,'s6','이름과 그림 구성','hanok/inkstone','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="'+esc(M.namePh||'예: 꼭꼭이, 잠금냥')+'" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"'+(LAYOUTS.some(l=>l[2])?'':' hidden')+'><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+(GOODS?'<div id="goodsBox" hidden><div class="sub">어떤 굿즈로 만들까요? <small>한 묶음 골라요</small></div><div class="chips" id="goods"></div>'+own('goodsOwn','예: 우산, 필통, 컵 받침',30,true)+'</div>':'')+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="'+esc(M.ideaPh||'예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요.')+'" aria-label="나의 아이디어"></textarea></div>')
+ +step(6,'s6','이름과 그림 구성','hanok/inkstone','','이름을 비워 두면 AI가 지어 줘요. 나만의 아이디어를 쓸수록 나만의 캐릭터가 돼요.','<div class="sub">캐릭터 이름 <small>비워 두면 AI가 지어 줘요</small></div><div class="own" style="margin-top:0"><input id="cname" maxlength="16" placeholder="'+esc(M.namePh||'예: 꼭꼭이, 잠금냥')+'" aria-label="캐릭터 이름"></div><div class="sub">어떤 그림으로 받을까요?</div><div class="chips" id="layouts"></div><button type="button" class="exbtn" id="exOpen"'+(LAYOUTS.some(l=>l[2])?'':' hidden')+'><img src="../assets/icons/ui/image.webp" alt="">예시 보기</button>'+own('layoutOwn','예: 친구들과 손잡고 있는 그림',40,true)+(TEXTPOS?'<div id="textBox" hidden><div class="sub">글씨는 어디에 넣을까요? <small>'+"'비우기'"+'는 나중에 내가 글씨를 쓸 자리예요</small></div><div class="chips" id="textpos"></div></div>':'')+(GOODS?'<div id="goodsBox" hidden><div class="sub">어떤 굿즈로 만들까요? <small>한 묶음 골라요</small></div><div class="chips" id="goods"></div>'+own('goodsOwn','예: 우산, 필통, 컵 받침',30,true)+'</div>':'')+'<div class="sub">나의 아이디어 <small>꼭 넣고 싶은 모습, 소품, 이야기</small></div><div class="own" style="margin-top:0"><textarea id="idea" rows="2" maxlength="120" placeholder="'+esc(M.ideaPh||'예: 머리에 작은 자물쇠 왕관을 쓰고, 꼬리 끝이 열쇠 모양이에요.')+'" aria-label="나의 아이디어"></textarea></div>')
 +'</div>'
 +'<aside class="side" id="order" aria-label="그림 주문서"><div class="order">'
  +'<div class="otop"><img id="face" src="assets/think.webp" alt=""><div><h2>캐릭터 그림 주문서</h2><p id="say">'+SAYS[0][1]+'</p></div><span class="seal">주문</span></div>'
@@ -127,7 +128,7 @@ $('maker').innerHTML=
  +'<div class="trow"><button class="btn red" type="button" id="tSave">저장하기</button><button class="btn line" type="button" id="tClear">주소 지우기</button></div></div></dialog>');
 
 /* ===== 상태 ===== */
-const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null};
+const S={topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null};
 const FIELDS=['topicOwn','sloganOwn','lookOwn','persOwn','powerOwn','propOwn','colorOwn','styleOwn','layoutOwn','cname','idea'].concat(TW?['townOwn','topicDesc']:[],GOODS?['goodsOwn']:[]);
 const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);let tt;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1700)}
@@ -207,6 +208,7 @@ function buildStyles(){const el=$('styles');el.innerHTML='';
     b.addEventListener('click',()=>{S.style=(S.style===i)?null:i;if(S.style!==null)$('styleOwn').value='';paint()});el.appendChild(b)});}
 $('styleOwn').addEventListener('input',()=>{const v=txt('styleOwn');if(v)S.style='own';else if(S.style==='own')S.style=null;paint()});
 chipSet($('layouts'),LAYOUTS,'layout',{own:'layoutOwn',keep:LAY0!==null});
+if(TEXTPOS)chipSet($('textpos'),TEXTPOS,'textpos');
 if(GOODS)chipSet($('goods'),GOODS.map(g=>g.join(' · ')),'goods',{own:'goodsOwn'});
 FIELDS.forEach(id=>$(id).addEventListener('input',paint));
 // 그림 구성 예시 (선생님이 만든 예시 그림, 눌러서 크게 보기)
@@ -239,11 +241,13 @@ function vals(){
   const goods=GOODS?(S.goods==='own'?txt('goodsOwn'):S.goods!==null?GOODS[S.goods].join(', '):''):'';
   let lay=S.layout==='own'?(txt('layoutOwn')?[txt('layoutOwn'),txt('layoutOwn')]:null):LAYOUTS[S.layout]||null;
   if(lay&&lay[4]==='goods'){lay=lay.slice();lay[1]=lay[1].replace('{굿즈}',goods||'어울리는 기념품 세 가지')}
+  let noText=false;
+  if(lay&&lay[4]==='text'){const tp=S.textpos!==null?TEXTPOS[S.textpos]:null;lay=lay.slice();lay[1]=lay[1].replace('{글씨}',tp?tp[1]:'구호는 캐릭터와 겹치지 않게 한 줄로 넣어 줘.');noText=!!(tp&&tp[2])}
   const tw=TW?(S.town==='own'?{name:txt('townOwn'),full:txt('townOwn')}:S.town!==null?TW[S.town]:null):null;
   return{town:tw?tw.full:'',tshort:tw?tw.name:'',tdesc:TW?(S.topic==='own'?txt('topicDesc'):t?t.d:''):'',topic:S.topic==='own'?txt('topicOwn'):t?t.ko:'',
     slogan:pickOwn('slogan',t?t.slogans:[],'sloganOwn'),looks,pers,
     power:pickOwn('power',t?t.powers:[],'powerOwn'),props,colors,tone:S.tone!==null?TONES[S.tone]:'',
-    style:st,layout:lay,name:txt('cname'),idea:txt('idea')};
+    style:st,layout:lay,noText,name:txt('cname'),idea:txt('idea')};
 }
 const placeOf=v=>(v.tshort&&!v.topic.startsWith(v.tshort)?v.tshort+' ':'')+v.topic;
 const doneOf=v=>[!!v.topic&&(!TW||!!v.town),!!v.slogan,v.looks.length>0,v.pers.length>0&&!!v.power,v.colors.length>0&&!!v.style,!!(v.name||v.idea)];
@@ -260,11 +264,11 @@ function build(v,html){
   if(v.colors.length||v.tone)t+='[대표 색] '+v.colors.map(m).join(', ')+(v.tone?(v.colors.length?', ':'')+m(v.tone):'')+'\n';
   if(v.style)t+='[그림 스타일] '+m(v.style[0])+(v.style[1]?' ('+v.style[1]+')':'')+'\n';
   if(v.layout)t+='[그림 구성] '+(S.layout==='own'?m(v.layout[1]):m(v.layout[0])+' - '+v.layout[1])+'\n';
-  if(v.slogan)t+='[구호] "'+m(v.slogan)+'"\n';
+  if(v.slogan&&!v.noText)t+='[구호] "'+m(v.slogan)+'"\n';
   if(v.idea)t+='[나의 아이디어] '+m(v.idea)+'\n';
   t+='\n꼭 지켜 줘\n'
    +(TW&&v.topic?'- 먼저 ('+placeOf(v)+')의 이미지 검색을 해 보고, 모양·색·무늬를 캐릭터의 몸이나 옷, 소품에 담아서 우리 고장 캐릭터인 걸 알아볼 수 있게 그려 줘. 검색이 안 되면 위에 쓴 설명을 따라 그려 줘.\n':'')
-   +(v.slogan?'- 구호 "'+v.slogan+'"는 한글 그대로, 글자와 띄어쓰기를 하나도 바꾸지 말고 크고 또렷한 글씨로 넣어 줘. 구호 말고 다른 글자는 넣지 마.\n':'')
+   +(v.noText?'- 그림 안에 글자는 하나도 넣지 마.\n':v.slogan?'- 구호 "'+v.slogan+'"는 한글 그대로, 글자와 띄어쓰기를 하나도 바꾸지 말고 크고 또렷한 글씨로 넣어 줘. 구호 말고 다른 글자는 넣지 마.\n':'')
    +'- 성격은 표정과 자세로, 특별한 능력은 소품이나 몸의 특징으로 한눈에 보이게 그려 줘.\n'
    +(v.props.length?'- 소품은 캐릭터가 손에 들거나 몸에 단 모습으로 꼭 넣어 줘.\n':'')
    +(v.idea?'- 나의 아이디어를 그림에 꼭 넣어 줘.\n':'')
@@ -282,7 +286,7 @@ function shortText(v){
   if(v.power)p.push(v.power);
   if(v.props.length)p.push(v.props.join(', ')+' 소품');
   if(v.colors.length||v.tone)p.push([...v.colors,v.tone].filter(Boolean).join(', ')+' 색');
-  if(v.slogan)p.push('말풍선 안에 한글로 "'+v.slogan+'"');
+  if(v.noText)p.push('글자 없이');else if(v.slogan)p.push((v.layout&&v.layout[4]==='text'?'':'말풍선 안에 ')+'한글로 "'+v.slogan+'"');
   p.push('흰 배경, 가운데에 크게');
   let s=p.join(', ');return s.length>470?s.slice(0,470):s;
 }
@@ -331,6 +335,7 @@ function paint(){
   [...stabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===S.stab));paintChips($('styles'),'style');
   {const sp=$('stylePicked');sp.innerHTML='';if(typeof S.style==='number'&&STYLES[S.style][2]!==S.stab){sp.append('고른 스타일:');const bb=document.createElement('b');bb.textContent=STYLES[S.style][0]+' ('+STYLE_GROUPS[STYLES[S.style][2]].g+')';sp.appendChild(bb)}}
   paintChips($('layouts'),'layout');$('layoutOwnBox').hidden=S.layout!=='own';
+  if(TEXTPOS){$('textBox').hidden=!(typeof S.layout==='number'&&LAYOUTS[S.layout][4]==='text');paintChips($('textpos'),'textpos')}
   if(GOODS){$('goodsBox').hidden=!(typeof S.layout==='number'&&LAYOUTS[S.layout][4]==='goods');paintChips($('goods'),'goods');$('goodsOwnBox').hidden=S.goods!=='own'}
   const v=vals(),d=doneOf(v),n=d.filter(Boolean).length;
   d.forEach((x,i)=>$('s'+(i+1)).classList.toggle('done',x));
@@ -364,7 +369,7 @@ let resetArm=0;
 $('reset').addEventListener('click',()=>{const rb=$('reset'),lbl=rb.querySelector('span');
   if(Date.now()-resetArm>3000){resetArm=Date.now();lbl.textContent='한 번 더 누르면 다 지워져요';rb.style.borderColor='var(--red)';
     setTimeout(()=>{lbl.textContent='처음부터 다시';rb.style.borderColor=''},3000);return}
-  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null});
+  resetArm=0;Object.assign(S,{topic:null,slogan:null,looks:[],tab:0,pers:[],props:[],power:null,colors:[],tone:null,style:null,stab:0,layout:LAY0,town:null,gtab:0,goods:null,textpos:null});
   FIELDS.forEach(id=>$(id).value='');buildTopics();buildTopic();buildLooks();buildStyles();paint();try{localStorage.removeItem(SAVE_KEY)}catch(e){}$('make').scrollIntoView();toast('처음부터 다시 해요')});
 
 /* ===== 자동 저장 (이 노트북에만) ===== */
@@ -377,7 +382,7 @@ function loadWork(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
   one('topic',M.topics.length,true);if(TW&&(S.town===null||(typeof S.topic==='number'&&M.topics[S.topic].town!==S.town)))S.topic=null;
   const t=typeof S.topic==='number'?M.topics[S.topic]:null;
   one('slogan',t?t.slogans.length:0,true);one('power',t?t.powers.length:0,true);
-  one('tone',TONES.length);one('style',STYLES.length,true);if(Number.isInteger(d.S.stab)&&STYLE_GROUPS[d.S.stab])S.stab=d.S.stab;if(M.layouts&&Number.isInteger(d.S.layout)){const i=LAYOUTS.findIndex(l=>l[0]===d.ln);d.S.layout=i<0?null:i}one('layout',LAYOUTS.length,true);if(GOODS)one('goods',GOODS.length,true);if(S.layout===null)S.layout=LAY0;
+  one('tone',TONES.length);one('style',STYLES.length,true);if(Number.isInteger(d.S.stab)&&STYLE_GROUPS[d.S.stab])S.stab=d.S.stab;if(M.layouts&&Number.isInteger(d.S.layout)){const i=LAYOUTS.findIndex(l=>l[0]===d.ln);d.S.layout=i<0?null:i}one('layout',LAYOUTS.length,true);if(TEXTPOS)one('textpos',TEXTPOS.length);if(GOODS)one('goods',GOODS.length,true);if(S.layout===null)S.layout=LAY0;
   if(Number.isInteger(d.S.tab)&&LOOKS[d.S.tab])S.tab=d.S.tab;
   if(TW&&t)LOOKS[0].items=t.looks;
   const arr=(k,ok,max)=>{if(Array.isArray(d.S[k]))S[k]=d.S[k].filter(ok).slice(0,max)};
