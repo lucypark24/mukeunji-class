@@ -16,7 +16,6 @@ body{background-image:none}
 .btn.line[disabled]{background:#FBF1F4;color:#A48D9C}
 .toast{color:#fff}
 .knotline{display:none}
-footer{border-top-color:var(--line)}
 
 /* 메뉴 화면 */
 .mhero{background:#FBDFE7;border-bottom:0}

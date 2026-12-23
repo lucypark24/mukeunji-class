@@ -56,7 +56,7 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
 .err{color:#D9442B;font-weight:700;min-height:1.5em;margin:6px 0 0}
 
 /* ===== 첫 화면 ===== */
-#v-home{flex-direction:row;align-items:stretch;gap:clamp(20px,2.4vw,44px)}
+#v-home{flex-direction:row;align-items:stretch;gap:clamp(20px,2.4vw,44px);padding-bottom:64px}
 .hero{flex:1.05;display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:clamp(0px,2vw,40px)}
 .hero h1,.hero p{position:relative;z-index:1}
 .hero h1{font-family:'Jua';font-weight:400;font-size:clamp(52px,6.2vw,120px);line-height:1.02;margin:0;letter-spacing:-2px}
@@ -249,7 +249,8 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
   #app{height:auto;min-height:100dvh}
   .view{position:static;min-height:calc(100dvh - 70px)}
   .bar{gap:8px}.bar .name{font-size:19px} .bar .logo{height:32px} .bar .pill{padding:5px 10px;font-size:13px} #roomPill{display:none!important}
-  #v-home{flex-direction:column}
+  #v-home{flex-direction:column;padding-bottom:14px}
+  #v-home .mk-foot{position:static;margin-top:auto;padding-top:20px}
   .hero{padding:0}.hero .pic{position:static;height:180px;align-self:flex-end;margin-top:-40px}.hero h1{padding-top:.45em}
   #v-setup .cols,#v-lobby .cols,#v-result .cols{grid-template-columns:1fr}
   .playgrid{grid-template-columns:1fr;grid-template-rows:auto auto}
@@ -298,7 +299,10 @@ input.f:focus,textarea.f:focus{box-shadow:0 0 0 4px var(--yellow)}
         <span><span class="who">학생</span><h2>방 번호로 들어가기</h2><p>선생님이 알려 준 방 번호와 내 이름을 넣고 들어가요.</p></span>
       </button>
     </div>
-    <p class="mk-copy pin">© 2026 MUKEUNJI. All rights reserved.</p>
+    <footer class="mk-foot pin">
+  <p class="mk-name"><b><img src="favicon.png" alt="">쓱쓱 그림 퀴즈</b><span>생각을 현실로, 함께 만드는 디지털 세상</span></p>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.<span class="mk-more"><a href="mailto:hey4123@naver.com">묵은지 선생님께 한마디</a></span></p>
+</footer>
   </section>
 
   <!-- 준비 -->

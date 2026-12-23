@@ -52,7 +52,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .no{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:999px;background:var(--c,var(--br));color:#fff;font:400 .8em/1 Jua;margin-right:.35em;vertical-align:.12em;padding:0 .3em}
 
 /* ===== 첫 화면 ===== */
-#v-home{flex-direction:row;align-items:center;gap:clamp(20px,3vw,60px);padding-bottom:40px}
+#v-home{flex-direction:row;align-items:center;gap:clamp(20px,3vw,60px);padding-bottom:64px}
 .hero{flex:1.05;display:flex;flex-direction:column;justify-content:center}
 .hero h1{font:clamp(44px,5.4vw,100px)/1.12 'Song Myung',serif;margin:0;color:var(--dbr)}
 .hero h1 b{font-weight:400;color:var(--br);background:linear-gradient(transparent 64%,#F7DDA0 64%)}
@@ -253,7 +253,8 @@ button.rk{cursor:pointer}
   #app{height:auto;min-height:100dvh}
   main{min-height:calc(100dvh - 80px)}
   .view{position:relative;inset:auto;min-height:calc(100dvh - 80px)}
-  #v-home{flex-direction:column;align-items:stretch;padding-bottom:50px}
+  #v-home{flex-direction:column;align-items:stretch;padding-bottom:14px}
+  #v-home .mk-foot{position:static;margin-top:auto;padding-top:20px}
   .chef img{height:180px}.bubble{margin-bottom:110px}
   .choose .mk-home{position:static;align-self:flex-end;margin:20px 14px 0 0}
   .hgrid,.setup{grid-template-columns:1fr}
@@ -360,7 +361,10 @@ textarea.qs{border-color:#BDB7AC}
       <button class="opt o3" type="button" data-go="join"><span class="big">3</span><span><h2>학생 입장</h2><p>선생님이 알려 준 방 번호를 넣고 들어가요</p></span></button>
       <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
     </div>
-    <p class="mk-copy pin">© 2026 MUKEUNJI. All rights reserved.</p>
+    <footer class="mk-foot pin" style="--ft-font:'Song Myung',serif">
+  <p class="mk-name"><b><img src="favicon.png" alt="">코딩장금이 과거시험</b><span>생각을 현실로, 함께 만드는 디지털 세상</span></p>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.<span class="mk-more"><a href="mailto:hey4123@naver.com">묵은지 선생님께 한마디</a></span></p>
+</footer>
   </section>
 
   <!-- 학생 입장 -->

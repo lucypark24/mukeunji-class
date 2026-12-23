@@ -172,11 +172,6 @@ button{font:inherit;color:inherit}
 .gm .btn{margin-top:auto;align-self:flex-start;background:var(--lav);color:#fff;min-height:46px;padding:0 22px;box-shadow:0 6px 14px rgba(138,108,207,.28)}
 .wnote{margin:16px 0 0;color:var(--soft);font-size:14px}
 
-footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-footer img{width:30px;height:30px;object-fit:contain}
-footer .jua{font-size:17px;color:var(--ink)}
-footer a{margin-left:auto;color:var(--lav-d);font-weight:700;text-decoration:none}
 
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font:400 17px/1.2 "Jua";transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -473,14 +468,9 @@ body{background:#FFFDF8}
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <img src="assets/logo.png" alt="">
-    <span class="jua">오늘도 멋진 게임개발자!</span>
-    <span>묵은지 선생님 · MUKEUNJI</span>
-    <a href="../">다른 수업 앱 보기</a>
-  </div>
-  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+<footer class="mk-foot">
+  <p class="mk-name"><b><img src="favicon.png" alt="">나는야 게임개발자!</b><span>생각을 현실로, 함께 만드는 디지털 세상</span></p>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.<span class="mk-more"><a href="../">다른 수업 앱 보기</a><a href="mailto:hey4123@naver.com">묵은지 선생님께 한마디</a></span></p>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>

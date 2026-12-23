@@ -239,16 +239,6 @@ section{padding:40px 0 56px}
 .step h3{font-size:20px;margin-bottom:4px}
 .step p{margin:0;color:var(--soft);font-size:15px}
 
-footer{padding:36px 0 44px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-footer img{width:30px;height:30px;object-fit:contain}
-footer .jua{font-size:17px;color:var(--ink)}
-footer .mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:inherit;text-decoration:none;border-radius:999px;padding:4px 12px 4px 4px;margin-left:-4px}
-footer .mail .jua{white-space:nowrap}
-footer .mail .addr{font-size:13px;color:var(--soft)}
-footer .mail:hover .jua{text-decoration:underline;text-underline-offset:4px}
-footer .mail:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
-footer .r{margin-left:auto}
 
 /* 전자칠판(넓은 화면): 첫 화면을 낮게, 앱 보드를 넓게 */
 @media(min-width:1200px){
@@ -296,7 +286,6 @@ footer .r{margin-left:auto}
   .nav nav{display:none}.brand span{display:none}
   .stage .s{width:80px}.bubble{font-size:15px;right:0}
   .head h2{font-size:28px}
-  footer .r{margin-left:0}
 }
 </style>
 <link rel="stylesheet" href="assets/copyright.css">
@@ -535,12 +524,9 @@ footer .r{margin-left:auto}
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 메일 보내기"><img src="assets/logo.png" alt=""><span class="jua">묵은지 선생님 · MUKEUNJI</span><span class="addr">hey4123@naver.com</span></a>
-    <span class="r">수업에서 자유롭게 써 주세요.</span>
-  </div>
-  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.</p>
+<footer class="mk-foot">
+  <p class="mk-name"><b><img src="assets/logo.png" alt="">묵은지 선생님 · MUKEUNJI</b><span>생각을 현실로, 함께 만드는 디지털 세상</span></p>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.<span class="mk-more"><span>수업에서 자유롭게 써 주세요.</span><a href="mailto:hey4123@naver.com">묵은지 선생님께 한마디 (hey4123@naver.com)</a></span></p>
 </footer>
 
 <script>

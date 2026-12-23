@@ -50,13 +50,13 @@ main{flex:1;min-height:0;position:relative}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
 
 /* ===== 첫 화면 ===== */
-#v-home{flex-direction:row;align-items:center;gap:clamp(20px,3vw,60px)}
+#v-home{flex-direction:row;align-items:center;gap:clamp(20px,3vw,60px);padding-bottom:64px}
 .hero{flex:1.1;display:flex;flex-direction:column;justify-content:center;position:relative}
 .hero h1{font:clamp(44px,5.6vw,104px)/1.12 'Song Myung',serif;margin:0;color:var(--dbr)}
 .hero h1 b{font-weight:400;color:var(--red);background:linear-gradient(transparent 64%,#F7DDA0 64%)}
 .hero .lead{font-size:clamp(17px,1.35vw,24px);color:var(--soft);margin:18px 0 0;max-width:620px}
 .chef{display:flex;align-items:flex-end;gap:6px;margin-top:clamp(10px,2vh,24px)}
-.chef img{height:min(42vh,400px)}
+.chef img{height:min(37vh,400px)}
 .bubble{background:var(--paper);border:2px solid var(--line);border-radius:22px 22px 22px 6px;padding:12px 18px;font:clamp(18px,1.4vw,24px)/1.35 Jua,sans-serif;color:var(--dbr);margin-bottom:min(22vh,200px);max-width:300px;box-shadow:0 6px 16px rgba(120,80,30,.08)}
 .choose{flex:.9;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px);max-width:720px}
 .choose{position:relative}.choose .mk-home{position:absolute;right:14px;top:calc(100% + 48px);width:28px;opacity:.5;cursor:default;line-height:0;-webkit-tap-highlight-color:transparent}.choose .mk-home img{width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
@@ -282,7 +282,8 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
   .bar{flex-wrap:wrap;gap:8px}
   .nav{order:3;width:100%;overflow-x:auto}
   .nav button{flex:1;justify-content:center;padding:4px 10px}
-  #v-home{flex-direction:column}
+  #v-home{flex-direction:column;padding-bottom:14px}
+  #v-home .mk-foot{position:static;margin-top:auto;padding-top:20px}
   .choose .mk-home{position:static;align-self:flex-end;margin:28px 14px 0 0}
   .chef img{height:200px}.bubble{margin-bottom:120px}
   .mission{grid-template-columns:auto minmax(0,1fr)}
@@ -331,7 +332,10 @@ textarea.f:focus{border-color:var(--ye);box-shadow:0 0 0 4px #FCEBC0}
       </button>
       <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
     </div>
-    <p class="mk-copy pin">© 2026 MUKEUNJI. All rights reserved.</p>
+    <footer class="mk-foot pin" style="--ft-font:'Song Myung',serif">
+  <p class="mk-name"><b><img src="assets/s-hi.webp" alt="">코딩장금이의 특수키 학당</b><span>생각을 현실로, 함께 만드는 디지털 세상</span></p>
+  <p class="mk-copy">© 2026 MUKEUNJI. All rights reserved.<span class="mk-more"><a href="mailto:hey4123@naver.com">묵은지 선생님께 한마디</a></span></p>
+</footer>
   </section>
 
   <!-- 살펴보기 -->
