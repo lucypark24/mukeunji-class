@@ -1,7 +1,8 @@
 /* 묵은지의 쌩쌩 스키: 화면 흐름, 조작, 규칙 */
 import * as T from './vendor/three.min.js';
 import { World, LENGTH, cx, base, height, heading, pitch, makeCourse } from './world.js';
-import { createSkier } from './skier.js';
+import * as mk from './skier.js';
+import * as dr from './skier-dr.js';
 import { Motion, BONES } from './motion.js';
 import { sound } from './sound.js';
 
@@ -23,7 +24,10 @@ sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -0.0006; sun.shadow.normal
 Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 42, bottom: -22, near: 1, far: 130 });
 scene.add(sun, sun.target);
 
-const world = new World(scene), skier = createSkier();
+/* 주인공: 마우스도령(그림)이 기본, 주소 끝에 ?char=mk 를 붙이면 묵은지(3D) */
+const MK = new URLSearchParams(location.search).get('char') === 'mk';
+if (MK) { document.title = '묵은지의 쌩쌩 스키'; $('who').textContent = '묵은지의'; $('resImg').src = 'assets/mk-cheer.webp'; $('resImg').alt = '환호하는 묵은지'; }
+const world = new World(scene), skier = (MK ? mk : dr).createSkier();
 scene.add(skier.group);
 
 /* 눈가루, 내리는 눈, 스키 자국 */
@@ -316,7 +320,7 @@ function draw(dt) {
   clock += dt; const demo = G.state === 'demo', p = skier.group.position;
   p.set(cx(G.s) + G.u, base(G.s) + G.h, -G.s); skier.group.rotation.set(pitch(G.s) * (G.air ? 0.4 : 1), heading(G.s), 0, 'YXZ');
   const readArms = G.mode === 'cam' && G.state !== 'demo' && motion.running && motion.pts ? motion.arms : null;
-  skier.update({ lean: clamp(G.uv / 9, -1, 1), tuck: G.tuck, air: G.air, crash: G.crash, speed: G.speed, arms: readArms, cheer: G.state === 'end' }, dt);
+  skier.update({ lean: clamp(G.uv / 9, -1, 1), tuck: G.tuck, air: G.air, crash: G.crash, speed: G.speed, arms: readArms, cheer: G.state === 'end', h: G.h }, dt);
   camU += (G.u * (demo ? 0.95 : 0.72) - camU) * (1 - Math.exp(-dt * 6));
   const tall = camera.aspect < 1 ? 1.5 : 1, bs = G.s - 6.6 * tall;
   cam.set(cx(bs) + camU, base(bs) + 3.1 * tall + G.h * 0.35, -bs);

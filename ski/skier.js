@@ -1,5 +1,4 @@
-/* 스키 타는 묵은지 (뒷모습).
-   그림을 받으면 이 파일만 바꾸면 돼요: createSkier()가 { group, update(상태, dt) }를 돌려주면 돼요. */
+/* 스키 타는 묵은지 (3D 뒷모습). 주소 끝에 ?char=mk 를 붙이면 나와요. */
 import * as T from './vendor/three.min.js';
 
 const lam = (color, flat) => new T.MeshLambertMaterial({ color, flatShading: !!flat });
