@@ -228,6 +228,13 @@ section{padding:40px 0 56px}
 .a-mouse .steps8 b{font:400 14px/1 "Jua";color:#23356B;margin-right:5px}
 .a-mouse .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#23356B;color:#fff}
 @media(max-width:960px){.a-mouse{display:flex}.a-mouse .top{flex-direction:row;justify-content:space-between}.a-mouse .go{margin-top:auto;align-self:flex-start}}
+/* 묵은지의 쌩쌩 스키: 설산 + 보라 */
+.a-ski{--bg:#4A2FA0;--ink2:#fff;--tint:rgba(255,255,255,.16);grid-column:1/-1;padding:0;min-height:250px;background:#4A2FA0 url(ski/assets/card.webp) right center/auto 100% no-repeat}
+.a-ski .in{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1;padding:28px 30px;max-width:600px}
+.a-ski h3{font-size:36px}
+.a-ski .kind{margin-bottom:0}
+.a-ski .go{background:#FFD24A;color:#3A2482}
+@media(max-width:960px){.a-ski{background-position:center bottom;background-size:100% auto;padding-bottom:52%}.a-ski .in{padding:24px;max-width:none}}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -470,6 +477,14 @@ footer .r{margin-left:auto}
           <p>방 번호·QR로 들어와 우리 반이 함께 풀어요. 끝까지 살아남으면 장원 급제! 기기가 없으면 칠판 하나로도 해요.</p>
           <div class="steps8" aria-hidden="true"><span><b>1</b>도전 골든벨</span><span><b>2</b>OX 퀴즈</span><span><b>3</b>숫자만큼 모여라</span></div>
           <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-ski" data-k="play">
+          <div class="in">
+            <span class="kind">함께 놀이 · 몸으로 하는 게임</span>
+            <h3>묵은지의 쌩쌩 스키</h3>
+            <p>카메라 앞에서 몸을 기울이고, 뛰고, 숙이면 묵은지가 똑같이 움직여요. 카메라가 없으면 마우스나 키보드로도 탈 수 있어요.</p>
+            <a class="go" href="ski/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </article>
         <article class="app a-mouse" data-k="class">
           <div class="top">

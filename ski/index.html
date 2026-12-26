@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a2fa0">
+<title>묵은지의 쌩쌩 스키</title>
+<meta name="description" content="몸을 움직이거나 마우스·키보드로 즐기는 스키 게임">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ski.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body data-view="home">
+<canvas id="game" aria-label="스키 게임 화면"></canvas>
+
+<!-- 첫 화면 -->
+<main id="home" class="view">
+  <h1><small>묵은지의</small>쌩쌩 스키</h1>
+  <p class="ask">무엇으로 탈까요?</p>
+  <div class="picks">
+    <button class="pick cam" id="pickCam" type="button">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M57 40 50 64M57 41 34 30M57 41 80 50M50 64 42 88M50 64 64 86"/></g><circle cx="63" cy="20" r="11" fill="currentColor"/><g fill="none" stroke="#ffd24a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 52H4l7-7M4 52l7 7M102 52h14l-7-7M116 52l-7 7"/></g></svg>
+      <b>카메라</b><span>몸을 움직여서 타요</span>
+    </button>
+    <button class="pick hand" id="pickHand" type="button">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="8" y="12" width="42" height="68" rx="21" fill="none" stroke="currentColor" stroke-width="7"/><path d="M29 26v12" stroke="#ffd24a" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><rect x="63" y="50" width="25" height="28" rx="6"/><rect x="91" y="50" width="25" height="28" rx="6"/><rect x="77" y="18" width="25" height="28" rx="6"/></g><g fill="#ffd24a"><path d="M80 57v14l-9-7zM99 57v14l9-7zM83 37h13l-6.5-9z"/></g></svg>
+      <b>마우스 · 키보드</b><span>손으로 움직여서 타요</span>
+    </button>
+  </div>
+  <p class="best" id="best"></p>
+  <p class="mk-copy pin"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+</main>
+
+<!-- 마우스·키보드 방법 -->
+<section id="hand" class="view">
+  <div class="sheet">
+    <h2>이렇게 움직여요</h2>
+    <table class="keys">
+      <thead><tr><td></td><th>마우스</th><th>키보드</th></tr></thead>
+      <tbody>
+        <tr><th>왼쪽 · 오른쪽</th><td>마우스를 옮겨요</td><td><kbd>←</kbd><kbd>→</kbd></td></tr>
+        <tr><th>점프</th><td>한 번 클릭</td><td><kbd>↑</kbd> 또는 <kbd class="wide">스페이스</kbd></td></tr>
+        <tr><th>숙이기</th><td>꾹 누르고 있기</td><td><kbd>↓</kbd></td></tr>
+      </tbody>
+    </table>
+    <p class="touch">화면을 <b>밀면</b> 왼쪽·오른쪽, <b>톡 치면</b> 점프, <b>아래로 쓸면</b> 숙여요.</p>
+    <div class="row"><button class="btn" id="handGo" type="button">출발</button><button class="link" data-home type="button">처음으로</button></div>
+  </div>
+</section>
+
+<!-- 카메라 준비 -->
+<section id="cam" class="view">
+  <div class="sheet camsheet">
+    <div class="mirror" id="mirror"><video id="video" playsinline muted></video><canvas id="bones" width="640" height="480"></canvas>
+      <svg class="guide" viewBox="0 0 640 480" aria-hidden="true"><path d="M320 92c44 0 70 32 70 76 0 34-14 58-32 72 62 12 112 42 120 110l12 150H150l12-150c8-68 58-98 120-110-18-14-32-38-32-72 0-44 26-76 70-76z" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/></svg>
+      <div class="load" id="load"><span id="loadTxt">카메라를 켜고 있어요</span><i><b id="loadBar"></b></i></div>
+    </div>
+    <div class="side">
+      <h2 id="camTitle">카메라 준비</h2>
+      <p id="camMsg">화면 위쪽에 카메라를 써도 되는지 물어보면 '허용'을 눌러 주세요.</p>
+      <ol class="moves" id="moves"><li>왼쪽으로 기울이기</li><li>오른쪽으로 기울이기</li><li>두 팔 번쩍 또는 점프</li><li>몸 숙이기</li></ol>
+      <p class="safe">카메라 영상은 저장하거나 보내지 않아요.</p>
+      <div class="row"><button class="btn small" id="camSkip" type="button" hidden>연습 건너뛰기</button><button class="btn small" id="camHand" type="button" hidden>마우스 · 키보드로 타기</button><button class="btn small" id="camRetry" type="button" hidden>다시 해 보기</button><button class="link" data-home type="button">처음으로</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 게임 중 -->
+<div id="hud">
+  <div class="score"><b id="score">0</b><span id="combo"></span></div>
+  <div class="way"><i id="wayBar"></i><em id="wayDot"></em></div>
+  <div class="time" id="time">0:00</div>
+</div>
+<div id="pip"><canvas id="pipCv" width="320" height="240"></canvas><span id="pipTxt"></span></div>
+<div id="cheer" aria-live="polite"></div>
+<div id="tip"></div>
+<div id="count"></div>
+
+<section id="pause" class="view"><div class="sheet mini"><h2 id="pauseTitle">잠깐 멈췄어요</h2><p id="pauseMsg"></p><div class="row"><button class="btn" id="resume" type="button">이어서 타기</button><button class="link" data-home type="button">처음으로</button></div></div></section>
+
+<!-- 결과 -->
+<section id="result" class="view">
+  <div class="sheet res">
+    <img src="assets/mk-cheer.webp" alt="환호하는 묵은지">
+    <div>
+      <h2 id="resTitle">도착!</h2>
+      <p class="total"><b id="resScore">0</b>점 <span id="resNew">최고 기록!</span></p>
+      <dl><div><dt>별</dt><dd id="resStar"></dd></div><div><dt>깃발 문</dt><dd id="resGate"></dd></div><div><dt>걸린 시간</dt><dd id="resTime"></dd></div><div><dt>넘어짐</dt><dd id="resFall"></dd></div></dl>
+      <div class="row"><button class="btn" id="again" type="button">한 번 더</button><button class="link" data-home type="button">처음으로</button></div>
+      <p class="hold" id="hold"><i><b id="holdBar"></b></i>두 팔을 번쩍 들고 있으면 다시 시작해요</p>
+    </div>
+  </div>
+</section>
+
+<div id="tools">
+  <button id="btnPause" type="button" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="btnFull" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="btnSound" type="button" aria-label="소리 켜기/끄기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5M22 9.5l-5 5"/></svg></button>
+  <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
