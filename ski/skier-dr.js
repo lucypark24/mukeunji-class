@@ -10,10 +10,10 @@ export function createSkier() {
   const frames = {};
   for (const [name, [w, h, x]] of Object.entries(ART)) {
     const geo = new T.PlaneGeometry(w, h); geo.translate(x, h / 2, 0);
-    const mat = new T.MeshBasicMaterial({ transparent: true, premultipliedAlpha: true, alphaTest: 0.04 });
+    const mat = new T.MeshBasicMaterial({ transparent: true, alphaTest: 0.04 });
     const m = frames[name] = new T.Mesh(geo, mat); m.visible = false; m.renderOrder = 2; art.add(m);
     const img = new Image();
-    img.onload = () => { const t = new T.CanvasTexture(img); t.colorSpace = T.SRGBColorSpace; t.premultiplyAlpha = true; t.anisotropy = 4; mat.map = t; mat.needsUpdate = true; m.ready = true; };
+    img.onload = () => { const t = new T.CanvasTexture(img); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; mat.map = t; mat.needsUpdate = true; m.ready = true; };
     img.src = `assets/dr-${name}.webp`;
   }
   // 발밑 그림자
