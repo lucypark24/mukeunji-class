@@ -40,16 +40,16 @@ async function load() {
   postMessage({ type: 'ready' });
 }
 
-onmessage = e => {
+onmessage = async e => {
+  if (e.data.people) { await pose.setOptions({ numPoses: e.data.people }); return; }
   const { bitmap, time } = e.data;
-  let points = null;
+  let people = [];
   try {
     const r = pose.detectForVideo(bitmap, time);
-    const lm = r.landmarks[0];
-    if (lm) points = lm.map(p => [p.x, p.y, p.visibility]);
+    people = r.landmarks.map(lm => lm.map(p => [p.x, p.y, p.visibility]));
   } catch (err) { console.warn(err); }
   bitmap.close();
-  postMessage({ type: 'pose', points, time });
+  postMessage({ type: 'pose', people, time });
 };
 
 load().catch(e => postMessage({ type: 'error', message: String(e && e.message || e) }));

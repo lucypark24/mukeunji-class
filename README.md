@@ -19,7 +19,7 @@
 | `designer/` | 나는야 캐릭터 디자이너! (묵은지의 작업실, 색은 `mk.css`. 우리 고장만 코딩장금이의 화방 그대로. 메뉴 카드 → 디지털 안전 캐릭터 만들기 `safety.html`, 우리 고장 캐릭터 만들기 `town.html`(고장·자랑거리는 `gojang/towns.js`를 같이 쓰고, 자랑거리별 예시는 `town-ideas.js`, 패들렛은 `room.js`의 우리 반 번호), 나는야 굿즈 디자이너 `goods.html`(캐릭터 배경 지우기, 굿즈 입히기, A4 인쇄 도안, 굿즈 가게. 굿즈는 `goods.js`의 `GOODS`, 도안은 `SHEETS`에 하나씩 더하기). 새 메뉴는 `designer/index.html`의 `MENUS`에 한 줄 + `safety.html`처럼 `window.MAKER` 설정 페이지 하나, 화면·주문서는 `maker.js`가 같이 써요) | `/designer/` |
 | `mouse/` | 마우스도령의 마우스 학당 (코딩장금이와 짝인 마우스도령 캐릭터, 10단계 마우스 연습: 살펴보기·클릭·웹 페이지 미션·두 번 클릭·오른쪽 클릭·도령 색칠하기·끌어서 놓기·휠·길 따라가기·과거 시험. 기록은 그 컴퓨터 localStorage에만) | `/mouse/` |
 | `gwageo/` | 코딩장금이 과거시험 (방 번호·QR로 함께 푸는 도전 골든벨·OX 퀴즈·숫자만큼 모여라(문제의 답이 모일 인원), 탈락 또는 점수 방식 / 칠판 하나로. draw와 같은 Firebase rooms/{4자리}) | `/gwageo/` |
-| `ski/` | 마우스도령의 쌩쌩 스키 (첫 화면에서 카메라 / 마우스·키보드 고르기. 카메라는 MediaPipe 자세 인식으로 기울이기·점프(두 팔 번쩍)·숙이기를 읽고, 영상은 저장·전송하지 않음. 코스는 날짜마다 하나라 같은 날은 모두 같은 코스. `game.js` 흐름·규칙, `world.js` 코스, `skier-dr.js` 마우스도령(그림 6장), `skier.js` 3D 묵은지(`/ski/?char=mk`), `motion.js`+`pose-worker.js` 몸짓 읽기, `vendor/`는 three.js 0.188.0과 MediaPipe tasks-vision 1.5.0) | `/ski/` |
+| `ski/` | 쌩쌩 스키 (마우스도령·묵은지·둘이 겨루기(화면 나누기) 고르고, 카메라 / 마우스·키보드 고르기. 카메라는 MediaPipe 자세 인식으로 기울이기·점프(두 팔 번쩍)·숙이기를 읽고, 영상은 저장·전송하지 않음. 코스는 날짜마다 하나라 같은 날은 모두 같은 코스. `game.js` 흐름·조작, `rider.js` 한 사람 몫의 규칙·그리기, `world.js` 코스, `skier-dr.js` 마우스도령(그림 6장), `skier.js` 3D 묵은지, `motion.js`+`pose-worker.js` 몸짓 읽기, `vendor/`는 three.js 0.188.0과 MediaPipe tasks-vision 1.5.0) | `/ski/` |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 
 ## 공용 장식 아이콘 (`assets/icons/`)

@@ -225,8 +225,8 @@ export class World {
 
   finish() {
     const g = this.finishG = new T.Group();
-    g.add(new T.Mesh(join([-8.4, 8.4].map(x => paint(cyl(0.3, 6.4, 10), '#5a3fb0', at(x, 3.2, 0)))), flatMat));
-    this.banner = new T.Mesh(box(17.4, 2.1, 0.3), new T.MeshLambertMaterial({ color: '#fff' })); this.banner.position.y = 5.6; g.add(this.banner);
+    g.add(new T.Mesh(join([-8.4, 8.4].map(x => paint(cyl(0.3, 9, 10), '#5a3fb0', at(x, 4.5, 0)))), flatMat));
+    this.banner = new T.Mesh(box(17.4, 2.1, 0.3), new T.MeshLambertMaterial({ color: '#fff' })); this.banner.position.y = 8; g.add(this.banner);
     const line = []; for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) line.push(paint(box(0.8, 0.02, 0.8), (i + j) % 2 ? '#2b2740' : '#ffffff', at(-7.6 + i * 0.8, 0.05, j * 0.8)));
     g.add(new T.Mesh(join(line), flatMat));
     const lodge = join([paint(box(7, 3.4, 5), '#a8674a', at(0, 1.7, 0)), paint(box(4.6, 0.35, 7), SNOW, at(-2.2, 4.3, 0, 1, 1, 1, 0, 0, 0.72)), paint(box(4.6, 0.35, 7), SNOW, at(2.2, 4.3, 0, 1, 1, 1, 0, 0, -0.72)), paint(box(4.8, 2.4, 4.8), '#8f543b', at(0, 3.5, 0, 0.7, 1, 1)),
