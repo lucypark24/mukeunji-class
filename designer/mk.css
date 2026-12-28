@@ -5,7 +5,7 @@
   --hanji:#FFF7F8;--paper:#FFFFFF;--ink:#3A2A3C;--soft:#75637A;--line:#F0DCE4;
   --red:#C9406D;--blue:#5B5FB5;--green:#2A8570;--yel:#F0A92E;--pink:#EE9DB4;--wood:#3A2A3C;
   --c1:#5B5FB5;--t1:#ECEDFB;--c2:#C9406D;--t2:#FCE7EE;--c3:#2A8570;--t3:#E0F4EE;--c4:#B0690A;--t4:#FFF1D9;--c5:#8A4FA8;--t5:#F5E8FA;--c6:#2F78A8;--t6:#E3F1FA;
-  --f1:#D3D6F6;--f3:#C9EADF;--f4:#FFDF9E;
+  --f1:#D3D6F6;--f3:#C9EADF;--f4:#FFDF9E;--f6:#C5E3F5;
   --tan:#F7E3EA;--off:#E3BECB;--strip:linear-gradient(90deg,#EE9DB4 0 20%,#F0A92E 20% 40%,#7CBF6B 40% 60%,#4FA6D3 60% 80%,#5B5FB5 80%)}
 body{background-image:none}
 .nav{background:rgba(255,247,248,.93)}
