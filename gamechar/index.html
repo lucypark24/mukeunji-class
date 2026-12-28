@@ -26,7 +26,7 @@
 <header class="top">
   <div class="wrap">
     <a href="../designer/" title="나는야 캐릭터 디자이너로" aria-label="나는야 캐릭터 디자이너로"><img class="host" src="assets/maker.webp" alt=""></a>
-    <div class="ttl"><h1>뚝딱! 게임 캐릭터 공작소</h1><p>내 캐릭터로 게임을 해 보고, 배경이 투명한 PNG로 저장해요.</p></div>
+    <div class="ttl"><h1>뚝딱! 게임 캐릭터 공작소</h1><p>나만의 게임 캐릭터를 만들고, 배경이 투명한 PNG로 저장해요.</p></div>
     <div class="modes" role="tablist" aria-label="만드는 방법">
       <button type="button" role="tab" data-mode="own" aria-selected="true">AI로 만들기</button>
       <button type="button" role="tab" data-mode="make" aria-selected="false">조립해서 만들기</button>
@@ -36,35 +36,29 @@
 </header>
 
 <main class="wrap" id="ai">
-  <nav class="steps" id="steps" aria-label="만드는 순서"><button type="button" data-s="1"><b>1</b>게임 고르기</button><button type="button" data-s="2"><b>2</b>캐릭터 정하기</button><button type="button" data-s="3"><b>3</b>그림 채우기</button><button type="button" data-s="4"><b>4</b>해 보고 저장하기</button></nav>
+  <nav class="steps" id="steps" aria-label="만드는 순서"><button type="button" data-s="1"><b>1</b>프롬프트 쓰기</button><button type="button" data-s="2"><b>2</b>그림 넣고 저장하기</button><button type="button" data-s="3"><b>3</b>다른 동작 만들기</button></nav>
 
   <section class="pane" id="st1">
-    <h2>어떤 게임을 만들까요?</h2>
-    <p class="lead">게임을 고르면 꼭 필요한 그림만 알려 줘요.</p>
-    <div class="games" id="games"></div>
+    <h2>나만의 게임 캐릭터를 글로 써요</h2>
+    <p class="lead">빈칸을 채우면 AI에게 보낼 프롬프트가 완성돼요. '멋진 캐릭터'보다 '빨간 망토를 두른 붕어빵'처럼 눈에 보이게 쓸수록 좋아요.</p>
+    <div class="two">
+      <div><div id="blanks"></div><button type="button" class="link" id="clear">모두 지우고 새로 쓰기</button></div>
+      <div class="stick">
+        <h3>내 프롬프트</h3>
+        <div class="seg fit" role="group" aria-label="AI 고르기"><button type="button" data-tool="gemini">제미나이</button><button type="button" data-tool="canva">캔바 매직 미디어</button></div>
+        <pre class="ask" id="ask"></pre>
+        <div class="airow"><button type="button" class="mid" id="copy">프롬프트 복사</button><a class="mid open openAi" target="_blank" rel="noopener"></a></div>
+        <ol class="mini" id="aiHow"></ol>
+        <div class="chips"><span>배경 색</span><button type="button" data-key="0">연두색</button><button type="button" data-key="1">분홍색</button></div>
+        <p class="tiny">AI는 투명한 배경을 못 그릴 때가 많아서 한 가지 색으로 받아요. 2번에서 그 색을 지우면 투명해져요.</p>
+      </div>
+    </div>
+    <div class="next"><button type="button" class="mid" data-go="2">그림 넣으러 가기</button></div>
   </section>
 
   <section class="pane" id="st2" hidden>
-    <h2>주인공은 어떻게 정할까요?</h2>
-    <div class="ways" id="ways"><button type="button" data-v="cards"><strong>카드 뽑기</strong><span>엉뚱한 조합으로 새 캐릭터를 만들어요.</span></button><button type="button" data-v="doodle"><strong>내 낙서로</strong><span>종이에 그린 그림을 캐릭터로 바꿔요.</span></button><button type="button" data-v="own"><strong>내 그림으로</strong><span>이미 만든 캐릭터 그림을 넣어요.</span></button></div>
-    <div class="two">
-      <div>
-        <div id="cardsBox"><div class="decks" id="decks"></div><div class="airow"><button type="button" class="mid" id="flipAll">카드 뒤집기</button><span class="tiny">카드 글은 직접 고쳐 써도 돼요.</span></div>
-          <label class="fld" for="power">필살기 이름</label><input id="power" maxlength="30" placeholder="예: 뜨거운 팥 폭탄" autocomplete="off"></div>
-        <div id="descBox"><label class="fld" for="desc">어떤 캐릭터인지 한 줄로</label><input id="desc" maxlength="60" autocomplete="off"></div>
-        <div id="styleBox"><span class="fld">그림체</span><div class="chips" id="styles"></div><input id="styleOwn" maxlength="40" placeholder="직접 쓰기  예: 유리로 만든 느낌" aria-label="그림체 직접 쓰기" autocomplete="off"></div>
-      </div>
-      <div>
-        <p class="lead" id="ownNote">가지고 있는 캐릭터 그림을 바로 아래에 넣어요. 배경은 앱이 지워요.</p>
-        <details id="whoAskBox" open><summary id="whoSum"></summary>
-          <div class="seg fit" id="whoTool" role="group" aria-label="AI 고르기"><button type="button" data-v="gemini">제미나이</button><button type="button" data-v="canva">캔바 매직 미디어</button></div>
-          <pre class="ask" id="whoAsk"></pre>
-          <div class="airow"><button type="button" class="mid" id="whoCopy">주문서 복사</button><a class="mid open" id="whoOpen" target="_blank" rel="noopener"></a></div>
-          <ol class="mini" id="whoHow"></ol>
-        </details>
-      </div>
-    </div>
-    <div class="put"><h3>캐릭터 그림 넣기</h3><div id="bring2">
+    <h2>그림을 넣으면 배경이 투명해져요</h2>
+    <div id="bring2">
     <div id="bring">
         <div class="drop" id="drop"><p id="dropSay"></p><button type="button" class="mid" id="pickFile">그림 파일 고르기</button><button type="button" class="link" id="sample">연습용 그림 넣어 보기</button><input type="file" id="file" accept="image/*" hidden></div>
         <p class="tiny">끌어다 놓거나 Ctrl + V로 붙여 넣어도 돼요. 그림은 이 기기 안에만 있어요.</p>
@@ -87,41 +81,33 @@
           <p class="warn" id="warn" hidden>배경이 아직 남아 있어요. 세기를 올리거나 '콕 눌러 지우기'로 배경을 눌러요.</p>
         </div>
     </div></div></div>
-    <div class="next"><button type="button" class="mid" data-go="3" id="next2"></button></div>
-  </section>
-
-  <section class="pane" id="st3" hidden>
-    <div class="fillh"><h2 id="fillT"></h2><span id="fillN"></span></div>
-    <div class="slots" id="slots"></div>
-    <div class="two">
-      <div>
-        <div id="whatBox"><label class="fld" for="what" id="whatL"></label><div class="whatr"><input id="what" maxlength="40" autocomplete="off"><button type="button" class="tog" id="idea">아이디어 뽑기</button></div></div>
-        <div class="seg fit" id="fillTool" role="group" aria-label="AI 고르기"><button type="button" data-v="gemini">제미나이</button><button type="button" data-v="canva">캔바 매직 미디어</button></div>
-        <pre class="ask" id="fillAsk"></pre>
-        <div class="airow"><button type="button" class="mid" id="fillCopy">주문서 복사</button><a class="mid open" id="fillOpen" target="_blank" rel="noopener"></a><button type="button" class="link" id="baseGet">캐릭터 그림 내려받기</button></div>
-        <p class="tiny" id="fillNote"></p>
-        <div class="chips" id="keyRow"><span>배경 색</span><span class="chips in" id="keyc"><button type="button" data-v="0">연두색</button><button type="button" data-v="1">분홍색</button></span></div>
-      </div>
-      <div id="bring3"></div>
-    </div>
-    <div class="next"><button type="button" class="mid" data-go="4">게임 해 보러 가기</button></div>
-  </section>
-
-  <section class="pane" id="st4" hidden>
-    <h2 id="playT"></h2>
-    <div class="two play2">
-      <div>
-        <div class="gbox"><canvas id="game" width="960" height="540" aria-label="내 캐릭터로 하는 게임"></canvas>
-          <div class="over" id="over"><p id="overT"></p><button type="button" class="mid" id="go">게임 시작</button></div></div>
-        <div class="gpad" id="gpad" hidden></div>
-        <p class="tiny" id="playSay"></p>
-      </div>
+    <div class="put two" id="saveBox" hidden>
+      <div><h3>저장할 그림</h3><div class="cutbox"><canvas id="final" width="640" height="480" aria-label="저장할 그림"></canvas></div></div>
       <div>
         <div class="nm"><label for="aname">캐릭터 이름</label><input id="aname" maxlength="16" placeholder="예: 번개" autocomplete="off"></div>
         <div class="opt sz"><span id="aszL">크기</span><div class="seg" id="asize" role="group" aria-labelledby="aszL"><button type="button" data-v="240">작게</button><button type="button" data-v="480">보통</button><button type="button" data-v="960">크게</button></div><button type="button" class="tog" id="arim">흰 테두리</button></div>
-        <button type="button" class="big one full" id="zipAll"></button>
-        <p class="tiny" id="saveSay"></p>
-        <div class="slots outs" id="outs"></div>
+        <button type="button" class="big one full" id="saveBase">투명 PNG로 저장</button>
+      </div>
+    </div>
+    <div class="next"><button type="button" class="mid open" data-go="3">다른 동작도 만들기</button></div>
+  </section>
+
+  <section class="pane" id="st3" hidden>
+    <h2>걷고 뛰는 동작도 프롬프트로 받아요</h2>
+    <p class="lead">동작을 내 말로 고쳐 써요. AI가 한 장에 나란히 그려 주면 앱이 한 명씩 잘라 줘요.</p>
+    <div class="two">
+      <div>
+        <div id="mrows"></div>
+        <div class="seg fit" role="group" aria-label="AI 고르기"><button type="button" data-tool="gemini">제미나이</button><button type="button" data-tool="canva">캔바 매직 미디어</button></div>
+        <pre class="ask" id="mask"></pre>
+        <div class="airow"><button type="button" class="mid" id="mcopy">프롬프트 복사</button><a class="mid open openAi" target="_blank" rel="noopener"></a><button type="button" class="link" id="baseGet">캐릭터 그림 내려받기</button></div>
+        <p class="tiny" id="mnote"></p>
+        <div class="chips"><span>배경 색</span><button type="button" data-key="0">연두색</button><button type="button" data-key="1">분홍색</button></div>
+      </div>
+      <div>
+        <div class="slots" id="outs"></div>
+        <div id="bring3"></div>
+        <button type="button" class="big one full zipb" id="zipAll"></button>
       </div>
     </div>
   </section>
@@ -187,7 +173,6 @@
 <script src="cut.js"></script>
 <script src="kit.js"></script>
 <script src="plan.js"></script>
-<script src="games.js"></script>
 <script src="ai.js"></script>
 <script src="app.js"></script>
 </body>
