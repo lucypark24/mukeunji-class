@@ -228,14 +228,16 @@ section{padding:40px 0 56px}
 .a-mouse .steps8 b{font:400 14px/1 "Jua";color:#23356B;margin-right:5px}
 .a-mouse .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#23356B;color:#fff}
 @media(max-width:960px){.a-mouse{display:flex}.a-mouse .top{flex-direction:row;justify-content:space-between}.a-mouse .go{margin-top:auto;align-self:flex-start}}
-/* 인공지능 모션게임: 설산 + 보라 */
-.a-motion{--bg:#4A2FA0;--ink2:#fff;--tint:rgba(255,255,255,.16);grid-column:1/-1;padding:0;min-height:250px;background:#4A2FA0 url(ski/assets/card.webp) right center/auto 100% no-repeat}
-.a-motion .in{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1;padding:28px 30px;max-width:600px}
-.a-motion h3{font-size:36px}
-.a-motion .kind{margin-bottom:0}
-.a-motion .go{background:#FFD24A;color:#3A2482}
+/* 인공지능 모션게임: 보라 */
+.a-motion{--bg:#4A2FA0;--ink2:#fff;--tint:rgba(255,255,255,.18);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-motion h3{font-size:30px}
+.a-motion .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
+.a-motion .top img{width:104px;height:110px;object-fit:contain;margin:0}
+.a-motion p{grid-column:2;grid-row:1;max-width:44em}
+.a-motion .chips{grid-column:2;grid-row:2}
 .a-motion .chips a{font-weight:700}.a-motion .chips a:hover{background:#fff;color:#4A2FA0}
-@media(max-width:960px){.a-motion{background-position:center bottom;background-size:100% auto;padding-bottom:52%}.a-motion .in{padding:24px;max-width:none}}
+.a-motion .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#FFD24A;color:#3A2482}
+@media(max-width:960px){.a-motion{display:flex;align-items:stretch}.a-motion .top{flex-direction:row;justify-content:space-between}.a-motion .go{margin-top:auto;align-self:flex-start}}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -481,13 +483,13 @@ footer .r{margin-left:auto}
           <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-motion" data-k="motion">
-          <div class="in">
-            <span class="kind">몸으로 하는 게임</span>
-            <h3>인공지능 모션게임</h3>
-            <p>인공지능이 카메라로 몸을 알아봐요. 몸을 기울이고, 뛰고, 숙이면 캐릭터가 따라 움직여요.</p>
-            <div class="chips"><a href="ski/index.html" target="_blank" rel="noopener">쌩쌩 스키</a></div>
-            <a class="go" href="motion/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="top">
+            <div><span class="kind">몸으로 하는 게임</span><h3>인공지능 모션게임</h3></div>
+            <img src="motion/card.webp" alt="">
           </div>
+          <p>인공지능이 카메라로 몸을 알아봐요. 몸을 기울이고, 뛰고, 숙이면 캐릭터가 따라 움직여요.</p>
+          <div class="chips"><a href="ski/index.html" target="_blank" rel="noopener">쌩쌩 스키</a></div>
+          <a class="go" href="motion/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-mouse" data-k="class">
           <div class="top">
