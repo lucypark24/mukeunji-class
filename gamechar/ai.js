@@ -1,12 +1,12 @@
 /* AI로 만들기: 프롬프트 쓰기 → 그림 넣고 저장하기 → 다른 동작 만들기
-   pics의 'base'는 캐릭터 한 장, 'm0'~'m3'은 동작이에요. 이 기기(IndexedDB) 안에만 저장해요. */
+   pics의 'base'는 캐릭터 한 장, 나머지는 동작 이름(walk1…)이에요. 이 기기(IndexedDB) 안에만 저장해요. */
 window.AI=(function(){
 const {$,toast,png,blit,rim,copyT,fname,down,zip,bytes}=KIT,mk=CUT.mk,P=PLAN,Q=P.load(),pics={};
 const OKEY='mk-gamechar-aiopt';let step=1,pick='sheet',tool=null,parts=null;const O={name:'',size:480,rim:false};
 try{const j=JSON.parse(localStorage.getItem(OKEY));if(j){O.name=String(j.name||'').slice(0,16);O.rim=!!j.rim;if([240,480,960].includes(j.size))O.size=j.size}}catch(e){}
 const keep=()=>{try{localStorage.setItem(OKEY,JSON.stringify(O))}catch(e){}};
 const cur=()=>step===2?'base':pick==='sheet'?null:pick,has=id=>pics[id]&&pics[id].img,moves=()=>P.moves(Q);
-const nameOf=id=>id==='base'?'기본':(Q.m[+id[1]][0].trim()||'동작 '+(+id[1]+1));
+const IDS=[...P.MOVES.map(m=>m.id),'own'],nameOf=id=>id==='base'?'기본':id==='own'?'내 동작':P.MOVES.find(m=>m.id===id).n;
 const press=(box,f)=>$(box).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!f(b)));
 const seg=(box,f)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
 
@@ -25,20 +25,20 @@ function openFile(f){if(!f)return;if(!/^image\//.test(f.type)){toast('그림 파
 function load(u){const key=cur(),i=new Image(),end=()=>{if(/^blob:/.test(u))URL.revokeObjectURL(u)};i.onerror=()=>{end();toast('이 그림은 열 수 없어요. PNG나 JPG로 넣어 주세요')};
   i.onload=()=>{const full=mk(i.naturalWidth,i.naturalHeight);full.getContext('2d').drawImage(i,0,0);end();const src=size(full,2000),o=autoOf(src,36);setTool(null);parts=null;
     if(key!=='base'&&o.img&&!o.warn){const l=CUT.split(o.src,o.cut,!key&&src.width>src.height*1.3?moves().length:0);if(l.length>1){showParts(o,l);toast('캐릭터 '+l.length+'개를 찾았어요');return}}
-    const to=key||'m'+(moves()[0]||{i:0}).i;if(!key)pick=to;pics[to]=shrink(o);done();
+    const to=key||(moves()[0]||P.MOVES[0]).id;if(!key)pick=to;pics[to]=shrink(o);done();
     toast(!o.img?'그림이 다 지워졌어요. 세기를 약하게 해 봐요':o.warn?'배경이 아직 남아 있어요':!key?"한 명만 보여서 '"+nameOf(to)+"' 칸에 넣었어요":o.did?'배경을 지웠어요':'배경이 이미 투명한 그림이에요')};i.src=u}
 function done(){const o=pics[cur()];if(o)settle(o);paint();saveAll()}
 /* 한 장에 여러 명: 나눠서 동작 이름 붙이기 */
 function showParts(o,list){parts={o,list};const L=moves();$('splitT').textContent='캐릭터 '+list.length+'개를 찾았어요.';$('splitEven').textContent='똑같이 '+Math.max(2,L.length)+'칸으로 나누기';
   $('pieces').innerHTML=list.map((p,i)=>'<label><canvas width="220" height="220"></canvas><select aria-label="'+(i+1)+'번째 그림의 동작"></select></label>').join('');
-  $('pieces').querySelectorAll('select').forEach((s,i)=>{[0,1,2,3].forEach(x=>s.add(new Option(nameOf('m'+x),'m'+x)));s.add(new Option('안 쓰기',''));s.value=L[i]?'m'+L[i].i:''});
+  $('pieces').querySelectorAll('select').forEach((s,i)=>{[...L.map(m=>m.id),...IDS.filter(x=>!L.some(m=>m.id===x))].forEach(x=>s.add(new Option(nameOf(x),x)));s.add(new Option('안 쓰기',''));s.value=L[i]?L[i].id:''});
   $('pieces').querySelectorAll('canvas').forEach((c,i)=>{const b=CUT.box(list[i].cut),t=mk(b[2],b[3]);t.getContext('2d').drawImage(list[i].cut,-b[0],-b[1]);blit(c,t,8)});paint()}
 $('pieces').addEventListener('focusin',e=>{if(e.target.tagName==='SELECT')e.target.dataset.was=e.target.value});
 $('pieces').addEventListener('change',e=>{const t=e.target;if(t.value)$('pieces').querySelectorAll('select').forEach(s=>{if(s!==t&&s.value===t.value)s.value=t.dataset.was||''});t.dataset.was=t.value});
 $('splitOk').addEventListener('click',()=>{const ids=[...$('pieces').querySelectorAll('select')].map(s=>s.value),L=parts.list,hs=L.map(p=>p.h).sort((a,b)=>a-b),i0=Math.max(0,ids.findIndex(Boolean)),ref=L[i0]?L[i0].h:hs[0];let n=0;
   ids.forEach((id,i)=>{if(!id)return;const o={src:L[i].src,cut:L[i].cut,past:[],tol:parts.o.tol,ref};settle(o);if(o.img){pics[id]=o;n++}});parts=null;setTool(null);pick='sheet';paint();saveAll();toast('동작 '+n+'개를 넣었어요')});
 $('splitEven').addEventListener('click',()=>{const l=CUT.even(parts.o.src,parts.o.cut,Math.max(2,moves().length));if(l.length<2){toast('나눌 그림이 없어요');return}showParts(parts.o,l)});
-$('splitNo').addEventListener('click',()=>{const o=parts.o;parts=null;if(pick==='sheet')pick='m0';pics[pick]=shrink(o);paint();saveAll()});
+$('splitNo').addEventListener('click',()=>{const o=parts.o;parts=null;if(pick==='sheet')pick=(moves()[0]||P.MOVES[0]).id;pics[pick]=shrink(o);paint();saveAll()});
 const SAY={poke:'지우고 싶은 색을 콕 눌러요. 팔 사이 빈틈도 지워져요.',erase:'지울 곳을 문질러요.'};
 function setTool(t){tool=t;$('tools').querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('erRow').hidden=t!=='erase';$('toolSay').textContent=SAY[t]||'';$('cut').classList.toggle('on',!!t)}
 let tolT;$('tol').addEventListener('input',()=>{clearTimeout(tolT);const key=cur();tolT=setTimeout(()=>{const o=pics[key];if(!o)return;cutKeep(o);const n=autoOf(o.src,+$('tol').value);n.past=o.past;n.ref=o.ref;pics[key]=n;paint();saveAll()},180)});
@@ -60,7 +60,7 @@ const DB=f=>new Promise((ok,no)=>{const q=indexedDB.open('mk-gamechar',1);q.onup
 let sT,early=true;function saveAll(){early=false;clearTimeout(sT);sT=setTimeout(async()=>{try{const a=[];for(const id in pics)a.push([id,await png(pics[id].src),await png(pics[id].cut),pics[id].tol,pics[id].ref||0]);await DB(s=>s.put(a,'ai3'))}catch(e){}},400)}
 (async()=>{try{let a=await DB(s=>s.get('ai3'));if(!a){const old=(await DB(s=>s.get('all'))||[]).find(x=>x[0]==='stand');a=old?[['base',...old.slice(1,4),0]]:[]} // 처음 판에서 넣은 그림
   const cv=async b=>{const i=await createImageBitmap(b),c=mk(i.width,i.height);c.getContext('2d').drawImage(i,0,0);return c},got={};
-  for(const [id,s,c,tol,ref] of a){if(!/^(base|m[0-3])$/.test(id))continue;const o={src:await cv(s),cut:await cv(c),past:[],tol,ref};settle(o);got[id]=o}
+  for(const [id,s,c,tol,ref] of a){if(id!=='base'&&!IDS.includes(id))continue;const o={src:await cv(s),cut:await cv(c),past:[],tol,ref};settle(o);got[id]=o}
   if(early){Object.assign(pics,got);paint()}}catch(e){}})();
 
 /* ===== 저장할 그림 =====
@@ -68,7 +68,7 @@ let sT,early=true;function saveAll(){early=false;clearTimeout(sT);sT=setTimeout(
 const scaleOf=o=>Math.min(300/(o.ref||o.img.height),560/o.img.width,460/o.img.height);
 function files(ids){const L=ids.filter(has);let W=0,H=0;L.forEach(id=>{const o=pics[id],z=scaleOf(o);W=Math.max(W,o.img.width*z);H=Math.max(H,o.img.height*z)});W+=28;H+=28;const r=O.size/Math.max(W,H);
   return L.map(id=>({id,n:nameOf(id),draw(){const o=pics[id],c=mk(W*r,H*r),x=c.getContext('2d'),z=scaleOf(o)*r,w=o.img.width*z,h=o.img.height*z;x.imageSmoothingQuality='high';x.drawImage(o.img,(c.width-w)/2,c.height-14*r-h,w,h);return O.rim?rim(c,6*r):c}}))}
-const ALL=['base','m0','m1','m2','m3'];
+const ALL=['base',...IDS];
 /* 배경이 남은 그림은 저장하기 전에 알려 줘요 */
 function dirty(L){const f=L.find(f=>pics[f.id].warn);if(!f)return false;if(f.id==='base')go(2);else{pick=f.id;go(3)}toast("'"+f.n+"' 그림에 배경이 남아 있어요. 먼저 지워요");$('cutCard').scrollIntoView({block:'center'});return true}
 async function saveOne(id){const f=files(id==='base'?['base']:ALL).find(f=>f.id===id);if(!f||dirty([f]))return;down(await png(f.draw()),fname(O.name)+'_'+fname(f.n)+'.png');toast('배경이 투명한 PNG로 저장했어요')}
@@ -78,13 +78,16 @@ $('zipAll').addEventListener('click',async()=>{const L=files(ALL);if(!L.length||
 /* ===== 화면 ===== */
 const green=()=>{const o=pics.base;if(!o||!o.img)return false;if(o.gOf===o.img)return o.g;const s=size(o.img,120),d=CUT.pix(s).data;let n=0,g=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>150){n++;if(d[i+1]>d[i]+28&&d[i+1]>d[i+2]+28)g++}o.gOf=o.img;return o.g=g>n*.04};
 const show=(el,L)=>{el.textContent='';L.forEach(([t,mine])=>{if(mine){const m=document.createElement('mark');m.textContent=t;el.append(m)}else el.append(t)})};
-$('blanks').innerHTML=P.FIELDS.map(f=>'<div class="blank"><label for="q-'+f.id+'">'+f.q+(f.must?' <small>꼭 써요</small>':'')+'</label><div class="whatr"><input id="q-'+f.id+'" data-f="'+f.id+'" maxlength="80" autocomplete="off" placeholder="예: '+f.ex[0]+'"><button type="button" class="tog" data-f="'+f.id+'" aria-label="'+f.q+' 예시 넣기">예시</button></div></div>').join('');
-$('mrows').innerHTML=P.MOVES.map((m,i)=>'<div class="mrow"><input data-i="'+i+'" data-c="0" maxlength="10" aria-label="'+(i+1)+'번째 동작 이름" placeholder="이름" autocomplete="off"><input data-i="'+i+'" data-c="1" maxlength="60" aria-label="'+(i+1)+'번째 동작 모습" placeholder="어떤 모습인지 써요. 비우면 빼요" autocomplete="off"></div>').join('');
+let open='who';
+$('blanks').innerHTML=P.FIELDS.map((f,i)=>'<div class="qa" data-f="'+f.id+'"><button type="button" class="qh" aria-expanded="false"><b>'+(i+1)+'</b><span>'+f.q+'</span><em></em></button><div class="qb">'
+  +f.groups.map((g,x)=>(g[0]?'<h4>'+g[0]+'</h4>':'')+'<div class="chips">'+g[2].map((w,n)=>'<button type="button" data-g="'+x+'" data-x="'+n+'">'+P.word(w)+'</button>').join('')+'</div>').join('')
+  +'<div class="whatr"><input maxlength="60" autocomplete="off" placeholder="직접 쓰기  예: '+f.ph+'" aria-label="'+f.q+' 직접 쓰기">'+(i<P.FIELDS.length-1?'<button type="button" class="mid nextq">다음</button>':'')+'</div></div></div>').join('');
+$('mchips').innerHTML=P.MOVES.map(m=>'<button type="button" data-m="'+m.id+'">'+m.n+'</button>').join('');
 function paint(){$('steps').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.s===step?'step':'false'));[1,2,3].forEach(n=>$('st'+n).hidden=n!==step);$('how').hidden=step===1;
   const T=P.TOOLS[Q.tool],k=P.key(Q,green());
-  if(step===1){$('blanks').querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=Q.f[i.dataset.f]});show($('ask'),P.base(Q,green()));$('aiHow').innerHTML=T.how.map((t,i)=>'<li><b>'+(i+1)+'</b><span>'+t+'</span></li>').join('')}
-  if(step===3){$('mrows').querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=Q.m[i.dataset.i][i.dataset.c]});show($('mask'),P.sheet(Q,green()));$('mnote').textContent=Q.tool==='canva'?'캔바는 그릴 때마다 모습이 달라져요. 똑같은 캐릭터로 받으려면 제미나이가 좋아요.':'제미나이에 캐릭터 그림을 올리고 프롬프트를 같이 보내요.';$('baseGet').hidden=!has('base')||Q.tool==='canva';
-    $('outs').innerHTML=ALL.slice(1).map(id=>'<div class="out'+(has(id)?' full':'')+'"><button type="button" data-p="'+id+'" aria-pressed="'+(pick===id)+'"><canvas width="220" height="180"></canvas><strong></strong></button>'+(has(id)?'<button type="button" class="tog" data-d="'+id+'">PNG 저장</button>':'')+'</div>').join('');
+  if(step===1){$('blanks').querySelectorAll('.qa').forEach(q=>{const id=q.dataset.f,c=Q.f[id],on=id===open,i=q.querySelector('input');q.classList.toggle('open',on);q.querySelector('.qh').setAttribute('aria-expanded',on);q.querySelector('em').textContent=P.v(Q,id,true)||(P.FIELDS.find(f=>f.id===id).must?'꼭 골라요':'');q.classList.toggle('has',!!P.v(Q,id));q.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',c.p[b.dataset.g].includes(+b.dataset.x)));if(i!==document.activeElement)i.value=c.own});show($('ask'),P.base(Q,green()));$('aiHow').innerHTML=T.how.map((t,i)=>'<li><b>'+(i+1)+'</b><span>'+t+'</span></li>').join('')}
+  if(step===3){press('mchips',b=>Q.m.includes(b.dataset.m));if($('mown')!==document.activeElement)$('mown').value=Q.mown;const L=IDS.filter(id=>has(id)||moves().some(m=>m.id===id));if(pick!=='sheet'&&!L.includes(pick))pick='sheet';show($('mask'),P.sheet(Q,green()));$('mnote').textContent=Q.tool==='canva'?'캔바는 그릴 때마다 모습이 달라져요. 똑같은 캐릭터로 받으려면 제미나이가 좋아요.':'제미나이에 캐릭터 그림을 올리고 프롬프트를 같이 보내요.';$('baseGet').hidden=!has('base')||Q.tool==='canva';
+    $('outs').innerHTML=L.map(id=>'<div class="out'+(has(id)?' full':'')+'"><button type="button" data-p="'+id+'" aria-pressed="'+(pick===id)+'"><canvas width="220" height="180"></canvas><strong></strong></button>'+(has(id)?'<button type="button" class="tog" data-d="'+id+'">PNG 저장</button>':'')+'</div>').join('');
     $('outs').querySelectorAll('[data-p]').forEach(b=>{const id=b.dataset.p,c=b.firstChild;b.children[1].textContent=nameOf(id);if(has(id))blit(c,pics[id].img,8);else{const x=c.getContext('2d');x.font='400 26px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#8A8198';x.fillText('빈칸',110,90)}});
     const n=ALL.filter(has).length;$('zipAll').disabled=!n;$('zipAll').textContent='그림 '+n+'장 모두 저장'}
   document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===Q.tool));document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.key===k));document.querySelectorAll('.openAi').forEach(a=>{a.href=T.url;a.textContent=T.name+' 열기'});
@@ -99,14 +102,15 @@ function paintBring(){const key=cur(),o=pics[key];$('bring'+step).appendChild($(
 /* ===== 누르기 ===== */
 function go(n){setTool(null);parts=null;step=n;paint();const r=$('steps').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('steps').scrollIntoView({block:'start'})}
 seg('steps',b=>go(+b.dataset.s));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
-const next=(L,was)=>{const c=L.filter(x=>x!==was);return c[Math.floor(Math.random()*c.length)]};
-$('blanks').addEventListener('input',e=>{Q.f[e.target.dataset.f]=e.target.value;paint()});
-$('blanks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=P.FIELDS.find(f=>f.id===b.dataset.f);Q.f[f.id]=next(f.ex,Q.f[f.id]);paint()});
-$('clear').addEventListener('click',()=>{P.FIELDS.forEach(f=>Q.f[f.id]='');paint();$('q-who').focus()});
-$('mrows').addEventListener('input',e=>{Q.m[e.target.dataset.i][e.target.dataset.c]=e.target.value;paint()});
+$('blanks').addEventListener('input',e=>{Q.f[e.target.closest('.qa').dataset.f].own=e.target.value;paint()});
+$('blanks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.qa').dataset.f;if(b.dataset.g){P.toggle(Q,id,+b.dataset.g,+b.dataset.x);paint();return}
+  if(b.classList.contains('nextq')){open=P.FIELDS[P.FIELDS.findIndex(f=>f.id===id)+1].id;paint();const h=$('blanks').querySelector('.open .qh');h.focus({preventScroll:true});const y=h.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)h.scrollIntoView({block:'start'})}else{open=open===id?'':id;paint()}});
+$('pdice').addEventListener('click',()=>{P.dice(Q);paint()});$('clear').addEventListener('click',()=>{P.clear(Q);open='who';paint()});
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!P.toggleMove(Q,b.dataset.m)){toast('한 번에 '+P.MAX+'개까지 받아요. 하나를 빼고 골라요');return}paint()});
+$('mown').addEventListener('input',e=>{if(!Q.mown.trim()&&e.target.value.trim()&&moves().length>=P.MAX){Q.m.pop()}Q.mown=e.target.value;paint()});
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{Q.tool=b.dataset.tool;paint()}));document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{Q.key=+b.dataset.key;paint()}));
-$('copy').addEventListener('click',async()=>{const f=P.FIELDS.find(f=>f.must&&!Q.f[f.id].trim());if(f){toast("'"+f.q+"' 칸을 먼저 채워요");$('q-'+f.id).focus();return}await copyT($('ask').textContent);toast('프롬프트를 복사했어요')});
-$('mcopy').addEventListener('click',async()=>{if(!moves().length){toast('동작을 하나라도 써요');return}if(Q.tool==='canva'&&!Q.f.who.trim()){toast("1번의 '누구인가요?'를 먼저 채워요");return}await copyT($('mask').textContent);toast('프롬프트를 복사했어요')});
+$('copy').addEventListener('click',async()=>{const f=P.FIELDS.find(f=>f.must&&!P.v(Q,f.id));if(f){open=f.id;paint();toast("'"+f.q+"'부터 골라요");$('blanks').querySelector('.open').scrollIntoView({block:'center'});return}await copyT($('ask').textContent);toast('프롬프트를 복사했어요')});
+$('mcopy').addEventListener('click',async()=>{if(!moves().length){toast('동작을 하나라도 골라요');return}if(Q.tool==='canva'&&!P.v(Q,'who')){toast("1번의 '누구인가요?'를 먼저 골라요");return}await copyT($('mask').textContent);toast('프롬프트를 복사했어요')});
 $('outs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){saveOne(b.dataset.d);return}pick=pick===b.dataset.p?'sheet':b.dataset.p;setTool(null);parts=null;paint()});
 $('sample').addEventListener('click',()=>load(step===2?'assets/sample-one.webp':'assets/sample-moves.webp'));
 $('baseGet').addEventListener('click',()=>saveOne('base'));

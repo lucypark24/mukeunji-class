@@ -36,13 +36,13 @@
 </header>
 
 <main class="wrap" id="ai">
-  <nav class="steps" id="steps" aria-label="만드는 순서"><button type="button" data-s="1"><b>1</b>프롬프트 쓰기</button><button type="button" data-s="2"><b>2</b>그림 넣고 저장하기</button><button type="button" data-s="3"><b>3</b>다른 동작 만들기</button></nav>
+  <nav class="steps" id="steps" aria-label="만드는 순서"><button type="button" data-s="1"><b>1</b>프롬프트 만들기</button><button type="button" data-s="2"><b>2</b>그림 넣고 저장하기</button><button type="button" data-s="3"><b>3</b>다른 동작 만들기</button></nav>
 
   <section class="pane" id="st1">
-    <h2>나만의 게임 캐릭터를 글로 써요</h2>
-    <p class="lead">빈칸을 채우면 AI에게 보낼 프롬프트가 완성돼요. '멋진 캐릭터'보다 '빨간 망토를 두른 붕어빵'처럼 눈에 보이게 쓸수록 좋아요.</p>
+    <h2>나만의 게임 캐릭터를 설명해요</h2>
+    <p class="lead">답을 누르면 AI에게 보낼 프롬프트가 저절로 써져요.</p>
     <div class="two">
-      <div><div id="blanks"></div><button type="button" class="link" id="clear">모두 지우고 새로 쓰기</button></div>
+      <div><div id="blanks"></div><div class="foot"><button type="button" id="pdice">아무거나 뽑기</button><button type="button" id="clear">처음부터</button></div></div>
       <div class="stick">
         <h3>내 프롬프트</h3>
         <div class="seg fit" role="group" aria-label="AI 고르기"><button type="button" data-tool="gemini">제미나이</button><button type="button" data-tool="canva">캔바 매직 미디어</button></div>
@@ -94,10 +94,11 @@
 
   <section class="pane" id="st3" hidden>
     <h2>걷고 뛰는 동작도 프롬프트로 받아요</h2>
-    <p class="lead">동작을 내 말로 고쳐 써요. AI가 한 장에 나란히 그려 주면 앱이 한 명씩 잘라 줘요.</p>
+    <p class="lead">받고 싶은 동작을 4개까지 골라요. AI가 한 장에 나란히 그려 주면 앱이 한 명씩 잘라 줘요.</p>
     <div class="two">
       <div>
-        <div id="mrows"></div>
+        <div class="chips mv" id="mchips"></div>
+        <input id="mown" maxlength="40" placeholder="직접 쓰기  예: 낚시하는 모습" aria-label="동작 직접 쓰기" autocomplete="off">
         <div class="seg fit" role="group" aria-label="AI 고르기"><button type="button" data-tool="gemini">제미나이</button><button type="button" data-tool="canva">캔바 매직 미디어</button></div>
         <pre class="ask" id="mask"></pre>
         <div class="airow"><button type="button" class="mid" id="mcopy">프롬프트 복사</button><a class="mid open openAi" target="_blank" rel="noopener"></a><button type="button" class="link" id="baseGet">캐릭터 그림 내려받기</button></div>
