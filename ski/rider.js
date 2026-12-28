@@ -1,4 +1,4 @@
-/* 한 사람 몫: 코스, 주인공, 눈가루, 카메라 시점, 규칙. 둘이 탈 때는 두 개를 만들어 화면을 나눠 그려요. */
+/* 타는 사람: 코스, 주인공, 눈가루, 카메라 시점, 규칙 */
 import * as T from './vendor/three.min.js';
 import { World, LENGTH, cx, base, heading, pitch, makeCourse } from './world.js';
 import * as mk from './skier.js';
@@ -10,8 +10,8 @@ const MAKE = { mk, dr };
 
 export class Rider {
   /* ui: { cheer(글), tip(종류), arrive() } */
-  constructor(index, ui) {
-    this.index = index; this.ui = ui; this.state = 'demo'; this.char = 'dr'; this.look = new T.Vector3(); this.cam = new T.Vector3(); this.camU = 0; this.shake = 0; this.clock = 0;
+  constructor(ui) {
+    this.ui = ui; this.state = 'demo'; this.char = 'dr'; this.look = new T.Vector3(); this.cam = new T.Vector3(); this.camU = 0; this.shake = 0; this.clock = 0;
     this.input = { keys: new Set(), src: 'key', mouse: 0, jump: false, tuckUntil: 0, downAt: 0, held: false };
     this.items = []; this.trail = []; this.tuck = false;
     const scene = this.scene = new T.Scene(); scene.fog = new T.Fog('#cfe3f8', 70, 235);
@@ -32,10 +32,9 @@ export class Rider {
     if (!this.skiers[name]) { this.skiers[name] = MAKE[name].createSkier(); this.scene.add(this.skiers[name].group); }
     return this.skiers[name];
   }
-  /* friend: 첫 화면에서 나란히 보여 줄 친구 */
-  setChar(name, friend) {
-    this.char = name; this.friend = friend || null; this.skier(name); if (friend) this.skier(friend);
-    for (const [n, s] of Object.entries(this.skiers)) s.group.visible = n === name || n === friend;
+  setChar(name) {
+    this.char = name; this.skier(name);
+    for (const [n, s] of Object.entries(this.skiers)) s.group.visible = n === name;
   }
 
   reset(seed) {
@@ -138,14 +137,14 @@ export class Rider {
   hint(k) { if (!this.tips.has(k)) { this.tips.add(k); this.ui.tip(k); } }
 
   /* ---------- 그리기 준비 ---------- */
-  place(skier, u, dt) {
-    const g = skier.group; g.position.set(cx(this.s) + u, base(this.s) + this.h, -this.s); g.rotation.set(pitch(this.s) * (this.air ? 0.4 : 1), heading(this.s), 0, 'YXZ');
+  place(skier, dt) {
+    const g = skier.group; g.position.set(cx(this.s) + this.u, base(this.s) + this.h, -this.s); g.rotation.set(pitch(this.s) * (this.air ? 0.4 : 1), heading(this.s), 0, 'YXZ');
     const b = this.sense, arms = b && this.state !== 'demo' && b.pts ? b.arms : null;
     skier.update({ lean: clamp(this.uv / 9, -1, 1), tuck: this.tuck, air: this.air, crash: this.crash, speed: this.speed, arms, cheer: this.state === 'end', h: this.h }, dt);
   }
   draw(dt) {
     this.clock += dt; const demo = this.state === 'demo', { cam, look, camera } = this;
-    this.place(this.skier(this.char), this.u - (this.friend ? 1.1 : 0), dt); if (this.friend) this.place(this.skier(this.friend), this.u + 1.1, dt);
+    this.place(this.skier(this.char), dt);
     this.camU += (this.u * (demo ? 0.95 : 0.72) - this.camU) * (1 - Math.exp(-dt * 6));
     const tall = camera.aspect < 1 ? 1.5 : 1, bs = this.s - 6.6 * tall;
     cam.set(cx(bs) + this.camU, base(bs) + 3.1 * tall + this.h * 0.35, -bs);
@@ -157,7 +156,7 @@ export class Rider {
     this.world.update(this.s, this.clock, camera.position);
 
     const t = this.trailGeo.attributes.position; let k = 0;
-    for (let i = 0; i < this.TR; i++) { const q = this.friend ? null : this.trail[Math.min(i, this.trail.length - 1)]; for (const o of [-0.26, -0.13, 0.13, 0.26]) { if (!q) t.setXYZ(k++, 0, -999, 0); else t.setXYZ(k++, cx(q.s) + q.u + (q.up ? 0 : o), base(q.s) + (q.up ? -0.5 : 0.035), -q.s); } }
+    for (let i = 0; i < this.TR; i++) { const q = this.trail[Math.min(i, this.trail.length - 1)]; for (const o of [-0.26, -0.13, 0.13, 0.26]) { if (!q) t.setXYZ(k++, 0, -999, 0); else t.setXYZ(k++, cx(q.s) + q.u + (q.up ? 0 : o), base(q.s) + (q.up ? -0.5 : 0.035), -q.s); } }
     t.needsUpdate = true;
     const a = this.spray.geometry.attributes.position; this.bits.forEach((b, i) => { if (b.life > 0) { b.life -= dt; b.vy -= 8 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; a.setXYZ(i, b.x, b.life > 0 ? b.y : -9999, b.z); } }); a.needsUpdate = true;
     const f = this.flakes.geometry.attributes.position, wrap = (v, c, r) => ((v - c + r / 2) % r + r) % r + c - r / 2;

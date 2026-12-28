@@ -3,9 +3,9 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const NOSE = 0, LS = 11, RS = 12, LE = 13, RE = 14, LW = 15, RW = 16, LH = 23, RH = 24;
 export const BONES = [[LS, RS], [LS, LE], [LE, LW], [RS, RE], [RE, RW], [LS, LH], [RS, RH], [LH, RH]];
 
-/* 카메라에 보이는 사람 하나 */
+/* 카메라 앞에 선 사람 */
 export class Body {
-  constructor() { this.aspect = 4 / 3; this.spot = 0.5; this.reset(); }
+  constructor() { this.aspect = 4 / 3; this.reset(); }
 
   reset() {
     this.base = null;      // 바로 섰을 때의 자리
@@ -70,12 +70,12 @@ export class Body {
   /* 서 있는 곳이 알맞은지 알려 줘요 */
   placing() {
     if (!this.pts || !this.body) return 'none';
-    if (this.body.w > (this.spot === 0.5 ? 0.52 : 0.4)) return 'near';
+    if (this.body.w > 0.52) return 'near';
     if (this.body.w < 0.07) return 'far';
     if (this.pts[NOSE][1] < 0.06) return 'top';
     if (this.body.y > 0.8) return 'low';
     const mid = this.body.x / this.aspect;
-    if (Math.abs(mid - this.spot) > (this.spot === 0.5 ? 0.2 : 0.17)) return 'side';
+    if (Math.abs(mid - 0.5) > 0.2) return 'side';
     return 'ok';
   }
 
@@ -90,29 +90,9 @@ export class Body {
 /* 카메라와 인식 일꾼 */
 export class Motion {
   constructor(video) {
-    this.video = video; this.aspect = 4 / 3; this.people = 1; this.bodies = [new Body(), new Body()];
+    this.video = video; this.aspect = 4 / 3; this.me = new Body();
     this.onprogress = () => {}; this.onframe = () => {}; this.running = false;
   }
-  get active() { return this.bodies.slice(0, this.people); }
-
-  setPeople(n) {
-    this.people = n; this.bodies.forEach((b, i) => { b.reset(); b.spot = n === 1 ? 0.5 : i ? 0.74 : 0.26; });
-    if (this.worker) this.worker.postMessage({ people: n });
-  }
-
-  /* 둘일 때는 화면 왼쪽 사람이 첫째. 한 명만 보이면 서 있던 자리로 누구인지 정해요. */
-  share(list, time) {
-    const seen = list.filter(p => p[LS][2] > 0.5 && p[RS][2] > 0.5).map(p => ({ p, x: 1 - (p[LS][0] + p[RS][0]) / 2 })).sort((a, b) => a.x - b.x);
-    if (this.people === 1) this.bodies[0].read(seen[0] && seen[0].p, time, this.aspect);
-    else {
-      const at = i => { const b = this.bodies[i]; return b.base ? b.base.x / this.aspect : b.spot; };
-      let a = seen[0], b = seen[1];
-      if (a && !b && Math.abs(a.x - at(1)) < Math.abs(a.x - at(0))) { b = a; a = null; }
-      this.bodies[0].read(a && a.p, time, this.aspect); this.bodies[1].read(b && b.p, time, this.aspect);
-    }
-    this.onframe(this);
-  }
-
   /* 카메라와 인식 파일을 같이 준비해요. 실패하면 이유 이름을 던져요. */
   async start() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.Worker || !window.createImageBitmap) throw new Error('unsupported');
@@ -133,9 +113,9 @@ export class Motion {
       w.onmessage = e => {
         const m = e.data;
         if (m.type === 'progress') this.onprogress(m.value);
-        else if (m.type === 'ready') { this.worker = w; w.postMessage({ people: this.people }); ok(); }
+        else if (m.type === 'ready') { this.worker = w; ok(); }
         else if (m.type === 'error') { w.terminate(); no(new Error('load')); }
-        else if (m.type === 'pose') { this.busy = false; if (this.running) this.share(m.people, m.time); }
+        else if (m.type === 'pose') { this.busy = false; if (this.running) { this.me.read(m.person, m.time, this.aspect); this.onframe(this); } }
       };
       w.onerror = () => { w.terminate(); no(new Error('load')); };
     });

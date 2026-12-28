@@ -69,10 +69,9 @@ kbd{display:inline-grid;place-items:center;min-width:44px;height:42px;padding:0 
 body[data-view=play] #hud{display:flex}
 #hud .time,.score b,.total b{font-family:"Noto Sans KR",sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
 #hud .time,.score b{-webkit-text-stroke:7px var(--plum);paint-order:stroke fill}
-#lanes{position:fixed;inset:0;z-index:3;display:none;pointer-events:none;color:#fff}
-body[data-view=play] #lanes{display:flex}
-.lane{position:relative;flex:1}.lane+.lane{display:none}
-.score{position:absolute;left:24px;top:16px;line-height:1}.score b{font-size:50px}
+.score,.cheer,.tip{position:fixed;z-index:3;display:none;pointer-events:none;color:#fff}
+body[data-view=play] :is(.score,.cheer,.tip){display:block}
+.score{left:24px;top:16px;line-height:1}.score b{font-size:50px}
 .score span{position:absolute;left:4px;top:56px;font-size:22px;white-space:nowrap;color:var(--yel);-webkit-text-stroke:5px var(--plum);paint-order:stroke fill}
 .way{flex:1;height:12px;border-radius:9px;background:rgba(74,47,160,.35);position:relative}
 .way i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--yel);width:0}
@@ -80,12 +79,11 @@ body[data-view=play] #lanes{display:flex}
 #pip{position:fixed;z-index:3;right:20px;bottom:20px;width:clamp(150px,17vw,250px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#2d2350;border:4px solid #fff;display:none}
 body.camera[data-view=play] #pip,body.camera[data-view=result] #pip{display:block}
 #pip canvas{width:100%;height:100%;display:block}
-.tags{position:absolute;left:0;right:0;bottom:0;display:flex}.tags span{flex:1;text-align:center;font-weight:900;font-size:18px;color:var(--ink);background:var(--yel);line-height:1.7}.tags span:empty{visibility:hidden}
-body:not(.duo) #tag1{display:none}
-.cheer{position:absolute;left:0;right:0;top:21%;text-align:center;font-size:clamp(34px,5.4vw,70px);color:#fff;-webkit-text-stroke:10px var(--plum);paint-order:stroke fill;pointer-events:none;opacity:0}
+#tag{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:900;font-size:18px;color:var(--ink);background:var(--yel);line-height:1.7}#tag:empty{display:none}
+.cheer{left:0;right:0;top:21%;text-align:center;font-size:clamp(34px,5.4vw,70px);-webkit-text-stroke:10px var(--plum);paint-order:stroke fill;opacity:0}
 .cheer.on{animation:cheer 1s both}
 @keyframes cheer{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.08)}28%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
-.tip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:var(--plum);color:#fff;font-weight:700;font-size:clamp(18px,2vw,24px);padding:10px 24px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:56vw}
+.tip{left:50%;bottom:26px;transform:translateX(-50%);background:var(--plum);font-weight:700;font-size:clamp(18px,2vw,24px);padding:10px 24px;border-radius:14px;opacity:0;transition:opacity .25s;text-align:center;max-width:56vw}
 .tip.on{opacity:1}
 #count{position:fixed;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;font-size:clamp(120px,24vw,260px);line-height:1;color:var(--yel);-webkit-text-stroke:18px var(--plum);paint-order:stroke fill}
 #count span{animation:cheer 1s both}
@@ -127,30 +125,10 @@ body[data-view=home] .mk-home{display:block}
 body[data-view=cam] #btnFull,body[data-view=cam] #btnSound{display:none}
 
 /* 누가 탈까요 */
-.who{display:flex;gap:4px;padding:5px;border-radius:16px;background:rgba(255,255,255,.18);width:max-content;max-width:100%}
-.who button{padding:9px 20px 10px;border-radius:12px;font-weight:900;font-size:clamp(17px,1.5vw,22px);color:#fff}
-.who button:hover{background:rgba(255,255,255,.16)}
+.who{display:flex;gap:12px;flex-wrap:wrap}
+.who button{display:flex;align-items:center;gap:10px;padding:8px 22px 8px 12px;border-radius:18px;background:rgba(255,255,255,.2);font-weight:900;font-size:clamp(19px,1.7vw,24px);color:#fff;transition:background .15s}
+.who img{width:62px;height:62px;object-fit:contain}
+.who button:hover{background:rgba(255,255,255,.32)}
 .who button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
-@media(max-width:700px){.who button{padding:9px 13px 10px}}
-
-/* 둘이 겨루기 */
-.two{display:none!important}
-body.duo .one{display:none!important}
-body.duo table.two{display:table!important}body.duo g.two{display:inline!important}body.duo div.two{display:block!important}
-body.duo.touchy p.two{display:block!important}
-body.duo .lane+.lane{display:block;border-left:6px solid #fff}
-body.duo .score{top:70px}
-body.duo #hud{padding-left:24px}
-body.duo .cheer{font-size:clamp(30px,4vw,56px)}
-body.duo .tip{max-width:44vw;width:max-content;font-size:clamp(16px,1.6vw,21px)}
-body.duo #pip{right:auto;left:50%;transform:translateX(-50%);bottom:14px}
-body.duo.camera .tip{bottom:calc(30px + clamp(112px,12.8vw,188px))}
-#dot1{display:none;background:var(--lav)!important}body.duo #dot1{display:block}body.duo #dot0{background:#2f9bd0}body.duo #wayBar{display:none}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.pair>div{border-radius:20px;background:#eceffc;padding:18px;text-align:center}
-.pair>div.win{background:var(--yel)}
-.pair img{height:clamp(90px,18vh,150px)}
-.pair h3{font-size:22px;font-weight:900}
-.pair .total b{font-size:clamp(44px,6vw,70px)}
-.pair .line{font-size:16px}
-@media(max-width:700px){body.duo .score{top:112px;left:12px}}
+@media(max-width:700px){.who button{flex:1;padding:8px 10px;gap:6px;justify-content:center;font-size:18px;white-space:nowrap}.who img{width:46px;height:46px}}
+@media(max-height:560px){.who img{width:38px;height:38px}}
