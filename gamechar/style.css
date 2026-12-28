@@ -89,10 +89,17 @@ button:disabled{opacity:.42;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.chips span{font-weight:700;font-size:15px}
 .warn{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFE3DA;color:#9B2C0F;font-weight:700}
 .fld{display:block;font-weight:700;margin-bottom:6px}
-#ask{white-space:pre-wrap;font:400 15.5px/1.6 "Noto Sans KR",sans-serif;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin:0 0 12px}
+#ask,#mask{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15.5px/1.6 "Noto Sans KR",sans-serif;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin:0 0 12px}
 .airow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.airow a{color:var(--sea);font-weight:700;padding:9px 6px}
 
+.plan button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 14px;max-width:170px}.plan small{font:500 13px/1.25 "Noto Sans KR",sans-serif;opacity:.72;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chips.opts button{flex:none;min-height:0;padding:9px 15px;font:700 16px/1.3 "Noto Sans KR",sans-serif;border-width:2px;border-radius:12px}
+.foot.slim{margin-top:12px;padding-top:0;border:0}#pdice{background:var(--sun)}
+.seg.fit{display:inline-flex;margin-bottom:12px}.seg.fit button{padding:9px 18px;font-size:16px}
+.airow .open{background:#fff;color:var(--ink);text-decoration:none;display:inline-block}
+.link{border:0;background:none;color:var(--sea);font-weight:700;text-decoration:underline;padding:8px 14px}
+.mini{list-style:none;margin:14px 0;padding:0;display:grid;gap:7px}.mini li{display:flex;gap:9px;align-items:flex-start}.mini b{flex:none;width:25px;height:25px;border-radius:50%;background:var(--sun2);display:grid;place-items:center;font:400 15px/1 "Jua",sans-serif}
+.lead{margin:0 0 6px}#cutCard{margin-top:16px}
 .how{margin-top:40px}
 .howh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:14px}.howh h2{font-size:27px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -113,6 +120,7 @@ button:disabled{opacity:.42;cursor:default}
   .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -8px 12px;padding:2px 8px 6px}
   .right{padding:14px 12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grid canvas{height:88px}
   .cutrow{grid-template-columns:1fr}
+  body.own .stage{position:relative;top:0;order:4}body.own .say{order:5}body.own .moves{order:6}body.own .save{order:7}
 }
 @media(max-width:520px){.how ol{grid-template-columns:1fr}.how li{display:flex;gap:4px;align-items:flex-start}.how li>b{flex:none;margin:0 8px 0 0}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}

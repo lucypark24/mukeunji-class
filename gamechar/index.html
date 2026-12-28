@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>뚝딱! 게임 캐릭터 공작소</title>
-<meta name="description" content="게임에 쓸 캐릭터를 꾸미고, 걷기·점프 동작까지 배경이 투명한 PNG로 저장해서 엔트리와 스크래치에 올려요.">
+<meta name="description" content="캔바·제미나이로 게임 캐릭터를 그리고, 걷기·점프 동작까지 배경이 투명한 PNG로 저장해서 엔트리와 스크래치에 올려요.">
 <!-- 링크 미리보기: 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MUKEUNJI 수업">
 <meta property="og:title" content="뚝딱! 게임 캐릭터 공작소">
-<meta property="og:description" content="게임에 쓸 캐릭터를 꾸미고, 걷기·점프 동작까지 배경이 투명한 PNG로 저장해요.">
+<meta property="og:description" content="캔바·제미나이로 게임 캐릭터를 그리고, 걷기·점프 동작까지 배경이 투명한 PNG로 저장해요.">
 <meta property="og:image" content="https://mukeunji-class.vercel.app/gamechar/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,14 +22,14 @@
 <link rel="stylesheet" href="../assets/copyright.css">
 <script defer src="../assets/analytics.js"></script>
 </head>
-<body>
+<body class="own">
 <header class="top">
   <div class="wrap">
     <img class="host" src="assets/maker.webp" alt="">
-    <div class="ttl"><h1>뚝딱! 게임 캐릭터 공작소</h1><p>캐릭터를 꾸미고, 배경이 투명한 PNG로 저장해서 내 게임에 올려요.</p></div>
+    <div class="ttl"><h1>뚝딱! 게임 캐릭터 공작소</h1><p>캔바와 제미나이로 그린 캐릭터를 배경이 투명한 PNG로 만들어 내 게임에 올려요.</p></div>
     <div class="modes" role="tablist" aria-label="만드는 방법">
-      <button type="button" role="tab" data-mode="make" aria-selected="true">직접 꾸미기</button>
-      <button type="button" role="tab" data-mode="own" aria-selected="false">내 그림으로</button>
+      <button type="button" role="tab" data-mode="own" aria-selected="true">AI로 만들기</button>
+      <button type="button" role="tab" data-mode="make" aria-selected="false">조립해서 만들기</button>
     </div>
     <a class="hidelogo" href="../" aria-label="MUKEUNJI"><img src="../assets/logo-mini.webp" alt=""></a>
   </div>
@@ -39,7 +39,7 @@
   <section class="left" aria-label="내 캐릭터">
     <div class="stage" id="stage" data-bg="clear">
       <canvas id="view" width="960" height="720" aria-label="내 캐릭터 미리 보기"></canvas>
-      <p class="empty" id="empty" hidden>오른쪽에서 그림을 넣으면 여기에 나타나요.</p>
+      <p class="empty" id="empty" hidden>AI가 그린 그림을 3번에 넣으면<br>여기에서 움직여요.</p>
       <div class="bgs" id="bgs" role="group" aria-label="바탕 바꿔 보기">
         <button type="button" data-bg="clear" aria-pressed="true">투명</button><button type="button" data-bg="light" aria-pressed="false">밝게</button><button type="button" data-bg="night" aria-pressed="false">어둡게</button>
       </div>
@@ -61,41 +61,55 @@
   </section>
 
   <section class="right">
-    <div id="makePane">
+    <div id="makePane" hidden>
       <div class="tabs" id="tabs" role="tablist" aria-label="꾸밀 곳"></div>
       <div class="cols" id="cols"></div>
       <div class="grid" id="grid"></div>
       <div class="foot"><button type="button" id="undo" disabled>되돌리기</button><button type="button" id="dice">아무거나 뽑기</button><button type="button" id="reset">처음부터</button></div>
     </div>
 
-    <div id="ownPane" hidden>
+    <div id="ownPane">
       <div class="card">
-        <h2><b>1</b>그림 넣기</h2>
-        <div class="drop" id="drop"><p>여기에 그림을 끌어다 놓거나 붙여 넣어요 (Ctrl + V)</p><button type="button" class="mid" id="pick">그림 파일 고르기</button><input type="file" id="file" accept="image/*" hidden></div>
-        <p class="tiny">그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
-      </div>
-      <div class="card" id="cutCard" hidden>
-        <h2><b>2</b>배경 지우기</h2>
-        <div class="cutrow">
-          <div class="cutbox"><canvas id="cut" aria-label="배경을 지운 그림"></canvas></div>
-          <div class="cuttools">
-            <label class="rng">배경 지우기 세기<input type="range" id="tol" min="0" max="100" value="36"></label>
-            <div class="chips" id="tools"><button type="button" data-t="poke" aria-pressed="false">콕 눌러 지우기</button><button type="button" data-t="erase" aria-pressed="false">지우개</button><button type="button" data-a="solo">큰 그림만 남기기</button></div>
-            <label class="rng" id="erRow" hidden>지우개 크기<input type="range" id="er" min="8" max="90" value="30"></label>
-            <p class="tiny" id="toolSay"></p>
-            <div class="chips"><button type="button" id="cutUndo" disabled>되돌리기</button></div>
-          </div>
-        </div>
-        <p class="warn" id="warn" hidden>배경이 아직 남아 있어요. 세기를 올리거나 '콕 눌러 지우기'로 배경을 눌러요.</p>
+        <h2><b>1</b>캐릭터 설계하기</h2>
+        <div class="tabs plan" id="ptabs" role="tablist" aria-label="정할 것"></div>
+        <div class="chips opts" id="popts"></div>
+        <input id="pown" maxlength="40" aria-label="직접 쓰기" autocomplete="off">
+        <div class="foot slim"><button type="button" id="pdice">아무거나 뽑기</button><button type="button" id="preset">모두 지우기</button></div>
       </div>
       <div class="card">
-        <h2>그림이 없다면 AI에게 부탁해요</h2>
-        <label class="fld" for="want">어떤 캐릭터인가요?</label>
-        <textarea id="want" rows="2" maxlength="200" placeholder="예: 빨간 망토를 두른 용감한 다람쥐 기사, 손에 나뭇잎 방패"></textarea>
-        <div class="chips" id="keyc"><span>배경 색</span><button type="button" data-v="0" aria-pressed="true">연두색</button><button type="button" data-v="1" aria-pressed="false">분홍색 (초록 캐릭터일 때)</button></div>
+        <h2><b>2</b>AI에게 그려 달라고 하기</h2>
+        <div class="seg fit" id="tool" role="group" aria-label="AI 고르기"><button type="button" data-v="gemini">제미나이</button><button type="button" data-v="canva">캔바 매직 미디어</button></div>
         <pre id="ask"></pre>
-        <div class="airow"><button type="button" class="mid" id="copy">부탁하는 글 복사</button><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이 열기</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT 열기</a></div>
-        <p class="tiny">AI에게 '투명 배경'이라고 하면 바둑판무늬를 그림으로 그려 버릴 때가 있어요. 한 가지 색으로 받아서 여기에서 지우는 게 깨끗해요.</p>
+        <div class="airow"><button type="button" class="mid" id="copy">주문서 복사</button><a class="mid open" id="openAi" target="_blank" rel="noopener"></a></div>
+        <ol class="mini" id="aiHow"></ol>
+        <div class="chips" id="keyc"><span>배경 색</span><button type="button" data-v="0">연두색</button><button type="button" data-v="1">분홍색</button></div>
+        <p class="tiny">AI는 투명한 배경 대신 바둑판무늬를 그려 버릴 때가 많아요. 한 가지 색으로 받아서 3번에서 지우면 진짜로 투명해져요. 초록색 캐릭터는 분홍색 배경으로 받아요.</p>
+      </div>
+      <div class="card" id="bring">
+        <h2><b>3</b>그림 넣고 배경 지우기</h2>
+        <div class="drop" id="drop"><p id="dropSay"></p><button type="button" class="mid" id="pick">그림 파일 고르기</button><button type="button" class="link" id="sample">연습용 그림 넣어 보기</button><input type="file" id="file" accept="image/*" hidden></div>
+        <p class="tiny">끌어다 놓거나 Ctrl + V로 붙여 넣어도 돼요. 그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
+        <div id="cutCard" hidden>
+          <div class="cutrow">
+            <div class="cutbox"><canvas id="cut" aria-label="배경을 지운 그림"></canvas></div>
+            <div class="cuttools">
+              <label class="rng">배경 지우기 세기<input type="range" id="tol" min="0" max="100" value="36"></label>
+              <div class="chips" id="tools"><button type="button" data-t="poke" aria-pressed="false">콕 눌러 지우기</button><button type="button" data-t="erase" aria-pressed="false">지우개</button><button type="button" data-a="solo">큰 그림만 남기기</button></div>
+              <label class="rng" id="erRow" hidden>지우개 크기<input type="range" id="er" min="8" max="90" value="30"></label>
+              <p class="tiny" id="toolSay"></p>
+              <div class="chips"><button type="button" id="cutUndo" disabled>되돌리기</button><button type="button" id="cutOut">그림 빼기</button></div>
+            </div>
+          </div>
+          <p class="warn" id="warn" hidden>배경이 아직 남아 있어요. 세기를 올리거나 '콕 눌러 지우기'로 배경을 눌러요.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2><b>4</b>동작 그림 더하기</h2>
+        <p class="lead">그림이 한 장이어도 앱이 기울이고 늘여서 동작 7개를 만들어 줘요. 동작을 AI에게 하나씩 받아 넣으면 더 진짜처럼 움직여요.</p>
+        <div class="chips" id="mchips" role="group" aria-label="그려 달라고 할 동작"></div>
+        <pre id="mask"></pre>
+        <div class="airow"><button type="button" class="mid" id="mcopy">동작 주문서 복사</button><button type="button" class="mid open" id="mpick"></button></div>
+        <p class="tiny" id="mnote"></p>
       </div>
     </div>
   </section>
@@ -125,6 +139,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="rig.js"></script>
 <script src="cut.js"></script>
+<script src="plan.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
