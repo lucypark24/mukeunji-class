@@ -20,6 +20,9 @@
 | `gamechar/` | 뚝딱! 게임 캐릭터 공작소 (AI로 만들기: 캐릭터 설계 → 제미나이·캔바 매직 미디어 주문서 (동작 4개를 한 장에) → 배경 지우고 한 명씩 자동으로 자르기 → 나머지 동작 더하기 → 배경이 투명한 PNG로 저장해 엔트리·스크래치에 올리기. 설계 예시와 주문서 글은 `plan.js`, 배경 지우기는 `cut.js`. 조립해서 만들기: AI 없이 `rig.js`가 캔버스로 그림) | `/gamechar/` |
 | `mouse/` | 마우스도령의 마우스 학당 (코딩장금이와 짝인 마우스도령 캐릭터, 10단계 마우스 연습: 살펴보기·클릭·웹 페이지 미션·두 번 클릭·오른쪽 클릭·도령 색칠하기·끌어서 놓기·휠·길 따라가기·과거 시험. 기록은 그 컴퓨터 localStorage에만) | `/mouse/` |
 | `gwageo/` | 코딩장금이 과거시험 (방 번호·QR로 함께 푸는 도전 골든벨·OX 퀴즈·숫자만큼 모여라(문제의 답이 모일 인원), 탈락 또는 점수 방식 / 칠판 하나로. draw와 같은 Firebase rooms/{4자리}) | `/gwageo/` |
+| `motion/` | 인공지능 모션게임 (카메라 몸짓 게임을 모아 고르는 화면. 새 모션게임은 여기에 `.game` 칸으로 더함. 지금은 `ski/`, `snow/`) | `/motion/` |
+| `snow/` | 펑펑 눈싸움 (묵은지·마우스도령 고르고, 카메라 / 마우스·키보드 고르기. 컴퓨터 상대와 세 판. `game.js` 흐름·조작, `match.js` 규칙과 판마다 상대 세기(`rounds`), `dolls.js` 3D 캐릭터, `yard.js` 한옥 마당, `throw-body.js` 던지기 몸짓. 자세 인식과 three.js는 `ski/motion.js`, `ski/pose-worker.js`, `ski/vendor/`를 같이 씀) | `/snow/` |
+| `ski/` | 쌩쌩 스키 (마우스도령·묵은지 고르고, 카메라 / 마우스·키보드 고르기. 카메라는 MediaPipe 자세 인식으로 기울이기·점프(두 팔 번쩍)·숙이기를 읽고, 영상은 저장·전송하지 않음. 코스는 날짜마다 하나라 같은 날은 모두 같은 코스. `game.js` 흐름·조작, `rider.js` 규칙·그리기, `world.js` 코스, `skier-dr.js` 마우스도령(그림 6장), `skier.js` 3D 묵은지, `motion.js`+`pose-worker.js` 몸짓 읽기, `vendor/`는 three.js 0.188.0과 MediaPipe tasks-vision 1.5.0) | `/ski/` |
 | (외부 링크) | 칠판 게임 | https://xn--9u5b9hn2ofmf.com/ (전자칠판.com) |
 
 ## 공용 장식 아이콘 (`assets/icons/`)
