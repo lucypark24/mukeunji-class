@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a2fa0">
+<title>인공지능 모션게임</title>
+<meta name="description" content="인공지능이 카메라로 몸을 알아보고, 움직이는 대로 게임이 되는 모션게임 모음">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2350;--plum:#4a2fa0;--yel:#ffd24a;--coral:#ff6b4a;--snow:#f7f9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--plum);color:#fff;font:500 18px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,.go{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+main{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:40px 5vw 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(46px,6vw,84px);line-height:1.04;letter-spacing:-.01em}
+.lead{margin-top:16px;font-size:clamp(18px,1.6vw,21px);max-width:22em}
+/* 카메라가 본 몸 */
+.seen{width:min(100%,250px);margin-bottom:22px;display:block}
+.seen .body{transform-origin:120px 190px;animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+/* 게임 */
+.games{display:grid;gap:24px}
+@media(min-width:861px){
+  main:has(.game+.game){grid-template-columns:1fr;align-content:center;gap:28px}
+  main:has(.game+.game) header{display:grid;grid-template-columns:auto 1fr;column-gap:32px;align-items:center}
+  main:has(.game+.game) .seen{width:170px;margin:0;grid-row:1/3}
+  main:has(.game+.game) h1{align-self:end;font-size:clamp(46px,5vw,68px)}main:has(.game+.game) h1 br{display:none}
+  main:has(.game+.game) .lead{align-self:start;margin-top:8px;max-width:none}
+  main:has(.game+.game) .games{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+}
+.game{display:block;border-radius:28px;overflow:hidden;background:var(--snow);color:var(--ink);text-decoration:none;transition:transform .18s}
+.game:hover{transform:translateY(-5px)}
+.game:focus-visible{outline:5px solid var(--yel);outline-offset:4px}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.game div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:20px 26px 24px}
+.game h2{font-size:clamp(32px,3.2vw,44px);line-height:1.15;color:var(--plum)}
+.game p{grid-column:1;font-size:17px;line-height:1.5}
+.go{grid-column:2;grid-row:1/3;background:var(--coral);color:#fff;font-size:26px;line-height:1;padding:17px 32px 18px;border-radius:16px}
+.game:hover .go{background:#f2552f}
+.mk-home{position:absolute;right:18px;top:18px;width:28px;opacity:.5;cursor:default;-webkit-tap-highlight-color:transparent}
+.mk-home img{width:100%;height:auto;display:block;pointer-events:none}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:30px 18px 20px;gap:26px;align-content:start}.seen{width:130px;margin-bottom:12px}}
+@media(max-width:520px){.game div{grid-template-columns:1fr;padding:18px 20px 22px}.go{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.seen .body{animation:none}.game{transition:none}}
+</style>
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="seen" viewBox="0 0 240 200" aria-hidden="true">
+      <path d="M4 40V18A14 14 0 0 1 18 4h22M200 4h22a14 14 0 0 1 14 14v22M236 160v22a14 14 0 0 1-14 14h-22M40 196H18a14 14 0 0 1-14-14v-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <g class="body"><path d="M58 38 78 70l22-6h40l22 6 20-32M100 64l6 56h28l6-56M106 120l-14 32 6 34M134 120l14 32-6 34" fill="none" stroke="#ffd24a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="34" r="15" fill="#fff"/><g fill="#ff6b4a"><circle cx="58" cy="38" r="7"/><circle cx="78" cy="70" r="7"/><circle cx="100" cy="64" r="7"/><circle cx="140" cy="64" r="7"/><circle cx="162" cy="70" r="7"/><circle cx="182" cy="38" r="7"/><circle cx="106" cy="120" r="7"/><circle cx="134" cy="120" r="7"/><circle cx="92" cy="152" r="7"/><circle cx="148" cy="152" r="7"/><circle cx="98" cy="186" r="7"/><circle cx="142" cy="186" r="7"/></g></g>
+    </svg>
+    <h1>인공지능 <br>모션게임</h1>
+    <p class="lead">인공지능이 카메라로 내 몸을 알아봐요. 몸을 움직이면 캐릭터가 따라 움직여요.</p>
+  </header>
+  <!-- 새 모션게임은 .game 칸을 하나 더 복사해 넣어요(그림은 16:9). 두 개부터는 저절로 나란히 놓여요. -->
+  <div class="games">
+  <a class="game" href="../ski/">
+    <img src="ski.webp" width="1280" height="720" alt="마우스도령이 스키를 타고 통나무를 뛰어넘는 모습">
+    <div><h2>쌩쌩 스키</h2><p>몸을 기울이고, 뛰고, 숙이며 눈 덮인 산을 내려가요.</p><span class="go">시작</span></div>
+  </a>
+  </div>
+</main>
+<p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+<a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+</body>
+</html>
