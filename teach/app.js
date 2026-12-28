@@ -248,6 +248,7 @@ function paint() {
   $('nextHint').textContent = taught() ? '' : '두 칸에 예시를 넣으면 시험할 수 있어요.';
   if (!test) frame();
   if (test) {
+    $('fewBox').hidden = card;
     $('lookT').textContent = card ? '이 카드로 시험해요' : '카메라에 보여 주세요';
     $('bars').replaceChildren(); $('near').replaceChildren(); $('near').dataset.k = '';
     for (const b of $('few').children) b.setAttribute('aria-pressed', +b.dataset.n === few);

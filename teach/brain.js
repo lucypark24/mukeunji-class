@@ -27,7 +27,7 @@ export class Eye {
   }
 }
 
-const NEAR = 3;      // 칸마다 가장 비슷한 예시 몇 장을 볼지
+const WEIGH = [0.6, 0.25, 0.15]; // 칸마다 가장 비슷한 예시 3장을 보고, 닮을수록 무겁게 침
 const SHARP = 0.045; // 작을수록 답을 딱 잘라 말함
 
 /* groups: [[{vec, ...}, ...], ...] → { p: [칸마다 0~1], best, near: 고른 칸에서 가장 비슷한 예시 }  */
@@ -40,8 +40,8 @@ export function guess(vec, groups) {
   const shift = v => { const o = new Float32Array(n); let s = 0; for (let i = 0; i < n; i++) { o[i] = v[i] - mean[i]; s += o[i] * o[i]; } s = Math.sqrt(s) || 1; for (let i = 0; i < n; i++) o[i] /= s; return o; };
   const me = shift(vec);
   for (const e of all) { const o = shift(e.vec); let s = 0; for (let i = 0; i < n; i++) s += o[i] * me[i]; e.sim = s; }
-  const ranked = groups.map(g => [...g].sort((a, b) => b.sim - a.sim).slice(0, NEAR));
-  const score = ranked.map(r => r.length ? r.reduce((s, e) => s + e.sim, 0) / r.length : -Infinity);
+  const ranked = groups.map(g => [...g].sort((a, b) => b.sim - a.sim).slice(0, WEIGH.length));
+  const score = ranked.map(r => r.length ? r.reduce((s, e, i) => s + e.sim * WEIGH[i], 0) / r.reduce((s, e, i) => s + WEIGH[i], 0) : -Infinity);
   const top = Math.max(...score), raw = score.map(s => Math.exp((s - top) / SHARP)), sum = raw.reduce((a, b) => a + b, 0);
   const p = raw.map(v => v / sum), best = p.indexOf(Math.max(...p));
   return { p, best, near: ranked[best] };
