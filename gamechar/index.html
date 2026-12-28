@@ -79,6 +79,8 @@
       <div class="card">
         <h2><b>2</b>AI에게 그려 달라고 하기</h2>
         <div class="seg fit" id="tool" role="group" aria-label="AI 고르기"><button type="button" data-v="gemini">제미나이</button><button type="button" data-v="canva">캔바 매직 미디어</button></div>
+        <div class="chips" id="sheetc"><span>받을 그림</span><button type="button" data-v="1">동작 4개를 한 장에</button><button type="button" data-v="0">한 명만</button></div>
+        <p class="tiny up" id="sheetSay"></p>
         <pre id="ask"></pre>
         <div class="airow"><button type="button" class="mid" id="copy">주문서 복사</button><a class="mid open" id="openAi" target="_blank" rel="noopener"></a></div>
         <ol class="mini" id="aiHow"></ol>
@@ -89,6 +91,11 @@
         <h2><b>3</b>그림 넣고 배경 지우기</h2>
         <div class="drop" id="drop"><p id="dropSay"></p><button type="button" class="mid" id="pick">그림 파일 고르기</button><button type="button" class="link" id="sample">연습용 그림 넣어 보기</button><input type="file" id="file" accept="image/*" hidden></div>
         <p class="tiny">끌어다 놓거나 Ctrl + V로 붙여 넣어도 돼요. 그림은 이 기기 안에서만 쓰고 인터넷에 올리지 않아요.</p>
+        <div id="splitCard" hidden>
+          <p class="lead"><strong id="splitT"></strong> 동작 이름이 맞는지 보고, 다르면 바꿔요.</p>
+          <div class="pieces" id="pieces"></div>
+          <div class="airow"><button type="button" class="mid" id="splitOk">이대로 넣기</button><button type="button" class="link" id="splitEven">똑같이 4칸으로 나누기</button><button type="button" class="link" id="splitNo">나누지 않고 한 장으로 쓰기</button></div>
+        </div>
         <div id="cutCard" hidden>
           <div class="cutrow">
             <div class="cutbox"><canvas id="cut" aria-label="배경을 지운 그림"></canvas></div>
@@ -97,7 +104,7 @@
               <div class="chips" id="tools"><button type="button" data-t="poke" aria-pressed="false">콕 눌러 지우기</button><button type="button" data-t="erase" aria-pressed="false">지우개</button><button type="button" data-a="solo">큰 그림만 남기기</button></div>
               <label class="rng" id="erRow" hidden>지우개 크기<input type="range" id="er" min="8" max="90" value="30"></label>
               <p class="tiny" id="toolSay"></p>
-              <div class="chips"><button type="button" id="cutUndo" disabled>되돌리기</button><button type="button" id="cutOut">그림 빼기</button></div>
+              <div class="chips"><button type="button" id="cutUndo" disabled>되돌리기</button><button type="button" id="cutSplit">여러 명으로 나누기</button><button type="button" id="cutOut">그림 빼기</button></div>
             </div>
           </div>
           <p class="warn" id="warn" hidden>배경이 아직 남아 있어요. 세기를 올리거나 '콕 눌러 지우기'로 배경을 눌러요.</p>
@@ -105,7 +112,7 @@
       </div>
       <div class="card">
         <h2><b>4</b>동작 그림 더하기</h2>
-        <p class="lead">그림이 한 장이어도 앱이 기울이고 늘여서 동작 7개를 만들어 줘요. 동작을 AI에게 하나씩 받아 넣으면 더 진짜처럼 움직여요.</p>
+        <p class="lead">없는 동작은 앱이 '서기' 그림을 기울이고 늘여서 만들어 줘요. 나머지 동작도 AI에게 받아 넣으면 더 진짜처럼 움직여요.</p>
         <div class="chips" id="mchips" role="group" aria-label="그려 달라고 할 동작"></div>
         <pre id="mask"></pre>
         <div class="airow"><button type="button" class="mid" id="mcopy">동작 주문서 복사</button><button type="button" class="mid open" id="mpick"></button></div>

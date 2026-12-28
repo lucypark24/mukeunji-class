@@ -19,9 +19,12 @@ const MOVES={
  walk1:['걷는 모습, 앞발을 크게 내디딘 순간','한 발을 크게 앞으로 내디디며 걷기'],walk2:['걷는 모습, 두 발이 가운데에서 엇갈리는 순간','두 발이 엇갈리며 걷기'],
  jump:['높이 뛰어올라 무릎을 굽히고 두 팔을 든 모습','신나게 뛰어오르기'],attack:['앞으로 힘차게 공격하는 모습','앞으로 힘차게 공격하기'],
  hurt:['부딪혀서 뒤로 휘청이며 아파하는 표정','뒤로 휘청이며 아파하기'],win:['두 팔을 번쩍 들고 활짝 웃는 모습','두 팔 들고 만세']};
+/* 한 장에 나란히 받을 동작들 */
+const SHEETS={a:['stand','walk1','walk2','jump'],b:['attack','hurt','win']};
+const NAME={stand:'서기',walk1:'걷기1',walk2:'걷기2',jump:'점프',attack:'공격',hurt:'아야',win:'만세'},NUM={3:'세',4:'네'};
 const KEY='mk-gamechar-plan-v1';
 const cell=(Q,f)=>Q[f.id]||(Q[f.id]={pick:[],own:''});
-function load(){const Q={tool:'gemini',key:null};try{const j=JSON.parse(localStorage.getItem(KEY))||{};if(TOOLS[j.tool])Q.tool=j.tool;if(j.key===0||j.key===1)Q.key=j.key;
+function load(){const Q={tool:'gemini',key:null,sheet:true};try{const j=JSON.parse(localStorage.getItem(KEY))||{};if(TOOLS[j.tool])Q.tool=j.tool;if(j.key===0||j.key===1)Q.key=j.key;if(j.sheet===false)Q.sheet=false;
   FIELDS.forEach(f=>{const v=j[f.id];if(v&&Array.isArray(v.pick))Q[f.id]={pick:v.pick.filter(i=>f.list[i]),own:String(v.own||'').slice(0,40)}})}catch(e){}
   if(!Q.side)Q.side={pick:[0],own:''};return Q}
 function save(Q){try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}}
@@ -37,14 +40,22 @@ const pose=(Q,did)=>{const s=g(Q,'side')||'오른쪽을 보고';return /(보고|
 function lines(Q){const hold=g(Q,'hold');return [
   '캐릭터: '+[g(Q,'mood'),g(Q,'who')||'(누구인지 골라요)'].filter(Boolean).join(' ')+(g(Q,'role')?' (게임 속 역할: '+g(Q,'role')+')':''),
   g(Q,'wear')&&'옷과 꾸미기: '+g(Q,'wear'),hold&&(hold==='빈손'?'손에는 아무것도 들지 않음':'손에 든 것: '+hold),g(Q,'color')&&'주로 쓰는 색: '+g(Q,'color'),'그림체: '+(g(Q,'style')||'(그림체를 골라요)')].filter(Boolean)}
-const rules=Q=>'- 캐릭터는 하나만, 머리부터 발끝까지 잘리지 않게\n- 배경은 '+KEYS[key(Q)]+' 한 가지 색으로 꽉 채우기\n- 배경에 무늬, 그림자, 바닥, 글씨는 넣지 않기\n- 캐릭터에는 배경과 같은 색을 쓰지 않기';
+const back=Q=>'- 배경은 '+KEYS[key(Q)]+' 한 가지 색으로 꽉 채우기\n- 배경에 무늬, 그림자, 바닥, 글씨는 넣지 않기\n- 캐릭터에는 배경과 같은 색을 쓰지 않기';
+const rules=Q=>'- 캐릭터는 하나만, 머리부터 발끝까지 잘리지 않게\n'+back(Q);
 function short(Q,did){const hold=g(Q,'hold'),s=val(Q,F('style'));return [[g(Q,'mood'),g(Q,'who')||'(누구인지 골라요)'].filter(Boolean).join(' '),g(Q,'role')&&'게임 '+g(Q,'role'),g(Q,'wear'),hold&&(hold==='빈손'?'빈손':'손에 '+hold),g(Q,'color')&&g(Q,'color')+' 위주',(s||'(그림체를 골라요)')+' 그림체',pose(Q,did),'캐릭터 하나, 머리부터 발끝까지 전신',(key(Q)?'진한 분홍색':'밝은 연두색')+' 단색 배경, 글씨와 그림자 없음'].filter(Boolean).join(', ')}
-function order(Q){if(Q.tool==='canva')return short(Q,'서 있는 모습');
+/* 동작 여러 개를 한 장에 */
+const did=id=>id==='stand'?'편하게 서 있는 모습':MOVES[id][0];
+function sheet(Q,k){const L=SHEETS[k],n=L.length,first=k==='a';
+  if(Q.tool==='canva'){const s=val(Q,F('style'));return ['똑같은 '+[g(Q,'mood'),g(Q,'who')||'(누구인지 골라요)'].filter(Boolean).join(' ')+' 캐릭터 '+n+'개를 한 줄로 나란히 그린 게임 동작 모음',g(Q,'wear'),g(Q,'hold')&&(g(Q,'hold')==='빈손'?'빈손':'손에 '+g(Q,'hold')),g(Q,'color')&&g(Q,'color')+' 위주',(s||'(그림체를 골라요)')+' 그림체',pose(Q,'왼쪽부터 '+L.map(i=>i==='stand'?'서기':MOVES[i][1]).join(' / ')),'서로 닿지 않게 띄우기, 전신',(key(Q)?'진한 분홍색':'밝은 연두색')+' 단색 배경, 글씨와 그림자 없음'].filter(Boolean).join(', ')}
+  return (first?'게임에 쓸 캐릭터의 동작 '+n+'개를 그림 한 장에 그려 줘.\n\n'+lines(Q).join('\n'):'이 캐릭터를 똑같이 그려서, 새 동작 '+n+'개를 그림 한 장에 그려 줘.')
+   +'\n\n똑같은 캐릭터를 왼쪽부터 한 줄로 나란히 '+n+'번 그려 줘. 모두 '+pose(Q,'있어').replace(/ 있어$/,' 있어.')+'\n'+L.map((i,x)=>(x+1)+'번째: '+did(i)).join('\n')
+   +'\n\n꼭 지켜 줘.\n- '+NUM[n]+' 그림 모두 얼굴, 옷, 색, 그림체, 크기가 똑같게\n- 캐릭터끼리 닿지 않게 넓게 띄우고, 가로로 긴 그림으로\n- 모두 머리부터 발끝까지 잘리지 않게\n- 칸을 나누는 선과 숫자는 넣지 않기\n'+back(Q)}
+function order(Q){if(Q.sheet)return sheet(Q,'a');if(Q.tool==='canva')return short(Q,'서 있는 모습');
   return '게임에 쓸 캐릭터 그림을 그려 줘.\n\n'+lines(Q).join('\n')+'\n자세: '+pose(Q,'서 있는 모습')+'\n\n꼭 지켜 줘.\n'+rules(Q)}
 function orderMove(Q,id){const m=MOVES[id];if(Q.tool==='canva')return short(Q,m[1]);
   return '이 캐릭터를 똑같이 다시 그려 줘. 얼굴, 옷, 색, 그림체, 크기는 바꾸지 말고 자세만 바꿔 줘.\n\n새 자세: '+pose(Q,m[0])+'\n\n꼭 지켜 줘.\n'+rules(Q)}
 const rnd=n=>Math.floor(Math.random()*n);
 function dice(Q){FIELDS.forEach(f=>{if(f.id==='side')return;Q[f.id]={pick:[rnd(f.list.length)],own:''}})}
 function clear(Q){FIELDS.forEach(f=>{Q[f.id]={pick:f.id==='side'?[0]:[],own:''}});Q.key=null}
-return {FIELDS,TOOLS,load,save,toggle,val,key,order,orderMove,dice,clear};
+return {FIELDS,TOOLS,SHEETS,NAME,sheet,load,save,toggle,val,key,order,orderMove,dice,clear};
 })();

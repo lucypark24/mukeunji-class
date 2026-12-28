@@ -100,6 +100,12 @@ button:disabled{opacity:.42;cursor:default}
 .link{border:0;background:none;color:var(--sea);font-weight:700;text-decoration:underline;padding:8px 14px}
 .mini{list-style:none;margin:14px 0;padding:0;display:grid;gap:7px}.mini li{display:flex;gap:9px;align-items:flex-start}.mini b{flex:none;width:25px;height:25px;border-radius:50%;background:var(--sun2);display:grid;place-items:center;font:400 15px/1 "Jua",sans-serif}
 .lead{margin:0 0 6px}#cutCard{margin-top:16px}
+.tiny.up{margin:0 0 10px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.pieces label{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#E9E6EF 0 25%,#fff 0 50%) 0 0/20px 20px}
+.pieces canvas{display:block;width:100%;aspect-ratio:1}
+.pieces select{display:block;width:100%;border:0;border-top:2px solid var(--line);background:#fff;color:var(--ink);padding:9px 10px;font:700 16px/1.2 "Noto Sans KR",sans-serif}
+#splitCard{margin-top:16px}
 .how{margin-top:40px}
 .howh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:14px}.howh h2{font-size:27px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
