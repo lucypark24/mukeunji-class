@@ -109,7 +109,7 @@ export class Motion {
 
   loadWorker() {
     return new Promise((ok, no) => {
-      const w = new Worker('pose-worker.js');
+      const w = new Worker(new URL('./pose-worker.js', import.meta.url));
       w.onmessage = e => {
         const m = e.data;
         if (m.type === 'progress') this.onprogress(m.value);
