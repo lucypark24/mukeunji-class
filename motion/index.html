@@ -32,6 +32,8 @@ h1{font-size:clamp(46px,6vw,84px);line-height:1.04;letter-spacing:-.01em}
   main:has(.game+.game) h1{align-self:end;font-size:clamp(46px,5vw,68px)}main:has(.game+.game) h1 br{display:none}
   main:has(.game+.game) .lead{align-self:start;margin-top:8px;max-width:none}
   main:has(.game+.game) .games{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  /* 세 개부터는 시작 단추를 글 아래로 */
+  main:has(.game:nth-child(3)) .game div{grid-template-columns:1fr}main:has(.game:nth-child(3)) .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}
 }
 .game{display:block;border-radius:28px;overflow:hidden;background:var(--snow);color:var(--ink);text-decoration:none;transition:transform .18s}
 .game:hover{transform:translateY(-5px)}
@@ -69,6 +71,10 @@ h1{font-size:clamp(46px,6vw,84px);line-height:1.04;letter-spacing:-.01em}
   <a class="game" href="../snow/">
     <img src="snow.webp" width="1280" height="720" alt="묵은지가 한옥 마당에서 마우스도령, 눈사람 대장과 눈싸움하는 모습">
     <div><h2>펑펑 눈싸움</h2><p>날아오는 눈을 피하고, 팔을 휘둘러 상대를 맞혀요.</p><span class="go">시작</span></div>
+  </a>
+  <a class="game" href="../basket/">
+    <img src="basket.webp" width="1280" height="720" alt="흰둥이가 하늘에서 떨어지는 음식을 바구니로 받는 모습">
+    <div><h2>냠냠 바구니</h2><p>떨어지는 음식을 바구니로 받고 폭탄은 피해요.</p><span class="go">시작</span></div>
   </a>
   </div>
 </main>
