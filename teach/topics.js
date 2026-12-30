@@ -19,8 +19,8 @@ const things = [
 const card = (n, count, is) => Array.from({ length: count }, (_, i) => ({ src: `assets/cards/${n}${i + 1}.webp`, is }));
 
 export const TOPICS = [
-  { id: 'rps', kind: 'cam', title: '가위바위보', game: true, names: ['가위', '바위', '보'], more: ['가위', '바위', '보', '손가락 하나', '아무것도 없음'], tries: hands },
-  { id: 'thumb', kind: 'cam', title: '손 신호', names: ['좋아요', '멈춰요'], more: ['좋아요', '멈춰요', '별로예요', '안녕', '브이', '하트', '아무것도 없음'], tries: hands },
+  { id: 'rps', kind: 'cam', title: '가위바위보', game: 'rps', names: ['가위', '바위', '보'], more: ['가위', '바위', '보', '손가락 하나', '아무것도 없음'], tries: hands },
+  { id: 'signal', kind: 'cam', title: '손 신호', game: 'bee', names: ['위로', '아래로', '멈춰'], more: ['위로', '아래로', '멈춰', '좋아요', '별로예요', '안녕', '브이', '하트', '아무것도 없음'], tries: hands },
   { id: 'things', kind: 'cam', title: '교실 물건', names: ['연필', '지우개', '책'], more: ['연필', '지우개', '책', '풀', '가위', '필통', '컵', '물병', '휴대폰', '마우스', '아무것도 없음'], tries: things },
   {
     id: 'pear', kind: 'card', title: '사과와 배', names: ['사과', '배'], face: ['assets/cards/bra2.webp', 'assets/cards/byp4.webp'],
