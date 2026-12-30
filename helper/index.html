@@ -419,7 +419,7 @@ const tabs=['wheel','pick','ladder','timer','song','guess'];
 function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'wheel';
  $$('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
  $$('#tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(!(t==='timer'&&running)&&!(t==='song'&&playing))say(greet[t],{song:'fight',guess:'idea'}[t]||t);
+ if(!(t==='timer'&&running)&&!(t==='song'&&playing))say(greet[t],{song:'shout',guess:'idea'}[t]||t);
  document.body.classList.toggle('wide',t==='guess');if(t==='guess'){const f=$('#guessFrame');if(!f.src)f.src=f.dataset.src;fitGuess()}
  if(t==='wheel')drawWheel();if(t==='ladder')drawLadder()}
 function fitGuess(){const f=$('#guessFrame');if(!document.body.classList.contains('wide'))return;const top=f.getBoundingClientRect().top+scrollY;f.style.height=Math.max(380,innerHeight-top-8)+'px'}
@@ -584,7 +584,7 @@ function stopAll(){if(ytReady)ytp.pauseVideo()}
 function playSong(){const s=cs();if(!s)return;stopEnd();
  if(!ytReady){say(ytFail?'유튜브는 홈페이지에서 열어야 나와요':'유튜브를 불러오는 중이에요','think');return}
  audio();if(curSrc!==s.id){ytp.loadVideoById(s.yt);curSrc=s.id}else ytp.playVideo()}
-function onPlay(){playing=true;$('#songPlay').textContent='잠깐 멈춤';say((mIn.value.trim()||'미션')+' 시작!','fight')}
+function onPlay(){playing=true;$('#songPlay').textContent='잠깐 멈춤';say((mIn.value.trim()||'미션')+' 시작!','shout')}
 function onPause(){playing=false;$('#songPlay').textContent='계속';say('잠깐 쉬어요','sleepy');songInfo()}
 function onEnded(){playing=false;$('#songPlay').textContent='미션 시작';songInfo();
  if($('#songAuto').checked&&cur<songs.length-1){cur++;store.set('songCur',cur);renderSongs();playSong();return}
