@@ -238,6 +238,16 @@ section{padding:40px 0 56px}
 .a-motion .chips a{font-weight:700}.a-motion .chips a:hover{background:#fff;color:#4A2FA0}
 .a-motion .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#FFD24A;color:#3A2482}
 @media(max-width:960px){.a-motion{display:flex;align-items:stretch}.a-motion .top{flex-direction:row;justify-content:space-between}.a-motion .go{margin-top:auto;align-self:flex-start}}
+/* AI야, 이걸 배워 봐!: 민트 */
+.a-teach{--bg:#7AD9B8;--ink2:#10302B;--tint:rgba(255,255,255,.5);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-teach h3{font-size:30px}
+.a-teach .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
+.a-teach .top img{width:104px;height:110px;object-fit:contain;margin:0}
+.a-teach p{grid-column:2;grid-row:1;max-width:44em}
+.a-teach .chips{grid-column:2;grid-row:2}
+.a-teach .chips span{font-weight:700}.a-teach h3 br{display:none}
+.a-teach .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#10302B;color:#fff}
+@media(max-width:960px){.a-teach h3 br{display:inline}.a-teach{display:flex;align-items:stretch}.a-teach .top{flex-direction:row;justify-content:space-between}.a-teach .go{margin-top:auto;align-self:flex-start}}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -490,6 +500,15 @@ footer .r{margin-left:auto}
           <p>인공지능이 카메라로 몸을 알아봐요. 몸을 기울이고, 뛰고, 숙이면 캐릭터가 따라 움직여요.</p>
           <div class="chips"><a href="ski/index.html" target="_blank" rel="noopener">쌩쌩 스키</a><a href="snow/index.html" target="_blank" rel="noopener">펑펑 눈싸움</a><a href="basket/index.html" target="_blank" rel="noopener">냠냠 바구니</a></div>
           <a class="go" href="motion/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-teach" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · AI 배우기</span><h3>AI야, <br>이걸 배워 봐!</h3></div>
+            <img src="teach/assets/mk/teacher.webp" alt="">
+          </div>
+          <p>카메라나 그림 카드로 예시를 보여 주며 AI를 직접 가르쳐요. 왜 맞히고 왜 틀리는지도 알아봐요.</p>
+          <div class="chips"><span>가위바위보</span><span>손 신호</span><span>교실 물건</span><span>그림 카드</span></div>
+          <a class="go" href="teach/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-mouse" data-k="class">
           <div class="top">
