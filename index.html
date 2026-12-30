@@ -95,6 +95,8 @@ section{padding:40px 0 56px}
 .g-basic .bento{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .g-make .bento{grid-template-columns:repeat(12,minmax(0,1fr))}
 .g-make .app{grid-column:span 4}.g-make .app:nth-child(-n+4){grid-column:span 3} /* 7개: 윗줄 4, 아랫줄 3 */
+/* 함께 놀이 5장: 위 3장, 아래 2장으로 빈칸 없이 */
+@media(min-width:1200px){.g-play .bento{grid-template-columns:repeat(6,minmax(0,1fr))}.g-play .app{grid-column:span 2}.g-play .app:nth-last-child(-n+2){grid-column:span 3}}
 .app{--bg:#fff;--ink2:#333;--tint:rgba(255,255,255,.6);background:var(--bg);color:var(--ink2);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .app:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(74,59,92,.14)}
 .app.hide{display:none}
@@ -205,6 +207,7 @@ section{padding:40px 0 56px}
 .a-draw .chips a:hover{background:#FF7A5C;color:#fff}
 
 /* 코딩장금이 과거시험: 오방색(흑 바탕 + 청·적·황·백 띠) */
+.a-cookie{--bg:#BFE6DA;--ink2:#3A2115}
 .a-gwageo{--bg:#1B1A1E;--ink2:#FFFFFF;--tint:rgba(255,255,255,.12);padding-top:34px}
 .a-gwageo::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#1D4E9E 0 40px,#C8202F 40px 80px,#F4B400 80px 120px,#fff 120px 160px)}
 .a-gwageo h3{font-family:"Song Myung","Jua",serif;font-size:30px}
@@ -547,6 +550,15 @@ footer .r{margin-left:auto}
           <p>방 번호·QR로 들어와 우리 반이 함께 풀어요. 끝까지 살아남으면 장원 급제! 기기가 없으면 칠판 하나로도 해요.</p>
           <div class="steps8" aria-hidden="true"><span><b>1</b>도전 골든벨</span><span><b>2</b>OX 퀴즈</span><span><b>3</b>숫자만큼 모여라</span></div>
           <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-cookie" data-k="play">
+          <div class="top">
+            <div><span class="kind">함께 놀이 · 방 번호</span><h3>우리 반 <br>포춘쿠키</h3></div>
+            <img src="cookie/card.webp" alt="">
+          </div>
+          <p>친구에게 줄 응원이나 나를 알려 주는 힌트를 쿠키에 넣고 다 함께 깨요. 선생님이 읽어 본 글만 나와요.</p>
+          <div class="chips"><span>응원 쿠키</span><span>나를 맞혀 봐</span></div>
+          <a class="go" href="cookie/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-chalk" data-k="play">
           <div class="top">
