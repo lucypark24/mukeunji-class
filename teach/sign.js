@@ -1,6 +1,6 @@
 /* 수어: 움직이는 손동작을 배우고, 알아보고, 대화해요.
    동작 그림과 설명은 국립국어원 한국수어사전(sldict.korean.go.kr)에서 왔어요. no는 사전의 항목 번호.
-   그림은 '저작자표시-비영리-변경금지'라서 자르거나 고치지 않고 그대로 보여 줘요. */
+   그림과 영상은 '저작자표시-비영리-변경금지'라서 자르거나 고치지 않고 그대로 보여 줘요(느리게 보기는 재생 빠르기만 바꿈). */
 export const SIGNS = {
   '안녕하세요': { no: 3331, pics: 2, how: '오른손으로 왼팔을 쓸어내려요.\n두 주먹을 가슴 앞에서 아래로 내려요.' },
   '반갑습니다': { no: 12464, pics: 1, how: '두 손을 조금 구부려 가슴에 대요.\n위아래로 엇갈리게 두 번 움직여요.' },
@@ -10,6 +10,7 @@ export const SIGNS = {
   '미안합니다': { no: 9917, pics: 1, how: '엄지와 검지로 동그라미를 만들어 이마에 대요.\n손을 펴며 왼손 등에 내려놓아요.' },
 };
 export const pics = name => Array.from({ length: SIGNS[name].pics }, (_, i) => `assets/sign/${SIGNS[name].no}-${i + 1}.jpg`);
+export const film = name => `assets/sign/${SIGNS[name].no}.mp4`;
 export const page = name => `https://sldict.korean.go.kr/front/sign/signContentsView.do?origin_no=${SIGNS[name].no}`;
 
 /* 대화. say: 묵은지의 말, sign: 묵은지가 하는 수어, ask: 내 차례에 할 일, ok: 알맞은 대답, pose: assets/mk 그림 */

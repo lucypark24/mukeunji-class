@@ -3,7 +3,7 @@ import { Eye, guess } from './brain.js';
 import { TOPICS, POSES, COLORS } from './topics.js';
 import { hand } from './hands.js';
 import { Bee, HEARTS } from './bee.js';
-import { SIGNS, CHAT, pics, page, anyUp, moved, guessSign } from './sign.js';
+import { SIGNS, CHAT, pics, film as clipOf, page, anyUp, moved, guessSign } from './sign.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
@@ -108,7 +108,7 @@ function bones(pts) {
 async function record(me, go, wait = Infinity) {
   const t0 = performance.now(); let list = [], was = null, up0 = true, start = 0, quiet = 0, still = 0;
   while (me === run && go()) {
-    if (document.hidden || !seeing()) { await sleep(150); continue; }
+    if (document.hidden || $('how').open || !seeing()) { await sleep(150); continue; }
     const o = await see(); if (me !== run || !go()) return null; bones(o.pts);
     const f = o.vec, now = performance.now(), up = anyUp(f), mv = f && was ? moved(f, was) : 0;
     if (!start) {
@@ -184,7 +184,7 @@ function drawBoxes() {
     const b = el('div', 'b'); box.view = el('div', 'thumbs');
     const p = el('button', 'pose'); p.append(pic(`assets/mk/${box.pose}.webp`), '알아보면', el('br'), '이 몸짓'); p.title = '눌러서 다른 몸짓으로 바꾸기';
     p.onclick = () => { box.pose = POSES[(POSES.indexOf(box.pose) + 1) % POSES.length]; p.firstChild.src = `assets/mk/${box.pose}.webp`; };
-    if (T.sign) { p.className = 'pose how'; p.replaceChildren(pic(pics(box.name)[0]), '동작 배우기'); p.title = ''; p.onclick = () => teachMe(box.name); }
+    if (T.sign) { p.className = 'pose how'; p.replaceChildren(pic(pics(box.name)[0]), '영상 보기'); p.title = ''; p.onclick = () => teachMe(box.name); }
     b.append(box.view, p); d.append(h, b); thumbs(box); return d;
   }));
   $('add').hidden = T.kind === 'card' || T.sign || boxes.length >= COLORS.length; $('add').disabled = busy;
@@ -204,7 +204,17 @@ function rename(box) {
 
 /* 수어 동작 그림: 국립국어원 한국수어사전 */
 function drawing(name) { const d = el('div', 'pics'); pics(name).forEach(s => d.append(pic(s))); return d; }
+/* 예시 영상: 소리 없이 되풀이해서 보여 줘요. 화면을 다시 그려도 처음으로 돌아가지 않게 하나씩만 만들어 둬요 */
+const films = {};
+function movie(name, where) {
+  const v = films[where + name] || (films[where + name] = Object.assign(el('video', 'movie'), { src: clipOf(name), poster: '', muted: true, loop: true, playsInline: true, autoplay: true }));
+  v.setAttribute('aria-label', `${name} 수어 예시 영상`); requestAnimationFrame(() => { if (v.isConnected) v.play().catch(() => {}); }); return v;
+}
+function slow(on) { $('howSlow').setAttribute('aria-pressed', on); const v = $('howFilm').firstChild; if (v) v.playbackRate = on ? 0.5 : 1; }
+$('howSlow').onclick = () => slow($('howSlow').getAttribute('aria-pressed') !== 'true');
+$('how').onclose = () => { const v = $('howFilm').firstChild; if (v) v.pause(); };
 function teachMe(name) {
+  const v = movie(name, 'how'); v.currentTime = 0; $('howFilm').replaceChildren(v); slow(true);
   $('howT').textContent = name; $('howPics').replaceChildren(drawing(name)); $('howP').textContent = SIGNS[name].how; $('howA').href = page(name); $('how').showModal();
 }
 $('howGo').onclick = () => $('how').close();
@@ -423,7 +433,7 @@ function drawChat() {
   $('chatDots').setAttribute('aria-label', `대화 ${CHAT.length}개 가운데 ${C.at}개 했어요`); $('chatDots').replaceChildren(...CHAT.map((_, i) => el('i', i < C.at || ok && i === C.at ? 'on' : '')));
   $('chatMk').src = `assets/mk/${C.done ? 'grad' : ok ? 'joy' : line.pose}.webp`; $('chatEnd').hidden = !C.done; $('turn').hidden = C.done; $('chatPics').replaceChildren();
   if (C.done) { $('chatSay').textContent = '수어로 대화했어요!'; $('chatRe').hidden = true; return; }
-  $('chatSay').textContent = line.say; if (line.sign) $('chatPics').append(drawing(line.sign));
+  $('chatSay').textContent = line.say; if (line.sign) $('chatPics').append(movie(line.sign, 'chat'));
   $('ask').textContent = line.ask; $('askB').hidden = ok; $('askB').onclick = () => teachMe(line.ok[0]);
   $('mine').textContent = !C.mine ? '손을 올려 수어를 하고, 끝나면 내려요.' : ok ? `나: ${C.mine}` : C.sure ? `“${C.mine}”로 보았어요. 다시 해 봐요.` : '잘 모르겠어요. 다시 한번 해 봐요.'; $('mine').className = ok ? 'mine ok' : 'mine';
   $('chatRe').hidden = !C.bad; $('chatFix').textContent = `“${line.ok[0]}”라고 했어요`;
@@ -461,7 +471,7 @@ function paint() {
       const all = el('button', 'line', '남은 카드 모두 담기'); all.disabled = !live; all.onclick = () => { left().forEach(c => put(c, c.is)); regrade(); paint(); };
       $('under').replaceChildren(el('p', '', l.length ? `남은 카드 ${l.length}장` : '이제 시험하러 가요.'), ...(l.length ? [all] : []));
     } else if (T.sign) {
-      $('lookT').textContent = '얼굴과 두 손이 다 보이게 앉아요'; camTools(); const g = el('div', 'guide'), t = el('p', '', `${guide}: ` + SIGNS[guide].how.replace('\n', ' ')); t.id = 'underT'; g.append(drawing(guide), t); $('under').prepend(g);
+      $('lookT').textContent = '얼굴과 두 손이 다 보이게 앉아요'; camTools(); const g = el('div', 'guide'), t = el('p', '', `${guide}: ` + SIGNS[guide].how.replace('\n', ' ')); t.id = 'underT'; g.append(movie(guide, 'guide'), t); $('under').prepend(g);
     } else { $('lookT').textContent = '네모 안에 크게 보여 줘요'; camTools('찍는 동안 조금씩 움직여 주세요.'); }
   }
   drawLab();

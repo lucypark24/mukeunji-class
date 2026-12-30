@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe14a">
+<title>콕 집어 말해 줘!</title>
+<meta name="description" content="한마디씩 더할 때마다 달라지는 그림과 글을 보며 프롬프트의 기초를 배워요.">
+<!-- 링크 미리보기: 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="콕 집어 말해 줘!">
+<meta property="og:description" content="한마디씩 더할 때마다 달라지는 그림과 글을 보며 프롬프트의 기초를 배워요.">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/prompt/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body data-step="0">
+
+<!-- 첫 화면 -->
+<div id="s0" class="page">
+  <header class="hero"><div class="wrap">
+    <div class="ttl"><h1>콕 집어 <br>말해 줘!</h1><p>AI는 말하지 않은 것을 마음대로 정해요. <br>한마디씩 더하며 프롬프트의 기초를 배워요.</p></div>
+    <img class="mk" src="assets/say.webp" alt="확성기로 말하는 묵은지 선생님">
+  </div></header>
+  <main class="wrap">
+    <div class="versus" id="versus"></div>
+    <ol class="menu" id="menu"></ol>
+  </main>
+</div>
+
+<div id="work" class="page">
+  <header class="bar"><div class="wrap">
+    <a class="back" href="#0">처음으로</a>
+    <nav id="nav" aria-label="순서"></nav>
+  </div></header>
+
+  <!-- 1 -->
+  <main class="wrap step" id="s1">
+    <h2 class="ask" id="ask1" aria-live="polite"></h2>
+    <div class="duo">
+      <div class="art"><img id="pic1" alt=""></div>
+      <div>
+        <h3>한마디씩 더해 보세요</h3>
+        <div class="adds" id="adds"></div>
+        <p class="note" id="say1" aria-live="polite"></p>
+        <div class="film" id="film" role="group" aria-label="지금까지 나온 그림"></div>
+        <div class="acts"><button type="button" class="line" id="redo1">처음부터</button><a class="btn" id="next1" href="#2">똑같이 그리러 가기</a></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2 -->
+  <main class="wrap step" id="s2">
+    <div class="goals" id="goals" role="group" aria-label="목표 그림 고르기"></div>
+    <h2 class="ask" id="ask2"></h2>
+    <div class="trio">
+      <div class="goal" id="goalBox"><h3>이 그림과 똑같이</h3><div class="art"><img id="goal" alt="목표 그림"></div></div>
+      <div class="picks"><div id="slots2"></div><div class="acts"><button type="button" class="line" id="clear2">모두 빼기</button><button type="button" class="btn" id="draw">그려 줘!</button></div></div>
+      <div class="out"><h3>같은 말로 그린 그림 4장</h3><div class="four" id="four"></div><div class="talk"><img id="mk2" src="assets/ask.webp" alt=""><div><p id="say2" aria-live="polite"></p><button type="button" class="btn small" id="next2" hidden></button></div></div></div>
+    </div>
+    <p class="fine">이 그림은 연습용이에요. 진짜 AI에게는 4번에서 부탁해요.</p>
+  </main>
+
+  <!-- 3 -->
+  <main class="wrap step" id="s3">
+    <div class="goals" id="topics" role="group" aria-label="글 주제 고르기"></div>
+    <h2 class="ask" id="ask3" aria-live="polite"></h2>
+    <div class="duo text">
+      <div class="picks"><div id="slots3"></div><p class="note" id="say3"></p><div class="acts"><button type="button" class="line" id="clear3">모두 빼기</button><a class="btn" href="#4">내 프롬프트 쓰러 가기</a></div></div>
+      <div><h3>나온 글</h3><article class="paper" id="paper"></article></div>
+    </div>
+    <p class="fine">이 글은 미리 써 둔 연습용이에요. 진짜 AI가 쓴 글은 틀릴 수도 있으니 꼭 확인해요.</p>
+  </main>
+
+  <!-- 4 -->
+  <main class="wrap step" id="s4">
+    <div class="goals" id="kinds" role="group" aria-label="무엇을 부탁할까요"></div>
+    <div class="duo">
+      <div class="form" id="form"></div>
+      <div>
+        <h3>내 프롬프트</h3>
+        <pre class="paper" id="mine"></pre>
+        <p class="note" id="say4" aria-live="polite"></p>
+        <div class="acts"><button type="button" class="btn" id="copy">복사하기</button><span id="ais"></span></div>
+        <p class="fine">이름, 전화번호, 주소, 얼굴 사진은 AI에게 주지 않아요.</p>
+        <div class="fixes"><h3>마음에 안 들면 이어서 말해요</h3><p>누르면 복사돼요. AI 대화창에 이어서 붙여 넣어요.</p><div id="fixes"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" role="status"></div>
+<footer><div class="wrap">
+  <div class="mk-row"><img src="favicon.png" alt=""><b>콕 집어 말해 줘!</b><a class="hidelogo" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a></div>
+  <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
