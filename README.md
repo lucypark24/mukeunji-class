@@ -48,4 +48,4 @@ clock, pencil, eraser, brush, scissors, crop, image, undo, redo, play, pause, st
 
 1. 앱마다 폴더를 하나 만들고 그 안에 `index.html`과 그림 파일을 넣어요.
 2. 위 표에 한 줄 추가해요.
-3. 메인화면 `index.html`의 수업 앱에서 맞는 묶음(컴퓨터 기초 · 수업 진행 · 만들기·AI · 함께 놀이 · 우리 고장)의 `.bento` 안에 카드를 하나 추가해요. 카드의 `data-k`는 묶음 이름(basic·class·make·play·town)으로 적고, 가로로 긴 카드(`grid-column:1/-1`)는 쓰지 않아요.
+3. 메인화면 `index.html`의 수업 앱에서 맞는 묶음(수업 진행 · 컴퓨터 기초 · 만들기·AI · 함께 놀이 · 우리 고장)의 `.bento` 안에 카드를 하나 추가해요. 카드의 `data-k`는 묶음 이름(basic·class·make·play·town)으로 적고, 가로로 긴 카드(`grid-column:1/-1`)는 쓰지 않아요.
