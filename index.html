@@ -231,6 +231,12 @@ section{padding:40px 0 56px}
 .a-teach .top img{width:104px;height:110px;object-fit:contain;margin:0}
 .a-teach .chips span{font-weight:700}
 .a-teach .go{background:#10302B;color:#fff}
+/* 마우스도령의 떡 배달: 풀빛 마을 */
+.a-deliv{--bg:#A9D488;--ink2:#1B2A55;--tint:rgba(255,255,255,.55)}
+.a-deliv h3{font-family:"Song Myung","Jua",serif;font-size:30px}
+.a-deliv .top img{width:104px;height:120px;object-fit:contain;margin:0}
+.a-deliv .chips span{font-weight:700}
+.a-deliv .go{background:#23356B;color:#fff}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -277,6 +283,7 @@ footer .r{margin-left:auto}
   .today{padding:8px 14px 8px 8px}.today .ic{width:44px;height:44px}
 }
 
+@media(min-width:1200px) and (max-width:1500px){.g-basic .app h3{font-size:25px}.g-basic .app .top img{width:96px}}
 @media(max-width:1199px){
   .group .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}
   .a-helper,.group .app:last-child:nth-child(odd),.g-class .a-acct{grid-column:1/-1}
@@ -392,6 +399,15 @@ footer .r{margin-left:auto}
           <div class="keys" aria-hidden="true"><b>ㄱ</b><b>ㅏ</b><b>ㄴ</b><b>ㅏ</b><b>ㄷ</b></div>
           <p>방 번호로 입장해서 긴 글·낱말 시험을 보고, 반 순위를 실시간으로 확인해요.</p>
           <a class="go" href="taja/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-deliv" data-k="basic">
+          <div class="top">
+            <div><span class="kind">기초 · 첫 코딩</span><h3>마우스도령의<br>떡 배달</h3></div>
+            <img src="delivery/assets/side.webp" alt="">
+          </div>
+          <p>앞으로, 왼쪽 돌기, 오른쪽 돌기 카드를 차례로 놓아 떡 배달 길을 찾아요. 마을을 직접 만들어 친구에게 풀게 할 수도 있어요.</p>
+          <div class="chips"><span>순서대로</span><span>방향 바꾸기</span><span>돌아가는 길</span><span>반복</span><span>만약 ~라면</span><span>마을 만들기</span></div>
+          <a class="go" href="delivery/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         </div>
       </div>
