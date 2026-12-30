@@ -80,6 +80,14 @@
       <div class="fix" id="refix"><h3>AI가 잘못 봤나요? 내 손은</h3><div id="refixes"></div></div>
     </section>
 
+    <section class="chat" id="chat" hidden>
+      <span class="dots" id="chatDots" role="img"></span>
+      <div class="talk"><img id="chatMk" src="assets/mk/hello.webp" width="366" height="442" alt="묵은지"><div class="bubble" aria-live="polite"><p id="chatSay"></p><div id="chatPics"></div></div></div>
+      <div class="turn" id="turn"><div><h3>내 차례</h3><p id="ask"></p></div><button type="button" class="line" id="askB">동작 보기</button><p id="mine" class="mine" aria-live="polite"></p>
+        <div id="chatRe"><span>AI가 잘못 봤나요?</span> <button type="button" class="line" id="chatFix"></button></div></div>
+      <div id="chatEnd"><p>더 많은 수어는 <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a>에서 배울 수 있어요.</p><button type="button" class="btn" id="chatAgain">다시 대화하기</button></div>
+    </section>
+
     <section class="beegame" id="beeGame" hidden>
       <div class="ride"><span class="hearts" id="hearts" role="img"></span><span class="way" aria-hidden="true"><b id="way"></b></span></div>
       <div class="skybox"><canvas id="sky" aria-label="꿀벌이 날아가는 화면"></canvas>
@@ -91,6 +99,8 @@
 </div>
 
 <dialog id="namer"><form method="dialog"><h2>무엇을 가르칠까요?</h2><div id="words"></div><label>직접 쓰기<input id="word" maxlength="8" autocomplete="off"></label><div class="foot"><button type="submit" class="btn" value="ok">정했어요</button><button type="button" class="line" id="drop">이 칸 없애기</button></div></form></dialog>
+
+<dialog id="how"><h2 id="howT"></h2><div id="howPics"></div><p id="howP"></p><div class="foot"><a class="line" id="howA" target="_blank" rel="noopener">사전에서 영상 보기</a><button type="button" class="btn" id="howGo">알았어요</button></div><p class="src">그림: 국립국어원 한국수어사전 (저작자표시-비영리-변경금지)</p></dialog>
 
 <footer><div class="wrap">
   <div class="mk-row"><img src="favicon.png" alt=""><b>AI야, 이걸 배워 봐!</b><a class="hidelogo" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a></div>

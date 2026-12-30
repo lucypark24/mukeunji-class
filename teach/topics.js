@@ -16,18 +16,20 @@ const things = [
   { q: '색이나 모양이 다른 것으로 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['처음 보는 것도 알아봤어요.', '한 가지만 보고 배웠기 때문이에요. 여러 가지를 보여 주세요.'] },
   unknown,
 ];
+const signs = [
+  { q: '배운 수어를 하나씩 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['예시를 잘 보고 배웠네요.', '예시와 다르게 했거나, 두 동작이 서로 비슷해 보였을 수 있어요. 예시를 더 보여 주세요.'] },
+  { q: '아주 천천히 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['빠르기가 달라도 알아봤어요.', '빠르게 한 예시만 있었나 봐요. 천천히 한 것도 보여 주세요.'] },
+  { q: '친구가 대신 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['다른 사람의 수어도 알아봤어요.', '한 사람만 보고 배웠기 때문이에요. 여러 사람이 가르쳐야 모두를 알아봐요.'] },
+  { q: '찡그린 얼굴로 "좋아요"를 해 봐요.', a: ['그대로 "좋아요"였어요', '달라졌어요'], say: ['이 AI는 손만 보고 얼굴은 보지 않아요. 하지만 진짜 수어에서는 표정도 중요한 말이에요.', '손 모양이나 자리가 조금 달라졌나 봐요. 이 AI는 얼굴 표정은 보지 않아요.'] },
+  { ...unknown, q: '안 가르친 동작을 해 봐요.' },
+];
 const card = (n, count, is) => Array.from({ length: count }, (_, i) => ({ src: `assets/cards/${n}${i + 1}.webp`, is }));
 
 export const TOPICS = [
   { id: 'rps', kind: 'cam', title: '가위바위보', game: 'rps', hand: true, names: ['가위', '바위', '보'], more: ['가위', '바위', '보', '손가락 하나', '아무것도 없음'], tries: hands },
   { id: 'signal', kind: 'cam', title: '손 신호', game: 'bee', hand: true, names: ['위로', '아래로', '멈춰', '빠르게'], more: ['위로', '아래로', '멈춰', '빠르게', '좋아요', '별로예요', '안녕', '브이', '하트', '아무것도 없음'], tries: hands },
+  { id: 'sign', kind: 'cam', title: '수어', game: 'chat', sign: true, names: ['안녕하세요', '반갑습니다', '감사합니다', '좋아요', '괜찮아요'], more: [], tries: signs },
   { id: 'things', kind: 'cam', title: '교실 물건', names: ['연필', '지우개', '책'], more: ['연필', '지우개', '책', '풀', '가위', '필통', '컵', '물병', '휴대폰', '마우스', '아무것도 없음'], tries: things },
-  {
-    id: 'pear', kind: 'card', title: '사과와 배', names: ['사과', '배'], face: ['assets/cards/bra2.webp', 'assets/cards/byp4.webp'],
-    learn: [...card('bra', 6, 0), ...card('byp', 6, 1)],
-    test: [...card('xra1_', 1, 0), ...card('xyp2_', 1, 1), ...card('xyp1_', 3, 1), ...card('xra2_', 3, 0)],
-    ask: { q: '틀린 카드와 AI가 고른 예시는 무엇이 닮았나요?', a: ['과일 모양', '뒤에 깔린 것'], right: 1, say: '처음에 사과는 모두 파란 천 위에, 배는 모두 나무 위에 있었어요. 그래서 AI가 과일보다 뒷배경을 보고 고른 거예요.\n틀린 카드의 정답을 알려 주고 다시 시험해 보세요.', no: '모양은 서로 달라요. 과일 말고 다른 곳도 살펴보세요.' },
-  },
   {
     id: 'tan', kind: 'card', title: '사과와 귤', names: ['사과', '귤'], face: ['assets/cards/ra2.webp', 'assets/cards/tn4.webp'],
     learn: [...card('ra', 6, 0), ...card('tn', 4, 1), ...card('gt', 4, 1)],

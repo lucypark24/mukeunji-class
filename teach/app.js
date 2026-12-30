@@ -3,17 +3,20 @@ import { Eye, guess } from './brain.js';
 import { TOPICS, POSES, COLORS } from './topics.js';
 import { hand } from './hands.js';
 import { Bee, HEARTS } from './bee.js';
+import { SIGNS, CHAT, pics, page, anyUp, moved, guessSign } from './sign.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
 const pic = src => { const i = el('img'); i.src = src; i.alt = ''; return i; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const SHOTS = 10, GAP = 1000, // 한 번에 찍는 장수, 한 장마다 쉬는 시간(1000 = 1초)
-  MAX = 90, SURE = 0.6;
+  MAX = 90, SURE = 0.6,
+  TAKES = 3; // 수어는 한 번에 몇 번 보여 줄지
 
-const kind = () => T.hand ? 'hand' : 'picture', isNone = box => box.name.includes('없음'); // '아무것도 없음' 칸은 손이 없는 모습을 배워요
+const kind = () => T.sign ? 'sign' : T.hand ? 'hand' : 'picture', isNone = box => box.name.includes('없음'); // '아무것도 없음' 칸은 손이 없는 모습을 배워요
 const eye = new Eye(), video = $('video');
 let T = null, step = 'teach', boxes = [], tries = [], few = 0, busy = false, run = 0; // run: 주제를 바꾸거나 나가면 1씩 늘어 하던 일을 멈춤
+let guide = '', clip = null; // 수어: 지금 보여 주는 동작 그림, 방금 본 동작
 let at = 0, tray = [], tests = [], asked = null, last = null, smooth = null;
 
 /* 받침에 맞는 말 */
@@ -34,6 +37,7 @@ async function open(t) {
     if (t.kind === 'card') { const mix = a => a.map(c => [Math.random(), c]).sort((x, y) => x[0] - y[0]).map(x => x[1]); tray = mix(t.learn).map(c => ({ ...c })); tests = t.test.map(c => ({ ...c, hit: null })); }
   }
   document.body.dataset.view = 'work'; document.body.classList.toggle('card', t.kind === 'card');
+  $('toGame').lastChild.textContent = t.sign ? '대화하기' : '게임하기'; guide = t.names[0]; clip = null;
   $('topic').textContent = t.title; scrollTo(0, 0);
   video.hidden = t.kind === 'card'; $('card').hidden = t.kind !== 'card';
   go('teach'); await prepare(me);
@@ -81,24 +85,45 @@ async function prepare(me) {
 $('retry').onclick = () => prepare(++run);
 
 /* 그림이나 카메라 가운데를 네모로 자르기 */
-function crop(src, w, h, flip) {
-  const c = document.createElement('canvas'); c.width = c.height = 224; const x = c.getContext('2d'), s = Math.min(w, h);
-  if (flip) { x.translate(224, 0); x.scale(-1, 1); }
-  x.drawImage(src, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 224, 224); return c;
+function crop(src, w, h, flip, size = 224) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), s = Math.min(w, h);
+  if (flip) { x.translate(size, 0); x.scale(-1, 1); }
+  x.drawImage(src, (w - s) / 2, (h - s) / 2, s, s, 0, 0, size, size); return c;
 }
 async function square(src) { const i = new Image(); i.src = src; await i.decode(); return crop(i, i.naturalWidth, i.naturalHeight); }
-const shot = () => crop(video, video.videoWidth, video.videoHeight, $('finder').classList.contains('flip'));
+const shot = () => crop(video, video.videoWidth, video.videoHeight, $('finder').classList.contains('flip'), T.sign ? 448 : 224);
 const seeing = () => live && video.readyState >= 2 && video.videoWidth;
 function small(c, pts) { // 손을 찾았으면 손 둘레만 크게
   const s = document.createElement('canvas'); s.width = s.height = 112; let x = 0, y = 0, d = 224;
   if (pts) { const X = pts.map(p => p[0] * 224), Y = pts.map(p => p[1] * 224), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); d = Math.min(224, Math.max(x1 - x0, y1 - y0) * 1.5); x = Math.min(224 - d, Math.max(0, (x0 + x1 - d) / 2)); y = Math.min(224 - d, Math.max(0, (y0 + y1 - d) / 2)); }
-  s.getContext('2d').drawImage(c, x, y, d, d, 0, 0, 112, 112); return s.toDataURL('image/jpeg', 0.8); }
+  const k = c.width / 224; s.getContext('2d').drawImage(c, x * k, y * k, d * k, d * k, 0, 0, 112, 112); return s.toDataURL('image/jpeg', 0.8); }
 
 /* AI가 찾은 손마디를 화면에 그려요 */
 const FINGERS = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 10, 11, 12], [9, 13, 14, 15, 16], [13, 17, 18, 19, 20], [0, 17]];
 function bones(pts) {
-  const x = $('bones').getContext('2d'); x.clearRect(0, 0, 448, 448); if (!pts) return; x.lineCap = x.lineJoin = 'round';
-  for (const [w, c] of [[9, 'rgba(16,48,43,.75)'], [4.5, '#7ad9b8']]) { x.lineWidth = w; x.strokeStyle = c; for (const f of FINGERS) { x.beginPath(); f.forEach((i, k) => x[k ? 'lineTo' : 'moveTo'](pts[i][0] * 448, pts[i][1] * 448)); x.stroke(); } }
+  const x = $('bones').getContext('2d'); x.clearRect(0, 0, 448, 448); if (!pts || !pts.length) return; const hands = pts[0][0].length ? pts : [pts]; x.lineCap = x.lineJoin = 'round';
+  for (const [w, c] of [[9, 'rgba(16,48,43,.75)'], [4.5, '#7ad9b8']]) { x.lineWidth = w; x.strokeStyle = c; for (const pts of hands) for (const f of FINGERS) { x.beginPath(); f.forEach((i, k) => x[k ? 'lineTo' : 'moveTo'](pts[i][0] * 448, pts[i][1] * 448)); x.stroke(); } }
+}
+/* 수어 한 번: 손을 올리면 보기 시작해서, 손을 내리거나 멈추면 끝나요. go()가 거짓이면 그만둬요 */
+async function record(me, go, wait = Infinity) {
+  const t0 = performance.now(); let list = [], was = null, up0 = true, start = 0, quiet = 0, still = 0;
+  while (me === run && go()) {
+    if (document.hidden || !seeing()) { await sleep(150); continue; }
+    const o = await see(); if (me !== run || !go()) return null; bones(o.pts);
+    const f = o.vec, now = performance.now(), up = anyUp(f), mv = f && was ? moved(f, was) : 0;
+    if (!start) {
+      say3(!f ? '얼굴이 보이게 앉아요' : o.room < 1.55 ? '조금 뒤로 가 앉아요' : '', true);
+      if (up && (!up0 || mv > 0.08)) { start = now; list = [o]; } else if (now - t0 > wait) return null;
+    } else {
+      if (up) { list.push(o); quiet = 0; } else if (!quiet) quiet = now; else if (now - quiet > 350) break;
+      if (mv > 0.06 || !up) still = 0; else if (!still) still = now; else if (now - still > 1100) break;
+      if (now - start > 6000) break;
+    }
+    up0 = up; if (f) was = f; await sleep(10);
+    if (start && (quiet || still) && list.length < 4 && performance.now() - start > 1500) { start = 0; list = []; quiet = still = 0; }
+  }
+  if (me !== run || !go() || list.length < 4) return null;
+  return { seq: list.map(o => o.vec), src: small(list[Math.floor(list.length * 0.55)].c) };
 }
 async function see() { const c = shot(), o = await eye.look(c, kind()); return { ...o, c }; }
 
@@ -107,9 +132,18 @@ async function see() { const c = shot(), o = await eye.look(c, kind()); return {
 async function film(box) {
   if (busy || !seeing()) return; const me = run; busy = true; paint(); frame(box.color);
   if (innerWidth <= 900) scrollTo({ top: 0, behavior: 'smooth' });
+  guide = box.name; if (T.sign) paint();
   for (const n of [3, 2, 1]) { say3(String(n)); await sleep(800); if (me !== run) return; }
-  await snap(box, SHOTS, me, n => say3(`찰칵 ${n} / ${SHOTS}`, true)); if (me !== run) return;
+  if (T.sign) await takes(box, me); else await snap(box, SHOTS, me, n => say3(`찰칵 ${n} / ${SHOTS}`, true)); if (me !== run) return;
   say3(''); busy = false; frame(); paint();
+}
+async function takes(box, me) {
+  for (let i = 1, miss = 0; i <= TAKES; i++) {
+    say3(''); $('underT').textContent = `${i}번째: 손을 올려 해 보고, 끝나면 손을 내려요.`;
+    const c = await record(me, () => step === 'teach' && seeing(), 9000); if (me !== run) return;
+    if (!c) { if (++miss > 1) return; say3('손이 안 보여요', true); await sleep(900); i--; continue; }
+    box.ex.push(c); if (box.ex.length > MAX) box.ex.shift(); thumbs(box); flash(); say3(`잘했어요 ${i} / ${TAKES}`, true); await sleep(900); if (me !== run) return;
+  }
 }
 async function snap(box, count, me, tell) {
   for (let i = 1, miss = 0; i <= count; i++) {
@@ -133,7 +167,7 @@ function unput(ex) { if (ex.card) { if (ex.card.hit !== undefined) ex.card.taugh
 
 function thumbs(box) {
   const w = box.view; if (!w) return; w.replaceChildren();
-  box.cnt.textContent = box.ex.length + '장';
+  box.cnt.textContent = box.ex.length + (T.sign ? '번' : '장');
   if (!box.ex.length) { w.append(el('p', '', T.kind === 'cam' ? '아직 예시가 없어요' : '아직 카드가 없어요')); return; }
   box.ex.forEach((e, i) => { const b = el('button'); b.setAttribute('aria-label', `${box.name} 예시 ${i + 1} 빼기`); b.append(pic(e.src)); b.onclick = () => { if (busy) return; box.ex.splice(i, 1); unput(e); regrade(); paint(); }; w.append(b); });
   w.scrollTop = w.scrollHeight;
@@ -142,17 +176,18 @@ function drawBoxes() {
   $('boxT').textContent = T.kind === 'cam' ? '단추를 누르고 카메라에 보여 줘요' : '알맞은 칸에 담아요';
   $('list').replaceChildren(...boxes.map((box, i) => {
     const d = el('div', 'box'); d.style.setProperty('--c', box.color);
-    const h = el('div', 'h'), name = el(T.kind === 'cam' ? 'button' : 'span', 'tag', box.name), g = el('button', 'btn go', T.kind === 'cam' ? '보여 주기' : '여기에 담기');
-    if (T.kind === 'cam') { name.onclick = () => rename(box); name.disabled = busy; }
+    const h = el('div', 'h'), name = el(T.kind === 'cam' && !T.sign ? 'button' : 'span', 'tag', box.name), g = el('button', 'btn go', T.kind === 'cam' ? '보여 주기' : '여기에 담기');
+    if (T.kind === 'cam' && !T.sign) { name.onclick = () => rename(box); name.disabled = busy; }
     box.cnt = el('span', 'cnt'); h.append(name, box.cnt, g);
     g.setAttribute('aria-label', `${box.name} ${g.textContent}`); g.disabled = busy || !live || (T.kind === 'card' && !left().length);
     g.onclick = () => { if (T.kind === 'cam') film(box); else { put(left()[0], i); regrade(); paint(); } };
     const b = el('div', 'b'); box.view = el('div', 'thumbs');
     const p = el('button', 'pose'); p.append(pic(`assets/mk/${box.pose}.webp`), '알아보면', el('br'), '이 몸짓'); p.title = '눌러서 다른 몸짓으로 바꾸기';
     p.onclick = () => { box.pose = POSES[(POSES.indexOf(box.pose) + 1) % POSES.length]; p.firstChild.src = `assets/mk/${box.pose}.webp`; };
+    if (T.sign) { p.className = 'pose how'; p.replaceChildren(pic(pics(box.name)[0]), '동작 배우기'); p.title = ''; p.onclick = () => teachMe(box.name); }
     b.append(box.view, p); d.append(h, b); thumbs(box); return d;
   }));
-  $('add').hidden = T.kind === 'card' || boxes.length >= COLORS.length; $('add').disabled = busy;
+  $('add').hidden = T.kind === 'card' || T.sign || boxes.length >= COLORS.length; $('add').disabled = busy;
 }
 $('add').onclick = () => {
   const color = COLORS.find(c => !boxes.some(b => b.color === c)), used = boxes.map(b => b.name);
@@ -167,16 +202,28 @@ function rename(box) {
   $('namer').returnValue = ''; $('namer').showModal();
 }
 
+/* 수어 동작 그림: 국립국어원 한국수어사전 */
+function drawing(name) { const d = el('div', 'pics'); pics(name).forEach(s => d.append(pic(s))); return d; }
+function teachMe(name) {
+  $('howT').textContent = name; $('howPics').replaceChildren(drawing(name)); $('howP').textContent = SIGNS[name].how; $('howA').href = page(name); $('how').showModal();
+}
+$('howGo').onclick = () => $('how').close();
+
 /* ================= 2. 시험하기 ================= */
 const pickFew = ex => few && ex.length > few ? Array.from({ length: few }, (_, i) => ex[Math.floor((i + 0.5) * ex.length / few)]) : ex;
 const taught = () => boxes.filter(b => b.ex.length).length >= 2;
-const answer = vec => guess(vec, boxes.map(b => pickFew(b.ex)));
+const answer = vec => T.sign ? guessSign(vec, boxes.map(b => b.ex)) : guess(vec, boxes.map(b => pickFew(b.ex)));
 
 /* 카메라: 보이는 대로 계속 알아맞히기 */
 async function watch(me) {
   while (me === run) {
+    if (T.sign && !busy && live && (step === 'test' || (step === 'game' && C.wait))) {
+      const s = step, c = await record(me, () => step === s && !busy && (s === 'test' || C.wait)); if (me !== run) return;
+      const r = c && answer(c.seq); if (r) { clip = c; say3(''); if (s === 'test') { spoke = null; last = null; show({ ...r, raw: r.best }); drawFixes(); } else heard(r); }
+      await sleep(60); continue;
+    }
     const flying = step === 'game' && T.game === 'bee';
-    if (T.hand && !busy && !document.hidden && seeing() && !(step === 'test' || flying) && !(G && G.state === 'done' && step === 'game')) {
+    if ((T.hand || (T.sign && step === 'teach')) && !busy && !document.hidden && seeing() && !(step === 'test' || flying) && !(G && G.state === 'done' && step === 'game')) {
       const { pts } = await see(); if (me !== run) return; if (!busy && !(step === 'game' && G.state === 'done')) bones(pts);
     } else if ((step === 'test' || flying) && !busy && !document.hidden && seeing() && taught()) {
       const { vec, pts } = await see(); if (me !== run) return; if (!busy) bones(pts);
@@ -204,14 +251,14 @@ function show(r) {
   const box = boxes[r.best], sure = r.p[r.best] >= SURE;
   frame(box.color); $('test').style.setProperty('--c', box.color);
   const key = box.name + sure;
-  if (key !== last) { last = key; $('mk').src = `assets/mk/${sure ? box.pose : 'hmm'}.webp`; $('sayT').textContent = sure ? box.name + isAre(box.name) + '!' : `음… ${box.name}일까요?`; held = performance.now(); }
+  if (key !== last) { last = key; $('mk').src = `assets/mk/${sure ? box.pose : 'hmm'}.webp`; $('sayT').textContent = T.sign ? (sure && !r.strange ? `“${box.name}”` : `음… “${box.name}”?`) : sure ? box.name + isAre(box.name) + '!' : `음… ${box.name}일까요?`; held = performance.now(); }
   if ($('bars').children.length !== boxes.length) $('bars').replaceChildren(...boxes.map(b => { const d = el('div', 'row'); d.style.setProperty('--c', b.color); const i = el('i'); i.append(el('b')); d.append(el('span', '', b.name), i, el('span')); return d; }));
   [...$('bars').children].forEach((d, i) => { const v = Math.round(r.p[i] * 100); d.children[1].firstChild.style.width = v + '%'; d.children[2].textContent = v + '%'; });
   if (r.raw == null || r.raw === r.best) {
     const srcs = r.near.map(e => e.src).join('|');
     if ($('near').dataset.k !== srcs) { $('near').dataset.k = srcs; $('near').replaceChildren(...r.near.map(e => { const s = el('span'); s.append(pic(e.src)); return s; })); }
   }
-  if (talk && sure && spoke !== box.name && performance.now() - held > (T.kind === 'cam' ? 500 : -1)) { spoke = box.name; speak(box.name); }
+  if (talk && sure && spoke !== box.name && performance.now() - held > (T.kind === 'cam' && !T.sign ? 500 : -1)) { spoke = box.name; speak(box.name); }
 }
 function speak(w) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'ko-KR'; speechSynthesis.speak(u); }
 function hush() { if (window.speechSynthesis) speechSynthesis.cancel(); spoke = null; }
@@ -229,8 +276,9 @@ function drawCardTest() {
 }
 function drawFixes() {
   $('fixes').replaceChildren(...boxes.map((box, i) => {
-    const b = el('button', 'tag', box.name); b.style.setProperty('--c', box.color); b.disabled = busy;
+    const b = el('button', 'tag', box.name); b.style.setProperty('--c', box.color); b.disabled = busy || (T.sign && !clip);
     b.onclick = async () => {
+      if (T.sign) { learn(box); last = null; const r = answer(clip.seq); if (r) show({ ...r, raw: r.best }); return; }
       if (T.kind === 'card') {
         const c = tests[at]; if (c.taught) { const o = boxes.find(x => x.ex.some(e => e.card === c)); if (o) o.ex = o.ex.filter(e => e.card !== c); }
         c.taught = true; put(c, i); regrade(); paint(); return;
@@ -241,6 +289,8 @@ function drawFixes() {
     return b;
   }));
 }
+/* 방금 본 동작의 정답을 배워요. 다시 고르면 옮겨 담아요 */
+function learn(box) { boxes.forEach(b => { b.ex = b.ex.filter(e => e !== clip); }); box.ex.push(clip); }
 for (const b of $('few').children) b.onclick = () => { few = +b.dataset.n; smooth = null; regrade(); paint(); };
 
 /* ================= 실험 ================= */
@@ -274,6 +324,7 @@ const GAMES = {
   rps: { need: RPS, go: '묵은지와 가위바위보 게임하기', say: '가위, 바위, 보를 모두 가르치면 할 수 있어요.' },
   bee: { need: ['위로', '아래로', '멈춰'], go: '손 신호로 꿀벌 집에 데려다주기', say: '위로, 아래로, 멈춰를 모두 가르치면 할 수 있어요.' },
 };
+GAMES.chat = { need: ['안녕하세요', '반갑습니다', '감사합니다', '좋아요', '괜찮아요'], go: '묵은지와 수어로 대화하기', say: '다섯 가지를 모두 가르치면 대화할 수 있어요.' };
 const canPlay = () => !!T.game && GAMES[T.game].need.every(n => boxes.some(b => b.name === n && b.ex.length));
 let G = null;
 const newGame = () => { G = { me: 0, mk: 0, state: 'ready' }; };
@@ -358,14 +409,36 @@ function drawBee() {
 setInterval(() => { $('way').style.width = bee.far * 100 + '%'; }, 200);
 $('beeGo').onclick = () => { bee.play(); drawBee(); if (innerWidth <= 900) scrollTo({ top: 0, behavior: 'smooth' }); };
 
+/* ================= 3. 수어로 대화하기: 묵은지가 말하면 수어로 대답해요 ================= */
+let C = { at: 0, wait: false };
+const newChat = () => { C = { at: 0, wait: true, mine: '', bad: false, done: false }; };
+function heard(r) {
+  const line = CHAT[C.at], name = boxes[r.best].name; C.mine = name; C.sure = r.p[r.best] >= SURE && !r.strange; C.bad = !(C.sure && line.ok.includes(name)); C.wait = false; frame(C.bad ? '#fff' : boxes[r.best].color);
+  if (talk && C.sure) speak(name); drawChat(); if (C.bad) C.wait = true; else next(C, 1700);
+}
+async function next(c, ms) { await sleep(ms); if (c !== C || step !== 'game') return; C.at++; C.mine = ''; C.bad = false; clip = null; frame(); if (C.at >= CHAT.length) C.done = true; else C.wait = true; drawChat(); if (talk && !C.done) speak(CHAT[C.at].say); }
+function drawChat() {
+  const line = CHAT[C.at], ok = C.mine && !C.bad;
+  $('lookT').textContent = C.done ? '대화를 마쳤어요' : '수어로 대답해요';
+  $('chatDots').setAttribute('aria-label', `대화 ${CHAT.length}개 가운데 ${C.at}개 했어요`); $('chatDots').replaceChildren(...CHAT.map((_, i) => el('i', i < C.at || ok && i === C.at ? 'on' : '')));
+  $('chatMk').src = `assets/mk/${C.done ? 'grad' : ok ? 'joy' : line.pose}.webp`; $('chatEnd').hidden = !C.done; $('turn').hidden = C.done; $('chatPics').replaceChildren();
+  if (C.done) { $('chatSay').textContent = '수어로 대화했어요!'; $('chatRe').hidden = true; return; }
+  $('chatSay').textContent = line.say; if (line.sign) $('chatPics').append(drawing(line.sign));
+  $('ask').textContent = line.ask; $('askB').hidden = ok; $('askB').onclick = () => teachMe(line.ok[0]);
+  $('mine').textContent = !C.mine ? '손을 올려 수어를 하고, 끝나면 내려요.' : ok ? `나: ${C.mine}` : C.sure ? `“${C.mine}”로 보았어요. 다시 해 봐요.` : '잘 모르겠어요. 다시 한번 해 봐요.'; $('mine').className = ok ? 'mine ok' : 'mine';
+  $('chatRe').hidden = !C.bad; $('chatFix').textContent = `“${line.ok[0]}”라고 했어요`;
+  $('chatFix').onclick = () => { if (!clip) return; const b = boxes.find(x => x.name === line.ok[0]); learn(b); C.mine = b.name; C.sure = true; C.bad = false; C.wait = false; drawChat(); next(C, 1300); };
+}
+$('chatAgain').onclick = () => { newChat(); drawChat(); };
+
 /* ================= 화면 그리기 ================= */
-function go(s) { if (busy || (s === 'test' && !taught()) || (s === 'game' && !canPlay())) return; if (s === 'game') { newGame(); bee.reset(); bee.signal = null; } step = s; smooth = null; last = null; hush(); paint(); if (innerWidth <= 900) scrollTo(0, 0); }
+function go(s) { if (busy || (s === 'test' && !taught()) || (s === 'game' && !canPlay())) return; if (s === 'game') { newGame(); newChat(); clip = null; bee.reset(); bee.signal = null; } step = s; smooth = null; last = null; hush(); paint(); if (innerWidth <= 900) scrollTo(0, 0); }
 $('toTeach').onclick = () => go('teach'); $('toTest').onclick = $('next').onclick = () => go('test'); $('toGame').onclick = $('goGame').onclick = () => go('game');
 function paint() {
   const test = step === 'test', card = T.kind === 'card', game = step === 'game';
   if (game && !canPlay()) { step = 'teach'; return paint(); }
   if (test && !taught()) { step = 'teach'; return paint(); }
-  $('teach').hidden = test || game; $('test').hidden = !test; $('game').hidden = !(game && T.game === 'rps'); $('beeGame').hidden = !(game && T.game === 'bee');
+  $('teach').hidden = test || game; $('test').hidden = !test; $('game').hidden = !(game && T.game === 'rps'); $('beeGame').hidden = !(game && T.game === 'bee'); $('chat').hidden = !(game && T.game === 'chat');
   document.body.classList.toggle('fly', game && T.game === 'bee'); if (game && T.game === 'bee') bee.on(); else bee.off(); $('card').hidden = !card;
   for (const [id, on] of [['toTeach', !test && !game], ['toTest', test], ['toGame', game]]) { if (on) $(id).setAttribute('aria-current', 'step'); else $(id).removeAttribute('aria-current'); }
   $('toGame').hidden = $('gameBox').hidden = !T.game; $('toGame').disabled = $('goGame').disabled = busy || !canPlay();
@@ -373,10 +446,10 @@ function paint() {
   $('toTeach').disabled = busy; $('toTest').disabled = $('next').disabled = busy || !taught();
   $('nextHint').textContent = taught() ? '' : '두 칸에 예시를 넣으면 시험할 수 있어요.';
   if (!test) frame(); if (!(game && G && G.state === 'done')) bones(null);
-  if (game) { if (T.game === 'bee') drawBee(); else drawGame(); }
+  if (game) { if (T.game === 'bee') drawBee(); else if (T.game === 'chat') { drawChat(); camTools(); } else drawGame(); }
   else if (test) {
-    $('fewBox').hidden = card;
-    $('lookT').textContent = card ? '이 카드로 시험해요' : '카메라에 보여 주세요';
+    $('fewBox').hidden = card || T.sign; if (T.sign) { $('sayT').textContent = '수어를 해 봐요'; $('mk').src = 'assets/mk/explain.webp'; $('test').style.setProperty('--c', 'var(--ink)'); }
+    $('lookT').textContent = card ? '이 카드로 시험해요' : T.sign ? '손을 올려 수어를 하고 내려요' : '카메라에 보여 주세요';
     $('bars').replaceChildren(); $('near').replaceChildren(); $('near').dataset.k = '';
     for (const b of $('few').children) b.setAttribute('aria-pressed', +b.dataset.n === few);
     drawFixes(); if (card) drawCardTest(); else camTools();
@@ -387,6 +460,8 @@ function paint() {
       const now = l[0] || tray[tray.length - 1]; $('card').src = now.src;
       const all = el('button', 'line', '남은 카드 모두 담기'); all.disabled = !live; all.onclick = () => { left().forEach(c => put(c, c.is)); regrade(); paint(); };
       $('under').replaceChildren(el('p', '', l.length ? `남은 카드 ${l.length}장` : '이제 시험하러 가요.'), ...(l.length ? [all] : []));
+    } else if (T.sign) {
+      $('lookT').textContent = '얼굴과 두 손이 다 보이게 앉아요'; camTools(); const g = el('div', 'guide'), t = el('p', '', `${guide}: ` + SIGNS[guide].how.replace('\n', ' ')); t.id = 'underT'; g.append(drawing(guide), t); $('under').prepend(g);
     } else { $('lookT').textContent = '네모 안에 크게 보여 줘요'; camTools('찍는 동안 조금씩 움직여 주세요.'); }
   }
   drawLab();
