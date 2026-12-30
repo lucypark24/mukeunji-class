@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#23356B">
+<title>마우스도령의 떡 배달</title>
+<meta name="description" content="카드를 차례로 놓아 마우스도령의 떡 배달 길을 찾는 첫 코딩 놀이">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="pillbtn" id="back" type="button" hidden>처음으로</button>
+  <h1 id="title">마우스도령의 떡 배달</h1><span class="sp"></span>
+  <span class="purse"><img src="assets/tk-coin.webp" alt="모은 엽전"><span id="purse">0</span></span>
+  <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+</header>
+
+<main id="home">
+  <div class="hero"><img class="shop" src="assets/tk-shop1.webp" alt=""><img class="dr" src="assets/side.webp" alt="떡 보따리를 든 마우스도령"><div><h2>떡 배달 가자!</h2><p>카드를 차례로 놓아 길을 알려 주세요.</p></div></div>
+  <ol class="map" id="map"></ol>
+  <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+</main>
+
+<main id="play" hidden><div class="work">
+  <div class="field" id="field"></div>
+  <div class="panel">
+    <div class="nums" id="nums"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="prog" id="prog" aria-label="놓은 카드"></div>
+    <div class="tools" id="tools"></div>
+    <div class="pal" id="pal"></div>
+    <button class="go" id="go" type="button">출발</button>
+  </div>
+</div></main>
+
+<main id="make" hidden><div class="work">
+  <div class="field" id="mkField"></div>
+  <div class="panel">
+    <p class="msg" id="mkMsg" aria-live="polite"></p>
+    <div class="brushes" id="brushes"></div>
+    <div class="tools"><button class="pillbtn" id="mkTurn" type="button">도령 방향 돌리기</button><button class="pillbtn" id="mkClear" type="button">모두 풀밭으로</button><button class="pillbtn" id="mkShare" type="button">친구에게 보내기</button></div>
+    <button class="go" id="mkGo" type="button">풀어 보기</button>
+  </div>
+</div></main>
+
+<div class="over" id="intro" hidden><div class="sheet"><h2 id="inTitle"></h2><div class="show"><div><div class="stagebox" id="inBox"></div><div class="strip" id="inStrip"></div></div><ol class="say" id="inSay"></ol></div><div class="btns"><button class="go" id="inGo" type="button">시작</button></div></div></div>
+<div class="over" id="win" hidden><div class="sheet"><img class="big" src="assets/happy.webp" alt="기뻐하는 마우스도령"><h2>배달 성공!</h2><p id="winP"></p><div class="btns" id="winB"></div></div></div>
+<div class="over" id="share" hidden><div class="sheet"><h2>친구에게 보내기</h2><div id="qr"></div><p class="msg" id="shMsg">태블릿 카메라로 비추면 내 마을이 열려요.</p><div class="btns"><button class="pillbtn" id="shCopy" type="button">주소 복사</button><button class="pillbtn" id="shX" type="button">닫기</button></div></div></div>
+
+<script src="../draw/qrcode.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
