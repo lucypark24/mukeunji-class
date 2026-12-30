@@ -1,6 +1,6 @@
 /* 콕 집어 말해 줘!: 화면 흐름 */
 import { SLOTS, draw } from './scene.js';
-import { DOGS, ADD, STAGES, GOALS, ROLES, READERS, FORMS, TOPICS, MINE, AIS } from './words.js';
+import { ADD, STAGES, GOALS, ROLES, READERS, FORMS, TOPICS, MINE, AIS } from './words.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); if (tag === 'button') e.type = 'button'; return e; };
@@ -28,22 +28,21 @@ function go() {
 addEventListener('hashchange', go);
 
 /* ================= 1 하나씩 더하기 ================= */
-const dog = i => DOGS[i] ? Promise.resolve(DOGS[i]) : draw(STAGES[i].pic);
-let told = 0, seen = 0; // told: 지금 말한 개수, seen: 지금까지 본 가장 뒤 그림
+const DOGS = STAGES.map((_, i) => `assets/dog${i + 1}.webp`);
+let seen = 0; // 지금까지 본 가장 뒤 그림
 function dogAsk(n, fresh = -1) {
   const m = (k, after) => { const i = ADD.findIndex(a => a.key === k); if (i >= n) return []; const p = pen(k, ADD[i].text); if (i === fresh) p.className = 'new'; return [p, after]; };
   return [...m('look', ' '), pen('who', '강아지'), n > 1 ? '가 ' : '를 ', ...m('place', ' '), ...m('act', '을 '), ...m('style', ' '), '그려 줘.'];
 }
-async function show1(n, fresh = -1) {
-  told = n; seen = Math.max(seen, n);
+function show1(n, fresh = -1) {
+  seen = Math.max(seen, n);
   $('ask1').replaceChildren(...dogAsk(n, fresh));
   $('adds').replaceChildren(...ADD.map((a, i) => {
-    const b = el('button', i < n ? 'on' : i === n ? 'go' : '', el('b', '', a.name), i < n ? a.text : i === n ? '눌러서 더하기' : 'AI 마음대로'); b.dataset.c = a.key; b.disabled = i !== n; b.onclick = () => show1(n + 1, n); return b;
+    const b = el('button', i < n ? 'on' : i === n ? 'go' : '', el('b', '', a.name), i < n ? a.text : i === n ? '눌러서 더하기' : '아직 말하지 않았어요'); b.dataset.c = a.key; b.disabled = i !== n; b.onclick = () => show1(n + 1, n); return b;
   }));
-  $('say1').textContent = STAGES[n].say; $('next1').hidden = n < ADD.length; $('redo1').hidden = !n;
-  const all = await Promise.all(STAGES.map((_, i) => dog(i))); if (told !== n) return;
-  const p = $('pic1'); p.src = all[n]; p.alt = $('ask1').textContent; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
-  $('film').replaceChildren(...all.slice(0, seen + 1).map((s, i) => { const b = el('button', '', img(s)); b.setAttribute('aria-label', `${i + 1}번째 그림 다시 보기`); if (i === n) b.setAttribute('aria-current', 'true'); b.onclick = () => show1(i); return b; }));
+  $('say1').textContent = STAGES[n]; $('next1').hidden = n < ADD.length; $('redo1').hidden = !n;
+  const p = $('pic1'); p.src = DOGS[n]; p.alt = $('ask1').textContent; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+  $('film').replaceChildren(...DOGS.slice(0, seen + 1).map((s, i) => { const b = el('button', '', img(s)); b.setAttribute('aria-label', `${i + 1}번째 그림 다시 보기`); if (i === n) b.setAttribute('aria-current', 'true'); b.onclick = () => show1(i); return b; }));
 }
 $('redo1').onclick = () => { seen = 0; show1(0); };
 
@@ -146,5 +145,5 @@ $('copy').onclick = () => { if (MINE[kind].fields.some(got)) return copy(plain()
 $('ais').append(...AIS.map(([n, u]) => { const a = el('a', 'line', n + ' 열기'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; }));
 
 /* ================= 시작 ================= */
-Promise.all([dog(0), dog(4)]).then(([a, b]) => $('versus').append(el('div', '', img(a), el('p', '', ...dogAsk(0))), el('div', '', img(b), el('p', '', ...dogAsk(4)))));
+$('versus').append(...[0, 4].map(n => el('div', '', img(DOGS[n]), el('p', '', ...dogAsk(n)))));
 show1(0); goal(0); rows($('slots3'), ROWS3, pick3, text3); topic(0); setKind(KINDS.indexOf(kind)); go();

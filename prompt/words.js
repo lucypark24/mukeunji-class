@@ -1,21 +1,18 @@
 /* 콕 집어 말해 줘!: 화면에 나오는 글과 문제 */
 
-/* 1 하나씩 더하기
-   진짜 AI 그림 5장이 오면 DOGS에 파일 이름을 순서대로 넣으면 끝 (예: ['assets/dog1.webp', …]).
-   비어 있으면 STAGES의 pic대로 연습용 그림을 그려요. */
-export const DOGS = [];
+/* 1 하나씩 더하기: 그림은 assets/dog1~5.webp (Eunji가 제미나이로 만든 진짜 AI 그림), say는 그림마다 나오는 말 */
 export const ADD = [ // 더하는 차례
-  { key: 'look', name: '생김새', text: '귀가 축 늘어진 갈색 아기' },
-  { key: 'act', name: '행동', text: '빨간 공을 물고 신나게 뛰는 모습' },
-  { key: 'place', name: '장소', text: '벚꽃이 핀 공원에서' },
-  { key: 'style', name: '그림체', text: '따뜻한 수채화 동화책 그림처럼' },
+  { key: 'look', name: '생김새', text: '분홍색 털에 은색 우주복을 입은' },
+  { key: 'act', name: '행동', text: '빨간 로켓을 타고 날아가는 모습' },
+  { key: 'place', name: '장소', text: '노란 달과 푸른 지구가 보이는 우주에서' },
+  { key: 'style', name: '그림체', text: '장난감 블록으로 조립한 것처럼' },
 ];
 export const STAGES = [
-  { pic: { who: 'dog', look: 'white', act: 'sit', place: 'space', style: 'toon' }, say: '강아지라고만 말했어요. 나머지는 모두 AI가 정했어요.' },
-  { pic: { who: 'dog', look: 'brown', act: 'sit', place: 'beach', style: 'toon' }, say: '생김새가 정해졌어요. 이제 무엇을 하는지 말해 볼까요?' },
-  { pic: { who: 'dog', look: 'brown', act: 'run', place: 'snow', style: 'paper' }, say: '빨간 공을 물고 뛰어요. 어디에서 뛰면 좋을까요?' },
-  { pic: { who: 'dog', look: 'brown', act: 'run', place: 'park', style: 'pixel' }, say: '벚꽃 공원에 왔어요. 그림체만 남았어요.' },
-  { pic: { who: 'dog', look: 'brown', act: 'run', place: 'park', style: 'water' }, say: '말한 만큼 내가 바라던 그림에 가까워졌어요.' },
+  '강아지라고만 말했더니 평범한 강아지가 나왔어요.',
+  '분홍색 우주 강아지가 되었어요. 무엇을 하고 있을까요?',
+  '로켓을 타고 날아올라요. 여기는 어디일까요?',
+  '넓은 우주로 나왔어요. 이제 그림체만 남았어요.',
+  '말 한마디에 온 세상이 장난감 블록으로 바뀌었어요.',
 ];
 
 /* 2 똑같이 그리기: 목표 그림 */

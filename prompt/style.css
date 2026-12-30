@@ -38,7 +38,7 @@ mark.new{animation:pen .6s ease-out}
 .versus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding:36px 0 40px}
 .versus div{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:22px;align-items:center}
 .versus img{width:100%;aspect-ratio:1;border-radius:14px;display:block;object-fit:cover}
-.versus p{font-size:clamp(20px,1.9vw,28px);font-weight:700;line-height:1.55}
+.versus p{font-size:clamp(19px,1.8vw,26px);font-weight:700;line-height:1.55}
 .menu{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);margin-bottom:20px}
 .menu a{display:block;height:100%;text-decoration:none;padding:20px 18px 26px 0}
 .menu li+li a{padding-left:18px;border-left:2px solid var(--line)}
@@ -142,3 +142,5 @@ footer{padding:34px 0 10px}
   .paper{padding:16px 18px;font-size:18px}.adds button{padding:11px 12px;min-height:84px;font-size:16px}.adds b{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 흰 배경 그림에도 테두리가 보이게 */
+#s1 .art,.versus img{outline:2px solid var(--line);outline-offset:-2px}
