@@ -1,6 +1,5 @@
 /* 마을 지도와 길 찾기 규칙.
    . 풀밭(못 감)  # 길  S 도령  H 배달할 집  o 인절미  w 물웅덩이  j 항아리
-   ? 비 온 날에만 물웅덩이가 생기는 길. ?가 있으면 맑은 날과 비 온 날을 차례로 가 봐요.
    ans: 정답 하나 ['F','L','R'], 묶음은 ['RP',번,[...]] 와 ['IF',[...]], 징검돌 놓기는 'ST'
    dir: 처음 보는 쪽 0 위, 1 오른쪽, 2 아래, 3 왼쪽
    STAGES에 maps 한 줄을 더하면 문제가 늘어요. limit:true면 정답(없으면 가장 짧은 길)의 카드 수만 놓을 수 있어요. */
@@ -48,18 +47,18 @@ const STAGES=[
    {rows:['S#..','.##.','..##','...H'],dir:1,ans:[['RP',3,['F','R','F','L']]]},
    {rows:['S###.','...#.','...#.','...H.'],dir:1,ans:[['RP',2,['F','F','F','R']]]},
    {rows:['......H','....o##','..o##..','S##....'],dir:1,ans:[['RP',3,['F','F','L','F','R']]]}]},
- {name:'만약 ~라면',cards:['F','L','R','RP','IF','ST'],lines:['비가 오면 <b>물웅덩이</b>가 생겨요.','<b>만약</b> 묶음은 물웅덩이가 있을 때만 해요.','맑은 날과 비 온 날, 모두 배달해요.'],
-  demo:{rows:['....','S?#H','....'],dir:1,ans:[['IF',['ST']],'F','F','F']},
+ {name:'만약 ~라면',cards:['F','L','R','RP','IF','ST'],limit:true,lines:['앞에 <b>물웅덩이</b>가 있는지 봐요.','<b>있으면</b> 묶음 안의 카드를 해요.','<b>없으면</b> 그냥 지나가요.'],
+  demo:{rows:['....','S#wH','....'],dir:1,ans:[['RP',3,[['IF',['ST']],'F']]]},
   maps:[
-   {rows:['......','S#?#H.','......'],dir:1,ans:['F',['IF',['ST']],'F','F','F']},
-   {rows:['......','S?#??H','......'],dir:1,limit:true,ans:[['RP',5,[['IF',['ST']],'F']]]},
-   {rows:['S#?#.','...#.','...?.','...H.'],dir:1,ans:['F',['IF',['ST']],'F','F','R','F',['IF',['ST']],'F','F']},
-   {rows:['..o?H','..?..','S?#..'],dir:1,ans:[['IF',['ST']],'F','F','L',['IF',['ST']],'F','F','R',['IF',['ST']],'F','F']}]}
+   {rows:['......','S#w#H.','......'],dir:1,ans:[['RP',4,[['IF',['ST']],'F']]]},
+   {rows:['......','Sw#wwH','......'],dir:1,ans:[['RP',5,[['IF',['ST']],'F']]]},
+   {rows:['S#wwo','....w','....#','....w','....H'],dir:1,ans:[['RP',4,[['IF',['ST']],'F']],'R',['RP',4,[['IF',['ST']],'F']]]},
+   {rows:['Sw..','.##.','..ww','...H'],dir:1,ans:[['RP',3,[['IF',['ST']],'F','R',['IF',['ST']],'F','L']]]}]}
 ];
-const MAKE={cols:6,rows:5,cards:['F','L','R','RP'],rainCards:['F','L','R','RP','IF','ST'],start:{rows:['......','.S##..','...#..','...#H.','......'],dir:1}};
+const MAKE={cols:6,rows:5,cards:['F','L','R','RP','IF','ST'],start:{rows:['......','.S##..','...#..','...#H.','......'],dir:1}};
 const count=c=>c[0]==='F'?+(c[1]||1):0;
 const at=(m,x,y)=>m.rows[y]===undefined?undefined:m.rows[y][x];
-const walk=c=>c!==undefined&&'#SHo?'.includes(c);
+const walk=c=>c!==undefined&&'#SHo'.includes(c);
 function find(m,ch){const r=[];m.rows.forEach((s,y)=>[...s].forEach((c,x)=>c===ch&&r.push([x,y])));return r}
 /* 가장 적은 카드로 가는 방법. 없으면 null */
 function solve(m,cards){
@@ -76,7 +75,9 @@ function solve(m,cards){
 const card=c=>c==='RP'?{c,n:2,in:[]}:c==='IF'?{c,in:[]}:{c};
 const build=a=>a.map(x=>typeof x==='string'?{c:x}:x[0]==='RP'?{c:'RP',n:x[1],in:build(x[2])}:{c:'IF',in:build(x[1])});
 const total=l=>l.reduce((s,x)=>s+1+(x.in?total(x.in):0),0);
-const hasRain=m=>find(m,'?').length>0;
+/* 징검돌을 놓을 수 있을 때의 지도와, 발자국으로 보여 줄 길 */
+const dry=m=>({dir:m.dir,rows:m.rows.map(r=>r.replace(/w/g,'#'))});
+const route=(m,cards)=>solve(m,['F','L','R'])||(cards.includes('ST')?solve(dry(m),['F','L','R']):null);
 const answer=(m,cards)=>build(m.ans||solve(m,cards)||[]);
 /* 카드를 하나씩 풀어 할 일로 내보냄. 'ask'에는 앞에 물웅덩이가 있는지 답해 줘야 해요 */
 function* todo(list){for(const it of list){
@@ -85,9 +86,9 @@ function* todo(list){for(const it of list){
  else if(it.c[0]==='F')for(let j=0;j<count(it.c);j++)yield{it,op:'F'};
  else yield{it,op:it.c}}}
 /* 만든 마을을 주소에 넣을 글자로 */
-const TO={'.':'g','#':'r',o:'o',w:'w',j:'j',S:'s',H:'h','?':'q'},FROM=Object.fromEntries(Object.entries(TO).map(([a,b])=>[b,a]));
+const TO={'.':'g','#':'r',o:'o',w:'w',j:'j',S:'s',H:'h'},FROM=Object.fromEntries(Object.entries(TO).map(([a,b])=>[b,a]));
 const encode=m=>[...m.rows.join('')].map(c=>TO[c]).join('')+m.dir;
-function decode(t){const n=MAKE.cols*MAKE.rows;if(!new RegExp(`^[growjshq]{${n}}[0-3]$`).test(t||''))return null;
+function decode(t){const n=MAKE.cols*MAKE.rows;if(!new RegExp(`^[growjsh]{${n}}[0-3]$`).test(t||''))return null;
  const a=[...t.slice(0,n)].map(c=>FROM[c]).join(''),m={rows:[],dir:+t[n]};for(let y=0;y<MAKE.rows;y++)m.rows.push(a.slice(y*MAKE.cols,(y+1)*MAKE.cols));
  return find(m,'S').length===1&&find(m,'H').length===1&&find(m,'o').length<=5?m:null}
-if(typeof module!=='undefined')module.exports={todo,answer,total,find,at,hasRain,DX,DY,STAGES,MAKE,solve,encode,decode};
+if(typeof module!=='undefined')module.exports={todo,answer,total,find,at,route,DX,DY,STAGES,MAKE,solve,encode,decode};

@@ -57,12 +57,7 @@ main{flex:1;min-height:0}
 .foot{position:absolute;width:var(--c);height:var(--c);display:grid;place-items:center;pointer-events:none}
 .foot i{width:30%;height:30%;border-radius:50%;background:var(--navy);color:#fff;font:400 calc(var(--c)*.19)/calc(var(--c)*.3) "Jua";text-align:center;font-style:normal;opacity:.9}
 
-.it.q b{position:absolute;font:400 calc(var(--c)*.4)/1 "Jua";color:var(--navy)}.it.q img{opacity:.35;transition:opacity .3s}
-.sun .it.q{visibility:hidden}.rain .it.q img{opacity:1}.rain .it.q b{display:none}
 .it.stone svg{width:100%;height:100%}
-.day{position:absolute;left:14px;top:14px;z-index:60;background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;font:400 21px/1 "Jua"}
-.day.rain{background:var(--navy);color:#fff}.stagebox{position:relative}.stagebox .day{font-size:16px;left:8px;top:8px;padding:6px 12px}
-.maybe{position:relative}.maybe img{opacity:.4}.maybe b{position:absolute;font:400 30px/1 "Jua";color:var(--navy)}
 .pal.two{grid-template-columns:repeat(2,1fr)}
 
 /* 문제 화면 */
