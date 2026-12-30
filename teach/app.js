@@ -1,12 +1,15 @@
 /* AI야, 이걸 배워 봐!: 화면 흐름 */
 import { Eye, guess } from './brain.js';
 import { TOPICS, POSES, COLORS } from './topics.js';
+import { hand } from './hands.js';
+import { Bee, HEARTS } from './bee.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
 const pic = src => { const i = el('img'); i.src = src; i.alt = ''; return i; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const SHOTS = 15, GAP = 200, MAX = 90, SURE = 0.6;
+const SHOTS = 10, GAP = 1000, // 한 번에 찍는 장수, 한 장마다 쉬는 시간(1000 = 1초)
+  MAX = 90, SURE = 0.6;
 
 const eye = new Eye(), video = $('video');
 let T = null, step = 'teach', boxes = [], tries = [], few = 0, busy = false, run = 0; // run: 주제를 바꾸거나 나가면 1씩 늘어 하던 일을 멈춤
@@ -34,7 +37,7 @@ async function open(t) {
   video.hidden = t.kind === 'card'; $('card').hidden = t.kind !== 'card';
   go('teach'); await prepare(me);
 }
-function home() { run++; busy = false; stopCam(); hush(); $('num').textContent = ''; document.body.dataset.view = 'home'; scrollTo(0, 0); }
+function home() { run++; bee.off(); busy = false; stopCam(); hush(); $('num').textContent = ''; document.body.dataset.view = 'home'; scrollTo(0, 0); }
 $('back').onclick = home;
 
 /* ================= 준비: 카메라와 AI 눈 ================= */
@@ -101,10 +104,11 @@ async function snap(box, count, me, tell) {
     const t = performance.now(); if (!seeing()) break;
     const c = shot(), vec = await eye.look(c); if (me !== run) return;
     if (vec) { box.ex.push({ src: small(c), vec }); if (box.ex.length > MAX) box.ex.shift(); }
-    if (tell) tell(i); if (step === 'teach') thumbs(box);
-    await sleep(Math.max(0, GAP - (performance.now() - t))); if (me !== run) return;
+    flash(); if (tell) tell(i); if (step === 'teach') thumbs(box);
+    if (i < count) await sleep(Math.max(0, GAP - (performance.now() - t))); if (me !== run) return;
   }
 }
+function flash() { $('finder').animate([{ filter: 'brightness(1.9)' }, { filter: 'none' }], 260); }
 function say3(t, word) { $('num').textContent = t; $('num').className = word ? 'num word' : 'num'; }
 function frame(c) { $('finder').style.setProperty('--c', c || '#fff'); }
 
@@ -156,16 +160,19 @@ const answer = vec => guess(vec, boxes.map(b => pickFew(b.ex)));
 /* 카메라: 보이는 대로 계속 알아맞히기 */
 async function watch(me) {
   while (me === run) {
-    if (step === 'test' && !busy && !document.hidden && seeing() && taught()) {
+    const flying = step === 'game' && T.game === 'bee';
+    if ((step === 'test' || flying) && !busy && !document.hidden && seeing() && taught()) {
       const vec = await eye.look(shot()); if (me !== run) return;
-      const r = step === 'test' && !busy && answer(vec);
+      const r = (step === 'test' || flying) && !busy && (flying ? guess(vec, boxes.map(b => b.ex)) : answer(vec));
       if (r) {
         // 조금씩 섞어서 답이 깜빡거리지 않게
-        smooth = smooth && smooth.length === r.p.length ? smooth.map((v, i) => v * 0.6 + r.p[i] * 0.4) : r.p;
-        show({ p: smooth, best: smooth.indexOf(Math.max(...smooth)), near: r.near, raw: r.best });
+        smooth = smooth && smooth.length === r.p.length ? smooth.map((v, i) => v + (r.p[i] - v) * (flying ? 0.55 : 0.4)) : r.p;
+        const best = smooth.indexOf(Math.max(...smooth));
+        if (step !== (flying ? 'game' : 'test')) continue;
+        if (flying) steer({ p: smooth, best }); else show({ p: smooth, best, near: r.near, raw: r.best });
       }
     }
-    await sleep(110);
+    await sleep(step === 'game' ? 50 : 110);
   }
 }
 let spoke = null, held = 0, talk = false;
@@ -205,7 +212,7 @@ function drawFixes() {
         c.taught = true; put(c, i); regrade(); paint(); return;
       }
       if (busy || !seeing()) return; const me = run; busy = true; drawFixes(); frame(box.color); say3(`${box.name} 배우는 중`, true);
-      await snap(box, 6, me); if (me !== run) return; say3(''); busy = false; smooth = null; drawFixes();
+      await snap(box, 3, me, n => say3(`${box.name} 배우는 중 ${n} / 3`, true)); if (me !== run) return; say3(''); busy = false; smooth = null; drawFixes();
     };
     return b;
   }));
@@ -236,18 +243,101 @@ function drawLab() {
   if (!wrong) lab.append(end());
 }
 
+/* ================= 3. 가위바위보 게임: 가르친 AI가 내 손을 보고, 묵은지와 겨뤄요 ================= */
+const RPS = ['가위', '바위', '보'], WINS = 3; // 세 판을 먼저 이기면 끝
+/* 게임마다 꼭 가르쳐야 하는 이름과 단추 글 */
+const GAMES = {
+  rps: { need: RPS, go: '묵은지와 가위바위보 게임하기', say: '가위, 바위, 보를 모두 가르치면 할 수 있어요.' },
+  bee: { need: ['위로', '아래로', '멈춰'], go: '손 신호로 꿀벌 집에 데려다주기', say: '위로, 아래로, 멈춰를 모두 가르치면 할 수 있어요.' },
+};
+const canPlay = () => !!T.game && GAMES[T.game].need.every(n => boxes.some(b => b.name === n && b.ex.length));
+let G = null;
+const newGame = () => { G = { me: 0, mk: 0, state: 'ready' }; };
+const judge = (a, b) => (a - b + 3) % 3; // 0 비김, 1 a가 이김, 2 b가 이김 (가위 0, 바위 1, 보 2)
+const over = () => G.me >= WINS || G.mk >= WINS;
+
+async function round() {
+  if (busy || !seeing()) return; if (over()) newGame();
+  const me = run, mine = G; busy = true; G.state = 'count'; paint();
+  if (innerWidth <= 900) scrollTo({ top: 0, behavior: 'smooth' });
+  const pick = Math.floor(Math.random() * 3); // 묵은지는 내 손을 보기 전에 먼저 정해요
+  for (const w of RPS) { say3(w + (w === '보' ? '!' : '')); if (talk) speak(w); await sleep(w === '보' ? 450 : 800); if (me !== run) return; }
+  // 짧게 여러 번 보고 평균을 내요
+  const groups = RPS.map(n => boxes.filter(b => b.name === n).flatMap(b => b.ex)), sum = [0, 0, 0]; let c, vec, n = 0;
+  for (let i = 0; i < 5 && seeing(); i++) {
+    c = shot(); vec = await eye.look(c); if (me !== run) return;
+    const r = guess(vec, groups); if (r) { r.p.forEach((v, k) => { sum[k] += v; }); n++; }
+    await sleep(60); if (me !== run) return;
+  }
+  say3(''); busy = false; if (mine !== G) return;
+  const top = Math.max(...sum);
+  if (!n || top / n < SURE) { G.state = 'unsure'; paint(); return; }
+  G.state = 'done'; G.pick = pick; G.seen = sum.indexOf(top); G.shot = { src: small(c), big: c.toDataURL('image/jpeg', 0.9), vec }; G.fixed = false;
+  score(1); paint(); if (talk) speak(['비겼어요', '이겼어요', '졌어요'][judge(G.seen, pick)]);
+}
+function score(by) { const r = judge(G.seen, G.pick); if (r === 1) G.me += by; if (r === 2) G.mk += by; }
+/* AI가 잘못 봤을 때: 정답을 배우고 그 판을 다시 매겨요 */
+function refix(i) {
+  score(-1); G.seen = i; G.fixed = true; score(1);
+  boxes.forEach(b => { b.ex = b.ex.filter(e => e.round !== G.shot); });
+  boxes.find(b => b.name === RPS[i]).ex.push({ src: G.shot.src, vec: G.shot.vec, round: G.shot }); paint();
+}
+function drawGame() {
+  const s = G.state, done = s === 'done', r = done ? judge(G.seen, G.pick) : null, end = done && over(), cut = $('card');
+  cut.hidden = !done; if (done) cut.src = G.shot.big;
+  const color = i => (boxes.find(b => b.name === RPS[i]) || {}).color;
+  frame(done ? color(G.seen) : '#fff');
+  $('lookT').textContent = done ? `AI가 본 내 손: ${RPS[G.seen]}` : '네모 안에 손을 준비해요';
+  $('under').replaceChildren();
+  $('foe').src = `assets/mk/${done ? ['hmm', 'wow', 'joy'][r] : s === 'count' ? 'fire' : s === 'unsure' ? 'hmm' : 'hello'}.webp`;
+  $('hand').innerHTML = done ? hand(G.pick) : s === 'count' ? hand(1) : ''; $('hand').classList.toggle('shake', s === 'count');
+  $('hand').setAttribute('aria-label', done ? `묵은지는 ${RPS[G.pick]}` : '');
+  $('judge').textContent = end ? (G.me >= WINS ? '내가 최종 승리!' : '묵은지가 최종 승리!') : done ? ['비겼어요', '이겼어요!', '졌어요'][r] : s === 'count' ? '가위바위보!' : s === 'unsure' ? '손이 잘 안 보여요' : '묵은지를 이겨라!';
+  $('rule').textContent = s === 'unsure' ? '손을 네모 안에 크게 보여 주세요. 이 판은 다시 해요.' : done ? (G.fixed ? '정답을 배웠어요. 다음 판에는 더 잘 볼 거예요.' : `묵은지는 ${RPS[G.pick]}, 나는 ${RPS[G.seen]}`) : `"보!" 할 때 손을 내요.\n${WINS}판을 먼저 이기면 승리예요.`;
+  [['me', G.me], ['foeP', G.mk]].forEach(([id, n]) => { $(id).setAttribute('aria-label', n + '판'); $(id).replaceChildren(...Array.from({ length: WINS }, (_, i) => el('i', i < n ? 'on' : ''))); });
+  $('play').textContent = end ? '처음부터 다시' : done ? '다음 판' : s === 'unsure' ? '다시 하기' : '시작'; $('play').disabled = busy || !live;
+  $('refix').hidden = !done;
+  $('refixes').replaceChildren(...RPS.map((n, i) => { const b = el('button', 'tag', n); b.style.setProperty('--c', color(i)); b.disabled = done && i === G.seen; b.onclick = () => refix(i); return b; }));
+}
+$('play').onclick = round;
+
+/* ================= 3. 꿀벌 게임: 손 신호로 벌을 움직여요 ================= */
+const friend = new Image(); friend.src = 'assets/mk/hello.webp';
+const bee = new Bee($('sky'), friend), SIGNAL = { '위로': 'up', '아래로': 'down', '멈춰': 'stop' };
+bee.onchange = () => { drawBee(); if (talk) speak(bee.state === 'win' ? '도착했어요' : bee.state === 'lose' ? '다시 해 봐요' : '아야'); };
+function steer(r) { // 헷갈리거나 다른 것이 보이면 그대로 앞으로 가요
+  const box = boxes[r.best], sure = r.p[r.best] >= SURE, name = sure && SIGNAL[box.name] ? box.name : '';
+  bee.signal = SIGNAL[name] || null; frame(name ? box.color : '#fff');
+  if ($('sig').textContent !== (name || '앞으로')) { $('sig').textContent = name || '앞으로'; $('sig').style.setProperty('--c', name ? box.color : '#4b6660'); }
+}
+function drawBee() {
+  const s = bee.state, run = s === 'run';
+  $('lookT').textContent = '내 손 신호'; $('under').replaceChildren($('sig'));
+  $('hearts').setAttribute('aria-label', `남은 기회 ${bee.hearts}번`); $('hearts').replaceChildren(...Array.from({ length: HEARTS }, (_, i) => el('i', i < bee.hearts ? 'on' : '')));
+  $('beeEnd').hidden = run; $('beeT').textContent = { ready: '꿀벌을 집에 데려다줘요', win: '집에 도착했어요!', lose: '벌이 지쳤어요' }[s] || '';
+  $('beeP').textContent = { ready: '벌은 저절로 앞으로 날아가요.\n나뭇가지는 아래로, 선인장은 위로 피해요.\n비가 오면 멈춰서 기다려요.', win: `${Math.round(bee.time)}초 걸렸어요. 기회가 ${bee.hearts}번 남았어요.`, lose: '손 신호를 잘못 알아봤다면\n1번에서 예시를 더 보여 주세요.' }[s] || '';
+  $('beeGo').textContent = s === 'ready' ? '출발' : '다시 하기'; $('beeGo').disabled = !live;
+}
+setInterval(() => { $('way').style.width = bee.far * 100 + '%'; }, 200);
+$('beeGo').onclick = () => { bee.play(); drawBee(); if (innerWidth <= 900) scrollTo({ top: 0, behavior: 'smooth' }); };
+
 /* ================= 화면 그리기 ================= */
-function go(s) { if (busy || (s === 'test' && !taught())) return; step = s; smooth = null; last = null; hush(); paint(); if (innerWidth <= 900) scrollTo(0, 0); }
-$('toTeach').onclick = () => go('teach'); $('toTest').onclick = $('next').onclick = () => go('test');
+function go(s) { if (busy || (s === 'test' && !taught()) || (s === 'game' && !canPlay())) return; if (s === 'game') { newGame(); bee.reset(); bee.signal = null; } step = s; smooth = null; last = null; hush(); paint(); if (innerWidth <= 900) scrollTo(0, 0); }
+$('toTeach').onclick = () => go('teach'); $('toTest').onclick = $('next').onclick = () => go('test'); $('toGame').onclick = $('goGame').onclick = () => go('game');
 function paint() {
-  const test = step === 'test', card = T.kind === 'card';
+  const test = step === 'test', card = T.kind === 'card', game = step === 'game';
+  if (game && !canPlay()) { step = 'teach'; return paint(); }
   if (test && !taught()) { step = 'teach'; return paint(); }
-  $('teach').hidden = test; $('test').hidden = !test;
-  $('toTeach').toggleAttribute('aria-current', false); $('toTest').toggleAttribute('aria-current', false); $(test ? 'toTest' : 'toTeach').setAttribute('aria-current', 'step');
+  $('teach').hidden = test || game; $('test').hidden = !test; $('game').hidden = !(game && T.game === 'rps'); $('beeGame').hidden = !(game && T.game === 'bee');
+  document.body.classList.toggle('fly', game && T.game === 'bee'); if (game && T.game === 'bee') bee.on(); else bee.off(); $('card').hidden = !card;
+  for (const [id, on] of [['toTeach', !test && !game], ['toTest', test], ['toGame', game]]) { if (on) $(id).setAttribute('aria-current', 'step'); else $(id).removeAttribute('aria-current'); }
+  $('toGame').hidden = $('gameBox').hidden = !T.game; $('toGame').disabled = $('goGame').disabled = busy || !canPlay();
+  $('gameSay').textContent = T.game && !canPlay() ? GAMES[T.game].say : ''; if (T.game) $('goGame').textContent = GAMES[T.game].go;
   $('toTeach').disabled = busy; $('toTest').disabled = $('next').disabled = busy || !taught();
   $('nextHint').textContent = taught() ? '' : '두 칸에 예시를 넣으면 시험할 수 있어요.';
   if (!test) frame();
-  if (test) {
+  if (game) { if (T.game === 'bee') drawBee(); else drawGame(); }
+  else if (test) {
     $('fewBox').hidden = card;
     $('lookT').textContent = card ? '이 카드로 시험해요' : '카메라에 보여 주세요';
     $('bars').replaceChildren(); $('near').replaceChildren(); $('near').dataset.k = '';
