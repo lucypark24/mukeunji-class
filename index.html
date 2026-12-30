@@ -84,8 +84,16 @@ section{padding:40px 0 56px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:500 15px/1 "Noto Sans KR",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.app{--bg:#fff;--ink2:#333;--tint:rgba(255,255,255,.6);grid-column:span 2;background:var(--bg);color:var(--ink2);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.group+.group{margin-top:40px}
+.group.hide{display:none}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:14px}
+.ghead h3{font-size:26px;line-height:1.2}
+.ghead p{margin:0;font-size:15px;color:var(--soft)}
+/* 묶음마다 칸 수: 컴퓨터 기초는 카드 수만큼 한 줄에 고르게 */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g-basic .bento{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.g-make .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app{--bg:#fff;--ink2:#333;--tint:rgba(255,255,255,.6);background:var(--bg);color:var(--ink2);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .app:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(74,59,92,.14)}
 .app.hide{display:none}
 .app .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -102,11 +110,11 @@ section{padding:40px 0 56px}
 .app .go:focus-visible,.app a:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
 
 /* 수업 도우미: 큰 카드 + 바로 쓰는 도구 여섯 개 */
-.a-helper{--bg:#FFE4EA;--ink2:#8E2846;--tint:rgba(255,255,255,.7);grid-column:span 4;grid-row:span 2;padding:30px}
+.a-helper{--bg:#FFE4EA;--ink2:#8E2846;--tint:rgba(255,255,255,.7);grid-column:span 3}
 .a-helper .top img{width:170px}
 .a-helper h3{font-size:36px}
 .a-helper p{max-width:30em}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:6px 0 4px;flex:1}
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:6px 0 4px;flex:1}
 .tool{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px;text-decoration:none;color:var(--ink);font:400 19px/1.2 "Jua";box-shadow:0 2px 0 rgba(142,40,70,.08);transition:transform .15s}
 .tool:hover{transform:translateY(-2px)}
 .tool i{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--k)}
@@ -154,29 +162,20 @@ section{padding:40px 0 56px}
 /* 디지털 안전 캠페인송: 라벤더 + 오선지 */
 .a-dsgn{--bg:#FBD7E1;--ink2:#A32A55;--tint:rgba(255,255,255,.6)}
 .a-dsgn h3{font-size:30px}
-.a-dsgn{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
 .a-dsgn .top{grid-row:1/3}
 .a-dsgn .top img{width:120px;margin:0}
-.a-dsgn .top{flex-direction:row-reverse;align-items:center;gap:18px}
-.a-dsgn h3 br{display:none}
-.a-dsgn p{grid-column:2;grid-row:1;max-width:44em}
-.a-dsgn .chips{grid-column:2;grid-row:2}
-.a-dsgn .go{grid-column:3;grid-row:1/3;margin:0;align-self:center}
-@media(max-width:960px){.a-dsgn{display:flex}.a-dsgn .top{flex-direction:row;justify-content:space-between}.a-dsgn h3 br{display:inline}.a-dsgn .go{margin-top:auto;align-self:flex-start}}
 .a-dsgn .go{background:#C9406D;color:#fff}
 .a-dsgn .chips a{color:#A32A55;font-weight:700}
 .a-dsgn .chips a:hover{background:#C9406D;color:#fff}
 /* 우리 고장 AI 미술관: 하얀 전시장 벽 + 금빛 액자 */
-.a-story{--bg:#1F4D3A;--ink2:#FFFBF2;--tint:rgba(255,212,92,.16);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center;padding:26px 30px}
-.a-story .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}.a-story .top img{width:104px;margin:0}
-.a-story h3{font-family:"Gaegu","Jua",sans-serif;font-size:36px;color:#fff}.a-story h3 br{display:none}
+.a-story{--bg:#1F4D3A;--ink2:#FFFBF2;--tint:rgba(255,212,92,.16);padding:26px 30px}
+.a-story .top img{width:104px;margin:0}
+.a-story h3{font-family:"Gaegu","Jua",sans-serif;font-size:36px;color:#fff}
 .a-story .kind{color:#FFD45C}
-.a-story p{grid-column:2;grid-row:1;max-width:44em}
-.a-story .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.a-story .steps8{display:flex;flex-wrap:wrap;gap:6px}
 .a-story .steps8 span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff}
 .a-story .steps8 b{color:#FFD45C;margin-right:4px}
-.a-story .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#EE7B2C;color:#fff}
-@media(max-width:960px){.a-story{display:flex}.a-story .top{flex-direction:row;justify-content:space-between}.a-story h3 br{display:inline}.a-story .go{margin-top:auto;align-self:flex-start}}
+.a-story .go{background:#EE7B2C;color:#fff}
 .a-town{--bg:#1E2740;--ink2:#F2F0EA;--tint:rgba(201,162,74,.18);grid-column:1/-1;border:0;background-image:radial-gradient(ellipse 30% 120% at 8% 0%,rgba(255,236,190,.22),transparent 70%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center;padding:26px 30px}
 .a-town .top{grid-row:1/3}.a-town p{grid-column:2;grid-row:1}.a-town .chips{grid-column:2;grid-row:2}.a-town .go{grid-column:3;grid-row:1/3}
 .a-town .chips a{color:#E6CB84;font-weight:700}.a-town .chips a:hover{background:#C9A24A;color:#1E2740}
@@ -187,7 +186,7 @@ section{padding:40px 0 56px}
 .a-town .tframe img{width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0;background:#2A3556;box-shadow:inset 0 0 0 3px #F7F1E4;filter:none}
 .a-town p{max-width:44em}
 .a-town .go{margin:0;align-self:center;background:#8E2B3F;color:#FFF6EC}
-@media(max-width:960px){.a-town{display:flex}.a-town .top{flex-direction:row;justify-content:space-between}.a-town .go{margin-top:auto;align-self:flex-start}}
+@media(max-width:960px){.a-town{display:flex;align-items:stretch}.a-town .top{flex-direction:row;justify-content:space-between}.a-town .go{margin-top:auto;align-self:flex-start}}
 .a-song{--bg:#EDE4FF;--ink2:#5B3FA8;--tint:rgba(255,255,255,.7)}
 .a-song p{max-width:40em}
 .a-song .staff{max-width:none}
@@ -204,50 +203,33 @@ section{padding:40px 0 56px}
 .a-draw .chips a:hover{background:#FF7A5C;color:#fff}
 
 /* 코딩장금이 과거시험: 오방색(흑 바탕 + 청·적·황·백 띠) */
-.a-gwageo{--bg:#1B1A1E;--ink2:#FFFFFF;--tint:rgba(255,255,255,.12);grid-column:1/-1;padding-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-gwageo{--bg:#1B1A1E;--ink2:#FFFFFF;--tint:rgba(255,255,255,.12);padding-top:34px}
 .a-gwageo::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#1D4E9E 0 40px,#C8202F 40px 80px,#F4B400 80px 120px,#fff 120px 160px)}
 .a-gwageo h3{font-family:"Song Myung","Jua",serif;font-size:30px}
-.a-gwageo .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
 .a-gwageo .top img{width:104px;margin:0}
-.a-gwageo p{grid-column:2;grid-row:1;max-width:44em}
-.a-gwageo .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.a-gwageo .steps8{display:flex;flex-wrap:wrap;gap:6px}
 .a-gwageo .steps8 span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;color:#fff}
 .a-gwageo .steps8 span:nth-child(1){background:#F4B400;color:#1B1A1E}.a-gwageo .steps8 span:nth-child(2){background:#1D4E9E}.a-gwageo .steps8 span:nth-child(3){background:#C8202F}
 .a-gwageo .steps8 b{font:400 14px/1 "Jua";margin-right:5px}
-.a-gwageo .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#F4B400;color:#1B1A1E}
-@media(max-width:960px){.a-gwageo{display:flex}.a-gwageo .top{flex-direction:row;justify-content:space-between}.a-gwageo .go{margin-top:auto;align-self:flex-start}}
+.a-gwageo .go{background:#F4B400;color:#1B1A1E}
 /* 마우스도령의 마우스 학당: 특수키 학당과 짝, 크림 한지 + 단청 띠 + 남색 */
-.a-mouse{--bg:#FBF6EA;--ink2:#23356B;--tint:#E4E8F4;grid-column:1/-1;padding-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-mouse{--bg:#FBF6EA;--ink2:#23356B;--tint:#E4E8F4;padding-top:34px}
 .a-mouse::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px)}
 .a-mouse h3{font-family:"Song Myung","Jua",serif;font-size:30px}
-.a-mouse .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
 .a-mouse .top img{width:104px;margin:0}
-.a-mouse p{grid-column:2;grid-row:1;max-width:44em}
-.a-mouse .steps8{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
-.a-mouse .steps8 span{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid #EADCC8}
-.a-mouse .steps8 b{font:400 14px/1 "Jua";color:#23356B;margin-right:5px}
-.a-mouse .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#23356B;color:#fff}
-@media(max-width:960px){.a-mouse{display:flex}.a-mouse .top{flex-direction:row;justify-content:space-between}.a-mouse .go{margin-top:auto;align-self:flex-start}}
+.a-mouse .go{background:#23356B;color:#fff}
 /* 인공지능 모션게임: 보라 */
-.a-motion{--bg:#4A2FA0;--ink2:#fff;--tint:rgba(255,255,255,.18);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-motion{--bg:#4A2FA0;--ink2:#fff;--tint:rgba(255,255,255,.18)}
 .a-motion h3{font-size:30px}
-.a-motion .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
 .a-motion .top img{width:104px;height:110px;object-fit:contain;margin:0}
-.a-motion p{grid-column:2;grid-row:1;max-width:44em}
-.a-motion .chips{grid-column:2;grid-row:2}
 .a-motion .chips a{font-weight:700}.a-motion .chips a:hover{background:#fff;color:#4A2FA0}
-.a-motion .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#FFD24A;color:#3A2482}
-@media(max-width:960px){.a-motion{display:flex;align-items:stretch}.a-motion .top{flex-direction:row;justify-content:space-between}.a-motion .go{margin-top:auto;align-self:flex-start}}
+.a-motion .go{background:#FFD24A;color:#3A2482}
 /* AI야, 이걸 배워 봐!: 민트 */
-.a-teach{--bg:#7AD9B8;--ink2:#10302B;--tint:rgba(255,255,255,.5);grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}
+.a-teach{--bg:#7AD9B8;--ink2:#10302B;--tint:rgba(255,255,255,.5)}
 .a-teach h3{font-size:30px}
-.a-teach .top{grid-row:1/3;flex-direction:row-reverse;align-items:center;gap:18px}
 .a-teach .top img{width:104px;height:110px;object-fit:contain;margin:0}
-.a-teach p{grid-column:2;grid-row:1;max-width:44em}
-.a-teach .chips{grid-column:2;grid-row:2}
-.a-teach .chips span{font-weight:700}.a-teach h3 br{display:none}
-.a-teach .go{grid-column:3;grid-row:1/3;margin:0;align-self:center;background:#10302B;color:#fff}
-@media(max-width:960px){.a-teach h3 br{display:inline}.a-teach{display:flex;align-items:stretch}.a-teach .top{flex-direction:row;justify-content:space-between}.a-teach .go{margin-top:auto;align-self:flex-start}}
+.a-teach .chips span{font-weight:700}
+.a-teach .go{background:#10302B;color:#fff}
 .more{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:center}
 
 /* 쓰는 법 */
@@ -283,8 +265,6 @@ footer .r{margin-left:auto}
   .stage .s{width:clamp(76px,9vh,100px)}
   .snowbtn{bottom:50px}
   section{padding:20px 0 40px}
-  .head{margin-bottom:16px}
-  .bento{grid-template-columns:repeat(8,minmax(0,1fr));gap:18px}
   .app h3{font-size:30px}
   .app p{font-size:16px}
   .tool{font-size:21px}
@@ -296,9 +276,10 @@ footer .r{margin-left:auto}
   .today{padding:8px 14px 8px 8px}.today .ic{width:44px;height:44px}
 }
 
-@media(max-width:960px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .app{grid-column:span 1}.a-helper{grid-column:span 2;grid-row:auto}
+@media(max-width:1199px){
+  .group .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}
+  .a-helper,.group .app:last-child:nth-child(odd),.g-class .a-acct{grid-column:1/-1}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;padding-top:36px;text-align:center}
@@ -308,7 +289,8 @@ footer .r{margin-left:auto}
   .steps{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .bento{grid-template-columns:1fr}.a-helper{grid-column:auto;padding:22px}.a-song{grid-column:auto}
+  .group .bento{grid-template-columns:minmax(0,1fr)}.a-helper{padding:22px}
+  .group+.group{margin-top:32px}.ghead h3{font-size:24px}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .a-helper .top img{width:110px}.a-helper h3{font-size:30px}
   .tool{font-size:17px;padding:14px;gap:8px}.tool i{width:40px;height:40px}
@@ -369,10 +351,11 @@ footer .r{margin-left:auto}
       <div class="head">
         <div>
           <h2>수업 앱</h2>
-          <p>앱마다 색이 달라요. 오늘 수업에 맞는 앱을 골라 열어 보세요.</p>
+          <p>기초부터 차례로 모았어요. 오늘 수업에 맞는 앱을 골라 열어 보세요.</p>
         </div>
         <div class="filters" role="group" aria-label="앱 종류 고르기">
           <button type="button" data-f="all" aria-pressed="true">전체</button>
+          <button type="button" data-f="basic" aria-pressed="false">컴퓨터 기초</button>
           <button type="button" data-f="class" aria-pressed="false">수업 진행</button>
           <button type="button" data-f="make" aria-pressed="false">만들기 · AI</button>
           <button type="button" data-f="play" aria-pressed="false">함께 놀이</button>
@@ -380,8 +363,40 @@ footer .r{margin-left:auto}
           <button type="button" data-f="motion" aria-pressed="false">인공지능 모션게임</button>
         </div>
       </div>
-      <div class="bento">
-
+      <div class="group g-basic">
+        <div class="ghead"><h3>컴퓨터 기초</h3><p>마우스와 키보드부터 차근차근 익혀요.</p></div>
+        <div class="bento">
+        <article class="app a-mouse" data-k="basic">
+          <div class="top">
+            <div><span class="kind">기초 · 마우스</span><h3>마우스도령의<br>마우스 학당</h3></div>
+            <img src="mouse/assets/dr-thumb.webp" alt="">
+          </div>
+          <p>코딩장금이의 짝꿍 마우스도령과 함께 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기를 익히고 과거 시험으로 장원 급제에 도전해요.</p>
+          <a class="go" href="mouse/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-keys" data-k="basic">
+          <div class="top">
+            <div><span class="kind">기초 · 특수키</span><h3>코딩장금이의<br>특수키 학당</h3></div>
+            <img src="keys/assets/hero-laptop.webp" alt="">
+          </div>
+          <div class="keycaps" aria-hidden="true"><b>Shift</b><b>Ctrl</b><b>한/영</b><b>Enter</b><b>Esc</b></div>
+          <p>키보드 특수키를 살펴보고, 17가지 미션으로 눌러 보고, 과거 시험 10문제로 장원 급제에 도전해요.</p>
+          <a class="go" href="keys/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-taja" data-k="basic">
+          <div class="top">
+            <div><span class="kind">기초 · 타자</span><h3>타자 검정</h3></div>
+            <img src="taja/assets/typing.png" alt="">
+          </div>
+          <div class="keys" aria-hidden="true"><b>ㄱ</b><b>ㅏ</b><b>ㄴ</b><b>ㅏ</b><b>ㄷ</b></div>
+          <p>방 번호로 입장해서 긴 글·낱말 시험을 보고, 반 순위를 실시간으로 확인해요.</p>
+          <a class="go" href="taja/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        </div>
+      </div>
+      <div class="group g-class">
+        <div class="ghead"><h3>수업 진행</h3><p>수업 시간에 바로 꺼내 쓰는 도구예요.</p></div>
+        <div class="bento">
         <article class="app a-helper" data-k="class">
           <div class="top">
             <div><span class="kind">수업 진행 · 모든 수업</span><h3>수업 도우미</h3>
@@ -391,27 +406,6 @@ footer .r{margin-left:auto}
           <div class="tools"><a class="tool" href="helper/index.html#wheel" target="_blank" rel="noopener"><i style="--k:#FF8FA3"><svg viewBox="0 0 28 28"><circle cx="14" cy="15" r="10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 15V5M14 15l8.7 5M14 15l-8.7 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 2h6l-3 4z" fill="#fff"/></svg></i><span>돌림판<small>발표자 정하기</small></span></a><a class="tool" href="helper/index.html#pick" target="_blank" rel="noopener"><i style="--k:#F5B83D"><svg viewBox="0 0 28 28"><rect x="4" y="7" width="12" height="16" rx="2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-10 10 15)"/><rect x="12" y="5" width="12" height="16" rx="2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(8 18 13)"/></svg></i><span>랜덤 뽑기<small>이름 카드 뽑기</small></span></a><a class="tool" href="helper/index.html#ladder" target="_blank" rel="noopener"><i style="--k:#5CC98E"><svg viewBox="0 0 28 28"><path d="M8 4v20M20 4v20M8 9h12M8 15h12M8 21h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i><span>사다리 타기<small>역할 나누기</small></span></a><a class="tool" href="helper/index.html#timer" target="_blank" rel="noopener"><i style="--k:#5AA9F5"><svg viewBox="0 0 28 28"><circle cx="14" cy="16" r="9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 16V11M11 3h6M14 3v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i><span>타이머<small>활동 시간 재기</small></span></a><a class="tool" href="helper/index.html#song" target="_blank" rel="noopener"><i style="--k:#A57CF0"><svg viewBox="0 0 28 28"><path d="M11 20V6l12-3v14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8" cy="20" r="3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="17" r="3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i><span>노래 미션<small>한 곡 동안 도전</small></span></a><a class="tool" href="helper/index.html#guess" target="_blank" rel="noopener"><i style="--k:#FF9966"><svg viewBox="0 0 28 28"><path d="M10 10a4 4 0 1 1 6 3.5c-1.3.8-2 1.6-2 3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="14" cy="22" r="1.4" fill="#fff"/></svg></i><span>무엇일까요<small>퀴즈 맞히기</small></span></a></div>
           <a class="go" href="helper/index.html" target="_blank" rel="noopener">수업 도우미 열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-
-        <article class="app a-taja" data-k="class">
-          <div class="top">
-            <div><span class="kind">수업 진행 · 정보</span><h3>타자 검정</h3></div>
-            <img src="taja/assets/typing.png" alt="">
-          </div>
-          <div class="keys" aria-hidden="true"><b>ㄱ</b><b>ㅏ</b><b>ㄴ</b><b>ㅏ</b><b>ㄷ</b></div>
-          <p>방 번호로 입장해서 긴 글·낱말 시험을 보고, 반 순위를 실시간으로 확인해요.</p>
-          <a class="go" href="taja/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-keys" data-k="class">
-          <div class="top">
-            <div><span class="kind">수업 진행 · 정보</span><h3>코딩장금이의<br>특수키 학당</h3></div>
-            <img src="keys/assets/hero-laptop.webp" alt="">
-          </div>
-          <div class="keycaps" aria-hidden="true"><b>Shift</b><b>Ctrl</b><b>한/영</b><b>Enter</b><b>Esc</b></div>
-          <p>키보드 특수키를 살펴보고, 17가지 미션으로 눌러 보고, 과거 시험 10문제로 장원 급제에 도전해요.</p>
-          <a class="go" href="keys/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
         <article class="app a-acct" data-k="class">
           <div class="top">
             <div><span class="kind">수업 진행 · 로그인</span><h3>아이디 쏙쏙</h3></div>
@@ -421,86 +415,11 @@ footer .r{margin-left:auto}
           <p>엑셀 명단을 넣으면 학생이 자기 번호를 눌러 아이디·비밀번호를 복사해요. 전자칠판에서도, 방 번호로 학생 기기에서도 써요.</p>
           <a class="go" href="account/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-
-        <article class="app a-chalk" data-k="play">
-          <div class="top">
-            <div><span class="kind">함께 놀이 · 두뇌 게임</span><h3>칠판 게임</h3></div>
-            <img src="assets/st-search.png" alt="">
-          </div>
-          <div class="chalkline" aria-hidden="true"></div>
-          <p>학년별 수학·반응 속도·기억력 미니게임. 전자칠판 앞에서 최대 네 명이 겨뤄요.</p>
-          <a class="go" href="https://xn--9u5b9hn2ofmf.com/" target="_blank" rel="noopener">새 창에서 열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-game" data-k="make">
-          <div class="top">
-            <div><span class="kind">만들기 · AI 코딩</span><h3>나는야 게임개발자</h3></div>
-            <img src="game/assets/coding.png" alt="">
-          </div>
-          <p>게임 종류·주인공·규칙을 골라 기획서를 만들고, AI로 나만의 게임을 완성해요.</p>
-          <div class="chips">
-            <a href="game/index.html#make" target="_blank" rel="noopener">게임 기획하기</a>
-            <a href="game/index.html#mission" target="_blank" rel="noopener">미션</a>
-            <a href="game/index.html#world" target="_blank" rel="noopener">게임세상 속으로</a>
-          </div>
-          <a class="go" href="game/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-char" data-k="make">
-          <div class="top">
-            <div><span class="kind">만들기 · AI 미술</span><h3>코딩장금이 캐릭터 수라간</h3></div>
-            <img src="character/jg/main.webp" alt="" style="width:96px">
-          </div>
-          <p>그림체·직업·표정·포즈를 골라 캐릭터 주문서를 쓰고, 이미지 AI로 나만의 캐릭터를 만들어요.</p>
-          <a class="go" href="character/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-draw" data-k="play">
-          <div class="top">
-            <div><span class="kind">함께 놀이 · 방 번호</span><h3>쓱쓱 그림 퀴즈</h3></div>
-            <img src="draw/assets/paint.webp" alt="">
-          </div>
-          <p>방 번호·QR로 학생 기기에서 돌아가며 그리고 맞혀요. 기기가 없으면 칠판 하나로 팀 점수전을 해요.</p>
-          <div class="chips">
-            <a href="draw/index.html#room" target="_blank" rel="noopener">학생 기기로 함께</a>
-            <a href="draw/index.html#board" target="_blank" rel="noopener">칠판 하나로</a>
-            <a href="draw/index.html#join" target="_blank" rel="noopener">학생 입장</a>
-          </div>
-          <a class="go" href="draw/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-song" data-k="make">
-          <div class="top">
-            <div><span class="kind">만들기 · AI 음악</span><h3>디지털 안전 캠페인송</h3></div>
-            <img src="campaign/assets/mk-mic.webp" alt="">
-          </div>
-          <div class="staff" aria-hidden="true"><i style="left:12%;top:30%"></i><i style="left:30%;top:60%"></i><i style="left:48%;top:40%"></i><i style="left:66%;top:70%"></i><i style="left:84%;top:35%"></i></div>
-          <p>주제·장르·나의 아이디어로 가사 프롬프트를 만들고, 내 말로 다듬어 Suno로 캠페인송을 완성해요.</p>
-          <div class="chips">
-            <a href="campaign/index.html#make" target="_blank" rel="noopener">가사 프롬프트 만들기</a>
-            <a href="campaign/index.html#song" target="_blank" rel="noopener">노래 만들기</a>
-          </div>
-          <a class="go" href="campaign/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-
-        <article class="app a-gwageo" data-k="play">
-          <div class="top">
-            <div><span class="kind">함께 놀이 · 방 번호</span><h3>코딩장금이 과거시험</h3></div>
-            <img src="gwageo/assets/jg-ox.webp" alt="">
-          </div>
-          <p>방 번호·QR로 들어와 우리 반이 함께 풀어요. 끝까지 살아남으면 장원 급제! 기기가 없으면 칠판 하나로도 해요.</p>
-          <div class="steps8" aria-hidden="true"><span><b>1</b>도전 골든벨</span><span><b>2</b>OX 퀴즈</span><span><b>3</b>숫자만큼 모여라</span></div>
-          <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-        <article class="app a-motion" data-k="motion">
-          <div class="top">
-            <div><span class="kind">몸으로 하는 게임</span><h3>인공지능 모션게임</h3></div>
-            <img src="motion/card.webp" alt="">
-          </div>
-          <p>인공지능이 카메라로 몸을 알아봐요. 몸을 기울이고, 뛰고, 숙이면 캐릭터가 따라 움직여요.</p>
-          <div class="chips"><a href="ski/index.html" target="_blank" rel="noopener">쌩쌩 스키</a><a href="snow/index.html" target="_blank" rel="noopener">펑펑 눈싸움</a><a href="basket/index.html" target="_blank" rel="noopener">냠냠 바구니</a></div>
-          <a class="go" href="motion/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
+        </div>
+      </div>
+      <div class="group g-make">
+        <div class="ghead"><h3>만들기 · AI</h3><p>AI를 배우고, 그림·게임·동화·노래를 만들어요.</p></div>
+        <div class="bento">
         <article class="app a-teach" data-k="make">
           <div class="top">
             <div><span class="kind">만들기 · AI 배우기</span><h3>AI야, <br>이걸 배워 봐!</h3></div>
@@ -510,14 +429,13 @@ footer .r{margin-left:auto}
           <div class="chips"><span>가위바위보</span><span>손 신호</span><span>교실 물건</span><span>그림 카드</span></div>
           <a class="go" href="teach/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-        <article class="app a-mouse" data-k="class">
+        <article class="app a-char" data-k="make">
           <div class="top">
-            <div><span class="kind">수업 진행 · 정보</span><h3>마우스도령의<br>마우스 학당</h3></div>
-            <img src="mouse/assets/dr-thumb.webp" alt="">
+            <div><span class="kind">만들기 · AI 미술</span><h3>코딩장금이 캐릭터 수라간</h3></div>
+            <img src="character/jg/main.webp" alt="" style="width:96px">
           </div>
-          <p>코딩장금이의 짝꿍 마우스도령과 함께 클릭, 웹 페이지, 두 번 클릭, 오른쪽 클릭, 끌어서 놓기, 휠, 길 따라가기를 익히고 과거 시험으로 장원 급제에 도전해요.</p>
-          <div class="steps8" aria-hidden="true"><span><b>1</b>마우스 살펴보기</span><span><b>2</b>클릭</span><span><b>3</b>웹 페이지 미션</span><span><b>4</b>두 번 클릭</span><span><b>5</b>오른쪽 클릭</span><span><b>6</b>도령 색칠하기</span><span><b>7</b>끌어서 놓기</span><span><b>8</b>휠 굴리기</span><span><b>9</b>길 따라가기</span><span><b>10</b>과거 시험</span></div>
-          <a class="go" href="mouse/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p>그림체·직업·표정·포즈를 골라 캐릭터 주문서를 쓰고, 이미지 AI로 나만의 캐릭터를 만들어요.</p>
+          <a class="go" href="character/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-dsgn" data-k="make">
           <div class="top">
@@ -533,7 +451,19 @@ footer .r{margin-left:auto}
           </div>
           <a class="go" href="designer/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-
+        <article class="app a-game" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · AI 코딩</span><h3>나는야 게임개발자</h3></div>
+            <img src="game/assets/coding.png" alt="">
+          </div>
+          <p>게임 종류·주인공·규칙을 골라 기획서를 만들고, AI로 나만의 게임을 완성해요.</p>
+          <div class="chips">
+            <a href="game/index.html#make" target="_blank" rel="noopener">게임 기획하기</a>
+            <a href="game/index.html#mission" target="_blank" rel="noopener">미션</a>
+            <a href="game/index.html#world" target="_blank" rel="noopener">게임세상 속으로</a>
+          </div>
+          <a class="go" href="game/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
         <article class="app a-story" data-k="make">
           <div class="top">
             <div><span class="kind">만들기 · AI 글쓰기</span><h3>코딩장금이 <br>동화 공방</h3></div>
@@ -543,7 +473,69 @@ footer .r{margin-left:auto}
           <div class="steps8" aria-hidden="true"><span><b>1</b>주제</span><span><b>2</b>이야기 설계도</span><span><b>3</b>AI 동화 점검</span><span><b>4</b>4장면 그림</span><span><b>5</b>그림책 완성</span></div>
           <a class="go" href="story/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-
+        <article class="app a-song" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · AI 음악</span><h3>디지털 안전 캠페인송</h3></div>
+            <img src="campaign/assets/mk-mic.webp" alt="">
+          </div>
+          <div class="staff" aria-hidden="true"><i style="left:12%;top:30%"></i><i style="left:30%;top:60%"></i><i style="left:48%;top:40%"></i><i style="left:66%;top:70%"></i><i style="left:84%;top:35%"></i></div>
+          <p>주제·장르·나의 아이디어로 가사 프롬프트를 만들고, 내 말로 다듬어 Suno로 캠페인송을 완성해요.</p>
+          <div class="chips">
+            <a href="campaign/index.html#make" target="_blank" rel="noopener">가사 프롬프트 만들기</a>
+            <a href="campaign/index.html#song" target="_blank" rel="noopener">노래 만들기</a>
+          </div>
+          <a class="go" href="campaign/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        </div>
+      </div>
+      <div class="group g-play">
+        <div class="ghead"><h3>함께 놀이</h3><p>우리 반이 다 같이 겨루고 움직여요.</p></div>
+        <div class="bento">
+        <article class="app a-draw" data-k="play">
+          <div class="top">
+            <div><span class="kind">함께 놀이 · 방 번호</span><h3>쓱쓱 그림 퀴즈</h3></div>
+            <img src="draw/assets/paint.webp" alt="">
+          </div>
+          <p>방 번호·QR로 학생 기기에서 돌아가며 그리고 맞혀요. 기기가 없으면 칠판 하나로 팀 점수전을 해요.</p>
+          <div class="chips">
+            <a href="draw/index.html#room" target="_blank" rel="noopener">학생 기기로 함께</a>
+            <a href="draw/index.html#board" target="_blank" rel="noopener">칠판 하나로</a>
+            <a href="draw/index.html#join" target="_blank" rel="noopener">학생 입장</a>
+          </div>
+          <a class="go" href="draw/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-gwageo" data-k="play">
+          <div class="top">
+            <div><span class="kind">함께 놀이 · 방 번호</span><h3>코딩장금이 과거시험</h3></div>
+            <img src="gwageo/assets/jg-ox.webp" alt="">
+          </div>
+          <p>방 번호·QR로 들어와 우리 반이 함께 풀어요. 끝까지 살아남으면 장원 급제! 기기가 없으면 칠판 하나로도 해요.</p>
+          <div class="steps8" aria-hidden="true"><span><b>1</b>도전 골든벨</span><span><b>2</b>OX 퀴즈</span><span><b>3</b>숫자만큼 모여라</span></div>
+          <a class="go" href="gwageo/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-chalk" data-k="play">
+          <div class="top">
+            <div><span class="kind">함께 놀이 · 두뇌 게임</span><h3>칠판 게임</h3></div>
+            <img src="assets/st-search.png" alt="">
+          </div>
+          <div class="chalkline" aria-hidden="true"></div>
+          <p>학년별 수학·반응 속도·기억력 미니게임. 전자칠판 앞에서 최대 네 명이 겨뤄요.</p>
+          <a class="go" href="https://xn--9u5b9hn2ofmf.com/" target="_blank" rel="noopener">새 창에서 열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-motion" data-k="play motion">
+          <div class="top">
+            <div><span class="kind">몸으로 하는 게임</span><h3>인공지능 모션게임</h3></div>
+            <img src="motion/card.webp" alt="">
+          </div>
+          <p>인공지능이 카메라로 몸을 알아봐요. 몸을 기울이고, 뛰고, 숙이면 캐릭터가 따라 움직여요.</p>
+          <div class="chips"><a href="ski/index.html" target="_blank" rel="noopener">쌩쌩 스키</a><a href="snow/index.html" target="_blank" rel="noopener">펑펑 눈싸움</a><a href="basket/index.html" target="_blank" rel="noopener">냠냠 바구니</a></div>
+          <a class="go" href="motion/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        </div>
+      </div>
+      <div class="group g-town">
+        <div class="ghead"><h3>우리 고장</h3><p>우리 고장을 알아보고 표현해요.</p></div>
+        <div class="bento">
         <article class="app a-town" data-k="town">
           <div class="top">
             <div><span class="kind">우리 고장 · 앱 모음</span><h3>우리 고장</h3></div>
@@ -557,7 +549,7 @@ footer .r{margin-left:auto}
           </div>
           <a class="go" href="gojang/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
-
+        </div>
       </div>
       <p class="more">수업에 필요한 앱이 생기면 이곳에 하나씩 늘어나요.</p>
     </div>
@@ -590,7 +582,8 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   const f=b.dataset.f;
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.bento .app').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.k!==f));
+  document.querySelectorAll('.bento .app').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.k.split(' ').includes(f)));
+  document.querySelectorAll('.group').forEach(g=>g.classList.toggle('hide',!g.querySelector('.app:not(.hide)')));
 }));
 const DAYS=['일','월','화','수','목','금','토'];
 function showDate(){const n=new Date();$('tDate').textContent=`${n.getMonth()+1}월 ${n.getDate()}일 ${DAYS[n.getDay()]}요일`;}
