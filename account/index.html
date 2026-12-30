@@ -91,6 +91,11 @@ main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
 textarea::placeholder{color:#A99CBD;font-family:"Noto Sans KR",sans-serif;font-size:14px}
 textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:14.5px/1.55 ui-monospace,"Noto Sans KR",monospace;background:#FDFCFF}
 textarea:focus,input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 3px var(--lav2)}
+.gen{display:grid;grid-template-columns:2fr 1.3fr .8fr;gap:10px;margin-top:4px}
+.gen input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#FDFCFF}
+.gen label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.genprev{font-size:14px;color:var(--soft);margin:8px 0 0;word-break:break-all}
+@media(max-width:600px){.gen{grid-template-columns:1fr 1fr}.gen .f1{grid-column:1/-1}}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:400 17px/1 "Jua";background:var(--lav2);color:var(--ink);transition:transform .12s,filter .12s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
@@ -313,6 +318,15 @@ td.del img{width:20px;height:20px;display:block}
         </div>
         <p class="msg" id="inMsg" role="status"></p>
         <p class="hint">첫 줄에 ‘번호·이름·아이디·비밀번호’ 제목이 있으면 순서가 달라도 알아서 찾아요. 제목이 없으면 번호, 이름, 아이디, 비밀번호 순서로 읽어요.</p>
+        <div class="or">또는 번호만 바뀌는 반 공통 아이디로 만들기</div>
+        <div class="gen">
+          <div class="f1"><label for="genId">1번 학생 아이디</label><input id="genId" maxlength="80" placeholder="예: class0601@school.kr" spellcheck="false" autocomplete="off"></div>
+          <div><label for="genPw">공통 비밀번호</label><input id="genPw" maxlength="60" placeholder="모두 같은 비밀번호" spellcheck="false" autocomplete="off"></div>
+          <div><label for="genN">학생 수</label><input id="genN" type="number" min="1" max="60" value="25" inputmode="numeric"></div>
+        </div>
+        <p class="genprev" id="genPrev"></p>
+        <div class="row"><button class="btn main" type="button" id="genBtn"><img class="ic" src="../assets/icons/ui/plus.webp" alt="">번호대로 명단 만들기</button></div>
+        <p class="msg" id="genMsg" role="status"></p>
       </div>
 
       <div class="card">
@@ -555,6 +569,24 @@ $('#pasteBtn').onclick=takePaste;
 // 붙여 넣으면 버튼을 안 눌러도 바로 명단에 들어가요
 $('#paste').addEventListener('paste',()=>setTimeout(()=>{ if($('#paste').value.trim()) takePaste() },0));
 $('#demoBtn').onclick=()=>{ if(S.rows.length&&!confirm('지금 명단을 예시 명단으로 바꿀까요?')) return; const names=['김하늘','이바다','박구름','최별','정햇살','강노을']; S.rows=names.map((n,i)=>({n:String(i+1),name:n,id:'student'+String(i+1).padStart(2,'0'),pw:'abcd'+(1000+i*111)})); save(); renderTable(); $('#inMsg').className='msg ok'; $('#inMsg').textContent='예시 명단 6명을 넣었어요. 아래 ‘이 화면에서 쓰기’를 눌러 보세요.' };
+/* ===== 반 공통 아이디: 1번 아이디의 끝 번호(1, 01, 001…)만 바꿔서 명단 만들기 ===== */
+function genPattern(id){
+  const m=/^(.*?)(\d+)(\D*)$/.exec(id.trim()); if(!m) return null;
+  const t=/0*1$/.exec(m[2]); if(!t) return null;
+  const pre=m[1]+m[2].slice(0,m[2].length-t[0].length), pad=t[0].length, post=m[3];
+  return n=>pre+String(n).padStart(pad,'0')+post;
+}
+function genRead(){ const id=$('#genId').value.trim(), pw=$('#genPw').value, n=Math.max(1,Math.min(60,parseInt($('#genN').value,10)||0)); return {id,pw,n,f:id?genPattern(id):null} }
+function genShow(){ const {id,n,f}=genRead(), p=$('#genPrev');
+  if(!id){ p.textContent=''; return }
+  p.textContent=f?`1번 ${f(1)} · 2번 ${f(2)} · … · ${n}번 ${f(n)}`:'아이디 끝에 번호 1(또는 01, 001)이 있어야 해요. 1번 학생 아이디를 넣어 주세요.' }
+['#genId','#genN'].forEach(s=>$(s).addEventListener('input',genShow));
+$('#genBtn').onclick=()=>{ const {id,pw,n,f}=genRead(), m=$('#genMsg'); m.className='msg bad';
+  if(!id){ m.textContent='1번 학생 아이디를 넣어 주세요.'; $('#genId').focus(); return }
+  if(!f){ m.textContent='아이디 끝에 번호 1(또는 01, 001)이 있어야 해요.'; $('#genId').focus(); return }
+  if(S.rows.length&&!confirm(`지금 명단(${S.rows.length}명)을 새 명단(${n}명)으로 바꿀까요?`)) return;
+  S.rows=Array.from({length:n},(_,i)=>({n:String(i+1),name:'',id:f(i+1),pw})); S.done.clear(); save(); renderTable();
+  m.className='msg ok'; m.textContent=`${n}명 명단을 만들었어요. 오른쪽 표에서 확인하고, 빠진 번호나 다른 아이디는 표에서 고쳐 주세요.` };
 $('#tplBtn').onclick=()=>{
   const csv='\uFEFF번호,이름,아이디,비밀번호\r\n1,김하늘,sky01,abcd1234\r\n2,이바다,sea02,efgh5678\r\n';
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='아이디_명단_양식.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
