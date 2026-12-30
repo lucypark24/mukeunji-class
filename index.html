@@ -114,11 +114,11 @@ section{padding:40px 0 56px}
 .app .go:focus-visible,.app a:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
 
 /* 수업 도우미: 큰 카드 + 바로 쓰는 도구 여섯 개 */
-.a-helper{--bg:#FFE4EA;--ink2:#8E2846;--tint:rgba(255,255,255,.7);grid-column:span 3}
+.a-helper{--bg:#FFE4EA;--ink2:#8E2846;--tint:rgba(255,255,255,.7);grid-column:span 2}
 .a-helper .top img{width:170px}
 .a-helper h3{font-size:36px}
 .a-helper p{max-width:30em}
-.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:6px 0 4px;flex:1}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:6px 0 4px;flex:1}
 .tool{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px;text-decoration:none;color:var(--ink);font:400 19px/1.2 "Jua";box-shadow:0 2px 0 rgba(142,40,70,.08);transition:transform .15s}
 .tool:hover{transform:translateY(-2px)}
 .tool i{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--k)}
@@ -132,6 +132,10 @@ section{padding:40px 0 56px}
 
 /* 아이디 쏙쏙: 하늘 + 복사 버튼 */
 .a-acct{--bg:#E3F4FF;--ink2:#245E94;--tint:rgba(255,255,255,.7)}
+/* 우리 반 데이터 모으기: 스티커 하나가 한 사람 */
+.a-data{--bg:#FFD25E;--ink2:#16203A;--tint:rgba(255,255,255,.65)}
+.dotmini{display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid #16203A;padding:0 8px 5px;align-self:flex-start}
+.dotmini i{width:18px;height:calc(var(--n)*20px);background:radial-gradient(circle,var(--c) 8px,transparent 8.8px) 0 0/18px 20px}
 .credmini{display:flex;flex-direction:column;gap:6px;margin-top:2px}
 .credmini span{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:12px;padding:6px 6px 6px 12px;font:600 14px/1 ui-monospace,monospace;color:#245E94}
 .credmini b{font:400 13px/1 "Jua";background:#5AA9F5;color:#fff;border-radius:8px;padding:6px 10px}
@@ -298,7 +302,7 @@ footer .r{margin-left:auto}
 @media(max-width:1199px){
   .group .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}
   .g-make .app:nth-child(n){grid-column:auto}.g-make .app:last-child:nth-child(odd){grid-column:1/-1}
-  .a-helper,.group .app:last-child:nth-child(odd),.g-class .a-acct{grid-column:1/-1}
+  .group .app:last-child:nth-child(odd):not(.a-data){grid-column:1/-1}.a-helper{grid-column:1/-1}
   .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:860px){
@@ -403,6 +407,15 @@ footer .r{margin-left:auto}
           <div class="credmini" aria-hidden="true"><span>class3_05<b>복사</b></span><span>abcd1234<b>복사</b></span></div>
           <p>엑셀 명단을 넣으면 학생이 자기 번호를 눌러 아이디·비밀번호를 복사해요. 전자칠판에서도, 방 번호로 학생 기기에서도 써요.</p>
           <a class="go" href="account/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-data" data-k="class">
+          <div class="top">
+            <div><span class="kind">수업 진행 · 방 번호</span><h3>우리 반 <br>데이터 모으기</h3></div>
+            <img src="data/assets/chart.webp" alt="">
+          </div>
+          <div class="dotmini" aria-hidden="true"><i style="--n:4;--c:#257de0"></i><i style="--n:2;--c:#c8440c"></i><i style="--n:3;--c:#008a17"></i><i style="--n:1;--c:#6a4ce2"></i></div>
+          <p>선생님이 질문하고 학생이 답하면 낱말 구름과 여러 가지 그래프로 바로 보여 줘요.</p>
+          <a class="go" href="data/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         </div>
       </div>
