@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 포춘쿠키 · MUKEUNJI</title>
+<meta name="description" content="친구에게 줄 응원이나 나를 알려 주는 힌트를 쿠키에 넣고, 다 함께 깨 보는 교실 놀이">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<!-- 쿠키 그림: 왼쪽·오른쪽 반쪽이 가운데 금(지그재그)에서 맞물려요 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck-l" viewBox="0 0 200 150" overflow="visible">
+    <path class="f2" d="M100 20 C48 16 10 52 7 104 C6 126 20 136 36 126 C54 114 74 98 102 96 L93 80 L107 62 L94 42 Z"/>
+    <path class="f1" d="M100 20 C48 16 10 52 7 104 C8 112 16 112 24 104 C44 84 66 74 98 74 L107 62 L94 42 Z"/>
+    <path class="hl" d="M28 72 C36 52 52 40 70 36"/>
+    <path class="ol" d="M100 20 C48 16 10 52 7 104 C6 126 20 136 36 126 C54 114 74 98 102 96"/>
+    <path class="fold" d="M9 106 C14 114 20 108 26 102 C44 86 60 79 78 76"/>
+  </symbol>
+  <symbol id="ck-r" viewBox="0 0 200 150" overflow="visible">
+    <path class="f2" d="M100 20 C152 16 190 52 193 104 C194 126 180 136 164 126 C146 114 128 98 102 96 L93 80 L107 62 L94 42 Z"/>
+    <path class="f1" d="M100 20 C152 16 190 52 193 104 C192 112 184 112 176 104 C158 86 134 70 116 58 C110 64 104 70 97 74 L107 62 L94 42 Z"/>
+    <path class="hl" d="M142 38 C156 46 166 56 172 70"/>
+    <path class="ol" d="M100 20 C152 16 190 52 193 104 C194 126 180 136 164 126 C146 114 128 98 102 96"/>
+    <path class="fold" d="M191 106 C186 114 180 108 174 102 C158 86 140 72 116 58"/>
+  </symbol>
+</svg>
+
+<header class="bar">
+  <button class="sign" type="button" id="homeBtn">우리 반 포춘쿠키</button>
+  <span class="gname" id="gName" hidden></span>
+  <span class="sp"></span>
+  <span class="pill" id="roomPill" hidden>방 번호 <b id="roomPillCode"></b></span>
+  <button class="pill" type="button" id="soundBtn"></button>
+</header>
+<p class="demo">지금은 연습용이에요. 이 브라우저 안의 탭끼리만 이어져요.</p>
+
+<main>
+  <!-- 첫 화면 -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="heroart"><img src="assets/cheer.webp" alt="두 팔을 번쩍 든 묵은지"><span class="heroslip">올해는 좋은 일이 가득!</span><svg class="ck" viewBox="0 0 200 150" aria-hidden="true"><use href="#ck-l"/><use href="#ck-r"/></svg></div>
+      <h1>우리 반 포춘쿠키</h1>
+      <p class="lead">쿠키 속에 한 줄을 넣고, 다 함께 바사삭 깨 봐요.</p>
+    </div>
+    <div class="menu">
+      <button class="opt o1" type="button" data-make="cheer"><b>응원 쿠키</b><span>친구에게 줄 응원을 적고 서로 바꿔 깨요</span><i>방 만들기</i></button>
+      <button class="opt o2" type="button" data-make="guess"><b>나를 맞혀 봐</b><span>내 힌트를 적고, 누구의 쿠키인지 맞혀요</span><i>방 만들기</i></button>
+      <button class="opt o3" type="button" id="goJoin"><b>학생 입장</b><span>선생님이 알려 준 방 번호로 들어가요</span></button>
+      <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+    </div>
+    <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+  </section>
+
+  <!-- 선생님: 쿠키 모으기 -->
+  <section class="view" id="v-write" hidden>
+    <aside class="door">
+      <div class="qr" id="qr" aria-label="학생 입장 QR 코드"></div>
+      <p class="doorlab">방 번호</p>
+      <p class="code" id="bigCode"></p>
+      <p class="url" id="joinUrl"></p>
+      <ol class="how" id="howList"></ol>
+    </aside>
+    <div class="kitchen">
+      <div class="khead"><h2 id="wCount"></h2><p id="wNote"></p></div>
+      <div class="tray"><div class="grid" id="wGrid"></div><div class="empty" id="wEmpty"><img src="assets/hi.webp" alt=""><p>학생이 들어오면<br>여기에 이름이 나와요</p></div></div>
+      <div class="acts">
+        <button class="btn" type="button" id="addBtn">직접 넣기</button>
+        <button class="btn" type="button" id="checkBtn">글 확인하기</button>
+        <label class="sw" id="byWrap"><input type="checkbox" id="byBox"> 쓴 사람 이름도 보이기</label>
+        <span class="sp"></span>
+        <button class="btn main" type="button" id="startBtn">쿠키 깨기 시작</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 선생님: 쿠키 깨기 -->
+  <section class="view" id="v-play" hidden>
+    <div class="khead"><h2 id="pTitle"></h2><p id="pNote"></p><span class="sp"></span>
+      <button class="btn" type="button" id="againBtn">새로 하기</button>
+      <button class="btn main" type="button" id="allBtn"></button></div>
+    <div class="tray"><div class="grid" id="pGrid"></div></div>
+  </section>
+
+  <!-- 학생: 들어가기 -->
+  <section class="view narrow" id="v-join" hidden>
+    <form class="card" id="joinForm" autocomplete="off">
+      <h2>쿠키 방에 들어가기</h2>
+      <label for="jCode">방 번호</label>
+      <input id="jCode" class="num" inputmode="numeric" maxlength="4" placeholder="0000" required>
+      <label for="jName">내 이름</label>
+      <input id="jName" maxlength="10" placeholder="친구들이 알아볼 수 있는 이름" required>
+      <p class="err" id="jErr" role="alert"></p>
+      <button class="btn main wide" id="jGo">들어가기</button>
+    </form>
+  </section>
+
+  <!-- 학생: 놀이 -->
+  <section class="view narrow" id="v-kid" hidden><div id="kid"></div></section>
+
+  <!-- 선생님 휴대폰: 글 확인 -->
+  <section class="view narrow" id="v-check" hidden><div id="chk"></div></section>
+</main>
+
+<!-- 쿠키 크게 보기 -->
+<div class="over" id="big" hidden><div class="bigin" id="bigIn" role="dialog" aria-modal="true" aria-label="쿠키 열기"></div></div>
+<!-- 창 -->
+<div class="over" id="dlg" hidden><div class="dlg" id="dlgIn" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../draw/qrcode.js"></script>
+<script src="net.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
