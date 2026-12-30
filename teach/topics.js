@@ -7,7 +7,7 @@ const hands = [
   { q: '반대쪽 손으로 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['반대쪽 손도 비슷하게 보았어요.', '한쪽 손만 보고 배웠기 때문이에요. 반대쪽 손도 가르쳐 주세요.'] },
   { q: '카메라에서 멀리 떨어져 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['크기가 달라져도 알아봤어요.', '가까이에서 본 예시만 있었나 봐요. 멀리서도 보여 주세요.'] },
   { q: '친구가 대신 해 봐요.', a: ['맞혔어요', '틀렸어요'], say: ['다른 사람의 손도 알아봤어요.', '한 사람만 보고 배웠기 때문이에요. 여러 사람이 가르쳐야 모두를 알아봐요.'] },
-  unknown,
+  { ...unknown, q: '안 가르친 손 모양을 보여 줘요.' },
 ];
 const things = [
   same,
@@ -19,8 +19,8 @@ const things = [
 const card = (n, count, is) => Array.from({ length: count }, (_, i) => ({ src: `assets/cards/${n}${i + 1}.webp`, is }));
 
 export const TOPICS = [
-  { id: 'rps', kind: 'cam', title: '가위바위보', game: 'rps', names: ['가위', '바위', '보'], more: ['가위', '바위', '보', '손가락 하나', '아무것도 없음'], tries: hands },
-  { id: 'signal', kind: 'cam', title: '손 신호', game: 'bee', names: ['위로', '아래로', '멈춰'], more: ['위로', '아래로', '멈춰', '좋아요', '별로예요', '안녕', '브이', '하트', '아무것도 없음'], tries: hands },
+  { id: 'rps', kind: 'cam', title: '가위바위보', game: 'rps', hand: true, names: ['가위', '바위', '보'], more: ['가위', '바위', '보', '손가락 하나', '아무것도 없음'], tries: hands },
+  { id: 'signal', kind: 'cam', title: '손 신호', game: 'bee', hand: true, names: ['위로', '아래로', '멈춰', '빠르게'], more: ['위로', '아래로', '멈춰', '빠르게', '좋아요', '별로예요', '안녕', '브이', '하트', '아무것도 없음'], tries: hands },
   { id: 'things', kind: 'cam', title: '교실 물건', names: ['연필', '지우개', '책'], more: ['연필', '지우개', '책', '풀', '가위', '필통', '컵', '물병', '휴대폰', '마우스', '아무것도 없음'], tries: things },
   {
     id: 'pear', kind: 'card', title: '사과와 배', names: ['사과', '배'], face: ['assets/cards/bra2.webp', 'assets/cards/byp4.webp'],

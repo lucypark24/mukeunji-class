@@ -1,7 +1,7 @@
-/* 꿀벌 집에 데려다주기: 손 신호(위로, 아래로, 멈춰)로 장애물을 피해 벌집까지 가요.
-   벌은 저절로 앞으로 날아가요. signal에 'up' | 'down' | 'stop' | null(그대로 앞으로)을 넣어 줘요. */
+/* 꿀벌 집에 데려다주기: 손 신호(위로, 아래로, 멈춰, 빠르게)로 장애물을 피해 벌집까지 가요.
+   벌은 저절로 앞으로 날아가요. signal에 'up' | 'down' | 'stop' | 'fast' | null(그대로 앞으로)을 넣어 줘요. */
 const H = 540, GROUND = 470, TOP = 112, LOW = 428, R = 25;  // 화면 높이, 땅, 벌이 갈 수 있는 위아래 끝, 벌 크기
-const SPEED = 115, CLIMB = 240;                              // 앞으로 가는 빠르기, 위아래 빠르기
+const SPEED = 115, CLIMB = 240, FAST = 2.2;                  // 앞으로 가는 빠르기, 위아래 빠르기, '빠르게'를 보여 주는 동안 몇 배
 const GAPX = 560, COUNT = 9;                                 // 장애물 사이 거리, 장애물 수
 export const HEARTS = 5;
 const RAIN = 3, DRY = 3.4;                                   // 비가 오는 시간, 그치는 시간(초)
@@ -32,11 +32,11 @@ export class Bee {
     this.vy += ((s === 'up' ? -CLIMB : s === 'down' ? CLIMB : 0) - this.vy) * soft; this.y = clamp(this.y + this.vy * dt, TOP, LOW);
     if (!run) return;
     this.time += dt; this.safe = Math.max(0, this.safe - dt);
-    this.v += ((s === 'stop' ? 0 : SPEED) - this.v) * soft;
+    this.v += ((s === 'stop' ? 0 : s === 'fast' ? SPEED * FAST : SPEED) - this.v) * soft;
     if (this.back > 0) { const d = Math.min(this.back, 420 * dt); this.back -= d; this.x -= d; } else this.x += this.v * dt;
     for (const o of this.list) {
       const d = o.x - this.x;
-      if (o.kind === 'rain') { if (o.t == null && d < 340) o.t = 0; if (o.t != null) o.t += dt; } // 가까이 가면 비가 오기 시작해요
+      if (o.kind === 'rain') { if (o.t == null && d < 340 * Math.max(1, this.v / SPEED)) o.t = 0; if (o.t != null) o.t += dt; } // 가까이 가면 비가 오기 시작해요
       if (!this.safe && this.hits(o, d)) { this.hearts--; this.safe = 2.2; this.back = 150; this.v = 0; if (!this.hearts) this.state = 'lose'; this.onchange(); return; }
     }
     if (this.x >= this.goal - 60) { this.state = 'win'; this.onchange(); }
@@ -60,6 +60,7 @@ export class Bee {
     for (const o of this.list) { const x = o.x - cam; if (x > -160 && x < W + 160) this[o.kind](c, x, o); }
     this.hive(c, this.goal + 40 - cam);
     if (this.friend && this.friend.complete && this.friend.naturalWidth) { const fh = 230, fw = fh * this.friend.naturalWidth / this.friend.naturalHeight; const x = this.goal + 130 - cam; if (x < W + 20) c.drawImage(this.friend, x, GROUND + 22 - fh, fw, fh); }
+    if (this.state === 'run' && this.v > SPEED * 1.4) { c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 6; for (const [a, l] of [[-22, 60], [2, 90], [26, 50]]) { const n = (this.clock * 260 + a * 7) % 26; c.beginPath(); c.moveTo(bx - 66 - n, this.y + a); c.lineTo(bx - 66 - n - l, this.y + a); c.stroke(); } } // 빠를 때 바람 줄
     if (!(this.safe && Math.floor(this.clock * 9) % 2 && this.state === 'run')) this.bug(c, bx, this.y + Math.sin(this.clock * 5) * 4);
   }
   hills(c, W, off, col, y, step) { c.fillStyle = col; c.beginPath(); for (let i = Math.floor(off / step) - 1; i * step < off + W + step; i++) { const x = i * step - off; c.moveTo(x + step * 0.8, y + 130); c.ellipse(x, y + 130, step * 0.8, 130 + ((i * 53) % 30), 0, 0, 7); } c.fill(); c.fillRect(0, y + 90, W, GROUND - y - 90); }

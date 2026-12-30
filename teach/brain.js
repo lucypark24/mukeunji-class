@@ -1,29 +1,31 @@
 /* AI의 머리: 새 그림을 배운 예시와 하나씩 견주어 가장 비슷한 쪽을 골라요.
    진짜로 예시만 보고 정하기 때문에, 예시가 적거나 치우치면 진짜로 틀려요. */
 
-/* 그림 → 숫자 */
+/* 그림 → 숫자. kind: 'picture'(그림 전체) 또는 'hand'(손 모양만) */
 export class Eye {
-  constructor() { this.wait = new Map(); this.n = 0; this.onprogress = () => {}; }
-  ready() {
-    if (this.loading) return this.loading;
-    this.loading = new Promise((ok, no) => {
-      if (!window.Worker || !window.createImageBitmap) { no(new Error('unsupported')); return; }
-      const w = new Worker(new URL('./eye.js', import.meta.url));
-      w.onmessage = e => {
-        const m = e.data;
-        if (m.type === 'progress') this.onprogress(m.value);
-        else if (m.type === 'ready') { this.worker = w; ok(); }
-        else if (m.type === 'error') { w.terminate(); no(new Error('load')); }
-        else { const f = this.wait.get(m.id); this.wait.delete(m.id); if (f) f(m.vec); }
-      };
-      w.onerror = () => { w.terminate(); no(new Error('load')); };
-    });
-    this.loading.catch(() => { this.loading = null; });
-    return this.loading;
+  constructor() { this.wait = new Map(); this.n = 0; this.loading = {}; this.asks = {}; this.onprogress = () => {}; }
+  open() {
+    if (this.worker) return;
+    const w = this.worker = new Worker(new URL('./eye.js', import.meta.url));
+    const fail = kind => { const a = this.asks[kind]; delete this.asks[kind]; delete this.loading[kind]; if (a) a.no(new Error('load')); };
+    w.onmessage = e => {
+      const m = e.data;
+      if (m.type === 'progress') this.onprogress(m.value);
+      else if (m.type === 'ready') { const a = this.asks[m.kind]; if (a) a.ok(); }
+      else if (m.type === 'error') fail(m.kind);
+      else { const f = this.wait.get(m.id); this.wait.delete(m.id); if (f) f(m); }
+    };
+    w.onerror = () => { w.terminate(); this.worker = null; Object.keys(this.asks).forEach(fail); this.loading = {}; };
   }
-  async look(canvas) {
+  ready(kind) {
+    if (!window.Worker || !window.createImageBitmap) return Promise.reject(new Error('unsupported'));
+    if (!this.loading[kind]) this.loading[kind] = new Promise((ok, no) => { this.asks[kind] = { ok, no }; this.open(); this.worker.postMessage({ type: 'load', kind }); });
+    return this.loading[kind];
+  }
+  /* { vec: 숫자들, pts: 손마디 21곳(손이 없으면 null) } */
+  async look(canvas, kind) {
     const bitmap = await createImageBitmap(canvas), id = ++this.n;
-    return new Promise(ok => { this.wait.set(id, ok); this.worker.postMessage({ bitmap, id }, [bitmap]); });
+    return new Promise(ok => { this.wait.set(id, ok); this.worker.postMessage({ kind, bitmap, id }, [bitmap]); });
   }
 }
 
