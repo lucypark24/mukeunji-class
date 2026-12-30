@@ -42,7 +42,7 @@
   <header class="bar"><div class="wrap">
     <button type="button" class="back" id="back">처음으로</button>
     <h1 id="topic"></h1>
-    <nav aria-label="순서"><button type="button" id="toTeach"><b>1</b>가르치기</button><button type="button" id="toTest"><b>2</b>시험하기</button></nav>
+    <nav aria-label="순서"><button type="button" id="toTeach"><b>1</b>가르치기</button><button type="button" id="toTest"><b>2</b>시험하기</button><button type="button" id="toGame"><b>3</b>게임하기</button></nav>
     <button type="button" class="snd" id="snd" aria-pressed="false">소리로 말하기</button>
   </div></header>
   <main class="wrap desk">
@@ -69,6 +69,15 @@
       <div class="why" id="why"><h3>이 예시들과 닮아서 골랐어요</h3><div id="near"></div></div>
       <div class="fix" id="fix"><h3>틀렸나요? 정답을 알려 주세요</h3><div id="fixes"></div></div>
       <div class="few" id="fewBox"><h3>예시를 적게 배우면?</h3><div class="seg" id="few" role="group" aria-label="배울 예시 수"><button type="button" data-n="2">2장씩만</button><button type="button" data-n="5">5장씩만</button><button type="button" data-n="0">모두</button></div></div>
+      <div class="gobox" id="gameBox"><button type="button" class="btn" id="goGame">묵은지와 가위바위보 게임하기</button><p id="gameSay"></p></div>
+    </section>
+
+    <section class="game" id="game" hidden>
+      <div class="score"><div><b>나</b><span class="dots" id="me" role="img"></span></div><div><b>묵은지</b><span class="dots" id="foeP" role="img"></span></div></div>
+      <div class="arena"><img id="foe" src="assets/mk/hello.webp" width="366" height="442" alt="묵은지"><div id="hand" role="img"></div></div>
+      <p id="judge" aria-live="polite"></p><p id="rule"></p>
+      <button type="button" class="btn" id="play">시작</button>
+      <div class="fix" id="refix"><h3>AI가 잘못 봤나요? 내 손은</h3><div id="refixes"></div></div>
     </section>
   </main>
   <section class="wrap lab" id="lab"></section>
