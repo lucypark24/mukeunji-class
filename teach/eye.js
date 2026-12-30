@@ -70,9 +70,16 @@ async function signs(bitmap) {
     const found = eyes.sign.hands.detect(cut).landmarks.map(h => ({ h, far: Math.hypot((h[0].x + h[9].x) / 2 * d + x0 - mx * W, (h[0].y + h[9].y) / 2 * d + y0 - my * H) })).sort((a, c) => a.far - c.far)[0]; cut.close();
     if (found) { const h = found.h.map(k => ({ x: (k.x * d + x0) / W, y: (k.y * d + y0) / H })); slot[s] = { h: found.h, p: at((h[0].x + h[5].x + h[17].x) / 3, (h[0].y + h[5].y + h[17].y) / 3) }; pts.push(h.map(k => [k.x, k.y])); }
   }
+  // 가까이 앉아 손이 화면 끝에 걸리면 손목을 못 믿어서, 화면 전체에서 한 번 더 찾아요
+  const room = (1 - b[0].y) * H / wide;
+  if (room < 1.7 && (!slot[0] || !slot[1])) for (const h of eyes.sign.hands.detect(bitmap).landmarks) {
+    const p = at((h[0].x + h[5].x + h[17].x) / 3, (h[0].y + h[5].y + h[17].y) / 3); if (slot.some(g => g && Math.hypot(g.p[0] - p[0], g.p[1] - p[1]) < 0.25)) continue;
+    const s = slot[0] ? 1 : slot[1] ? 0 : arms[0] && arms[1] ? (Math.hypot(arms[0][0] - p[0], arms[0][1] - p[1]) < Math.hypot(arms[1][0] - p[0], arms[1][1] - p[1]) ? 0 : 1) : p[0] < 0 ? 0 : 1;
+    if (!slot[s]) { slot[s] = { h: h.map(k => ({ x: k.x, y: k.y * H / W, z: k.z })), p }; pts.push(h.map(k => [k.x, k.y])); }
+  }
   const vec = new Float32Array(128);
   slot.forEach((g, s) => { const o = s * 64, p = g ? g.p : arms[s]; if (!p) return; vec[o] = 1; vec[o + 1] = p[0]; vec[o + 2] = p[1]; if (g) { vec[o + 3] = 1; vec.set(shape(g.h).subarray(0, 60), o + 4); } });
-  return { vec, pts, room: (1 - b[0].y) * H / wide };
+  return { vec, pts, room };
 }
 
 onmessage = async e => {

@@ -49,7 +49,7 @@
     <section class="look">
       <h2 id="lookT"></h2>
       <div class="finder" id="finder">
-        <video id="video" playsinline muted></video><img id="card" alt="" hidden><canvas id="bones" width="448" height="448" aria-hidden="true"></canvas>
+        <video id="video" playsinline muted></video><img id="card" alt="" hidden><svg id="fit" hidden viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="21" rx="10" ry="13.5"/><path d="M16 101V56q0-13 14-16l12-3q8 4 16 0l12 3q14 3 14 16v45"/></svg><canvas id="bones" width="448" height="448" aria-hidden="true"></canvas>
         <i class="k a"></i><i class="k b"></i><i class="k c"></i><i class="k d"></i>
         <b class="num" id="num" aria-live="assertive"></b>
         <div class="wait" id="wait"><p id="waitT"></p><i id="waitBar"><b></b></i><button type="button" class="btn" id="retry" hidden>다시 해 보기</button></div>
@@ -59,9 +59,15 @@
 
     <section class="boxes" id="teach">
       <h2 id="boxT"></h2>
+      <button type="button" class="btn" id="allSigns" hidden>다섯 가지 이어서 가르치기</button>
       <div id="list"></div>
       <div class="foot"><button type="button" class="line" id="add">칸 더하기</button><button type="button" class="btn next" id="next">시험하러 가기</button></div>
       <p class="hint" id="nextHint"></p>
+    </section>
+
+    <section class="follow" id="follow" hidden>
+      <div class="folh"><span class="tag" id="folN"></span><button type="button" class="line" id="folStop">그만하기</button></div>
+      <div id="folV"></div><p id="folT" aria-live="polite"></p><p id="folP"></p><div id="folE"></div>
     </section>
 
     <section class="result" id="test">

@@ -105,6 +105,7 @@ function bones(pts) {
   for (const [w, c] of [[9, 'rgba(16,48,43,.75)'], [4.5, '#7ad9b8']]) { x.lineWidth = w; x.strokeStyle = c; for (const pts of hands) for (const f of FINGERS) { x.beginPath(); f.forEach((i, k) => x[k ? 'lineTo' : 'moveTo'](pts[i][0] * 448, pts[i][1] * 448)); x.stroke(); } }
 }
 /* 수어 한 번: 손을 올리면 보기 시작해서, 손을 내리거나 멈추면 끝나요. go()가 거짓이면 그만둬요 */
+const ROOM = 1.45; // 얼굴 아래로 어깨 너비의 몇 배가 보여야 두 손이 다 들어오는지
 async function record(me, go, wait = Infinity) {
   const t0 = performance.now(); let list = [], was = null, up0 = true, start = 0, quiet = 0, still = 0;
   while (me === run && go()) {
@@ -112,17 +113,17 @@ async function record(me, go, wait = Infinity) {
     const o = await see(); if (me !== run || !go()) return null; bones(o.pts);
     const f = o.vec, now = performance.now(), up = anyUp(f), mv = f && was ? moved(f, was) : 0;
     if (!start) {
-      say3(!f ? '얼굴이 보이게 앉아요' : o.room < 1.55 ? '조금 뒤로 가 앉아요' : '', true);
+      say3(!f ? '얼굴이 보이게 앉아요' : o.room < ROOM ? '조금 뒤로 가 주세요' : '', true); $('fit').toggleAttribute('hidden', !!f && o.room >= ROOM);
       if (up && (!up0 || mv > 0.08)) { start = now; list = [o]; } else if (now - t0 > wait) return null;
     } else {
       if (up) { list.push(o); quiet = 0; } else if (!quiet) quiet = now; else if (now - quiet > 350) break;
-      if (mv > 0.06 || !up) still = 0; else if (!still) still = now; else if (now - still > 1100) break;
+      if (mv > 0.09 || !up) still = 0; else if (!still) still = now; else if (now - still > 900) break;
       if (now - start > 6000) break;
     }
     up0 = up; if (f) was = f; await sleep(10);
-    if (start && (quiet || still) && list.length < 4 && performance.now() - start > 1500) { start = 0; list = []; quiet = still = 0; }
+    if (start && (quiet || still) && list.length < 3 && performance.now() - start > 1500) { start = 0; list = []; quiet = still = 0; }
   }
-  if (me !== run || !go() || list.length < 4) return null;
+  if (me !== run || !go() || list.length < 3) return null;
   return { seq: list.map(o => o.vec), src: small(list[Math.floor(list.length * 0.55)].c) };
 }
 async function see() { const c = shot(), o = await eye.look(c, kind()); return { ...o, c }; }
@@ -130,21 +131,50 @@ async function see() { const c = shot(), o = await eye.look(c, kind()); return {
 /* ================= 1. 가르치기 ================= */
 /* 3, 2, 1 세고 연달아 찍기 */
 async function film(box) {
+  if (T.sign) return teachSigns([box]);
   if (busy || !seeing()) return; const me = run; busy = true; paint(); frame(box.color);
   if (innerWidth <= 900) scrollTo({ top: 0, behavior: 'smooth' });
-  guide = box.name; if (T.sign) paint();
   for (const n of [3, 2, 1]) { say3(String(n)); await sleep(800); if (me !== run) return; }
-  if (T.sign) await takes(box, me); else await snap(box, SHOTS, me, n => say3(`찰칵 ${n} / ${SHOTS}`, true)); if (me !== run) return;
+  await snap(box, SHOTS, me, n => say3(`찰칵 ${n} / ${SHOTS}`, true)); if (me !== run) return;
   say3(''); busy = false; frame(); paint();
+}
+/* 수어 가르치기: 컴퓨터에서 떨어져 앉은 채로, 단추를 누르지 않고 이어서 해요 */
+let halt = false; const going = () => !halt && step === 'teach' && seeing();
+async function teachSigns(list) {
+  if (busy || !seeing()) return; const me = run; busy = true; halt = false; guide = list[0].name; paint(); scrollTo(0, 0);
+  tellMe('몸을 그림에 맞춰요', '두 손이 다 보이게 1미터쯤 떨어져 앉아요.');
+  if (await fitBody(me)) for (const box of list) {
+    guide = box.name; frame(box.color); drawFollow(box); tellMe('잘 보세요', SIGNS[box.name].how); await rest(4200, me); if (me !== run) return; if (!going()) break;
+    if (!(await takes(box, me))) break;
+  }
+  if (me !== run) return; $('fit').setAttribute('hidden', ''); say3(''); busy = false; frame(); paint();
+}
+const rest = async (ms, me) => { for (const t = performance.now(); performance.now() - t < ms && me === run && !halt;) await sleep(80); };
+function tellMe(t, p) { $('folT').textContent = t; $('folP').textContent = p || ''; }
+/* 얼굴과 허리까지 보일 때까지 기다려요. 자리가 좁으면 12초 뒤에 그냥 시작해요 */
+async function fitBody(me) {
+  $('fit').removeAttribute('hidden');
+  for (let ok = 0, t = performance.now(); ok < 5 && performance.now() - t < 12000;) {
+    if (!going()) return false; const o = await see(); if (me !== run) return false; bones(o.pts);
+    ok = o.vec && o.room >= ROOM ? ok + 1 : 0; $('fit').classList.toggle('ok', ok > 0); say3(!o.vec ? '얼굴이 보이게 앉아요' : ok ? '' : '조금 뒤로 가 주세요', true); await sleep(60);
+  }
+  $('fit').setAttribute('hidden', ''); $('fit').classList.remove('ok'); return going();
 }
 async function takes(box, me) {
   for (let i = 1, miss = 0; i <= TAKES; i++) {
-    say3(''); $('underT').textContent = `${i}번째: 손을 올려 해 보고, 끝나면 손을 내려요.`;
-    const c = await record(me, () => step === 'teach' && seeing(), 9000); if (me !== run) return;
-    if (!c) { if (++miss > 1) return; say3('손이 안 보여요', true); await sleep(900); i--; continue; }
-    box.ex.push(c); if (box.ex.length > MAX) box.ex.shift(); thumbs(box); flash(); say3(`잘했어요 ${i} / ${TAKES}`, true); await sleep(900); if (me !== run) return;
+    say3(''); tellMe(`따라 해요 ${i} / ${TAKES}`, '손을 올려 수어를 하고, 끝나면 내려요.');
+    const c = await record(me, going, 9000); if (me !== run || !going()) return false;
+    if (!c) { if (++miss > 2) return false; tellMe('못 봤어요', '두 손이 네모 안에 보이게 다시 해 봐요.'); await rest(1800, me); if (me !== run) return false; i--; continue; }
+    box.ex.push(c); if (box.ex.length > MAX) box.ex.shift(); flash(); tellMe('잘했어요!', ''); drawFollow(box); await rest(1100, me); if (me !== run) return false;
   }
+  return going();
 }
+function drawFollow(box) {
+  $('folN').textContent = box.name; $('folN').style.setProperty('--c', box.color); const v = movie(box.name, 'fol'); if ($('folV').firstChild !== v) { v.currentTime = 0; $('folV').replaceChildren(v); }
+  $('folE').replaceChildren(...box.ex.slice(-6).map(e => pic(e.src)));
+}
+$('folStop').onclick = () => { halt = true; };
+$('allSigns').onclick = () => teachSigns(boxes);
 async function snap(box, count, me, tell) {
   for (let i = 1, miss = 0; i <= count; i++) {
     const t = performance.now(); if (!seeing()) break;
@@ -448,7 +478,7 @@ function paint() {
   const test = step === 'test', card = T.kind === 'card', game = step === 'game';
   if (game && !canPlay()) { step = 'teach'; return paint(); }
   if (test && !taught()) { step = 'teach'; return paint(); }
-  $('teach').hidden = test || game; $('test').hidden = !test; $('game').hidden = !(game && T.game === 'rps'); $('beeGame').hidden = !(game && T.game === 'bee'); $('chat').hidden = !(game && T.game === 'chat');
+  const follow = T.sign && busy && step === 'teach'; $('follow').hidden = !follow; $('teach').hidden = test || game || follow; $('allSigns').hidden = !T.sign; $('allSigns').disabled = busy || !live; if (follow) drawFollow(boxes.find(b => b.name === guide)); if (!follow) $('fit').setAttribute('hidden', ''); $('test').hidden = !test; $('game').hidden = !(game && T.game === 'rps'); $('beeGame').hidden = !(game && T.game === 'bee'); $('chat').hidden = !(game && T.game === 'chat');
   document.body.classList.toggle('fly', game && T.game === 'bee'); if (game && T.game === 'bee') bee.on(); else bee.off(); $('card').hidden = !card;
   for (const [id, on] of [['toTeach', !test && !game], ['toTest', test], ['toGame', game]]) { if (on) $(id).setAttribute('aria-current', 'step'); else $(id).removeAttribute('aria-current'); }
   $('toGame').hidden = $('gameBox').hidden = !T.game; $('toGame').disabled = $('goGame').disabled = busy || !canPlay();
@@ -471,7 +501,7 @@ function paint() {
       const all = el('button', 'line', '남은 카드 모두 담기'); all.disabled = !live; all.onclick = () => { left().forEach(c => put(c, c.is)); regrade(); paint(); };
       $('under').replaceChildren(el('p', '', l.length ? `남은 카드 ${l.length}장` : '이제 시험하러 가요.'), ...(l.length ? [all] : []));
     } else if (T.sign) {
-      $('lookT').textContent = '얼굴과 두 손이 다 보이게 앉아요'; camTools(); const g = el('div', 'guide'), t = el('p', '', `${guide}: ` + SIGNS[guide].how.replace('\n', ' ')); t.id = 'underT'; g.append(movie(guide, 'guide'), t); $('under').prepend(g);
+      $('lookT').textContent = '얼굴과 두 손이 다 보이게 앉아요'; camTools(); const g = el('div', 'guide'), t = el('p', '', `${guide}: ` + SIGNS[guide].how.replace('\n', ' ')); g.append(movie(guide, 'guide'), t); if (!busy) $('under').prepend(g);
     } else { $('lookT').textContent = '네모 안에 크게 보여 줘요'; camTools('찍는 동안 조금씩 움직여 주세요.'); }
   }
   drawLab();

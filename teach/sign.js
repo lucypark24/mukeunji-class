@@ -45,7 +45,7 @@ export function far(A, B) {
   for (let i = 1; i <= n; i++) { const row = new Float64Array(m + 1).fill(Infinity); for (let j = 1; j <= m; j++) row[j] = gap(A[i - 1], B[j - 1]) + Math.min(was[j - 1], was[j], row[j - 1]); was = row; }
   return was[m] / Math.max(n, m);
 }
-const WEIGH = [0.6, 0.25, 0.15], SHARP = 0.035, STRANGE = 0.62; // STRANGE보다 멀면 배운 것과 많이 다름
+const WEIGH = [0.6, 0.25, 0.15], SHARP = 0.035, STRANGE = 0.75; // STRANGE보다 멀면 배운 것과 많이 다름
 /* brain.js의 guess와 같은 모양의 답: { p, best, near, strange } */
 export function guessSign(seq, groups) {
   if (!seq || groups.filter(g => g.length).length < 2) return null;
