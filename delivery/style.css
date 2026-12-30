@@ -1,0 +1,141 @@
+/* 마우스도령의 떡 배달: 풀빛 마을 + 남색 도령 + 감빛 출발 단추 */
+:root{color-scheme:light;--bg:#E6F1D3;--ink:#26301F;--soft:#56634A;--navy:#23356B;--white:#fff;--line:#C5D8A8;--go:#D9481F;--goD:#A33110;--f:#2F68C4;--l:#1F7F62;--r:#B45F00;--gold:#F2B630}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 "Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;word-break:keep-all;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+img{-webkit-user-drag:none}
+[hidden]{display:none!important}
+.top{flex:none;display:flex;align-items:center;gap:14px;min-height:64px;padding:8px clamp(12px,2.4vw,32px);background:#fff;border-bottom:7px solid;border-image:repeating-linear-gradient(90deg,#2E8B6E 0 18px,#C8402F 18px 30px,#F2B630 30px 38px,#2E5FA8 38px 52px) 7}
+.top h1{margin:0;font:400 clamp(20px,2vw,28px)/1.2 "Song Myung",serif;white-space:nowrap}
+.top .sp{flex:1}
+.pillbtn{border:2px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:400 18px/1 "Jua";color:var(--navy);white-space:nowrap}
+.pillbtn:hover{background:#F2F7E8}
+.purse{display:flex;align-items:center;gap:4px;font:400 24px/1 "Jua";white-space:nowrap}
+.purse img{height:34px}
+.mk-home{display:block;opacity:.35;cursor:default}.mk-home img{display:block;height:30px}
+main{flex:1;min-height:0}
+
+/* 첫 화면 */
+#home{overflow:auto;display:flex;flex-direction:column}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);padding:18px 20px 8px}
+.hero .dr{height:clamp(130px,23vh,220px)}
+.hero .shop{height:clamp(100px,19vh,190px)}
+.hero h2{margin:0;font:400 clamp(34px,4.6vw,66px)/1.12 "Song Myung",serif;color:var(--navy)}
+.hero p{margin:8px 0 0;font-size:clamp(17px,1.5vw,21px)}
+.map{list-style:none;margin:10px auto;padding:0 clamp(14px,3vw,40px);width:100%;max-width:1500px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.map button{width:100%;height:100%;min-height:148px;display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;text-align:left;background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px}
+.map button:hover{border-color:var(--navy)}
+.map .thumb{height:100%;min-height:clamp(110px,17vh,170px);border-radius:14px;overflow:hidden;background:#8FC46C;display:grid;place-items:center}
+.map .n{font:400 17px/1 "Jua";color:var(--soft)}
+.map b{display:block;font:400 clamp(22px,1.9vw,29px)/1.2 "Jua";margin:4px 0 8px}
+.coins4{display:flex;gap:4px}.coins4 i{width:26px;height:26px;border-radius:50%;border:2.5px dashed #B9C9A0}.coins4 i.on{border:0;background:url(assets/tk-coin.webp) center/38px no-repeat}
+.map small{font-size:16px;color:var(--soft)}
+
+/* 마을 판 */
+.board{position:relative;width:calc(var(--c)*var(--w));height:calc(var(--c)*var(--h));flex:none}
+.board svg.land{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.board .it{position:absolute;width:var(--c);height:var(--c);display:grid;place-items:end center;pointer-events:none}
+.board .it img{object-fit:contain;object-position:center bottom}
+.it.H img{width:112%;height:112%;margin:0 -6% 4%}
+.it.o{place-items:center}.it.o img{width:62%;height:62%}
+.it.o{transition:transform .35s,opacity .35s}.it.o.got{transform:translateY(-55%) scale(1.25);opacity:0}
+.it.w{place-items:center}.it.w img{width:94%}
+.it.j img{width:66%;height:78%;margin-bottom:9%}
+.it.t img{width:82%;height:88%;margin-bottom:6%}
+.dr{flex:none}
+.who{position:absolute;width:var(--c);height:var(--c);left:0;top:0;transition:transform var(--t,.45s) linear;pointer-events:none}
+.who img{position:absolute;left:50%;bottom:8%;height:104%;max-width:none;transform:translateX(-50%)}
+.who.flip img{transform:translateX(-50%) scaleX(-1)}
+.who.face img{height:112%;transform:translateX(-50%)}
+.who.hop img{animation:hop .23s ease-in-out infinite alternate}
+@keyframes hop{to{bottom:14%}}
+.who .aim{position:absolute;inset:0;transition:transform .25s}
+.who .aim i{position:absolute;left:50%;top:-24%;width:30%;height:22%;margin-left:-15%;background:var(--go);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%);filter:none}
+.who.face .aim{display:none}
+.foot{position:absolute;width:var(--c);height:var(--c);display:grid;place-items:center;pointer-events:none}
+.foot i{width:30%;height:30%;border-radius:50%;background:var(--navy);color:#fff;font:400 calc(var(--c)*.19)/calc(var(--c)*.3) "Jua";text-align:center;font-style:normal;opacity:.9}
+
+/* 문제 화면 */
+.work{height:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(400px,.88fr);gap:clamp(12px,2vw,28px);padding:clamp(10px,1.8vh,20px) clamp(12px,2.4vw,32px)}
+.field{background:#8FC46C;border-radius:26px;display:grid;place-items:center;overflow:hidden;min-height:0;position:relative}
+.panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:3px}
+.nums{display:flex;gap:8px;align-items:center}
+.nums b{font:400 22px/1 "Jua";margin-right:auto}
+.nums button{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:#fff;font:400 21px/1 "Jua";padding:0}
+.nums button.done{background:var(--gold);border-color:#C98E00}
+.nums button[aria-current=true]{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy)}
+.msg{background:#fff;border-radius:16px;padding:10px 16px;font-size:19px;line-height:1.4;min-height:50px;margin:0}
+.msg.bad{background:#FFE3D6}.msg b{font-weight:700;color:var(--go)}
+.prog{background:#fff;border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;align-content:start;flex:1 0 auto;min-height:170px}
+.slot{aspect-ratio:1/1;max-height:84px;width:100%;border:3px dashed #BCCBA6;border-radius:14px;background:none;padding:0;font:400 20px/1 "Jua";color:#8C9A79;display:grid;place-items:center}
+.slot.here{border-color:var(--navy);border-style:solid;background:#E8ECF7;color:var(--navy)}
+.slot.want{animation:blink .5s 4 alternate}
+.card{--k:var(--f);position:relative;border:0;border-radius:14px;background:var(--k);color:#fff;display:grid;place-items:center;padding:0;font:400 18px/1 "Jua"}
+.card svg{width:62%;height:62%;display:block}
+.card.L{--k:var(--l)}.card.R{--k:var(--r)}
+.prog .card{aspect-ratio:1/1;max-height:84px;width:100%}
+.card em{position:absolute;right:5px;bottom:4px;min-width:26px;height:26px;border-radius:13px;background:#fff;color:var(--f);font:400 19px/26px "Jua";text-align:center}
+.card u{position:absolute;left:6px;top:5px;text-decoration:none;font-size:14px;opacity:.9}
+.card.sel{outline:4px solid var(--ink);outline-offset:2px}
+.card.now{box-shadow:0 0 0 6px var(--gold);z-index:1}
+.card.oops{animation:blink .45s 5 alternate;box-shadow:0 0 0 5px var(--go)}
+@keyframes blink{to{opacity:.35}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pal .card{display:flex;align-items:center;justify-content:center;gap:8px;min-height:76px;font-size:21px;padding:6px 8px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.pal .card svg{width:40px;height:40px;flex:none}
+.pal .card:hover{filter:brightness(1.1)}.pal .card:active{transform:translateY(2px)}
+.pal .card:disabled,.tools button:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+.go{border:0;border-radius:20px;background:var(--go);color:#fff;font:400 30px/1 "Jua";min-height:68px;box-shadow:0 6px 0 var(--goD);margin-bottom:6px;flex:none}
+.go:hover{filter:brightness(1.07)}.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--goD)}
+.go.navy{background:var(--navy);box-shadow:0 6px 0 #131E40}
+
+/* 마을 만들기 */
+.brushes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.brushes button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;font:400 19px/1.2 "Jua";display:flex;flex-direction:column;align-items:center;gap:4px}
+.brushes button span{height:56px;display:grid;place-items:center}
+.brushes img{height:54px;max-width:76px;object-fit:contain}
+.brushes i{width:54px;height:46px;border-radius:12px;background:#F3DDAA;border:3px solid #D9B877}.brushes i.g{background:#8FC46C;border-color:#6BA048}
+.brushes button[aria-pressed=true]{border-color:var(--navy);background:#E8ECF7;box-shadow:0 0 0 2px var(--navy)}
+#mkField .board{cursor:pointer;touch-action:none;outline:3px dashed rgba(255,255,255,.75);outline-offset:4px;border-radius:4px}
+.gridl{stroke:#fff;stroke-opacity:.45;stroke-width:.02}
+
+/* 안내·결과 창 */
+.over{position:fixed;inset:0;z-index:20;background:rgba(28,40,18,.55);display:grid;place-items:center;padding:14px;overflow:auto}
+.sheet{background:#fff;border-radius:28px;padding:clamp(18px,3vh,30px) clamp(18px,3vw,38px);width:min(100%,900px);text-align:center}
+.sheet h2{margin:0 0 12px;font:400 clamp(28px,3vw,40px)/1.2 "Jua";color:var(--navy)}
+.sheet .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.sheet .go{padding:0 38px;font-size:26px;min-height:62px;margin:0 0 6px}
+.sheet .pillbtn{min-height:62px;padding:0 24px;font-size:21px}
+.show{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center;text-align:left}
+.stagebox{background:#8FC46C;border-radius:18px;height:230px;display:grid;place-items:center;overflow:hidden}
+.strip{display:flex;gap:7px;margin-top:10px;justify-content:center;min-height:54px}.strip .card{width:54px;height:54px}.strip .card em{min-width:21px;height:21px;font-size:15px;line-height:21px}
+.say{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+.say li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;font-size:21px;line-height:1.45}
+.say li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:400 21px/36px "Jua";text-align:center}
+.say b{color:var(--go)}
+#win .sheet{width:min(100%,560px)}#win img.big{height:min(38vh,300px);display:block;margin:0 auto 6px}
+#win p{margin:0;font-size:21px;display:flex;align-items:center;justify-content:center;gap:4px}#win p img{height:36px}
+#qr svg{width:min(60vw,290px);height:auto;display:block;margin:0 auto}
+#share .sheet{width:min(100%,520px)}
+
+@media(max-width:900px){
+ body{height:auto;min-height:100%}
+ .map{grid-template-columns:repeat(2,1fr);flex:none}
+ .work{height:auto;grid-template-columns:1fr}.field{height:min(37vh,92vw)}.prog{min-height:0;flex:none}
+ .panel{overflow:visible}
+}
+@media(max-width:600px){
+ .hero .shop{display:none}.map{grid-template-columns:1fr}
+ .show{grid-template-columns:1fr}.stagebox{height:180px}
+ .top{gap:8px}.top h1{font-size:18px}.pillbtn{padding:0 12px;font-size:16px}
+ .prog{grid-template-columns:repeat(6,1fr);gap:6px;min-height:120px}.pal .card{flex-direction:column;gap:2px;font-size:18px}
+ .field{height:62vw}
+}
+@media(min-width:901px) and (max-height:720px){
+ .top{min-height:54px}.panel{gap:8px}.pal .card{min-height:62px}.go{min-height:58px}.prog{min-height:150px;padding:9px}.slot,.prog .card{max-height:66px}.nums button{width:40px;height:40px}
+ .map button{min-height:120px}
+}
+@media(prefers-reduced-motion:reduce){.who.hop img,.card.oops,.slot.want{animation:none}}
