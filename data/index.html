@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 데이터 모으기 · MUKEUNJI</title>
+<meta name="description" content="선생님이 질문을 만들고 학생이 답하면, 우리 반의 답이 낱말 구름과 그래프가 되는 수업 앱">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="bar">
+  <button class="sign" type="button" id="homeBtn">우리 반 데이터 모으기</button>
+  <span class="sp"></span>
+  <span class="pill" id="roomPill" hidden>방 번호 <b id="roomPillCode"></b></span>
+</header>
+<p class="demo">지금은 연습용이에요. 이 브라우저 안의 탭끼리만 이어져요.</p>
+
+<main>
+  <!-- 첫 화면 -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <img src="assets/chart.webp" alt="그래프를 보여 주는 묵은지" width="189" height="207">
+      <div>
+        <h1>우리 반 데이터 모으기</h1>
+        <p class="lead">질문하고, 답을 모으고, 그래프로 읽어요.</p>
+        <div class="menu">
+          <button class="opt o1" type="button" id="goMake"><b>질문 만들기</b><span>선생님이 질문을 만들고 방을 열어요</span></button>
+          <button class="opt o2" type="button" id="goJoin"><b>학생 입장</b><span>방 번호로 들어가 답해요</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="kept" id="kept" hidden><h2>모아 둔 데이터</h2><p>이 컴퓨터에만 있어요. 이름은 저장하지 않아요.</p><ul id="keptList"></ul></div>
+    <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+    <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+  </section>
+
+  <!-- 선생님: 질문 만들기 -->
+  <section class="view" id="v-make" hidden>
+    <aside class="side" id="sets"></aside>
+    <div class="desk">
+      <label class="ttl">제목 <input id="mTitle" maxlength="30" placeholder="예: 우리 반 게임 생활"></label>
+      <ol class="qs" id="mQs"></ol>
+      <div class="acts"><button class="btn" type="button" id="addQ">질문 더하기</button><span class="err" id="mErr" role="alert"></span><span class="sp"></span><button class="btn main" type="button" id="openBtn"></button></div>
+    </div>
+  </section>
+
+  <!-- 선생님: 답 모으기 -->
+  <section class="view" id="v-room" hidden>
+    <aside class="door">
+      <div class="qr" id="qr" aria-label="학생 입장 QR 코드"></div>
+      <p class="doorlab">방 번호</p><p class="code" id="bigCode"></p><p class="url" id="joinUrl"></p>
+    </aside>
+    <div class="desk">
+      <div class="khead"><h2 id="rTitle"></h2><p id="rCount"></p></div>
+      <div class="kids" id="rKids"></div>
+      <div class="acts"><button class="btn" type="button" id="editBtn">질문 고치기</button><span class="sp"></span><button class="btn main" type="button" id="resBtn">결과 보기</button></div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="view" id="v-res" hidden>
+    <nav class="tabs" id="tabs" aria-label="질문"></nav>
+    <div class="khead"><h2 id="qTitle"></h2><p id="qNote"></p></div>
+    <div class="paper"><div class="plot" id="plot"></div></div>
+    <div class="acts"><div class="forms" id="forms" role="group" aria-label="그래프 모양"></div><button class="btn small" type="button" id="hidBtn" hidden></button><span class="sp"></span><button class="btn" type="button" id="csvBtn">엑셀로 저장</button><button class="btn main" type="button" id="backBtn"></button></div>
+  </section>
+
+  <!-- 학생 -->
+  <section class="view narrow" id="v-join" hidden>
+    <form class="card" id="joinForm" autocomplete="off">
+      <h2>방에 들어가기</h2>
+      <label for="jCode">방 번호</label><input id="jCode" class="num" inputmode="numeric" maxlength="4" placeholder="0000" required>
+      <label for="jName">내 이름</label><input id="jName" maxlength="10" placeholder="이름이나 번호" required>
+      <p class="hint">선생님 화면에는 답을 다 했는지만 이름으로 나와요. 내가 무엇을 답했는지는 나오지 않아요.</p>
+      <p class="err" id="jErr" role="alert"></p>
+      <button class="btn main wide" id="jGo">들어가기</button>
+    </form>
+  </section>
+  <section class="view narrow" id="v-kid" hidden><div id="kid"></div></section>
+</main>
+
+<div class="over" id="dlg" hidden><div class="dlg" id="dlgIn" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../draw/qrcode.js"></script>
+<script src="../cookie/net.js"></script>
+<script src="sets.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
