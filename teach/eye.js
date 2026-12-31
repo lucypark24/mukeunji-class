@@ -3,6 +3,7 @@
    - hand: 손을 찾아 마디 21곳의 자리를 읽고, 손가락이 뻗은 방향만 숫자로 (가위바위보, 손 신호).
      손의 위치·크기·뒷배경이 달라도 같은 손 모양이면 비슷한 숫자가 나와요.
    - sign: 두 손의 모양과, 얼굴에서 본 두 손의 자리 (수어)
+   - body: 팔이 뻗은 방향, 고개와 몸이 기운 정도, 화면 속 자리 (mygame/의 몸 동작)
    그림은 이 기기 안에서만 쓰고 바로 버려요. */
 'use strict';
 var exports = {};
@@ -11,10 +12,12 @@ importScripts(VENDOR + 'mediapipe-vision.js');
 const { ImageEmbedder, HandLandmarker, PoseLandmarker } = exports;
 const WASM = [VENDOR + 'vision_wasm_internal.wasm', 13793926, 'application/wasm'];
 const HAND = ['assets/hand_landmarker.task', 7819105, 'application/octet-stream'];
+const POSE = [VENDOR + 'pose_landmarker_lite.task', 5777746, 'application/octet-stream'];
 const MODEL = {
   picture: [['assets/mobilenet_v3_small.tflite', 4117670, 'application/octet-stream']],
   hand: [HAND],
-  sign: [HAND, [VENDOR + 'pose_landmarker_lite.task', 5777746, 'application/octet-stream']],
+  sign: [HAND, POSE],
+  body: [POSE],
 };
 const eyes = {}; let wasmBlob = null, lastTime = 0;
 
@@ -40,6 +43,7 @@ async function load(kind) {
     const body = await PoseLandmarker.createFromOptions(fileset, { baseOptions: await base(1, 'CPU'), runningMode: 'VIDEO', numPoses: 1 });
     eyes.sign = { hands, body }; return;
   }
+  if (kind === 'body') { eyes.body = await PoseLandmarker.createFromOptions(fileset, { baseOptions, runningMode: 'VIDEO', numPoses: 1 }); return; }
   eyes[kind] = kind === 'hand'
     ? await HandLandmarker.createFromOptions(fileset, { baseOptions, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: 0.4, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 })
     : await ImageEmbedder.createFromOptions(fileset, { baseOptions, runningMode: 'IMAGE', l2Normalize: true });
@@ -82,6 +86,18 @@ async function signs(bitmap) {
   return { vec, pts, room };
 }
 
+/* 온몸: 위팔·아래팔·허벅지가 뻗은 방향, 어깨에서 본 두 손과 코, 화면에서 몸이 있는 자리. 안 보이는 곳은 0 */
+const LIMBS = [[11, 13, 1], [13, 15, 1], [12, 14, 1], [14, 16, 1], [23, 25, 0.5], [24, 26, 0.5]];
+function bodyVec(b, W, H) {
+  const v = new Float32Array(24), P = i => [b[i].x * W, b[i].y * H], see = i => b[i].visibility > 0.5 && b[i].y < 1.03, l = P(11), r = P(12), n = P(0);
+  const wide = Math.max(H * 0.06, Math.hypot(l[0] - r[0], l[1] - r[1])), cx = (l[0] + r[0]) / 2, cy = (l[1] + r[1]) / 2;
+  LIMBS.forEach(([p, q, w], i) => { if (!see(p) || !see(q)) return; const a = P(p), c = P(q), d = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; v[i * 2] = (c[0] - a[0]) / d * w; v[i * 2 + 1] = (c[1] - a[1]) / d * w; });
+  [15, 16].forEach((i, k) => { if (!see(i)) return; const a = P(i); v[12 + k * 2] = (a[0] - cx) / wide * 0.4; v[13 + k * 2] = (a[1] - cy) / wide * 0.4; });
+  v[16] = (n[0] - cx) / wide; v[17] = (n[1] - cy) / wide; v[18] = (l[1] - r[1]) / wide; // 고개와 어깨가 기운 정도
+  v[19] = (cx / W - 0.5) * 3; v[20] = (cy / H - 0.5) * 3; // 옆으로 가거나 몸을 낮춘 정도
+  return v;
+}
+
 onmessage = async e => {
   const { type, kind, bitmap, id } = e.data;
   if (type === 'load') {
@@ -92,6 +108,11 @@ onmessage = async e => {
   let vec = null, pts = null, room;
   try {
     if (kind === 'sign') { lastTime = Math.max(lastTime + 1, performance.now()); ({ vec, pts, room } = await signs(bitmap)); }
+    else if (kind === 'body') {
+      lastTime = Math.max(lastTime + 1, performance.now());
+      const b = eyes.body.detectForVideo(bitmap, lastTime).landmarks[0];
+      if (b && b[11].visibility > 0.5 && b[12].visibility > 0.5) { vec = bodyVec(b, bitmap.width, bitmap.height); pts = b.map(q => [q.x, q.y, q.visibility]); }
+    }
     else if (kind === 'hand') {
       lastTime = Math.max(lastTime + 1, performance.now());
       const p = eyes.hand.detectForVideo(bitmap, lastTime).landmarks[0];

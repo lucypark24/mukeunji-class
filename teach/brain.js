@@ -1,7 +1,7 @@
 /* AI의 머리: 새 그림을 배운 예시와 하나씩 견주어 가장 비슷한 쪽을 골라요.
    진짜로 예시만 보고 정하기 때문에, 예시가 적거나 치우치면 진짜로 틀려요. */
 
-/* 그림 → 숫자. kind: 'picture'(그림 전체) 또는 'hand'(손 모양만) */
+/* 그림 → 숫자. kind: 'picture'(그림 전체), 'hand'(손 모양만), 'body'(온몸) */
 export class Eye {
   constructor() { this.wait = new Map(); this.n = 0; this.loading = {}; this.asks = {}; this.onprogress = () => {}; }
   open() {
