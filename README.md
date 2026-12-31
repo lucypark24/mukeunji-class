@@ -9,7 +9,7 @@
 | (루트) | 메인화면 (앱 모음, `index.html` + `assets/`) | `/` |
 | `helper/` | 수업 도우미 (돌림판·랜덤 뽑기·사다리 타기·타이머·노래 미션) | `/helper/` |
 | `character/` | 코딩장금이 캐릭터 수라간 (나만의 캐릭터 만들기) | `/character/` |
-| `game/` | 나는야 게임개발자 (게임 만들기 프롬프트) | `/game/` |
+| `game/` | 나는야 게임개발자 (게임 만들기 프롬프트. 2번 주인공은 `gamechar/`에서 만든 그림을 가져올 수 있음. 고른 기획은 sessionStorage `mk-game-plan`, 넘어오는 주인공은 `mk-game-hero` {name, desc, genre, img}) | `/game/` |
 | `campaign/` | 디지털 안전 캠페인송 만들기 (가사 프롬프트 → 다듬기 → Suno) | `/campaign/` |
 | `taja/` | 타자 검정 (방 번호 입장, 긴 글·낱말 시험, 반 순위) | `/taja/` |
 | `draw/` | 쓱쓱 그림 퀴즈 (학생 기기로 함께: 방 번호·QR 입장, 돌아가며 그리고 맞히기 / 칠판 하나로: 팀 점수) | `/draw/` |

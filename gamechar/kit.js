@@ -18,5 +18,8 @@ function zip(files){const out=[],cen=[];let off=0,cs=0;const d=new Date(),tm=d.g
     out.push(H(0x04034b50,30,4),nm,u);const v=H(0x02014b50,46,6);v.setUint16(4,20,true);v.setUint32(42,off,true);cen.push(v,nm);cs+=46+nm.length;off+=30+nm.length+u.length});
   const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...out,...cen,e],{type:'application/zip'})}
 const bytes=async c=>new Uint8Array(await (await png(c)).arrayBuffer());
-return {$,toast,png,blit,rim,copyT,fname,down,zip,bytes};
+/* 나는야 게임개발자(../game/)의 주인공 칸으로 보내기 */
+function toGame(cv,name,desc,genre=null){const z=Math.min(1,480/Math.max(cv.width,cv.height)),c=mk(cv.width*z,cv.height*z),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,c.width,c.height);
+  try{sessionStorage.setItem('mk-game-hero',JSON.stringify({name:name.trim(),desc,genre,img:c.toDataURL('image/png')}))}catch(e){toast('그림을 보내지 못했어요. PNG로 저장해서 써요');return}location.href='../game/#s2'}
+return {toGame,$,toast,png,blit,rim,copyT,fname,down,zip,bytes};
 })();

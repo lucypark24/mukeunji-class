@@ -2,6 +2,8 @@
 window.PLAN=(function(){
 /* pre=프롬프트에 붙는 이름, groups=[작은 제목, 고를 수 있는 개수, 답들]. 답이 [짧은 이름, 자세한 말]이면 프롬프트에는 자세한 말이 들어가요 */
 const FIELDS=[
+ /* 순서는 나는야 게임개발자(../game/)의 GENRES와 같아야 해요. 고른 게임이 그대로 넘어가요 */
+ {id:'game',q:'어떤 게임에 나오나요?',pre:'나올 게임',ph:'낚시 게임',groups:[['',1,[['레이싱','레이싱 게임'],['슈팅','슈팅 게임'],['클릭','클릭 게임'],['아케이드','아케이드 게임'],['퍼즐','퍼즐 게임'],['모험','점프하며 가는 모험 게임']]]]},
  {id:'who',q:'누구인가요?',pre:'캐릭터',must:1,sep:' ',ph:'선글라스를 쓴 다람쥐',groups:[
   ['어떤',1,['우주에서 온','길을 잃은','비밀이 많은','바닷속에 사는','하늘을 나는','전설의','꼬마','밤에만 나타나는','건전지로 움직이는','천 년을 산']],
   ['누구',1,['고양이','강아지','토끼','펭귄','공룡','아기 용','소년','소녀','로봇','도깨비','유령','외계인','마법사','닌자','눈사람','슬라임','붕어빵','떡볶이','선인장','문어','먹구름','지우개','양말','호박']]]},
@@ -17,6 +19,8 @@ const FIELDS=[
 ];
 /* 한 장에 나란히 받을 동작 */
 const MOVES=[['walk1','걷기 1','옆을 보고 한 발을 앞으로 크게 내디딘 모습'],['walk2','걷기 2','옆을 보고 두 발이 가운데에서 엇갈리는 모습'],['jump','점프','무릎을 굽히고 높이 뛰어오른 모습'],['attack','필살기','필살기를 힘차게 쓰는 모습'],['hurt','아야','부딪혀서 뒤로 휘청이며 아파하는 모습'],['win','만세','두 팔을 번쩍 들고 기뻐하는 모습'],['lose','울기','주저앉아 엉엉 우는 모습'],['sleep','잠자기','바닥에 누워 쿨쿨 자는 모습'],['fly','날기','몸을 앞으로 기울여 하늘을 나는 모습'],['dance','춤추기','한 다리를 들고 신나게 춤추는 모습'],['duck','숙이기','몸을 낮게 웅크린 모습'],['back','뒷모습','뒤돌아서 등을 보이는 모습']].map(([id,n,d])=>({id,n,d}));
+/* 게임마다 어울리는 동작 4개와, 옆을 보고 서면 좋은 게임 */
+const FIT=[['jump','duck','hurt','win'],['fly','attack','hurt','win'],['win','hurt','dance','sleep'],['walk1','walk2','hurt','win'],['win','lose','dance','sleep'],['walk1','walk2','jump','hurt']],SIDE=[0,1,5];
 const KEYS=['밝은 연두색(#00FF00)','진한 분홍색(#FF00FF)'],KS=['밝은 연두색','진한 분홍색'],N={2:'두',3:'세',4:'네'};
 const TOOLS={
  gemini:{name:'제미나이',url:'https://gemini.google.com/app',how:['프롬프트를 복사해서 제미나이에 붙여 넣어요.','마음에 안 들면 말로 고쳐요. 예: 망토를 더 길게 해 줘.','그림을 내려받아 2번에 넣어요.']},
@@ -32,18 +36,20 @@ const save=Q=>{try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}};
 const F=id=>FIELDS.find(f=>f.id===id),word=(w,full)=>Array.isArray(w)?w[full?1:0]:w;
 /* 고른 답과 직접 쓴 말을 이어요. '누구'와 그림체처럼 하나뿐인 답은 직접 쓴 말이 대신해요 */
 function v(Q,id,short){const f=F(id),c=Q.f[id],own=c.own.trim(),L=f.groups.flatMap((g,i)=>c.p[i].map(x=>word(g[2][x],!short)));if(own){if(f.must||f.groups.length===1)return own;L.push(own)}return L.join(f.sep||', ')}
-function toggle(Q,id,g,x){const a=Q.f[id].p[g],n=F(id).groups[g][1],at=a.indexOf(x);if(at>=0)a.splice(at,1);else{if(a.length>=n)a.shift();a.push(x);if(F(id).must||F(id).groups.length===1)Q.f[id].own=''}}
+const genre=Q=>{const x=Q.f.game.p[0][0];return x===undefined||Q.f.game.own.trim()?null:x};
+function setGenre(Q,x){if(!FIT[x]||genre(Q)===x)return;Q.f.game={p:[[x]],own:''};Q.m=[...FIT[x]];Q.mown=''}
+function toggle(Q,id,g,x){if(id==='game'&&genre(Q)!==x){setGenre(Q,x);return}const a=Q.f[id].p[g],n=F(id).groups[g][1],at=a.indexOf(x);if(at>=0)a.splice(at,1);else{if(a.length>=n)a.shift();a.push(x);if(F(id).must||F(id).groups.length===1)Q.f[id].own=''}}
 const rnd=n=>Math.floor(Math.random()*n);
-function dice(Q){FIELDS.forEach(f=>{Q.f[f.id]={own:'',p:f.groups.map(g=>{const a=[],n=1+rnd(g[1]);while(a.length<n){const x=rnd(g[2].length);if(!a.includes(x))a.push(x)}return a})}})}
+function dice(Q){FIELDS.forEach(f=>{if(f.id==='game'){if(!v(Q,'game'))setGenre(Q,rnd(FIT.length));return}Q.f[f.id]={own:'',p:f.groups.map(g=>{const a=[],n=1+rnd(g[1]);while(a.length<n){const x=rnd(g[2].length);if(!a.includes(x))a.push(x)}return a})}})}
 const clear=Q=>FIELDS.forEach(f=>Q.f[f.id]=blank(f));
 /* 초록 캐릭터면 분홍 배경으로. green은 넣은 그림에 초록이 많은지 */
 const key=(Q,green)=>Q.key===0||Q.key===1?Q.key:green||/초록|연두|녹색|민트|선인장|개구리|공룡|슬라임|새싹|나뭇잎|무지개색/.test(FIELDS.map(f=>v(Q,f.id)).join(' '))?1:0;
 const back=k=>'- 배경은 '+KEYS[k]+' 한 가지 색으로 꽉 채우기\n- 배경에 무늬, 그림자, 바닥, 글씨는 넣지 않기\n- 캐릭터에는 배경과 같은 색을 쓰지 않기';
 /* 프롬프트는 [글, 내가 쓴 말인지] 조각으로 돌려줘서 화면에서 내 말만 색칠해요 */
 function base(Q,green){const k=key(Q,green),L=FIELDS.filter(f=>v(Q,f.id)||f.must),o=[],say=f=>v(Q,f.id)?[v(Q,f.id),1]:['('+f.q+' 골라 주세요)',0];
-  if(Q.tool==='canva'){L.forEach((f,i)=>{if(i)o.push([', ',0]);if(f.id==='power')o.push(['필살기 ',0]);o.push(say(f));if(f.id==='who')o.push([' 게임 캐릭터',0])});o.push([', 캐릭터 하나, 머리부터 발끝까지 전신, '+KS[k]+' 단색 배경, 글씨와 그림자 없음',0]);return o}
+  if(Q.tool==='canva'){L.forEach((f,i)=>{if(f.id==='game'){o.push(say(f),['에 나오는 ',0]);return}if(i&&L[i-1].id!=='game')o.push([', ',0]);if(f.id==='power')o.push(['필살기 ',0]);o.push(say(f));if(f.id==='who')o.push([' 게임 캐릭터',0])});o.push([', 캐릭터 하나, 머리부터 발끝까지 전신, '+KS[k]+' 단색 배경, 글씨와 그림자 없음',0]);return o}
   o.push(['나만의 게임 캐릭터를 그려 줘.\n\n',0]);L.forEach(f=>{o.push([f.pre+': ',0],say(f));if(f.id==='power')o.push([' (떠오르는 소품이나 무늬를 하나만 넣어 줘)',0]);o.push(['\n',0])});
-  o.push(['\n꼭 지켜 줘.\n- 캐릭터는 하나만, 편하게 서 있는 모습으로\n- 머리부터 발끝까지 잘리지 않게\n'+back(k),0]);return o}
+  o.push(['\n꼭 지켜 줘.\n- 캐릭터는 하나만, '+(SIDE.includes(genre(Q))?'오른쪽을 보고 ':'')+'편하게 서 있는 모습으로\n- 머리부터 발끝까지 잘리지 않게\n'+back(k),0]);return o}
 const moves=Q=>[...MOVES.filter(m=>Q.m.includes(m.id)),...(Q.mown.trim()?[{id:'own',n:'내 동작',d:Q.mown.trim()}]:[])];
 function toggleMove(Q,id){const a=Q.m,at=a.indexOf(id);if(at>=0){a.splice(at,1);return true}if(moves(Q).length>=MAX)return false;a.push(id);return true}
 /* 동작 여러 개를 한 장에 받아요 */
@@ -52,5 +58,5 @@ function sheet(Q,green){const L=moves(Q),n=L.length,k=key(Q,green),o=[];if(!n)re
   if(n===1)return [['올린 그림 속 캐릭터를 똑같이 그리고 자세만 바꿔 줘.\n\n새 자세: ',0],[L[0].d,1],['\n\n꼭 지켜 줘.\n- 얼굴, 옷, 색, 그림체는 바꾸지 않기\n- 캐릭터는 하나만, 머리부터 발끝까지 잘리지 않게\n'+back(k),0]];
   o.push(['올린 그림 속 캐릭터를 똑같이 그려서, 동작 '+n+'개를 그림 한 장에 그려 줘.\n왼쪽부터 한 줄로 나란히 그려 줘.\n\n',0]);L.forEach((m,i)=>o.push([(i+1)+'번째: ',0],[m.d,1],['\n',0]));
   o.push(['\n꼭 지켜 줘.\n- '+N[n]+' 그림 모두 얼굴, 옷, 색, 그림체, 크기가 똑같게\n- 캐릭터끼리 닿지 않게 넓게 띄우고, 가로로 긴 그림으로\n- 모두 머리부터 발끝까지 잘리지 않게\n- 칸을 나누는 선과 숫자는 넣지 않기\n'+back(k),0]);return o}
-return {FIELDS,MOVES,TOOLS,MAX,load,save,key,base,sheet,moves,toggleMove,v,word,toggle,dice,clear};
+return {genre,setGenre,FIELDS,MOVES,TOOLS,MAX,load,save,key,base,sheet,moves,toggleMove,v,word,toggle,dice,clear};
 })();

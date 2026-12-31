@@ -98,6 +98,16 @@ button{font:inherit;color:inherit}
 .own input:focus,.name input:focus{outline:none;border-color:var(--lav)}
 .name{display:flex;gap:8px}
 
+/* 내가 만든 주인공 (게임 캐릭터 공작소에서 가져옴) */
+.mine[hidden]{display:none!important}
+.mine{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #fff;border-radius:20px;padding:12px 16px;margin-bottom:14px}
+.mine.on{border-color:var(--c)}
+.mine img{flex:none;width:104px;height:104px;object-fit:contain;border-radius:14px;background:repeating-conic-gradient(#F1EDF6 0 25%,#fff 0 50%) 0 0/20px 20px}
+.mine>div{flex:1}.mine b{display:block;font:400 20px/1.3 "Jua"}.mine p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.mine .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mine .btn{min-height:44px;font-size:16px;background:var(--c);color:#fff;flex:none}.mine .acts .btn{background:var(--t);color:var(--ink)}.mine .acts .btn[aria-pressed="true"]{background:var(--c);color:#fff}
+@media(max-width:520px){.mine.empty0{flex-wrap:wrap}.mine.empty0>div{flex-basis:100%}.mine.empty0 .btn{width:100%}.mine:not(.empty0){align-items:flex-start}.mine img{width:84px;height:84px}}
+
 /* 오른쪽 기획서 */
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
 .paper{background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(74,59,92,.07)}
@@ -317,7 +327,9 @@ body{background:#FFFDF8}
 
     <article class="step c-pink" id="s2">
       <div class="shead"><span class="num">2</span><h2>누가 주인공일까요?</h2></div>
-      <p class="hint">마음에 드는 주인공을 하나 골라요. 없으면 직접 써도 돼요.</p>
+      <p class="hint">내가 그린 캐릭터를 쓰거나, 마음에 드는 주인공을 하나 골라요.</p>
+      <div class="mine empty0" id="mineNew"><div><b>내 캐릭터를 주인공으로!</b><p>캐릭터를 만들면 이 자리로 가져올 수 있어요.</p></div><a class="btn" href="../gamechar/?from=game">게임 캐릭터 만들기</a></div>
+      <div class="mine" id="mineCard" hidden><img id="mineImg" alt="내가 만든 주인공"><div><b id="mineName"></b><p>내가 만든 주인공이에요.</p><div class="acts"><button type="button" class="btn" id="mineUse"></button><button type="button" class="btn" id="mineGet">그림 저장</button><a class="btn" href="../gamechar/?from=game">다시 만들기</a></div></div></div>
       <div class="chips" id="heroes"></div>
       <div class="own"><input id="heroOwn" maxlength="20" placeholder="직접 쓰기 (예: 날개 달린 고양이)" aria-label="주인공 직접 쓰기"></div>
     </article>
@@ -391,6 +403,7 @@ body{background:#FFFDF8}
         <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
       </div>
       <p>새 탭에서 열려요. 선생님이 정해 준 AI를 써요.</p>
+      <p id="mineHow" hidden>주인공 그림은 2번의 '그림 저장'으로 받아 둬요. 게임이 완성되면 시작 화면의 '주인공 그림 넣기'를 눌러 그 그림을 골라요.</p>
     </div>
   </aside>
 </div>
@@ -515,7 +528,7 @@ const CONTROLS=[['키보드 방향키','arrow keys'],['스페이스바','the spa
 const EXTRAS=[['배경음악','background music'],['효과음','sound effects'],['시작 화면','a start screen with a start button'],['최고 점수 기록','a saved high score'],['레벨 올라가기','levels that get harder'],['일시정지 버튼','a pause button'],['남은 시간 표시','a visible countdown timer'],['축하 효과','a celebration effect when you win']];
 const FIXES=['점수가 안 올라가요. 점수가 올라가게 고쳐 줘.','게임이 너무 빨라요. 조금 더 느리게 해 줘.','게임이 너무 쉬워요. 조금 더 어렵게 해 줘.','주인공을 더 크고 귀엽게 그려 줘.','시작 버튼과 다시 하기 버튼을 크게 만들어 줘.','태블릿에서도 손가락으로 할 수 있게 버튼을 만들어 줘.','효과음을 넣어 줘.','게임이 끝나면 내 점수를 크게 보여 줘.'];
 
-const S={genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[],lang:'ko'};
+const S={genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[],lang:'ko',mine:null,useMine:false};
 const $=id=>document.getElementById(id);
 const toastEl=$('toast');let tt;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1600)}
@@ -551,11 +564,28 @@ function buildRules(){const r=$('rules');
   if(S.genre===null){r.innerHTML='<p class="empty">먼저 1번에서 게임 종류를 골라 주세요.</p>';return}
   const box=document.createElement('div');box.className='chips';r.innerHTML='';r.appendChild(box);
   chipSet(box,GENRES[S.genre].rules,'rules',{multi:true,max:2});}
-chipSet($('heroes'),HEROES,'hero',{onPick:()=>{$('heroOwn').value=''}});
+chipSet($('heroes'),HEROES,'hero',{onPick:()=>{$('heroOwn').value='';S.useMine=false}});
 chipSet($('scores'),SCORES,'score');chipSet($('ends'),ENDS,'end');chipSet($('looks'),LOOKS,'look');
 chipSet($('controls'),CONTROLS,'control');chipSet($('extras'),EXTRAS,'extras',{multi:true,max:3});
 ['heroOwn','ruleOwn','gname'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='heroOwn'&&$(id).value.trim())S.hero=null;paint()}));
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;paint()}));
+
+/* 내가 만든 주인공: 공작소(../gamechar/)가 sessionStorage 'mk-game-hero'에 {name,desc,genre,img}를 두고 이리로 보내요.
+   기획도 'mk-game-plan'에 적어 둬서 다녀와도 고른 것이 그대로예요. 창을 닫으면 모두 지워져요. */
+const PLAN='mk-game-plan',HERO='mk-game-hero',MINE='내가 만든 캐릭터';
+const okImg=m=>m&&typeof m.img==='string'&&/^data:image\/png;base64,/.test(m.img);
+function restore(){try{const j=JSON.parse(sessionStorage.getItem(PLAN));if(j){
+    const at=(v,l)=>Number.isInteger(v)&&l[v]?v:null,many=(a,l,n)=>(Array.isArray(a)?a:[]).filter(i=>l[i]).slice(0,n);
+    S.genre=at(j.S.genre,GENRES);S.hero=at(j.S.hero,HEROES);S.score=at(j.S.score,SCORES);S.end=at(j.S.end,ENDS);S.look=at(j.S.look,LOOKS);S.control=at(j.S.control,CONTROLS);
+    S.rules=S.genre===null?[]:many(j.S.rules,GENRES[S.genre].rules,2);S.extras=many(j.S.extras,EXTRAS,3);if(j.S.lang==='en')S.lang='en';
+    if(okImg(j.S.mine)){S.mine=j.S.mine;S.useMine=!!j.S.useMine}
+    ['heroOwn','ruleOwn','gname'].forEach(id=>$(id).value=String(j.own[id]||'').slice(0,$(id).maxLength))}}catch(e){}
+  try{const h=JSON.parse(sessionStorage.getItem(HERO));sessionStorage.removeItem(HERO);if(okImg(h)){S.mine={name:String(h.name||''),desc:String(h.desc||''),img:h.img};useMine(true);if(GENRES[h.genre]&&S.genre!==h.genre){S.genre=h.genre;S.rules=[]}}}catch(e){}
+  buildRules()}
+function useMine(on){S.useMine=on;S.hero=null;$('heroOwn').value=on?(S.mine.desc||MINE).slice(0,$('heroOwn').maxLength):''}
+function keep(){try{sessionStorage.setItem(PLAN,JSON.stringify({S,own:{heroOwn:$('heroOwn').value,ruleOwn:$('ruleOwn').value,gname:$('gname').value},who:S.hero!==null?HEROES[S.hero][0]:S.useMine?'':$('heroOwn').value.trim()}))}catch(e){}}
+$('mineUse').addEventListener('click',()=>{useMine(!S.useMine);paint()});
+$('mineGet').addEventListener('click',()=>{const a=document.createElement('a');a.href=S.mine.img;a.download=(S.mine.name.replace(/[\\/:*?"<>|]/g,' ').trim()||'내 주인공')+'.png';document.body.appendChild(a);a.click();a.remove();toast('주인공 그림을 저장했어요')});
 
 function josa(w){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return '로';const j=c%28;return (j===0||j===8)?'로':'으로'}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
@@ -563,9 +593,9 @@ function vals(){
   const g=S.genre!==null?GENRES[S.genre]:null;
   const heroOwn=$('heroOwn').value.trim(),ruleOwn=$('ruleOwn').value.trim(),name=$('gname').value.trim();
   const ko=S.lang==='ko',L=ko?0:1;
-  const hero=heroOwn||(S.hero!==null?HEROES[S.hero][L]:'');
+  const mine=S.useMine&&S.mine,hero=mine?(heroOwn||MINE)+(mine.name?(ko?" '"+mine.name+"'":' named "'+mine.name+'"'):''):heroOwn||(S.hero!==null?HEROES[S.hero][L]:'');
   const rules=g?S.rules.map(i=>g.rules[i][L]):[];if(ruleOwn)rules.push(ruleOwn);
-  return{g,name,hero,rules,
+  return{g,name,hero,rules,mine:!!mine,
     genre:g?(ko?g.ko+' 게임 ('+g.d+')':'a '+g.en+' game'):'',
     score:S.score!==null?SCORES[S.score][L]:'',end:S.end!==null?ENDS[S.end][L]:'',
     look:S.look!==null?LOOKS[S.look][L]:'',control:S.control!==null?CONTROLS[S.control][L]:'',
@@ -586,7 +616,7 @@ function build(v,html){
     if(v.look)t+='[화면 느낌] '+m(v.look)+' 느낌\n';
     if(v.control)t+='[조작] '+m(v.control)+josa(v.control)+' 움직여요\n';
     if(v.extras.length)t+='[더 넣을 것] '+v.extras.map(m).join(', ')+'\n';
-    t+='\n꼭 지켜 줘\n- HTML 파일 하나로 만들고, 그림 파일 없이 도형과 색으로 그려 줘.\n- 시작 버튼을 누르면 시작하고, 끝나면 점수와 \'다시 하기\' 버튼을 보여 줘.\n- 점수는 화면 위쪽에 항상 크게 보여 줘.\n- 화면의 글자는 모두 한글로, 쉬운 말로 써 줘.\n- 무섭거나 폭력적인 장면 없이 밝고 귀엽게 만들어 줘.\n- 처음 하는 사람도 알 수 있게 시작 화면에 하는 방법을 짧게 적어 줘.';
+    t+='\n꼭 지켜 줘\n'+(v.mine?'- HTML 파일 하나로 만들고, 주인공 말고는 모두 도형과 색으로 그려 줘.\n- 주인공은 내가 가진 그림 파일이야. 시작 화면에 \'주인공 그림 넣기\' 버튼을 만들고, 내가 PNG 그림을 고르면 그 그림이 주인공으로 나오게 해 줘.\n- 배경이 투명한 그림이니까 뒤에 네모 칸을 깔지 말고, 가로세로 비율을 그대로 지켜 줘.\n- 그림을 넣기 전에는 주인공을 비슷한 모습의 도형으로 그려 줘.\n':'- HTML 파일 하나로 만들고, 그림 파일 없이 도형과 색으로 그려 줘.\n')+'- 시작 버튼을 누르면 시작하고, 끝나면 점수와 \'다시 하기\' 버튼을 보여 줘.\n- 점수는 화면 위쪽에 항상 크게 보여 줘.\n- 화면의 글자는 모두 한글로, 쉬운 말로 써 줘.\n- 무섭거나 폭력적인 장면 없이 밝고 귀엽게 만들어 줘.\n- 처음 하는 사람도 알 수 있게 시작 화면에 하는 방법을 짧게 적어 줘.';
   }else{
     t+='You are a friendly game developer. Please make a game that runs right away in a web browser, following this plan.\n\n';
     t+='[Game title] '+(v.name?m(v.name):'please make up a fun title')+'\n';
@@ -598,7 +628,7 @@ function build(v,html){
     if(v.look)t+='[Look] '+m(v.look)+'\n';
     if(v.control)t+='[Controls] '+m(v.control)+'\n';
     if(v.extras.length)t+='[Extras] '+v.extras.map(m).join(', ')+'\n';
-    t+='\nPlease make sure\n- Use a single HTML file and draw everything with shapes and colors (no image files).\n- Start with a start button; at the end show the score and a "Play again" button.\n- Always show the score large at the top of the screen.\n- Write all on-screen text in simple Korean.\n- Keep it bright and cute, with nothing scary or violent.\n- Put short how-to-play instructions on the start screen.';
+    t+='\nPlease make sure\n'+(v.mine?'- Use a single HTML file and draw everything except the main character with shapes and colors.\n- The main character is my own image file. Put a "주인공 그림 넣기" button on the start screen; when I choose a PNG, use that picture as the main character.\n- The picture has a transparent background, so do not draw a box behind it, and keep its aspect ratio.\n- Until I choose a picture, draw a similar character with simple shapes.\n':'- Use a single HTML file and draw everything with shapes and colors (no image files).\n')+'- Start with a start button; at the end show the score and a "Play again" button.\n- Always show the score large at the top of the screen.\n- Write all on-screen text in simple Korean.\n- Keep it bright and cute, with nothing scary or violent.\n- Put short how-to-play instructions on the start screen.';
   }
   return t;
 }
@@ -617,6 +647,9 @@ function paint(){
   const p=$('prompt');
   if(!v.genre&&!v.hero&&!v.rules.length){p.innerHTML='<span class="ph">왼쪽에서 게임 종류부터 골라 주세요. 고르는 대로 여기에 기획서가 써져요.</span>'}
   else p.innerHTML=build(v,true);
+  $('mineNew').hidden=!!S.mine;$('mineCard').hidden=!S.mine;$('mineHow').hidden=!v.mine;
+  if(S.mine){$('mineCard').classList.toggle('on',S.useMine);if($('mineImg').src!==S.mine.img)$('mineImg').src=S.mine.img;$('mineName').textContent=S.mine.name||S.mine.desc||MINE;$('mineUse').textContent=S.useMine?'주인공으로 쓰는 중':'주인공으로 쓰기';$('mineUse').setAttribute('aria-pressed',S.useMine)}
+  keep();
   $('copy').disabled=!v.genre;
   $('copy').lastChild.textContent=v.genre?'프롬프트 복사하기':'게임 종류를 먼저 골라요';
 }
@@ -628,10 +661,10 @@ $('copy').addEventListener('click',()=>{const v=vals();if(!v.genre)return;copyTe
 $('save').addEventListener('click',()=>{const v=vals();if(!v.genre){toast('게임 종류를 먼저 골라요');return}
   const blob=new Blob([build(v,false)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=(v.name||'나의 게임')+' 기획서.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('글 파일로 저장했어요')});
-$('reset').addEventListener('click',()=>{Object.assign(S,{genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[]});
+$('reset').addEventListener('click',()=>{Object.assign(S,{genre:null,hero:null,rules:[],score:null,end:null,look:null,control:null,extras:[],mine:null,useMine:false});
   ['heroOwn','ruleOwn','gname'].forEach(id=>$(id).value='');buildRules();paint();document.getElementById('make').scrollIntoView();toast('처음부터 다시 해요')});
 const fx=$('fixes');FIXES.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='fx';b.innerHTML='<span>'+t+'</span><em>복사</em>';b.addEventListener('click',()=>copyText(t,'복사했어요'));fx.appendChild(b)});
-paint();
+restore();paint();
 })();
 </script>
 </body>
