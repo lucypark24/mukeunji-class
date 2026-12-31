@@ -49,7 +49,7 @@
     <section class="look">
       <h2 id="lookT"></h2>
       <div class="finder" id="finder">
-        <video id="video" playsinline muted></video><img id="card" alt="" hidden><canvas id="bones" width="448" height="448" aria-hidden="true"></canvas>
+        <video id="video" playsinline muted></video><img id="card" alt="" hidden><svg id="fit" hidden viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="21" rx="10" ry="13.5"/><path d="M16 101V56q0-13 14-16l12-3q8 4 16 0l12 3q14 3 14 16v45"/></svg><canvas id="bones" width="448" height="448" aria-hidden="true"></canvas>
         <i class="k a"></i><i class="k b"></i><i class="k c"></i><i class="k d"></i>
         <b class="num" id="num" aria-live="assertive"></b>
         <div class="wait" id="wait"><p id="waitT"></p><i id="waitBar"><b></b></i><button type="button" class="btn" id="retry" hidden>다시 해 보기</button></div>
@@ -59,9 +59,15 @@
 
     <section class="boxes" id="teach">
       <h2 id="boxT"></h2>
+      <button type="button" class="btn" id="allSigns" hidden>다섯 가지 이어서 가르치기</button>
       <div id="list"></div>
       <div class="foot"><button type="button" class="line" id="add">칸 더하기</button><button type="button" class="btn next" id="next">시험하러 가기</button></div>
       <p class="hint" id="nextHint"></p>
+    </section>
+
+    <section class="follow" id="follow" hidden>
+      <div class="folh"><span class="tag" id="folN"></span><button type="button" class="line" id="folStop">그만하기</button></div>
+      <div id="folV"></div><p id="folT" aria-live="polite"></p><p id="folP"></p><div id="folE"></div>
     </section>
 
     <section class="result" id="test">
@@ -80,6 +86,14 @@
       <div class="fix" id="refix"><h3>AI가 잘못 봤나요? 내 손은</h3><div id="refixes"></div></div>
     </section>
 
+    <section class="chat" id="chat" hidden>
+      <span class="dots" id="chatDots" role="img"></span>
+      <div class="talk"><img id="chatMk" src="assets/mk/hello.webp" width="366" height="442" alt="묵은지"><div class="bubble" aria-live="polite"><p id="chatSay"></p><div id="chatPics"></div></div></div>
+      <div class="turn" id="turn"><div><h3>내 차례</h3><p id="ask"></p></div><button type="button" class="line" id="askB">영상 보기</button><p id="mine" class="mine" aria-live="polite"></p>
+        <div id="chatRe"><span>AI가 잘못 봤나요?</span> <button type="button" class="line" id="chatFix"></button></div></div>
+      <div id="chatEnd"><p>더 많은 수어는 <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a>에서 배울 수 있어요.</p><button type="button" class="btn" id="chatAgain">다시 대화하기</button></div>
+    </section>
+
     <section class="beegame" id="beeGame" hidden>
       <div class="ride"><span class="hearts" id="hearts" role="img"></span><span class="way" aria-hidden="true"><b id="way"></b></span></div>
       <div class="skybox"><canvas id="sky" aria-label="꿀벌이 날아가는 화면"></canvas>
@@ -91,6 +105,8 @@
 </div>
 
 <dialog id="namer"><form method="dialog"><h2>무엇을 가르칠까요?</h2><div id="words"></div><label>직접 쓰기<input id="word" maxlength="8" autocomplete="off"></label><div class="foot"><button type="submit" class="btn" value="ok">정했어요</button><button type="button" class="line" id="drop">이 칸 없애기</button></div></form></dialog>
+
+<dialog id="how"><h2 id="howT"></h2><div id="howFilm"></div><button type="button" class="line" id="howSlow" aria-pressed="true">느리게 보기</button><div class="howrow"><div id="howPics"></div><p id="howP"></p></div><div class="foot"><a class="line" id="howA" target="_blank" rel="noopener">사전에서 더 보기</a><button type="button" class="btn" id="howGo">알았어요</button></div><p class="src">그림·영상: 국립국어원 한국수어사전 (저작자표시-비영리-변경금지)</p></dialog>
 
 <footer><div class="wrap">
   <div class="mk-row"><img src="favicon.png" alt=""><b>AI야, 이걸 배워 봐!</b><a class="hidelogo" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a></div>

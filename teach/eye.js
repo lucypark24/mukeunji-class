@@ -2,16 +2,19 @@
    - picture: 그림 전체를 숫자 1024개로 (교실 물건, 그림 카드)
    - hand: 손을 찾아 마디 21곳의 자리를 읽고, 손가락이 뻗은 방향만 숫자로 (가위바위보, 손 신호).
      손의 위치·크기·뒷배경이 달라도 같은 손 모양이면 비슷한 숫자가 나와요.
+   - sign: 두 손의 모양과, 얼굴에서 본 두 손의 자리 (수어)
    그림은 이 기기 안에서만 쓰고 바로 버려요. */
 'use strict';
 var exports = {};
 const VENDOR = '../ski/vendor/';
 importScripts(VENDOR + 'mediapipe-vision.js');
-const { ImageEmbedder, HandLandmarker } = exports;
+const { ImageEmbedder, HandLandmarker, PoseLandmarker } = exports;
 const WASM = [VENDOR + 'vision_wasm_internal.wasm', 13793926, 'application/wasm'];
+const HAND = ['assets/hand_landmarker.task', 7819105, 'application/octet-stream'];
 const MODEL = {
-  picture: ['assets/mobilenet_v3_small.tflite', 4117670, 'application/octet-stream'],
-  hand: ['assets/hand_landmarker.task', 7819105, 'application/octet-stream'],
+  picture: [['assets/mobilenet_v3_small.tflite', 4117670, 'application/octet-stream']],
+  hand: [HAND],
+  sign: [HAND, [VENDOR + 'pose_landmarker_lite.task', 5777746, 'application/octet-stream']],
 };
 const eyes = {}; let wasmBlob = null, lastTime = 0;
 
@@ -27,11 +30,16 @@ async function fetchBlob([url, , type], onbytes) {
   return new Blob(parts, { type });
 }
 async function load(kind) {
-  const files = wasmBlob ? [MODEL[kind]] : [MODEL[kind], WASM], total = files.reduce((n, f) => n + f[1], 0); let got = 0;
+  const files = wasmBlob ? MODEL[kind] : [...MODEL[kind], WASM], total = files.reduce((n, f) => n + f[1], 0); let got = 0;
   const blobs = await Promise.all(files.map(f => fetchBlob(f, n => { got += n; postMessage({ type: 'progress', value: Math.min(1, got / total) }); })));
-  if (blobs[1]) wasmBlob = blobs[1];
+  if (!wasmBlob) wasmBlob = blobs.pop();
   const fileset = { wasmLoaderPath: new URL(VENDOR + 'vision_wasm_internal.js', self.location.href).href, wasmBinaryPath: URL.createObjectURL(wasmBlob) };
-  const baseOptions = { modelAssetBuffer: new Uint8Array(await blobs[0].arrayBuffer()), delegate: 'CPU' };
+  const base = async (i, delegate) => ({ modelAssetBuffer: new Uint8Array(await blobs[i].arrayBuffer()), delegate }), baseOptions = await base(0, 'CPU');
+  if (kind === 'sign') {
+    const hands = await HandLandmarker.createFromOptions(fileset, { baseOptions, runningMode: 'IMAGE', numHands: 2, minHandDetectionConfidence: 0.3, minHandPresenceConfidence: 0.4 });
+    const body = await PoseLandmarker.createFromOptions(fileset, { baseOptions: await base(1, 'CPU'), runningMode: 'VIDEO', numPoses: 1 });
+    eyes.sign = { hands, body }; return;
+  }
   eyes[kind] = kind === 'hand'
     ? await HandLandmarker.createFromOptions(fileset, { baseOptions, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: 0.4, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 })
     : await ImageEmbedder.createFromOptions(fileset, { baseOptions, runningMode: 'IMAGE', l2Normalize: true });
@@ -46,6 +54,34 @@ function shape(p) {
   return v;
 }
 
+/* room: 얼굴 아래로 보이는 곳이 어깨 너비의 몇 배인지. 얼굴이 안 보이면 null. 손을 못 찾아도 몸에서 본 손목 자리는 남겨요 */
+async function signs(bitmap) {
+  const b = eyes.sign.body.detectForVideo(bitmap, lastTime).landmarks[0]; if (!b || b[0].visibility < 0.5) return { vec: null, pts: [], room: 0 };
+  const W = bitmap.width, H = bitmap.height, wide = Math.max(W * 0.08, Math.hypot((b[11].x - b[12].x) * W, (b[11].y - b[12].y) * H)); // 어깨 너비
+  const at = (x, y) => [(x * W - b[0].x * W) / wide, (y * H - b[0].y * H) / wide], pts = [], slot = [null, null], arms = [null, null];
+  // 0: 화면 왼쪽 어깨에 달린 손, 1: 오른쪽 어깨에 달린 손. [팔꿈치, 손목, 새끼 쪽, 검지 쪽]
+  const joints = b[11].x < b[12].x ? [[13, 15, 17, 19], [14, 16, 18, 20]] : [[14, 16, 18, 20], [13, 15, 17, 19]];
+  for (const s of [0, 1]) {
+    const [e, w, p, q] = joints[s].map(i => b[i]); if (w.visibility < 0.4 || w.y > 1.02) continue;
+    const mx = (w.x + p.x + q.x) / 3, my = (w.y + p.y + q.y) / 3; arms[s] = at(mx, my); if (arms[s][1] > 2) continue;
+    // 손은 작아서, 손목 둘레만 크게 잘라 찾아요
+    const d = wide * 1.05, cx = (mx + (w.x - e.x) * 0.15) * W, cy = (my + (w.y - e.y) * 0.15) * H, x0 = cx - d / 2, y0 = cy - d / 2;
+    const cut = await createImageBitmap(bitmap, Math.round(x0), Math.round(y0), Math.round(d), Math.round(d), { resizeWidth: 224, resizeHeight: 224 });
+    const found = eyes.sign.hands.detect(cut).landmarks.map(h => ({ h, far: Math.hypot((h[0].x + h[9].x) / 2 * d + x0 - mx * W, (h[0].y + h[9].y) / 2 * d + y0 - my * H) })).sort((a, c) => a.far - c.far)[0]; cut.close();
+    if (found) { const h = found.h.map(k => ({ x: (k.x * d + x0) / W, y: (k.y * d + y0) / H })); slot[s] = { h: found.h, p: at((h[0].x + h[5].x + h[17].x) / 3, (h[0].y + h[5].y + h[17].y) / 3) }; pts.push(h.map(k => [k.x, k.y])); }
+  }
+  // 가까이 앉아 손이 화면 끝에 걸리면 손목을 못 믿어서, 화면 전체에서 한 번 더 찾아요
+  const room = (1 - b[0].y) * H / wide;
+  if (room < 1.7 && (!slot[0] || !slot[1])) for (const h of eyes.sign.hands.detect(bitmap).landmarks) {
+    const p = at((h[0].x + h[5].x + h[17].x) / 3, (h[0].y + h[5].y + h[17].y) / 3); if (slot.some(g => g && Math.hypot(g.p[0] - p[0], g.p[1] - p[1]) < 0.25)) continue;
+    const s = slot[0] ? 1 : slot[1] ? 0 : arms[0] && arms[1] ? (Math.hypot(arms[0][0] - p[0], arms[0][1] - p[1]) < Math.hypot(arms[1][0] - p[0], arms[1][1] - p[1]) ? 0 : 1) : p[0] < 0 ? 0 : 1;
+    if (!slot[s]) { slot[s] = { h: h.map(k => ({ x: k.x, y: k.y * H / W, z: k.z })), p }; pts.push(h.map(k => [k.x, k.y])); }
+  }
+  const vec = new Float32Array(128);
+  slot.forEach((g, s) => { const o = s * 64, p = g ? g.p : arms[s]; if (!p) return; vec[o] = 1; vec[o + 1] = p[0]; vec[o + 2] = p[1]; if (g) { vec[o + 3] = 1; vec.set(shape(g.h).subarray(0, 60), o + 4); } });
+  return { vec, pts, room };
+}
+
 onmessage = async e => {
   const { type, kind, bitmap, id } = e.data;
   if (type === 'load') {
@@ -53,14 +89,15 @@ onmessage = async e => {
     catch (err) { postMessage({ type: 'error', kind, message: String(err && err.message || err) }); }
     return;
   }
-  let vec = null, pts = null;
+  let vec = null, pts = null, room;
   try {
-    if (kind === 'hand') {
+    if (kind === 'sign') { lastTime = Math.max(lastTime + 1, performance.now()); ({ vec, pts, room } = await signs(bitmap)); }
+    else if (kind === 'hand') {
       lastTime = Math.max(lastTime + 1, performance.now());
       const p = eyes.hand.detectForVideo(bitmap, lastTime).landmarks[0];
       vec = shape(p); if (p) pts = p.map(q => [q.x, q.y]);
     } else vec = Float32Array.from(eyes.picture.embed(bitmap).embeddings[0].floatEmbedding);
   } catch (err) { console.warn(err); }
   bitmap.close();
-  postMessage({ type: 'seen', id, vec, pts }, vec ? [vec.buffer] : []);
+  postMessage({ type: 'seen', id, vec, pts, room }, vec ? [vec.buffer] : []);
 };

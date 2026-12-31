@@ -27,7 +27,7 @@ body>div{flex:1}
 .hero img{display:block;width:min(38%,400px);height:auto;margin-top:22px}
 .pick{display:grid;grid-template-columns:3fr 2fr;gap:20px 40px;padding-top:34px;padding-bottom:36px}
 .pick h2{font-size:29px;margin-bottom:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:196px;text-align:left;background:var(--pale);border:3px solid transparent;border-radius:20px;padding:20px}
 .tile:hover{border-color:var(--ink)}
 .tile b{font:400 30px/1.1 "Do Hyeon",sans-serif}
@@ -35,6 +35,8 @@ body>div{flex:1}
 .tile .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tile .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
 .safe{margin-top:14px;color:var(--soft);font-size:16px}
+
+#cardTiles{grid-template-columns:1fr}
 
 /* 윗줄 */
 .bar{background:var(--mint)}
@@ -77,7 +79,7 @@ body>div{flex:1}
 .box .h{display:flex;align-items:center;gap:12px}
 .box .tag{cursor:pointer;font-size:26px}
 .box .tag::after{content:"이름 바꾸기";font:500 13px/1 "Noto Sans KR",sans-serif;margin-left:10px;opacity:.9}
-.card .box .tag{cursor:default}.card .box .tag::after{content:none}
+.card .box .tag{cursor:default}.card .box .tag::after,.box span.tag::after{content:none}
 .box .cnt{font-weight:900;font-size:19px;margin-right:auto;white-space:nowrap}
 .box .go{background:var(--c);font-size:23px}.box .go:hover:not(:disabled){background:var(--c);filter:brightness(1.1)}
 .box .b{display:flex;gap:14px;margin-top:12px;align-items:flex-start}
@@ -127,6 +129,28 @@ body>div{flex:1}
 #rule{white-space:pre-line;text-align:center;font-size:19px;font-weight:700;margin:6px 0 14px;min-height:1.55em}
 #play{display:block;margin:0 auto;font-size:28px;padding:15px 54px}
 #refixes{display:flex;flex-wrap:wrap;gap:8px}#refixes .tag:hover:not(:disabled){filter:brightness(1.1)}
+
+/* 수어 */
+#fit{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:4 3;stroke-linecap:round;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}#fit.ok{stroke:var(--mint);stroke-dasharray:none;stroke-width:2.2}
+#allSigns{width:100%;margin-bottom:16px}
+.folh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#folN{font-size:34px;padding:9px 18px 10px}
+#folT{font:400 clamp(38px,4.4vw,60px)/1.1 "Do Hyeon",sans-serif;margin-top:16px}#folP{white-space:pre-line;font-size:clamp(20px,2vw,27px);font-weight:700;margin-top:8px;min-height:3.1em}
+#folE{display:flex;gap:8px;min-height:72px}#folE img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.pics{display:flex;gap:8px}#under .pics img,#chatPics img,#howPics img{display:block;min-width:0;border:2px solid var(--line);border-radius:10px;background:#fff}
+.guide{display:flex;gap:14px;align-items:center;width:100%}
+.box span.tag{cursor:default}.how{width:104px}.pose.how img{height:auto;width:100%;border:2px solid var(--line);border-radius:8px;background:#fff;margin-bottom:4px}
+.movie{display:block;width:100%;height:auto;aspect-ratio:700/466;border-radius:12px;background:#4a5a66}
+.guide .movie{flex:none;width:min(46%,240px)}#chatPics .movie{margin-top:12px;max-width:340px}
+#how{max-height:calc(100dvh - 24px);overflow:auto}#howSlow{margin-top:10px;padding:8px 16px}#howSlow[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.howrow{display:flex;gap:16px;align-items:center;margin:14px 0 16px}#howPics{flex:none}#howPics img{height:120px;width:auto}#how p{white-space:pre-line;font-size:20px;font-weight:700}#how .src{font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 0}#how{width:min(640px,calc(100vw - 32px))}#how a{color:inherit;text-decoration:none}
+.chat>.dots{margin-bottom:12px}
+.talk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center;background:var(--mint);border-radius:20px;padding:18px 24px 0;min-height:300px}
+#chatMk{width:100%;height:280px;object-fit:contain;object-position:bottom;display:block;align-self:end}
+.bubble{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:18px}#chatSay{font:400 clamp(27px,2.7vw,38px)/1.2 "Do Hyeon",sans-serif}
+#chatPics .pics{margin-top:12px}#chatPics img{flex:0 1 220px;height:auto;width:50%}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-top:18px}.turn h3{font-size:22px;color:var(--soft)}#ask{font:400 34px/1.2 "Do Hyeon",sans-serif}
+.mine{grid-column:1/-1;font-size:20px;font-weight:700;background:var(--pale);border-radius:14px;padding:12px 18px}.mine.ok{background:var(--ink);color:#fff}
+#chatRe{grid-column:1/-1;font-weight:700}#chatEnd{margin-top:18px}#chatEnd p{font-size:19px;font-weight:700;margin-bottom:14px}#chatEnd a{color:inherit}
 
 /* 꿀벌 게임 */
 .fly .desk{grid-template-columns:270px minmax(0,1fr);gap:22px 28px}.fly .finder{min-width:0}
@@ -188,9 +212,12 @@ footer{padding:26px 0 10px}
   .skybox{height:auto;min-height:0;background:none;border-radius:0}#sky{height:35dvh;border-radius:18px}
   .beeend{position:static;transform:none;max-width:none;padding:14px 4px 0;text-align:center}.beeend p{font-size:16px;margin-bottom:12px}.beeend h2{font-size:25px;margin-bottom:8px}
   .bar nav button{font-size:19px;padding:9px 6px}.bar nav b{margin-right:5px}
+  .num.word{font-size:27px;text-align:center}.follow{display:flex;flex-direction:column}#folN{font-size:26px}#folV{order:3;margin-top:8px}#folE{order:4;margin-top:8px}#folT{font-size:32px;margin-top:0}#folP{font-size:17px;margin-top:4px;min-height:0}
+  .howrow{flex-direction:column;align-items:flex-start;gap:10px}#how{padding:20px}
+  .talk{padding:10px 14px 0;gap:10px;min-height:0}#chatMk{height:170px}.bubble{padding:12px 14px;margin-bottom:12px}#ask{font-size:27px}.guide .movie{width:132px}.guide p{text-align:left}
   .arena{padding:10px 14px 0}#foe{height:170px}#hand{height:140px;padding-bottom:10px}.score b{font-size:23px}.dots i{width:19px;height:19px}
   .hero .wrap{gap:0}.hero .wrap>div{padding:24px 0}.hero h1{font-size:37px}.hero p{font-size:17px}.hero p br{display:none}.hero img{width:46%}
-  .tiles{grid-template-columns:1fr 1fr}.tile{min-height:150px;padding:14px;gap:12px}.tile b{font-size:25px}.tile .tag{font-size:16px;padding:5px 8px}
+  .tile{min-height:150px;padding:14px;gap:12px}.tile b{font-size:25px}.tile .tag{font-size:16px;padding:5px 8px}
   .box .h{flex-wrap:wrap;gap:8px}.box .tag{font-size:22px}.box .go{font-size:20px;padding:11px 16px}
   .reply{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 14px 0}#mk{height:165px}#sayT{font-size:29px;margin-bottom:8px}
   .row{grid-template-columns:3.6em 1fr 2.7em;gap:6px;font-size:15px}
