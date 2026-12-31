@@ -62,7 +62,7 @@ aside{position:sticky;top:16px;text-align:center}
 .btn:disabled{opacity:.45;cursor:default}
 label.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
 label.chk input{width:22px;height:22px;accent-color:var(--purple)}
-textarea,input[type=text],input[type=number]{background:var(--field);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;width:100%}
+textarea,input[type=text],input[type=password],input[type=number]{background:var(--field);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;width:100%}
 textarea{min-height:200px;resize:vertical;line-height:1.6}
 .small{font-size:14px;color:var(--soft)}
 .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -144,8 +144,18 @@ ol.plist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .plist .pick em{font-style:normal;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
 .plist .ok{font-size:13px;font-weight:700;background:#D4F1DE;color:#2F6B45;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .plist .link{min-height:40px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap;background:#FFF0B3}
-.plist .x{border:0;background:none;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--soft)}
-.plist .x:hover{background:var(--skin)}
+.plist .x{border:0;background:var(--skin);color:var(--dbrown);min-height:36px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:700;white-space:nowrap}
+.plist .x:hover{filter:brightness(.95)}
+.sbox{background:light-dark(#F5F0FF,#352a48);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.sbox h3{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:22px;line-height:1.25;color:var(--brown);flex:1;overflow-wrap:anywhere}
+:root[data-theme=dark] .sbox h3{color:#D9C8FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sbox h3{color:#D9C8FF}}
+.sbox .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.sbox form .btn{width:100%}
+.sbox p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.sbox [hidden],.sbox p:empty{display:none!important}
+.sbox .bad{color:light-dark(#B3261E,#FFB4AB);font-weight:700}
+.sbox .mini{min-height:40px;padding:0 14px;font-size:15px}
 label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .mchips button{border:0;border-radius:999px;background:var(--skin);color:#4A3B5C;font-weight:700;min-height:40px;padding:0 14px;font-size:15px}
@@ -333,9 +343,22 @@ body.fs header .top p, body.fs aside .bubble{display:none}
      <label class="chk"><input type="checkbox" id="songBell" checked> 노래가 끝나면 종소리</label>
     </div>
     <div>
+     <div class="sbox">
+      <form id="sbForm" autocomplete="off">
+       <h3>내 노래함</h3>
+       <p>이름과 비밀번호를 정하면 어느 컴퓨터에서든 내 노래가 나와요.</p>
+       <div class="fields"><input type="text" id="sbName" maxlength="30" placeholder="이름 (예: 묵은지)" aria-label="노래함 이름"><input type="password" id="sbPw" maxlength="40" placeholder="비밀번호 4글자 이상" aria-label="노래함 비밀번호" autocomplete="new-password"></div>
+       <label class="chk"><input type="checkbox" id="sbKeep"> 이 컴퓨터에서 계속 열어 두기</label>
+       <button class="btn purple" id="sbOpen" type="submit">내 노래함 열기</button>
+      </form>
+      <div class="row" id="sbOn" hidden><h3 id="sbTitle"></h3><button class="btn mini" id="sbClose" type="button">노래함 닫기</button></div>
+      <p id="sbMsg" role="status"></p>
+      <button class="btn purple mini" id="sbNew" type="button" style="margin-top:8px" hidden>새 노래함 만들기</button>
+      <button class="btn mini" id="sbUndo" type="button" style="margin-top:8px" hidden>방금 삭제한 노래 되돌리기</button>
+     </div>
      <p class="small" style="margin:0 0 6px">플레이리스트 (곡을 누르면 골라져요)</p>
      <ol class="plist" id="songList"></ol>
-     <div class="addyt"><input type="text" id="ytUrl" aria-label="유튜브 주소" placeholder="유튜브 주소 붙여넣기 (여러 개는 쉼표로)"><button class="btn purple" id="ytAdd" type="button">추가</button></div>
+     <div class="addyt"><input type="text" id="ytUrl" aria-label="유튜브 주소" placeholder="유튜브 주소 붙여넣기 (여러 개는 쉼표로)"><button class="btn purple" id="ytAdd" type="button">저장</button></div>
      <p class="small" id="ytWarn" hidden style="background:#FFF0B3;color:#4A3B5C;border-radius:12px;padding:8px 12px">지금 화면에서는 유튜브가 막혀 있어요. 홈페이지(mukeunji-class.vercel.app/helper/ 또는 클라우드플레어 주소)에서 열면 바로 재생돼요.</p>
      <p class="small">유튜브 주소만 넣으면 어느 컴퓨터에서든 바로 재생돼요. 곡 옆 '유튜브'를 누르면 유튜브에서 열려요.</p>
     </div>
@@ -553,15 +576,19 @@ addEventListener('keydown',e=>{if(location.hash==='#timer'&&e.code==='Space'&&!/
 setT(total);
 
 /* ===== 노래 미션 (유튜브) ===== */
-const YT0=[['ol5JTffwfcg','Die With A Smile','Lady Gaga & Bruno Mars'],['PEM0Vs8jf1w'],['IOjK0SycgoM','Risk It All','Bruno Mars'],['q-ZFpbrokMg'],['0nFffgpjs1A','기쁨, 슬픔, 아름다운 마음','AKMU'],['AXx3pu6YQmQ'],['3kGAlp_PNUg','후라이의 꿈','AKMU'],['Kpu4zqwaUaA'],['F3mCR-p8pUg'],['E8MCykV8JSw']];
-const SONG_VER=2;
+const YT0=[['ol5JTffwfcg','Die With A Smile','Lady Gaga & Bruno Mars'],['PEM0Vs8jf1w'],['IOjK0SycgoM','Risk It All','Bruno Mars'],['0nFffgpjs1A','기쁨, 슬픔, 아름다운 마음','AKMU'],['AXx3pu6YQmQ'],['3kGAlp_PNUg','후라이의 꿈','AKMU'],['Kpu4zqwaUaA'],['F3mCR-p8pUg'],['E8MCykV8JSw']];
+const SONG_VER=3;
 const ytSong=(v,t,a)=>({id:'yt_'+v,yt:v,title:t||'',artist:a||'',auto:!t,dur:0});
 let songs=store.get('songs3',YT0.map(x=>ytSong(...x)));
-if(store.get('songVer',1)<SONG_VER){for(const x of YT0)if(!songs.some(s=>s.yt===x[0]))songs.push(ytSong(...x));store.set('songs3',songs);store.set('songVer',SONG_VER)}
+{const v=store.get('songVer',1);if(v<2)for(const x of YT0)if(!songs.some(s=>s.yt===x[0]))songs.push(ytSong(...x));
+ if(v<3)songs=songs.filter(s=>s.yt!=='q-ZFpbrokMg'); /* 처음부터 들어 있던 캐롤 빼기 */
+ store.set('songs3',songs);store.set('songVer',SONG_VER)}
 let cur=Math.min(store.get('songCur',0),Math.max(0,songs.length-1));
 let playing=false,curSrc=null,ytp=null,ytReady=false,ytFail=false;
 const fmtS=sec=>{sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
-const saveSongs=()=>store.set('songs3',songs);
+/* 노래함이 열려 있으면 노래함에, 아니면 이 컴퓨터에 저장 */
+const saveSongs=(...changed)=>{if(SBox.id)SBox.put(changed);else store.set('songs3',songs)};
+const setCur=i=>{cur=i;if(!SBox.id)store.set('songCur',i)};
 const cs=()=>songs[cur],nameOf=s=>s.title||(ytFail?'유튜브 노래 '+(songs.indexOf(s)+1):'제목 불러오는 중…');
 const missions=['자리 정리하기','모둠 활동 마무리','학습지 끝내기','책 읽기','청소하기','발표 준비하기'];
 const mIn=$('#songMission');mIn.value=store.get('mission','자리 정리하기');
@@ -572,12 +599,12 @@ function srcTime(){const s=cs();if(!s)return[0,0];if(ytReady&&curSrc===s.id){con
 function songInfo(){const s=cs();$('#songNow').textContent=s?`${cur+1}. ${nameOf(s)}${s.artist?' · '+s.artist:''}`:'플레이리스트에 유튜브 주소를 추가해 주세요';
  const[t,d]=srcTime();$('#songLeft').textContent=d?fmtS(d-t):'--:--';$('#songBar').style.width=(d?Math.min(100,t/d*100):0)+'%';$('#mStage').classList.toggle('low',playing&&d&&d-t<=15)}
 function showVideo(){$('#ytBox').classList.toggle('on',$('#songVideo').checked)}
-function renderSongs(){$('#songList').innerHTML=songs.map((s,i)=>`<li class="${i===cur?'cur':''}"><button class="pick" type="button" data-sel="${i}"><b>${i+1}</b><span><strong>${esc(nameOf(s))}</strong><small>${esc(s.artist||'')}</small></span><em>${s.dur?fmtS(s.dur):''}</em></button><a class="yt" href="https://www.youtube.com/watch?v=${esc(s.yt)}" target="_blank" rel="noopener">유튜브</a><button class="x" type="button" data-del="${i}" aria-label="${esc(nameOf(s))} 빼기">×</button></li>`).join('');
+function renderSongs(){$('#songList').innerHTML=songs.map((s,i)=>`<li class="${i===cur?'cur':''}"><button class="pick" type="button" data-sel="${i}"><b>${i+1}</b><span><strong>${esc(nameOf(s))}</strong><small>${esc(s.artist||'')}</small></span><em>${s.dur?fmtS(s.dur):''}</em></button><a class="yt" href="https://www.youtube.com/watch?v=${esc(s.yt)}" target="_blank" rel="noopener">유튜브</a><button class="x" type="button" data-del="${i}" aria-label="${esc(nameOf(s))} 삭제">삭제</button></li>`).join('');
  $('#ytWarn').hidden=!ytFail;showVideo();songInfo()}
 /* 제목 자동 채우기 (홈페이지에서만 동작) */
 const cleanT=t=>String(t).replace(/\s*[\[(（【][^\])）】]*(lyrics|가사|official|audio|video|mv|m\/v|해석|번역)[^\])）】]*[\])）】]/gi,'').replace(/\s*(lyrics|가사)\s*$/i,'').trim();
 async function fillTitle(s){for(const u of[`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${s.yt}`,`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${s.yt}`]){
- try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&d.title){s.title=cleanT(d.title)||d.title;s.artist=s.artist||d.author_name||'';s.auto=false;saveSongs();renderSongs();return}}catch(e){}}}
+ try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&d.title){s.title=cleanT(d.title)||d.title;s.artist=s.artist||d.author_name||'';s.auto=false;if(songs.includes(s)){saveSongs(s);renderSongs()}return}}catch(e){}}}
 const fillAll=()=>songs.filter(s=>s.auto).forEach(fillTitle);
 function cue(){const s=cs();if(s&&ytReady&&curSrc!==s.id){ytp.cueVideoById(s.yt);curSrc=s.id}}
 function stopAll(){if(ytReady)ytp.pauseVideo()}
@@ -587,12 +614,12 @@ function playSong(){const s=cs();if(!s)return;stopEnd();
 function onPlay(){playing=true;$('#songPlay').textContent='잠깐 멈춤';say((mIn.value.trim()||'미션')+' 시작!','shout')}
 function onPause(){playing=false;$('#songPlay').textContent='계속';say('잠깐 쉬어요','sleepy');songInfo()}
 function onEnded(){playing=false;$('#songPlay').textContent='미션 시작';songInfo();
- if($('#songAuto').checked&&cur<songs.length-1){cur++;store.set('songCur',cur);renderSongs();playSong();return}
+ if($('#songAuto').checked&&cur<songs.length-1){setCur(cur+1);renderSongs();playSong();return}
  if($('#songBell').checked)bell();say('미션 완료했나요?','done');overlay('미션 끝!','done')}
 window.onYouTubeIframeAPIReady=()=>{try{ytp=new YT.Player('ytPlayer',{width:'640',height:'360',playerVars:{playsinline:1,rel:0},events:{
  onReady:()=>{ytReady=true;ytFail=false;renderSongs();cue()},
  onStateChange:e=>{const s=songs.find(x=>x.id===curSrc);
-  if(e.data===1){if(s){const d=ytp.getVideoData?ytp.getVideoData():{};let ch=false;if(s.auto&&d.title){s.title=cleanT(d.title)||d.title;s.artist=s.artist||d.author||'';s.auto=false;ch=true}const du=Math.round(ytp.getDuration()||0);if(du&&du!==s.dur){s.dur=du;ch=true}if(ch){saveSongs();renderSongs()}}onPlay()}
+  if(e.data===1){if(s){const d=ytp.getVideoData?ytp.getVideoData():{};let ch=false;if(s.auto&&d.title){s.title=cleanT(d.title)||d.title;s.artist=s.artist||d.author||'';s.auto=false;ch=true}const du=Math.round(ytp.getDuration()||0);if(du&&du!==s.dur){s.dur=du;ch=true}if(ch){saveSongs(s);renderSongs()}}onPlay()}
   else if(e.data===2)onPause();else if(e.data===0)onEnded()},
  onError:()=>{playing=false;$('#songPlay').textContent='미션 시작';say('이 영상은 여기서 재생할 수 없어요. 다른 주소를 넣어 주세요','surprise')}}})}catch(err){ytFail=true;renderSongs()}};
 {const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytFail=true;renderSongs()};document.head.appendChild(sc);setTimeout(()=>{if(!ytReady&&!ytFail){ytFail=true;renderSongs()}},10000)}
@@ -600,20 +627,72 @@ setInterval(()=>{if(playing)songInfo()},300);
 const ytId=u=>{u=String(u).trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)};
 $('#ytAdd').addEventListener('click',()=>{const ids=$('#ytUrl').value.split(/[\s,]+/).map(ytId).filter(Boolean);const added=[];
  for(const v of ids){if(songs.some(s=>s.yt===v))continue;const s=ytSong(v);songs.push(s);added.push(s)}
- saveSongs();renderSongs();added.forEach(fillTitle);$('#ytUrl').value='';say(added.length?`${added.length}곡을 추가했어요!`:'유튜브 주소를 확인해 주세요','idea')});
+ if(added.length){saveSongs(...added);renderSongs();added.forEach(fillTitle);$('#ytUrl').value=''}
+ say(added.length?`${added.length}곡을 저장했어요!`:ids.length?'이미 있는 노래예요':'유튜브 주소를 확인해 주세요','idea')});
 $('#ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ytAdd').click()});
 $('#songPlay').addEventListener('click',()=>playing?stopAll():playSong());
 $('#songRestart').addEventListener('click',()=>{const s=cs();if(s&&ytReady&&curSrc===s.id)ytp.seekTo(0,true);songInfo()});
-$('#songNext').addEventListener('click',()=>{if(!songs.length)return;const was=playing;stopAll();cur=(cur+1)%songs.length;store.set('songCur',cur);renderSongs();if(was)playSong();else cue()});
+$('#songNext').addEventListener('click',()=>{if(!songs.length)return;const was=playing;stopAll();setCur((cur+1)%songs.length);renderSongs();if(was)playSong();else cue()});
 $('#songList').addEventListener('click',e=>{const b=e.target.closest('[data-sel],[data-del]');if(!b)return;
- if(b.dataset.sel!=null){const i=+b.dataset.sel;if(i!==cur){stopAll();cur=i;store.set('songCur',cur);cue()}renderSongs()}
+ if(b.dataset.sel!=null){const i=+b.dataset.sel;if(i!==cur){stopAll();setCur(i);cue()}renderSongs()}
  else{const i=+b.dataset.del,s=songs[i];if(curSrc===s.id){stopAll();curSrc=null}songs.splice(i,1);
-  if(i<cur||cur>=songs.length)cur=Math.max(0,cur-1);saveSongs();store.set('songCur',cur);renderSongs()}});
+  if(i<cur||cur>=songs.length)setCur(Math.max(0,cur-1));if(SBox.id)SBox.del(s);else saveSongs();undo={s,i};$('#sbUndo').hidden=false;renderSongs();cue()}});
+$('#sbUndo').addEventListener('click',()=>{if(!undo)return;const{s,i}=undo;hideUndo();if(songs.some(x=>x.yt===s.yt))return;
+ songs.splice(Math.min(i,songs.length),0,s);if(i<=cur&&songs.length>1)setCur(cur+1);saveSongs(s);renderSongs()});
+
+/* ===== 내 노래함: 선생님이 정한 이름+비밀번호로 books/{8자리}에 노래 저장 (아이디 쏙쏙 명단함과 같은 Firebase) =====
+   songs/{유튜브 id}: {title, artist, dur, n(순서)} · 곡마다 따로 써서 두 컴퓨터에서 같이 고쳐도 덮어쓰지 않아요 */
+let undo=null;const hideUndo=()=>{undo=null;$('#sbUndo').hidden=true};
+const FIREBASE_CONFIG={apiKey:"AIzaSyDyZoYZVophM2sSCTTgVqNwM1OQuh3a2wY",authDomain:"mukeunji-taja.firebaseapp.com",databaseURL:"https://mukeunji-taja-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mukeunji-taja",storageBucket:"mukeunji-taja.firebasestorage.app",messagingSenderId:"539401630232",appId:"1:539401630232:web:9591ab8017fd938bb0c96d"};
+let D=null,db=null,netP=null;
+const net=()=>netP||(netP=(async()=>{const V='https://www.gstatic.com/firebasejs/10.14.1/';
+ const[A,Au,Db]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+ const app=A.initializeApp(FIREBASE_CONFIG,'helper-songs');await Au.signInAnonymously(Au.getAuth(app));D=Db;db=Db.getDatabase(app)})().catch(e=>{netP=null;throw e}));
+const within=(p,ms=12000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+const normName=n=>n.replace(/\s+/g,'').replace(/선생님$/,'').toLowerCase();
+async function boxId(nm,pw){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('song-box|'+normName(nm)+'|'+pw)));return[...h.slice(0,8)].map(v=>A[v%32]).join('')}
+function sbMsg(t,bad){const m=$('#sbMsg');m.textContent=t||'';m.className=bad?'bad':''}
+const BOXKEY='sd_songBox';
+const SBox={id:null,nm:'',off:null,wait:null,seq:0,
+ ref(p){return D.ref(db,'books/'+this.id+'/'+p)},
+ row(s){return{title:s.auto?'':s.title||'',artist:s.artist||'',dur:s.dur||0,n:s.n}},
+ async work(p){const q=++this.seq;sbMsg('저장하는 중…');try{await within(p);if(q===this.seq)sbMsg('저장했어요.')}catch(e){console.error(e);sbMsg('저장하지 못했어요. 인터넷을 확인해 주세요.',true)}},
+ put(list){let top=Math.max(0,...songs.map(s=>s.n||0));const up={};for(const s of list){if(s.n==null)s.n=++top;up['songs/'+s.yt]=this.row(s)}if(list.length)this.work(D.update(D.ref(db,'books/'+this.id),up))},
+ del(s){this.work(D.remove(this.ref('songs/'+s.yt)))},
+ /* make: 새로 만들기까지 허락했을 때만 새 노래함을 만들어요 (비밀번호를 잘못 넣어 빈 노래함이 생기지 않게) */
+ async open(id,nm,keep,make){$('#sbNew').hidden=true;$('#sbOpen').disabled=true;sbMsg('노래함을 여는 중…');
+  try{await within(net());const meta=(await within(D.get(D.ref(db,'books/'+id+'/meta')))).val();
+   if(!meta&&!make){this.wait={id,nm,keep};sbMsg('처음 쓰는 이름과 비밀번호예요. 전에 만든 노래함이 있다면 다시 확인해 주세요.');$('#sbNew').hidden=false;return}
+   if(!meta){const o={};songs.forEach((s,i)=>o[s.yt]=this.row({...s,n:i+1}));await within(D.set(D.ref(db,'books/'+id),{meta:{app:'songs',created:Date.now()},songs:o}))}
+   const snap=(await within(D.get(D.ref(db,'books/'+id+'/songs')))).val();
+   stopAll();hideUndo();this.id=id;this.nm=nm;this.wait=null;cur=0;curSrc=null;
+   const v=JSON.stringify({id,nm});try{sessionStorage.setItem(BOXKEY,v);if(keep)localStorage.setItem(BOXKEY,v)}catch(e){}
+   $('#sbPw').value='';this.take(snap);this.draw();cue();sbMsg(meta?'':'새 노래함을 만들었어요. 노래를 넣거나 삭제하면 바로 저장돼요.');
+   this.off=D.onValue(this.ref('songs'),x=>this.take(x.val()),()=>sbMsg('노래함과 연결이 끊겼어요. 새로고침해 주세요.',true));
+  }catch(e){console.error(e);sbMsg('노래함을 열지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.',true)}
+  finally{$('#sbOpen').disabled=false}},
+ take(v){const old=cs(),was=new Map(songs.map(s=>[s.yt,s]));
+  songs=Object.entries(v||{}).sort((a,b)=>(a[1].n||0)-(b[1].n||0)).map(([yt,x])=>{const s=was.get(yt)||ytSong(yt);
+   if(x.title){s.title=x.title;s.auto=false}s.artist=x.artist||s.artist;s.dur=x.dur||s.dur;s.n=x.n;return s});
+  const i=old?songs.indexOf(old):-1;cur=i>=0?i:Math.min(cur,Math.max(0,songs.length-1));
+  if(curSrc&&!songs.some(s=>s.id===curSrc)){stopAll();curSrc=null}
+  renderSongs();songs.filter(s=>s.auto&&!s.asked).forEach(s=>{s.asked=true;fillTitle(s)})},
+ close(){this.off&&this.off();this.off=null;stopAll();hideUndo();this.id=null;this.seq++;try{sessionStorage.removeItem(BOXKEY);localStorage.removeItem(BOXKEY)}catch(e){}
+  songs=store.get('songs3',[]);cur=Math.min(store.get('songCur',0),Math.max(0,songs.length-1));curSrc=null;this.draw();renderSongs();cue();sbMsg('노래함을 닫았어요. 저장한 노래는 그대로 있어요.')},
+ draw(){$('#sbForm').hidden=!!this.id;$('#sbOn').hidden=!this.id;$('#sbTitle').textContent=this.nm.replace(/\s*선생님$/,'')+' 선생님의 노래함'}};
+$('#sbForm').addEventListener('submit',async e=>{e.preventDefault();const nm=$('#sbName').value.trim(),pw=$('#sbPw').value;$('#sbNew').hidden=true;
+ if(!normName(nm)){sbMsg('이름을 넣어 주세요.',true);$('#sbName').focus();return}
+ if(pw.length<4){sbMsg('비밀번호는 4글자 이상으로 넣어 주세요.',true);$('#sbPw').focus();return}
+ SBox.open(await boxId(nm,pw),nm,$('#sbKeep').checked)});
+$('#sbForm').addEventListener('input',()=>{$('#sbNew').hidden=true});
+$('#sbNew').addEventListener('click',()=>{const w=SBox.wait;if(w)SBox.open(w.id,w.nm,w.keep,true)});
+$('#sbClose').addEventListener('click',()=>SBox.close());
 mIn.addEventListener('input',()=>{store.set('mission',mIn.value);showMission()});
 $('#mPresets').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mIn.value=b.dataset.m;store.set('mission',mIn.value);showMission()}});
 $('#songVideo').addEventListener('change',e=>{store.set('songVideo',e.target.checked);showVideo()});
 $('#songAuto').addEventListener('change',e=>store.set('songAuto',e.target.checked));
 showMission();renderSongs();fillAll();
+try{const b=JSON.parse(sessionStorage.getItem(BOXKEY)||localStorage.getItem(BOXKEY)||'null');if(b&&b.id)SBox.open(b.id,b.nm,false)}catch(e){}
 renderPick();drawLadder();route();
 if(document.fonts)document.fonts.ready.then(drawWheel);
 }
