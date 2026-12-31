@@ -431,6 +431,9 @@ const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 function tone(f,dur=.08,type='triangle',vol=.15,when=0){const a=ac;if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+when;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.2,i*.13));
 const bell=()=>{for(let r=0;r<3;r++)[880,1175,1568].forEach((f,i)=>tone(f,.6,'sine',.22,r*.9+i*.15))};
+/* 노래가 끝날 때 종소리: 같은 가락을 크게 (소리가 깨지지 않게 리미터를 거쳐요) */
+function songBell(a=audio()){if(!a)return;const lim=a.createDynamicsCompressor(),out=a.createGain();lim.threshold.value=-10;lim.knee.value=4;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;out.gain.value=.95;lim.connect(out).connect(a.destination);
+ for(let r=0;r<3;r++)[880,1175,1568].forEach((f,i)=>[[1,.6],[2,.35],[3,.2]].forEach(([m,v])=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+.02+r*1.1+i*.17;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.1/m**.5);o.connect(g).connect(lim);o.start(t);o.stop(t+1.15)}))}
 
 /* 캐릭터 */
 const poses={main:'main',wheel:'excited',pick:'think',ladder:'explain',timer:'fight',cheer:'cheer',done:'done',best:'best',idea:'idea',surprise:'surprise'};
@@ -615,7 +618,7 @@ function onPlay(){playing=true;$('#songPlay').textContent='잠깐 멈춤';say((m
 function onPause(){playing=false;$('#songPlay').textContent='계속';say('잠깐 쉬어요','sleepy');songInfo()}
 function onEnded(){playing=false;$('#songPlay').textContent='미션 시작';songInfo();
  if($('#songAuto').checked&&cur<songs.length-1){setCur(cur+1);renderSongs();playSong();return}
- if($('#songBell').checked)bell();say('미션 완료했나요?','done');overlay('미션 끝!','done')}
+ if($('#songBell').checked)songBell();say('미션 완료했나요?','done');overlay('미션 끝!','done')}
 window.onYouTubeIframeAPIReady=()=>{try{ytp=new YT.Player('ytPlayer',{width:'640',height:'360',playerVars:{playsinline:1,rel:0},events:{
  onReady:()=>{ytReady=true;ytFail=false;renderSongs();cue()},
  onStateChange:e=>{const s=songs.find(x=>x.id===curSrc);
