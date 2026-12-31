@@ -1,17 +1,19 @@
 (function(){
-const {KINDS,STAGES,TITLES,OPEN}=WORDS,$=id=>document.getElementById(id),KEY='mk-gamestory-v1',OUT='mk-gamestory-out-v1';
+const {KINDS,STAGES,TITLES,OPEN,LINES,PAGES}=WORDS,$=id=>document.getElementById(id),KEY='mk-gamestory-v1',OUT='mk-gamestory-out-v1',ART='mk-gamestory-art-v1';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
 const rnd=n=>Math.floor(Math.random()*n),K=id=>KINDS.find(k=>k.id===id);
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2400)};
 
-/* c: 카드. {i:목록 번호, h:꾸미는 말 번호} 또는 {t:직접 쓴 말, img}. s: 스테이지마다 [이야기, 할 일], 번호 또는 직접 쓴 글. title: 번호 또는 글 */
-const S={c:{},s:STAGES.map(()=>[null,null]),title:0,at:0,tab:0};
+/* c: 카드. {i:목록 번호, h:꾸미는 말 번호} 또는 {t:직접 쓴 말, img}. s: 스테이지마다 [이야기, 할 일], 번호 또는 직접 쓴 글. title, line: 번호 또는 글. ed: 이야기책 쪽마다 {o:원래 글, t:고친 글} */
+const S={c:{},s:STAGES.map(()=>[null,null]),title:0,line:0,maker:'',ed:{},at:0,tab:0};
 (function(){try{const j=JSON.parse(localStorage.getItem(KEY));if(!j)return;
   KINDS.forEach(k=>{const c=j.c&&j.c[k.id];if(!c)return;if(typeof c.t==='string'&&c.t.trim())S.c[k.id]={t:c.t.slice(0,60),img:typeof c.img==='string'&&c.img.startsWith('data:image/')?c.img:undefined};else if(k.list[c.i]&&(!k.how||k.how[c.h]))S.c[k.id]={i:c.i,h:c.h}});
   STAGES.forEach((g,n)=>['a','b'].forEach((q,x)=>{const v=j.s&&j.s[n]&&j.s[n][x];if(typeof v==='string'&&v.trim())S.s[n][x]=v.slice(0,60);else if(g[q].list[v])S.s[n][x]=v}));
-  if(typeof j.title==='string'&&j.title.trim())S.title=j.title.slice(0,30);else if(TITLES[j.title])S.title=j.title}catch(e){}})();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({c:S.c,s:S.s,title:S.title}))}catch(e){}};
+  if(typeof j.title==='string'&&j.title.trim())S.title=j.title.slice(0,30);else if(TITLES[j.title])S.title=j.title;
+  if(typeof j.line==='string'&&j.line.trim())S.line=j.line.slice(0,40);else if(LINES[j.line])S.line=j.line;if(typeof j.maker==='string')S.maker=j.maker.slice(0,16);
+  PAGES.forEach((_,i)=>{const e=j.ed&&j.ed[i];if(e&&typeof e.o==='string'&&typeof e.t==='string')S.ed[i]={o:e.o,t:e.t.slice(0,120)}})}catch(e){}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({c:S.c,s:S.s,title:S.title,line:S.line,maker:S.maker,ed:S.ed}))}catch(e){}};
 
 /* 낱말과 조사 */
 function word(id,short){const c=S.c[id];if(!c)return '';if(c.t!=null)return c.t.trim();const k=K(id),w=k.list[c.i],n=Array.isArray(w)?w[0]:w;return k.how&&!short?k.how[c.h]+' '+n:n}
@@ -27,7 +29,7 @@ const okStage=n=>!!(ans(n,0)&&ans(n,1)),done=()=>full()&&STAGES.every((_,n)=>okS
 const title=()=>typeof S.title==='string'?S.title.trim():T(TITLES[S.title]);
 
 /* 화면 이동 */
-const NAV=['카드 뽑기','스테이지 지도','스토리 완성'];
+const NAV=['카드 뽑기','스테이지 지도','포스터와 이야기책'];
 let step=1;
 function route(){let n=+location.hash.slice(1);if(!(n>=1&&n<=3))n=1;
   if(n>1&&!full()){toast('먼저 카드 다섯 장을 모두 뽑아요');n=1}
@@ -81,43 +83,65 @@ function stage(){const g=STAGES[S.at],W=innerWidth<760?190:Math.round(Math.min(4
     const t=el('input');t.maxLength=60;t.placeholder='직접 쓰기 (예: '+g[q].ph+')';t.setAttribute('aria-label',T(g[q].q)+' 직접 쓰기');t.value=typeof v==='string'?v:'';t.classList.toggle('on',typeof v==='string');
     t.oninput=()=>{const w=t.value;S.s[n][x]=w.trim()?w:null;o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));t.classList.toggle('on',!!w.trim());foot();save()};o.append(t);return d}));
   foot()}
-function foot(){const last=S.at===4;$('prev').disabled=!S.at;$('next').textContent=done()?'스토리 완성하기':last?'남은 스테이지로':'다음 스테이지';if(last&&!okStage(4))$('next').textContent='스토리 완성하기';$('next').classList.toggle('off',!okStage(S.at));
+function foot(){const last=S.at===4;$('prev').disabled=!S.at;$('next').textContent=done()?'포스터 만들러 가기':last?'남은 스테이지로':'다음 스테이지';if(last&&!okStage(4))$('next').textContent='포스터 만들러 가기';$('next').classList.toggle('off',!okStage(S.at));
   $('spots').children[S.at].classList.toggle('ok',okStage(S.at));const a=$('nav').children[2];if(a)a.classList.toggle('off',!done())}
 const top=()=>{if(innerWidth<760)$('mapBox').scrollIntoView()};
 $('prev').onclick=()=>{S.at--;paint();top()};
 $('next').onclick=()=>{if(!okStage(S.at)){toast(ans(S.at,0)?'오른쪽 질문도 하나 골라요'.replace('오른쪽',innerWidth<760?'아래':'오른쪽'):'두 질문에서 하나씩 골라요');return}
-  if(done()){scn=0;location.hash='#3';return}S.at=S.at===4?STAGES.findIndex((_,i)=>!okStage(i)):S.at+1;paint();top()};
+  if(done()){S.tab=0;location.hash='#3';return}S.at=S.at===4?STAGES.findIndex((_,i)=>!okStage(i)):S.at+1;paint();top()};
 $('dice').onclick=()=>{const g=STAGES[S.at];S.s[S.at]=['a','b'].map((q,x)=>{let i;do i=rnd(g[q].list.length);while(i===S.s[S.at][x]);return i});paint()};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(step===2&&!$('qs').contains(document.activeElement))stage()},200)});
 
-/* 3 완성. 글은 [글, 내가 고른 말인지] 조각 */
-const opening=()=>OPEN.map(o=>o.t==='*'?ans(0,0):T(o.t));
-const line=(n,v)=>[['['+n+'] ',0],[v,1],['\n',0]];
-const stages=()=>STAGES.flatMap((g,n)=>[[(n+1)+'. '+g.n+'\n   이야기: ',0],[ans(n,0),1],['\n   '+(n===4?'마지막 화면':n===2?'친구의 도움':'할 일')+': ',0],[ans(n,1),1],['\n',0]]);
-const info=()=>[...line('제목',title()),...line('주인공',word('who')),...line('장소',word('place')),...line('악당',word('bad')),...line('사라진 물건',word('item')),...line('비밀 무기',word('gear')),['\n[스테이지]\n',0],...stages()];
-const TABS=[
- {n:'게임 프롬프트',why:'복사해서 AI에게 붙여 넣으면 이 이야기로 게임을 만들어 줘요.',f:()=>[['너는 친절한 게임 개발자야. 아래 스토리로 웹 브라우저에서 바로 할 수 있는 게임을 만들어 줘.\n\n',0],...info(),['\n[오프닝]\n',0],[opening().join('\n'),1],
-  ['\n\n꼭 지켜 줘\n- HTML 파일 하나로 만들고, 그림 파일 없이 도형과 색으로 그려 줘.\n- 시작 화면에 제목과 시작 버튼을 보여 주고, 시작하면 오프닝을 한 줄씩 보여 줘.\n- 스테이지 다섯 개를 순서대로 이어 줘. 스테이지가 바뀔 때마다 이야기를 짧게 보여 줘.\n- 할 일을 해내면 다음 스테이지로 가고, 실패하면 그 스테이지부터 다시 하게 해 줘.\n- 키보드로도, 화면을 눌러서도 할 수 있게 해 줘.\n- 화면의 글자는 모두 한글로, 쉬운 말로 써 줘.\n- 무섭거나 폭력적인 장면 없이 밝고 재미있게 만들어 줘.',0]]},
- {n:'이야기 키우기',why:'이야기를 더 재미있게 다듬고 싶을 때 AI에게 부탁해요.',f:()=>[['너는 게임 스토리 작가야. 아래는 내가 만든 게임 스토리야. 뼈대는 그대로 두고 더 재미있게 키워 줘.\n\n',0],...info(),
-  ['\n이렇게 써 줘\n- 오프닝 이야기를 다섯 문장으로 써 줘.\n- 스테이지마다 주인공과 상대가 주고받는 대사를 두 줄씩 써 줘.\n- 악당이 왜 그랬는지 속사정을 한 문장으로 써 줘.\n- 내가 정한 이름, 물건, 결말은 바꾸지 마.\n- 마지막에 내가 더 생각해 볼 질문을 두 개 해 줘.\n- 쉬운 한글로 쓰고, 무섭거나 폭력적인 장면은 넣지 마.',0]]},
- {n:'전체 이야기',why:'처음부터 끝까지 읽어 보고, 친구에게 들려줘요.',f:()=>[[title()+'\n\n',0],[opening().join('\n')+'\n\n',0],...stages()]},
-];
-const AIS=[['캔바 AI','https://www.canva.com/ai'],['제미나이','https://gemini.google.com/app'],['클로드','https://claude.ai/'],['챗GPT','https://chatgpt.com/']];
-$('ais').append(...AIS.map(([n,u])=>{const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';return a}));
-function output(){const t=TABS[S.tab];$('tabs').replaceChildren(...TABS.map((x,i)=>{const b=btn('',x.n,()=>{S.tab=i;output();$('tabs').children[i].focus()});b.setAttribute('aria-pressed',i===S.tab);return b}));
-  $('why').textContent=t.why;$('out').replaceChildren(...t.f().map(([s,m])=>m?el('mark','',s):s));$('ais').hidden=S.tab===2;$('out').scrollTop=0;
-  try{localStorage.setItem(OUT,JSON.stringify({title:title(),hero:word('who'),place:word('place'),villain:word('bad'),item:word('item'),weapon:word('gear'),opening:opening().join('\n'),stages:STAGES.map((g,n)=>({name:g.n,story:ans(n,0),mission:ans(n,1)}))}))}catch(e){}}
-let scn=0,typing=0;
-function play(){clearInterval(typing);typing=0;const t=opening()[scn],k=$('talk');PIXEL.scene($('scene'),theme(),OPEN[scn].s);$('big').textContent=scn===4?title():'';
-  $('tv').setAttribute('aria-label',t+' '+(scn===4?'처음부터 다시 보기':'다음 장면'));
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){k.textContent=t;return}
-  let i=0;k.textContent='';typing=setInterval(()=>{k.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typing);typing=0}},45)}
-$('tv').onclick=()=>{if(typing){clearInterval(typing);typing=0;$('talk').textContent=opening()[scn];return}scn=(scn+1)%5;play()};
-function names(){$('titles').replaceChildren(...TITLES.map((t,i)=>{const b=btn('',T(t),()=>{S.title=i;$('titleOwn').value='';retitle();$('titles').children[i].focus()});b.setAttribute('aria-pressed',S.title===i);return b}))}
-function retitle(){names();output();save();if(scn===4)$('big').textContent=title()}
-$('titleOwn').oninput=()=>{S.title=$('titleOwn').value.trim()?$('titleOwn').value:0;retitle()};
-function finish(){$('titleOwn').value=typeof S.title==='string'?S.title:'';names();output();play()}
-$('copy').onclick=async()=>{const t=TABS[S.tab].f().map(x=>x[0]).join('');try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(S.tab===2?'이야기를 복사했어요':'복사했어요! AI에게 붙여 넣어요')};
+/* 3 포스터와 이야기책 */
+const opening=()=>OPEN.filter(o=>o.s!=='boss'||!ans(0,0).includes(word('bad'))).map(o=>o.t==='*'?ans(0,0):T(o.t)),line=()=>typeof S.line==='string'?S.line.trim():T(LINES[S.line]);
+const load=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+/* AI 그림은 그 그림을 넣을 때의 카드(sig)와 같을 때만 저절로 보여요 */
+const sig=()=>['who','place','bad','gear'].map(k=>word(k)).join('/');
+let art=null,artSig=localStorage.getItem(ART+'-sig'),seen='',useArt=false,me=null,meSrc,at=0,job=0;
+try{const u=localStorage.getItem(ART);if(u&&u.startsWith('data:image/'))load(u).then(i=>{if(i){art=i;seen='';if(step===3)finish()}})}catch(e){}
+/* 고친 글은 원래 글이 그대로일 때만 써요. 카드나 스테이지를 바꾸면 새 글로 돌아가요 */
+const base=i=>{const p=PAGES[i],a=p.at==null?'':ans(p.at,0);return T(p.t).replace('*',()=>a)+(p.bad&&!a.includes(word('bad'))?' '+T(p.bad):'')},text=i=>S.ed[i]&&S.ed[i].o===base(i)&&S.ed[i].t.trim()?S.ed[i].t:base(i);
+const list=()=>PAGES.map((p,i)=>({no:i+2,name:p.n,scene:p.s,text:text(i),tag:p.m,note:p.m&&ans(p.at,1)}));
+async function data(){const u=S.c.who.img;if(u!==meSrc){meSrc=u;me=await load(u)}const d={theme:theme(),title:title(),line:line(),maker:S.maker.trim(),hero:word('who'),bad:word('bad'),gear:word('gear'),me,art:useArt?art:null};
+  await BOOK.fonts('끝만든사람주인공악당비밀무기'+JSON.stringify([d.title,d.line,d.maker,d.hero,d.bad,d.gear])+list().map(p=>p.name+p.text+p.tag+p.note).join(''));return d}
+const views=()=>innerWidth<760?[0,1,2,3,4,5,6,7].map(i=>[i]):[[0],[1,2],[3,4],[5,6],[7]];
+async function show(){const n=++job,d=await data();if(n!==job)return;
+  if(!S.tab){const c=$('pcv'),p=BOOK.poster(d);c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);c.setAttribute('aria-label','게임 포스터: '+d.title+'. '+d.line)}
+  else{const P=BOOK.pages(d,list()),v=views()[at];$('spread').className='spread'+(v.length<2?' one':'');$('spread').replaceChildren(...v.map(i=>{P[i].setAttribute('role','img');P[i].setAttribute('aria-label',(i+1)+'쪽. '+(i===0?'표지 '+d.title:i===7?'끝':text(i-1)));return P[i]}))}}
+let wait;const soon=()=>{clearTimeout(wait);wait=setTimeout(show,220)};
+function pickList(id,L,k,own){$(id).replaceChildren(...L.map((t,i)=>{const b=btn('',T(t),()=>{S[k]=i;$(own).value='';finish();$(id).children[i].focus({preventScroll:true})});b.setAttribute('aria-pressed',S[k]===i);return b}))}
+/* 포스터 그림 프롬프트. [글, 내가 고른 말인지] 조각 */
+const prompt=()=>[['게임 포스터에 넣을 그림을 한 장 그려 줘.\n\n주인공: ',0],[word('who'),1],['\n장소: ',0],[word('place'),1],['\n악당: ',0],[word('bad'),1],['\n주인공이 손에 든 것: ',0],[word('gear'),1],['\n찾는 물건: ',0],[word('item'),1],
+  ['\n\n장면: 주인공은 가운데 앞에서 용감하게 서 있고, 악당은 뒤에서 커다랗게 내려다봐.\n\n꼭 지켜 줘.\n- 세로로 긴 그림(4:5)으로\n- 위쪽 3분의 1은 제목을 넣을 자리니까 하늘이나 배경만\n- 글자와 숫자는 하나도 넣지 않기\n- 색이 또렷하고 신나는 게임 표지 느낌으로\n- 무섭거나 폭력적이지 않게',0]];
+$('ais').append(...[['제미나이','https://gemini.google.com/app'],['캔바 AI','https://www.canva.com/ai'],['챗GPT','https://chatgpt.com/']].map(([n,u])=>{const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';return a}));
+function finish(){save();if(seen!==sig()){seen=sig();useArt=!!art&&artSig===seen}
+  try{localStorage.setItem(OUT,JSON.stringify({title:title(),hero:word('who'),place:word('place'),villain:word('bad'),item:word('item'),weapon:word('gear'),opening:opening().join('\n'),stages:STAGES.map((g,n)=>({name:g.n,story:ans(n,0),mission:ans(n,1)}))}))}catch(e){}
+  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',S.tab===i));$('poster').hidden=!!S.tab;$('book').hidden=!S.tab;
+  pickList('titles',TITLES,'title','titleOwn');pickList('lines',LINES,'line','lineOwn');
+  [['titleOwn','title'],['lineOwn','line']].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=typeof S[k]==='string'?S[k]:'';$(id).classList.toggle('on',typeof S[k]==='string')});if(document.activeElement!==$('maker'))$('maker').value=S.maker;
+  [...$('arts').children].forEach((b,i)=>b.setAttribute('aria-pressed',useArt===!!i));$('aiBox').hidden=!useArt;$('unput').hidden=!art;$('putL').firstChild.textContent=art?'다른 그림 넣기':'그림 넣기';
+  $('out').replaceChildren(...prompt().map(([s,m])=>m?el('mark','',s):s));
+  const V=views();at=Math.min(at,V.length-1);$('bPrev').disabled=!at;$('bNext').disabled=at===V.length-1;$('bNo').textContent=at===0?'표지':V[at].includes(7)?'뒤표지':V[at].map(i=>i+1).join(', ')+'쪽';
+  if(!$('edits').contains(document.activeElement)){const e=V[at].filter(i=>i>0&&i<7);$('edits').replaceChildren(...(e.length?e.map(i=>{const l=el('label','',(i+1)+'쪽 '+PAGES[i-1].n),t=el('textarea');t.maxLength=120;t.value=text(i-1);t.oninput=()=>{const o=base(i-1);if(!t.value.trim()||t.value===o)delete S.ed[i-1];else S.ed[i-1]={o,t:t.value};save();soon()};l.append(t);return l}):[el('p','',at?'책이 끝났어요. 친구에게 읽어 주세요!':'다음 쪽으로 넘기면 글을 고칠 수 있어요. 표지는 포스터와 같아요.')]))}
+  show()}
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>{S.tab=i;finish()});
+[['titleOwn','title'],['lineOwn','line']].forEach(([id,k])=>$(id).oninput=()=>{const v=$(id).value;S[k]=v.trim()?v:0;save();clearTimeout(wait);wait=setTimeout(finish,220)});
+$('maker').oninput=()=>{S.maker=$('maker').value;save();soon()};
+$('bPrev').onclick=()=>{at--;finish()};$('bNext').onclick=()=>{at++;finish()};
+$('spread').onclick=()=>{if(at<views().length-1){at++;finish()}};
+[...$('arts').children].forEach((b,i)=>b.onclick=()=>{useArt=!!i;finish()});
+$('copy').onclick=async()=>{const t=prompt().map(x=>x[0]).join('');try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('복사했어요! AI에게 붙여 넣어요')};
+$('put').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=await load(u);if(!i){URL.revokeObjectURL(u);toast('그림 파일을 넣어 주세요');return}
+  const k=Math.min(1,1504/Math.max(i.width,i.height)),c=el('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const z=c.getContext('2d');z.fillStyle='#fff';z.fillRect(0,0,c.width,c.height);z.imageSmoothingQuality='high';z.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  const d=c.toDataURL('image/jpeg',.88);art=await load(d);try{artSig=sig();localStorage.setItem(ART,d);localStorage.setItem(ART+'-sig',artSig)}catch(x){}finish();toast('포스터에 그림을 넣었어요')};
+$('unput').onclick=()=>{art=null;try{localStorage.removeItem(ART)}catch(e){}finish()};
+function down(c,n){c.toBlob(b=>{const a=el('a'),u=URL.createObjectURL(b);a.href=u;a.download=title().replace(/[\\/:*?"<>|]/g,' ').trim()+' '+n+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)},'image/png');toast('그림 파일로 저장했어요')}
+/* 종이 방향을 정하고 그림 한 장만 인쇄해요 */
+async function print1(c,wide){const i=await load(c.toDataURL('image/png')),s=el('style','','@page{size:A4 '+(wide?'landscape':'portrait')+';margin:0}');i.alt='';$('paper').replaceChildren(s,i);window.print()}
+const book=async f=>{const d=await data();return BOOK.sheet(BOOK.pages(d,list()),f)};
+$('pSave').onclick=async()=>down(BOOK.poster(await data()),'포스터');$('pPrint').onclick=async()=>print1(BOOK.poster(await data()));
+$('bSave').onclick=async()=>down(await book(false),'이야기책');$('bPrint').onclick=async()=>print1(await book(true),true);
+let wideWas=innerWidth<760;addEventListener('resize',()=>{const w=innerWidth<760;if(w!==wideWas){wideWas=w;at=0;if(step===3)finish()}});
 
 addEventListener('hashchange',route);route();
 })();

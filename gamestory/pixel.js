@@ -68,21 +68,26 @@ function map(cv,theme,W){const H=84,t=THEMES[theme]||THEMES.grass,z=cv.getContex
     if(line.some(q=>Math.abs(q[0]-x)<s.width/2+6&&q[1]>y-s.height-5&&q[1]<y+6)||pt.some(q=>Math.abs(q[0]-x)<18&&Math.abs(q[1]-7-y+5)<18)||pond.some(q=>Math.abs(q[0]*W-x)<q[2]+s.width/2+1&&Math.abs(q[1]*H-y+s.height/2)<q[3]+s.height/2+1)||put.some(q=>Math.abs(q[1]-x)<12&&Math.abs(q[2]-y)<10))continue;put.push([s,x,y])}
   put.sort((a,b)=>a[2]-b[2]).forEach(([s,x,y])=>{z.fillStyle='rgba(28,23,48,.2)';z.fillRect(x-s.width/2+1|0,y-1|0,s.width-1,2);z.drawImage(s,x-s.width/2|0,y-s.height|0)});
   ['house','gate','camp','castle','flag'].forEach((n,i)=>{const s=spr(n);z.fillStyle='rgba(28,23,48,.25)';z.fillRect(pt[i][0]-8|0,pt[i][1]+1|0,17,2);z.drawImage(s,pt[i][0]-s.width/2|0,pt[i][1]+2-s.height|0)})}
-/* 장면. what: hero, place, boss, item, go */
-function scene(cv,theme,what){const W=208,H=104,t=THEMES[theme]||THEMES.grass,z=cv.getContext('2d'),r=seed(what.length*31+7),G=70;cv.width=W;cv.height=H;z.imageSmoothingEnabled=false;
-  const put=(n,x,y,k=1,flip)=>{const s=spr(n),w=s.width*k,h=s.height*k;z.save();z.translate(Math.round(x),Math.round(y));if(flip)z.scale(-1,1);z.drawImage(s,-Math.round(w/2),-h,w,h);z.restore()};
+/* 장면. what: poster, hero, house, gate, camp, castle, flag. 배경만 칸 수(W x H)대로 그리고, 배우는 actors로 돌려줘요
+   배우 [이름, 가로, 발 높이, 배율]. hero는 학생이 만든 캐릭터 그림으로 바뀔 수 있어요 */
+function scene(theme,what){const W=124,P=what==='poster',H=P?175:104,G=P?112:68,t=THEMES[theme]||THEMES.grass,cv=mk(W,H),z=cv.getContext('2d'),r=seed(what.length*31+7),F=G+(P?36:26);
+  const put=(n,x,y,k=1)=>{const s=spr(n);z.imageSmoothingEnabled=false;z.drawImage(s,Math.round(x-s.width*k/2),y-s.height*k,s.width*k,s.height*k)};
   z.fillStyle=t.sky;z.fillRect(0,0,W,H);
-  if(t.room){z.fillStyle='rgba(168,112,58,.22)';for(let x=0;x<W;x+=16)z.fillRect(x,0,1,G);z.fillStyle=t.edge;z.fillRect(0,G-4,W,4);(what==='go'?[]:[36,104,172]).forEach(x=>{z.fillStyle='#1c1730';z.fillRect(x-13,12,26,22);z.fillStyle='#8fe0ff';z.fillRect(x-11,14,10,18);z.fillRect(x+1,14,10,18)})}
+  if(t.room){z.fillStyle='rgba(168,112,58,.22)';for(let x=6;x<W;x+=16)z.fillRect(x,0,1,G);z.fillStyle=t.edge;z.fillRect(0,G-4,W,4);if(!P)[20,104].forEach(x=>{z.fillStyle='#1c1730';z.fillRect(x-13,12,26,22);z.fillStyle='#8fe0ff';z.fillRect(x-11,14,10,18);z.fillRect(x+1,14,10,18)})}
   else if(t.dark){for(let i=0;i<46;i++){z.fillStyle=i%5?'#8f86d8':'#ffe9a8';const x=r()*W|0,y=r()*(G-6)|0;z.fillRect(x,y,i%5?1:2,i%5?1:2)}}
-  else for(let i=0;i<5;i++)put(t.u[0],r()*W,12+r()*38);
-  z.fillStyle=t.g;z.fillRect(0,G,W,H-G);z.fillStyle=t.g2;z.fillRect(0,G,W,2);speck(z,0,G+4,W,H-G-4,t.g2,46,r);
-  z.fillStyle=t.path;z.fillRect(0,G+15,W,11);z.fillStyle=t.edge;z.fillRect(0,G+26,W,2);
-  [8,30,178,200].forEach((x,i)=>put(t.d[i%t.d.length],x,G+5+i%2*3,2));
-  const S=(x,w)=>{z.fillStyle='rgba(28,23,48,.28)';z.fillRect(x-w/2|0,G+22,w,3)};
-  if(what==='hero'){S(104,30);put('hero',104,G+24,3)}
-  if(what==='place'){put('castle',104,G+8,3);S(62,20);put('hero',62,G+24,2)}
-  if(what==='boss'){z.fillStyle='rgba(28,23,48,.45)';z.fillRect(0,0,W,H);S(104,52);put('boss',104,G+24,4)}
-  if(what==='item'){S(78,30);put('hero',78,G+24,3);S(140,30);put('sword',138,G+18,2);put('star',122,26);put('star',160,34)}
-  if(what==='go'){put('castle',164,G+8,2);S(66,22);put('hero',66,G+24,2);put('flag',34,G+17,2)}}
+  else for(let i=0;i<4;i++)put(t.u[0],(i+.5)*W/4+r()*14-7,(P?44:12)+r()*(P?24:26));
+  z.fillStyle=t.g;z.fillRect(0,G,W,H-G);z.fillStyle=t.g2;z.fillRect(0,G,W,2);speck(z,0,G+4,W,H-G-4,t.g2,40,r);
+  z.fillStyle=t.path;z.fillRect(0,F-9,W,11);z.fillStyle=t.edge;z.fillRect(0,F+2,W,2);
+  (P?[5,24,100,119]:[4,20,104,120]).forEach((x,i)=>put(t.d[i%t.d.length],x,G+5+i%2*3,2));
+  const S=(x,w)=>{z.fillStyle='rgba(28,23,48,.28)';z.fillRect(x-w/2|0,F-2,w,3)};
+  const A={
+    poster:[['boss',62,G+4,4],['hero',62,F,2],['chest',100,F-1,2],['sword',28,F-3,2]],
+    hero:[['hero',62,F,4],['sword',100,F-8,2]],
+    house:[['house',88,G+8,3],['hero',40,F,2],['boss',112,26,1]],
+    gate:[['gate',84,G+9,3],['hero',36,F,2]],
+    camp:[['camp',84,F,2],['hero',46,F,2],['star',84,26,1],['star',96,16,1]],
+    castle:[['boss',78,F,4],['hero',22,F,2]],
+    flag:[['flag',88,G+16,3],['chest',30,F-6,2],['hero',58,F,2]]}[what];
+  return {cv,W,H,A:A.filter(a=>{if(a[2]===F)S(a[1],8*a[3]);return 1})}}
 return {A,THEMES,SPOT,map,scene,url,spr};
 })();

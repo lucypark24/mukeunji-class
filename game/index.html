@@ -62,7 +62,7 @@ button{font:inherit;color:inherit}
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start;padding-top:12px;padding-bottom:56px}
 .steps{display:flex;flex-direction:column;gap:20px}
 .step{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 24px 26px}
-.step.done{border-color:#D5C6F5}
+.step.done{border-color:#D5C6F5}.step[hidden]{display:none}
 .shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lav2);color:var(--lav-d);font:400 21px/1 "Jua";transition:background .2s,color .2s}
 .step.done .num{background:var(--lav);color:#fff}
@@ -323,11 +323,11 @@ body{background:#FFFDF8}
 
 <div class="wrap main" id="make">
   <div class="steps">
-    <div class="tale" id="tale" hidden><div><b>가져온 이야기</b><h2 id="taleT"></h2><p>기획서에 이야기가 들어갔어요. 1번부터 골라서 게임을 완성해요.</p></div><button type="button" class="btn sub" id="taleX">이야기 빼기</button></div>
+    <div class="tale" id="tale" hidden><div><b>가져온 이야기</b><h2 id="taleT"></h2><p id="taleP"></p></div><button type="button" class="btn sub" id="taleX">이야기 빼기</button></div>
 
     <article class="step c-blue" id="s1">
       <div class="shead"><span class="num">1</span><h2>어떤 게임을 만들까요?</h2></div>
-      <p class="hint">하나를 고르면 그 게임에 어울리는 규칙이 3번에 나타나요.</p>
+      <p class="hint">하나를 고르면 그 게임에 어울리는 규칙이 <span id="ruleNo">3</span>번에 나타나요.</p>
       <div class="genres" id="genres"></div>
     </article>
 
@@ -665,7 +665,9 @@ function paint(){
 let TALE=null;
 function taleText(m,ko){if(!TALE)return '';const L=ko?['이야기','장소','악당','찾는 물건','비밀 무기','스테이지','스테이지를 순서대로 이어 줘. 스테이지가 바뀔 때마다 이야기를 짧게 보여 줘.']:['Story (in Korean)','Place','Villain','Missing item','Secret weapon','Stages','Play the stages in order and show the short Korean story text before each one.'];
   return '\n\n['+L[0]+']\n'+m(TALE.opening)+'\n['+L[1]+'] '+m(TALE.place)+'\n['+L[2]+'] '+m(TALE.villain)+'\n['+L[3]+'] '+m(TALE.item)+'\n['+L[4]+'] '+m(TALE.weapon)+'\n\n['+L[5]+'] '+L[6]+'\n'+TALE.stages.map((x,i)=>(i+1)+'. '+x.name+': '+m(x.story)+' → '+m(x.mission)).join('\n')}
-function showTale(){$('tale').hidden=!TALE;if(TALE)$('taleT').textContent=TALE.title;paint()}
+/* 이야기를 가져오면 주인공(2번)과 게임 이름(7번)은 이미 정해졌으니 칸을 숨기고 번호를 다시 매겨요. 공작소에서 만든 주인공이 있으면 2번은 그대로 보여요 */
+function showTale(){$('tale').hidden=!TALE;if(TALE){$('taleT').textContent=TALE.title;$('taleP').textContent='주인공은 '+((S.useMine&&S.mine&&(S.mine.name||S.mine.desc))||$('heroOwn').value||TALE.hero)+'. 이제 어떻게 노는 게임인지만 골라요.'}
+  $('s2').hidden=!!TALE&&!S.mine;$('s7').hidden=!!TALE;let n=0;document.querySelectorAll('.steps .step').forEach(x=>{if(!x.hidden)x.querySelector('.num').textContent=++n});$('ruleNo').textContent=$('s3').querySelector('.num').textContent;paint()}
 function dropTale(){const o=TALE;TALE=null;try{sessionStorage.removeItem('mk-game-story')}catch(e){}if(o){if($('gname').value===o.title)$('gname').value='';if($('heroOwn').value===o.hero)$('heroOwn').value=''}showTale()}
 /* 저장된 기획을 되살린 다음에 이야기를 넣어요 */
 setTimeout(()=>{const K='mk-game-story',fresh=new URLSearchParams(location.search).has('story');
