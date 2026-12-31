@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1730">
 <title>뽑아라! 게임 스토리</title>
-<meta name="description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 나만의 게임 스토리를 완성해요.">
+<meta name="description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 게임 포스터와 이야기책을 만들어요.">
 <!-- 링크 미리보기: 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MUKEUNJI 수업">
 <meta property="og:title" content="뽑아라! 게임 스토리">
-<meta property="og:description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 나만의 게임 스토리를 완성해요.">
+<meta property="og:description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 게임 포스터와 이야기책을 만들어요.">
 <meta property="og:image" content="https://mukeunji-class.vercel.app/gamestory/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,27 +53,49 @@
   </div></div>
 </main>
 
-<!-- 3 완성 -->
+<!-- 3 포스터와 이야기책 -->
 <main class="step" id="s3">
-  <div class="land"><div class="wrap fin">
-    <section>
-      <h2 class="cap">게임 오프닝</h2>
-      <button type="button" class="tv" id="tv" aria-label="다음 장면"><canvas id="scene" aria-hidden="true"></canvas><span class="big" id="big"></span><span class="talk" id="talk"></span></button>
-      <div class="box names">
-        <h3>게임 제목</h3>
-        <div class="chips" id="titles"></div>
-        <input id="titleOwn" maxlength="30" placeholder="직접 쓰기" aria-label="게임 제목 직접 쓰기">
+  <div class="land"><div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="무엇을 만들까요"><button type="button">게임 포스터</button><button type="button">이야기책</button></div>
+    <div class="fin" id="poster">
+      <div class="show"><div class="frame"><canvas id="pcv" role="img"></canvas></div>
+        <p class="note" id="pNote"></p>
+        <div class="acts big"><button type="button" class="btn draw" id="pSave">포스터 저장</button><button type="button" class="btn" id="pPrint">인쇄하기</button></div>
       </div>
-    </section>
-    <section>
-      <div class="tabs" id="tabs" role="group" aria-label="무엇을 볼까요"></div>
-      <div class="box out">
-        <p class="why" id="why"></p>
-        <pre id="out"></pre>
-        <div class="acts"><button type="button" class="btn draw" id="copy">복사하기</button><span id="ais" class="chips"></span></div>
+      <div>
+        <div class="box form">
+          <h3>게임 제목</h3><div class="chips" id="titles"></div><input id="titleOwn" maxlength="30" placeholder="직접 쓰기" aria-label="게임 제목 직접 쓰기">
+          <h3>한 줄 문구</h3><div class="chips" id="lines"></div><input id="lineOwn" maxlength="40" placeholder="직접 쓰기" aria-label="한 줄 문구 직접 쓰기">
+          <h3><label for="maker">만든 사람</label></h3><input id="maker" maxlength="16" placeholder="별명을 써도 좋아요" autocomplete="off">
+        </div>
+        <div class="box form">
+          <h3>어떻게 만들까요?</h3>
+          <div class="chips" id="arts"><button type="button">캔바·제미나이로 통째로</button><button type="button">AI 그림에 앱이 제목 넣기</button><button type="button">도트 그림</button></div>
+          <div id="aiBox">
+            <ol class="how"><li>프롬프트를 복사해서 AI에 붙여 넣어요.</li><li>마음에 안 들면 말로 고쳐 달라고 해요.</li><li>그림을 내려받아 여기에 넣어요.</li></ol>
+            <pre id="out"></pre>
+            <div class="acts"><button type="button" class="btn draw" id="copy">프롬프트 복사</button><span id="ais" class="chips"></span></div>
+            <div class="acts"><label class="btn" id="putL">그림 넣기<input type="file" id="put" accept="image/*"></label><button type="button" class="line" id="unput">그림 빼기</button></div>
+          </div>
+        </div>
       </div>
-      <div class="box give"><img src="assets/done.webp" alt=""><div><h3>이제 진짜 게임으로!</h3><p>이 이야기를 들고 게임을 만들러 가요. 게임 종류와 규칙을 고르면 돼요.</p><a class="btn" id="toGame" href="../game/?story=1#make">나는야 게임개발자로 가기</a></div></div>
-    </section>
+    </div>
+    <div class="fin" id="book">
+      <div><div class="spread" id="spread"></div>
+        <div class="acts flip"><button type="button" class="line" id="bPrev">앞쪽</button><span id="bNo" aria-live="polite"></span><button type="button" class="line" id="bNext">다음 쪽</button></div></div>
+      <div>
+        <div class="box form"><h3>내 말로 고쳐 쓰기</h3><div id="edits"></div></div>
+        <div class="box form"><h3>캔바·제미나이로 그림책 만들기</h3>
+          <ol class="how"><li>프롬프트를 복사해서 AI에 붙여 넣어요.</li><li>한 쪽씩 읽어 보고, 마음에 안 드는 쪽은 말로 고쳐요.</li></ol>
+          <pre id="bOut"></pre>
+          <div class="acts"><button type="button" class="btn draw" id="bCopy">프롬프트 복사</button><span id="bAis" class="chips"></span></div>
+          <p class="note" style="margin-top:14px">제미나이 스토리북은 만 18세부터 쓸 수 있어요. 어린 학생은 선생님이 함께 만들어 주세요.</p></div>
+        <div class="box form"><h3>도트 그림책을 종이 한 장으로</h3>
+          <ol class="how"><li>A4 종이에 가로로 인쇄해요.</li><li>여덟 칸으로 접었다가 펴요.</li><li>가운데 점선만 가위로 잘라요.</li><li>길게 반으로 접고 양 끝을 가운데로 밀면 책이 돼요.</li></ol>
+          <div class="acts"><button type="button" class="btn" id="bPrint">접는 책 인쇄하기</button><button type="button" class="btn" id="bSave">그림으로 저장</button></div></div>
+      </div>
+    </div>
+    <div class="box give"><img src="assets/done.webp" alt=""><div><h3>이 이야기로 게임을 만들어 볼까요?</h3><p>주인공과 제목, 스테이지가 그대로 따라가요. 게임 종류와 규칙만 고르면 돼요.</p></div><a class="btn" id="toGame" href="../game/?story=1#make">나는야 게임개발자로 가기</a></div>
   </div></div>
 </main>
 
@@ -81,6 +103,7 @@
 <dialog id="pick" aria-labelledby="pickT"><h2 id="pickT"></h2><div id="pickB"></div>
   <form method="dialog" id="pickF"><label id="ownL">직접 쓰기<input id="own" maxlength="24" autocomplete="off"></label><div class="acts end"><button class="btn">다 골랐어요</button></div></form></dialog>
 
+<div id="paper" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <footer><div class="wrap">
   <div class="mk-row"><img src="favicon.png" alt=""><b>뽑아라! 게임 스토리</b><a class="hidelogo" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a></div>
@@ -89,6 +112,7 @@
 <script src="words.js"></script>
 <script src="pixel.js"></script>
 <script src="../gamechar/plan.js"></script>
+<script src="book.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
