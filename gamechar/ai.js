@@ -2,6 +2,8 @@
    pics의 'base'는 캐릭터 한 장, 나머지는 동작 이름(walk1…)이에요. 이 기기(IndexedDB) 안에만 저장해요. */
 window.AI=(function(){
 const {$,toast,png,blit,rim,copyT,fname,down,zip,bytes}=KIT,mk=CUT.mk,P=PLAN,Q=P.load(),pics={};
+/* 게임개발자에서 왔으면 거기서 고른 게임 종류와 주인공을 미리 채워 둬요 */
+if(/[?&]from=game\b/.test(location.search)){$('fromGame').hidden=false;try{const j=JSON.parse(sessionStorage.getItem('mk-game-plan')),w=j.who;P.setGenre(Q,j.S.genre);if(w&&!P.v(Q,'who'))Q.f.who.own=String(w).slice(0,60)}catch(e){}}
 const OKEY='mk-gamechar-aiopt';let step=1,pick='sheet',tool=null,parts=null;const O={name:'',size:480,rim:false};
 try{const j=JSON.parse(localStorage.getItem(OKEY));if(j){O.name=String(j.name||'').slice(0,16);O.rim=!!j.rim;if([240,480,960].includes(j.size))O.size=j.size}}catch(e){}
 const keep=()=>{try{localStorage.setItem(OKEY,JSON.stringify(O))}catch(e){}};
@@ -73,12 +75,13 @@ const ALL=['base',...IDS];
 function dirty(L){const f=L.find(f=>pics[f.id].warn);if(!f)return false;if(f.id==='base')go(2);else{pick=f.id;go(3)}toast("'"+f.n+"' 그림에 배경이 남아 있어요. 먼저 지워요");$('cutCard').scrollIntoView({block:'center'});return true}
 async function saveOne(id){const f=files(id==='base'?['base']:ALL).find(f=>f.id===id);if(!f||dirty([f]))return;down(await png(f.draw()),fname(O.name)+'_'+fname(f.n)+'.png');toast('배경이 투명한 PNG로 저장했어요')}
 $('saveBase').addEventListener('click',()=>saveOne('base'));
+$('aiGame').addEventListener('click',()=>{const L=files(['base']);if(L.length&&!dirty(L))KIT.toGame(L[0].draw(),O.name,P.v(Q,'who'),P.genre(Q))});
 $('zipAll').addEventListener('click',async()=>{const L=files(ALL);if(!L.length||dirty(L))return;const b=$('zipAll');b.disabled=true;try{const Z=[];for(const [i,f] of L.entries())Z.push([fname(O.name)+'_'+(i+1)+'_'+fname(f.n)+'.png',await bytes(f.draw())]);down(zip(Z),fname(O.name)+'_동작모음.zip');toast('압축 파일로 저장했어요. 풀어서 올려요')}finally{b.disabled=false}});
 
 /* ===== 화면 ===== */
 const green=()=>{const o=pics.base;if(!o||!o.img)return false;if(o.gOf===o.img)return o.g;const s=size(o.img,120),d=CUT.pix(s).data;let n=0,g=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>150){n++;if(d[i+1]>d[i]+28&&d[i+1]>d[i+2]+28)g++}o.gOf=o.img;return o.g=g>n*.04};
 const show=(el,L)=>{el.textContent='';L.forEach(([t,mine])=>{if(mine){const m=document.createElement('mark');m.textContent=t;el.append(m)}else el.append(t)})};
-let open='who';
+let open=P.v(Q,'game')?'who':'game';
 $('blanks').innerHTML=P.FIELDS.map((f,i)=>'<div class="qa" data-f="'+f.id+'"><button type="button" class="qh" aria-expanded="false"><b>'+(i+1)+'</b><span>'+f.q+'</span><em></em></button><div class="qb">'
   +f.groups.map((g,x)=>(g[0]?'<h4>'+g[0]+'</h4>':'')+'<div class="chips">'+g[2].map((w,n)=>'<button type="button" data-g="'+x+'" data-x="'+n+'">'+P.word(w)+'</button>').join('')+'</div>').join('')
   +'<div class="whatr"><input maxlength="60" autocomplete="off" placeholder="직접 쓰기  예: '+f.ph+'" aria-label="'+f.q+' 직접 쓰기">'+(i<P.FIELDS.length-1?'<button type="button" class="mid nextq">다음</button>':'')+'</div></div></div>').join('');
@@ -105,7 +108,7 @@ seg('steps',b=>go(+b.dataset.s));document.querySelectorAll('[data-go]').forEach(
 $('blanks').addEventListener('input',e=>{Q.f[e.target.closest('.qa').dataset.f].own=e.target.value;paint()});
 $('blanks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.qa').dataset.f;if(b.dataset.g){P.toggle(Q,id,+b.dataset.g,+b.dataset.x);paint();return}
   if(b.classList.contains('nextq')){open=P.FIELDS[P.FIELDS.findIndex(f=>f.id===id)+1].id;paint();const h=$('blanks').querySelector('.open .qh');h.focus({preventScroll:true});const y=h.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)h.scrollIntoView({block:'start'})}else{open=open===id?'':id;paint()}});
-$('pdice').addEventListener('click',()=>{P.dice(Q);paint()});$('clear').addEventListener('click',()=>{P.clear(Q);open='who';paint()});
+$('pdice').addEventListener('click',()=>{P.dice(Q);paint()});$('clear').addEventListener('click',()=>{P.clear(Q);open='game';paint()});
 $('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!P.toggleMove(Q,b.dataset.m)){toast('한 번에 '+P.MAX+'개까지 받아요. 하나를 빼고 골라요');return}paint()});
 $('mown').addEventListener('input',e=>{if(!Q.mown.trim()&&e.target.value.trim()&&moves().length>=P.MAX){Q.m.pop()}Q.mown=e.target.value;paint()});
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{Q.tool=b.dataset.tool;paint()}));document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{Q.key=+b.dataset.key;paint()}));

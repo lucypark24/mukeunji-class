@@ -36,7 +36,7 @@ function showView(){if(playing)return;blit(view,area?frame(move,680):null,18)}
 function refresh(noGrid){measure();const has=!!area;small={};
   R.MOTIONS.forEach(m=>{if(has)small[m.id]=frame(m.id,300)});
   $('moves').querySelectorAll('button').forEach(b=>{blit(b.firstChild,small[b.dataset.m]);b.setAttribute('aria-pressed',b.dataset.m===move);b.disabled=!has});
-  ['saveOne','saveAll','playBtn'].forEach(i=>$(i).disabled=!has);if(!has&&playing)stopPlay();
+  ['saveOne','saveAll','makeGame','playBtn'].forEach(i=>$(i).disabled=!has);if(!has&&playing)stopPlay();
   $('saveOne').textContent="'"+R.MOTIONS.find(m=>m.id===move).name+"' 저장";
   $('undo').disabled=!past.length;$('rim').setAttribute('aria-pressed',O.rim);$('flip').setAttribute('aria-pressed',O.flip);
   $('size').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===O.size));
@@ -96,6 +96,7 @@ document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.c
 
 /* ===== 저장 ===== */
 $('saveOne').addEventListener('click',async()=>{const m=R.MOTIONS.find(m=>m.id===move);down(await png(frame(move,O.size)),fname(O.name)+'_'+m.name+'.png');toast('배경이 투명한 PNG로 저장했어요')});
+$('makeGame').addEventListener('click',()=>KIT.toGame(frame('stand',480),O.name,R.kindOf(S.kind).name+' 캐릭터'));
 $('saveAll').addEventListener('click',async()=>{const b=$('saveAll');b.disabled=true;try{const f=[];for(const [i,m] of R.MOTIONS.entries())f.push([fname(O.name)+'_'+(i+1)+'_'+m.name+'.png',await bytes(frame(m.id,O.size))]);down(zip(f),fname(O.name)+'_동작7개.zip');toast('압축 파일로 저장했어요. 풀어서 올려요')}finally{b.disabled=false}});
 
 /* ===== 움직여 보기 ===== */
