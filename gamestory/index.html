@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c1730">
+<title>뽑아라! 게임 스토리</title>
+<meta name="description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 나만의 게임 스토리를 완성해요.">
+<!-- 링크 미리보기: 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="뽑아라! 게임 스토리">
+<meta property="og:description" content="카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 나만의 게임 스토리를 완성해요.">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/gamestory/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body data-step="1">
+<header class="bar"><nav id="nav" class="wrap" aria-label="순서"></nav></header>
+
+<!-- 1 카드 뽑기 -->
+<main class="step" id="s1">
+  <div class="sky"><div class="wrap">
+    <div class="ttl"><h1>뽑아라! <br>게임 스토리</h1><p>카드 다섯 장이 엉뚱한 이야기를 만들어 줘요.</p></div>
+    <img class="mk" src="assets/hero.webp" alt="불꽃처럼 외치는 묵은지 선생님">
+  </div></div>
+  <div class="land"><div class="wrap">
+    <div class="deck" id="deck"></div>
+    <div class="box tell">
+      <p id="tell" aria-live="polite"></p>
+      <div class="acts"><button type="button" class="btn draw" id="drawAll">한 번에 뽑기</button><a class="btn" id="go2" href="#2">스테이지 지도로</a></div>
+    </div>
+  </div></div>
+</main>
+
+<!-- 2 스테이지 지도 -->
+<main class="step" id="s2">
+  <div class="map" id="mapBox"><canvas id="map" aria-hidden="true"></canvas><div id="spots" role="group" aria-label="스테이지 고르기"></div></div>
+  <div class="land"><div class="wrap">
+    <div class="box stage">
+      <div class="shead"><img id="mk2" src="assets/s1.webp" alt=""><div><h2 id="sname"></h2><p id="ssay"></p></div></div>
+      <div class="two" id="qs"></div>
+      <div class="acts"><button type="button" class="line" id="prev">이전</button><button type="button" class="line" id="dice">아무거나 뽑기</button><button type="button" class="btn" id="next"></button></div>
+    </div>
+  </div></div>
+</main>
+
+<!-- 3 완성 -->
+<main class="step" id="s3">
+  <div class="land"><div class="wrap fin">
+    <section>
+      <h2 class="cap">게임 오프닝</h2>
+      <button type="button" class="tv" id="tv" aria-label="다음 장면"><canvas id="scene" aria-hidden="true"></canvas><span class="big" id="big"></span><span class="talk" id="talk"></span></button>
+      <div class="box names">
+        <h3>게임 제목</h3>
+        <div class="chips" id="titles"></div>
+        <input id="titleOwn" maxlength="30" placeholder="직접 쓰기" aria-label="게임 제목 직접 쓰기">
+      </div>
+    </section>
+    <section>
+      <div class="tabs" id="tabs" role="group" aria-label="무엇을 볼까요"></div>
+      <div class="box out">
+        <p class="why" id="why"></p>
+        <pre id="out"></pre>
+        <div class="acts"><button type="button" class="btn draw" id="copy">복사하기</button><span id="ais" class="chips"></span></div>
+      </div>
+      <div class="box give"><img src="assets/done.webp" alt=""><div><h3>이제 진짜 게임으로!</h3><p>이 이야기를 들고 게임을 만들러 가요. 게임 종류와 규칙을 고르면 돼요.</p><a class="btn" id="toGame" href="../game/?story=1#make">나는야 게임개발자로 가기</a></div></div>
+    </section>
+  </div></div>
+</main>
+
+<!-- 카드 직접 고르기 -->
+<dialog id="pick" aria-labelledby="pickT"><h2 id="pickT"></h2><div id="pickB"></div>
+  <form method="dialog" id="pickF"><label id="ownL">직접 쓰기<input id="own" maxlength="24" autocomplete="off"></label><div class="acts end"><button class="btn">다 골랐어요</button></div></form></dialog>
+
+<div id="toast" role="status"></div>
+<footer><div class="wrap">
+  <div class="mk-row"><img src="favicon.png" alt=""><b>뽑아라! 게임 스토리</b><a class="hidelogo" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a></div>
+  <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+</div></footer>
+<script src="words.js"></script>
+<script src="pixel.js"></script>
+<script src="../gamechar/plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

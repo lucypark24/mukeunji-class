@@ -94,7 +94,7 @@ section{padding:40px 0 56px}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .g-basic .bento{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .g-make .bento{grid-template-columns:repeat(12,minmax(0,1fr))}
-.g-make .app{grid-column:span 4}.g-make .app:nth-child(-n+4){grid-column:span 3} /* 7개: 윗줄 4, 아랫줄 3 */
+.g-make .app{grid-column:span 3} /* 8개: 한 줄에 4개씩 */
 /* 함께 놀이 5장: 위 3장, 아래 2장으로 빈칸 없이 */
 @media(min-width:1200px){.g-play .bento{grid-template-columns:repeat(6,minmax(0,1fr))}.g-play .app{grid-column:span 2}.g-play .app:nth-last-child(-n+2){grid-column:span 3}}
 .app{--bg:#fff;--ink2:#333;--tint:rgba(255,255,255,.6);background:var(--bg);color:var(--ink2);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -240,6 +240,14 @@ section{padding:40px 0 56px}
 .a-teach .chips span{font-weight:700}
 .a-teach .go{background:#10302B;color:#fff}
 /* 콕 집어 말해 줘!: 노랑 + 형광펜 */
+.a-tale{--bg:#1C1730;--ink2:#FFFFFF;--tint:rgba(255,255,255,.14)}
+.a-tale .kind{color:#FFD23F}
+.a-tale h3{font-size:30px}
+.a-tale .top img{width:112px;height:110px;object-fit:contain;margin:0}
+.a-tale .chips span{font-weight:700;color:#1C1730;border-radius:8px;padding:6px 11px}
+.a-tale .chips span:nth-child(1){background:#FF9A5C}.a-tale .chips span:nth-child(2){background:#7BD88B}.a-tale .chips span:nth-child(3){background:#C9A2FA}.a-tale .chips span:nth-child(4){background:#FFD23F}.a-tale .chips span:nth-child(5){background:#7FC0FF}
+.a-tale .go{background:#FF5A1F;color:#fff}
+
 .a-prompt{--bg:#FFE14A;--ink2:#191A1F;--tint:rgba(255,255,255,.6)}
 .a-prompt h3{font-size:30px}
 .a-prompt .top img{width:112px;height:110px;object-fit:contain;margin:0}
@@ -300,7 +308,7 @@ footer .r{margin-left:auto}
   .today{padding:8px 14px 8px 8px}.today .ic{width:44px;height:44px}
 }
 
-@media(min-width:1200px) and (max-width:1500px){.g-basic .app h3,.g-make .app:nth-child(-n+4) h3{font-size:25px}.g-basic .app .top img,.g-make .app:nth-child(-n+4) .top img{width:96px}}
+@media(min-width:1200px) and (max-width:1500px){.g-basic .app h3,.g-make .app h3{font-size:25px}.g-basic .app .top img,.g-make .app .top img{width:96px}}
 @media(max-width:1199px){
   .group .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}
   .g-make .app:nth-child(n){grid-column:auto}.g-make .app:last-child:nth-child(odd){grid-column:1/-1}
@@ -503,6 +511,15 @@ footer .r{margin-left:auto}
             <a href="gamechar/index.html" target="_blank" rel="noopener">게임 캐릭터 공작소</a>
           </div>
           <a class="go" href="designer/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="app a-tale" data-k="make">
+          <div class="top">
+            <div><span class="kind">만들기 · 게임 이야기</span><h3>뽑아라! <br>게임 스토리</h3></div>
+            <img src="gamestory/assets/jump.webp" alt="">
+          </div>
+          <p>카드 다섯 장을 뽑아 이야기를 시작하고, 스테이지 지도를 채워 나만의 게임 스토리를 완성해요.</p>
+          <div class="chips"><span>주인공</span><span>장소</span><span>악당</span><span>사라진 물건</span><span>비밀 무기</span></div>
+          <a class="go" href="gamestory/index.html" target="_blank" rel="noopener">열기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="app a-game" data-k="make">
           <div class="top">
