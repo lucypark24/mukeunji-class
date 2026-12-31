@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c6f24e">
+<title>움직여라! 내 게임</title>
+<meta name="description" content="AI에게 내 동작을 가르쳐서, 내 몸으로 움직이는 나만의 게임을 만들어요.">
+<!-- 링크 미리보기: 미리보기 서버는 스크립트를 안 돌려서 그림 주소는 절대 주소여야 함 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUKEUNJI 수업">
+<meta property="og:title" content="움직여라! 내 게임">
+<meta property="og:description" content="AI에게 내 동작을 가르쳐서, 내 몸으로 움직이는 게임을 만들어요.">
+<meta property="og:image" content="https://mukeunji-class.vercel.app/mygame/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body data-step="make">
+<header class="bar"><div class="wrap">
+  <h1>움직여라! 내 게임</h1>
+  <nav aria-label="순서"><button type="button" id="n-make"><b>1</b>게임 고르기</button><button type="button" id="n-teach"><b>2</b>동작 가르치기</button><button type="button" id="n-play"><b>3</b>게임하기</button></nav>
+  <button type="button" class="snd" id="snd"></button>
+</div></header>
+
+<main class="wrap desk">
+  <!-- 게임 화면: 고르는 동안에는 미리 보기 -->
+  <section class="stage" id="stageBox">
+    <div class="hud"><span id="hearts" role="img"></span><i id="far"><b></b></i><span id="got"></span></div>
+    <div class="screen"><canvas id="stage" aria-label="게임 화면"></canvas>
+      <b class="demo" id="demo">미리 보기</b>
+      <div class="over" id="over" aria-live="polite"><h2 id="overT"></h2><p id="overP"></p><button type="button" class="btn" id="start">게임 시작</button></div>
+      <b class="big" id="count"></b>
+    </div>
+    <div class="pad" id="pad" hidden><button type="button" id="padA"></button><button type="button" id="padB"></button></div>
+  </section>
+
+  <!-- 카메라 -->
+  <section class="look" id="look">
+    <div class="finder" id="finder">
+      <video id="video" playsinline muted></video>
+      <svg id="fit" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true" hidden><ellipse cx="50" cy="24" rx="9" ry="12"/><path d="M20 101V58q0-13 13-16l10-3q7 4 14 0l10 3q13 3 13 16v43"/></svg>
+      <canvas id="bones" aria-hidden="true"></canvas>
+      <b class="big" id="num" aria-live="assertive"></b>
+      <div class="wait" id="wait"><p id="waitT"></p><i id="waitBar"><b></b></i><button type="button" class="btn" id="retry" hidden>다시 해 보기</button><button type="button" class="line" id="noCam" hidden>카메라 없이 단추로 게임하기</button></div>
+    </div>
+    <p class="saw" id="saw" aria-live="polite"></p>
+  </section>
+
+  <!-- 1. 고르기 -->
+  <section class="side" id="make">
+    <p class="gift" id="gift" hidden></p>
+    <div id="picks"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </section>
+  <section class="next" id="next">
+    <p>이제 내 동작을 AI에게 가르치면 <br>내 몸이 <b class="act a" id="pa"></b> <b class="act b" id="pb"></b> 단추가 돼요.</p>
+    <button type="button" class="btn" id="toTeach">내 동작 가르치기</button>
+  </section>
+
+  <!-- 2. 가르치기 -->
+  <section class="side" id="teach">
+    <div class="pickrow" id="eyes" role="group" aria-label="무엇으로 움직일까요?"></div>
+    <div id="links"></div>
+    <p class="note" id="note" hidden></p>
+    <div class="foot"><button type="button" class="btn" id="learn">동작 가르치기 시작</button><button type="button" class="btn go" id="toPlay" hidden>게임하러 가기</button></div>
+    <p class="safe">카메라 사진은 이 기기 안에서만 쓰고, 창을 닫으면 사라져요.</p>
+  </section>
+
+  <!-- 3. 게임하기 -->
+  <section class="side" id="play">
+    <div id="meter"></div>
+    <div class="foot"><button type="button" class="line" id="fixT">동작 다시 가르치기</button><button type="button" class="line" id="fixG">게임 바꾸기</button><button type="button" class="btn go" id="share">친구에게 보내기</button></div>
+  </section>
+</main>
+
+<dialog id="sheet"><form method="dialog">
+  <h2>친구에게 내 게임 보내기</h2>
+  <label for="name">게임 이름 <span>안 써도 돼요</span></label><input id="name" maxlength="20" autocomplete="off">
+  <div id="qr"></div>
+  <p>휴대폰 카메라로 비추면 열려요. <br>친구는 자기 동작을 새로 가르쳐요.</p>
+  <p class="mine" id="mineNote" hidden>직접 넣은 그림은 보내지 않아서, 친구에게는 묵은지가 나와요.</p>
+  <div class="foot"><button type="button" class="btn" id="copy">주소 복사하기</button><button class="line">닫기</button></div>
+</form></dialog>
+
+<p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+<a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+<script src="../account/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
