@@ -14,6 +14,7 @@ function scene(z,theme,what,w,me){const s=PIXEL.scene(theme,what),k=w/s.W;z.imag
   s.A.forEach(([n,x,y,m])=>{const own=n==='hero'&&me,p=own||PIXEL.spr(n),h=own?17*m:p.height*m,ww=own?p.width*h/p.height:p.width*m;z.imageSmoothingEnabled=!!own;z.drawImage(p,(x-ww/2)*k,(y-h)*k,ww*k,h*k)});z.imageSmoothingEnabled=true;return s.H*k}
 /* d: {theme,title,line,maker,hero,bad,gear,me,art} */
 function poster(d){const c=mk(PW,PH),z=c.getContext('2d');z.fillStyle=INK;z.fillRect(0,0,PW,PH);
+  if(d.art&&d.whole){const a=d.art,k=Math.min(PW/a.width,PH/a.height),w=a.width*k,h=a.height*k;z.fillStyle='#fff';z.fillRect(0,0,PW,PH);z.imageSmoothingQuality='high';z.drawImage(a,(PW-w)/2,(PH-h)/2,w,h);return c}
   if(d.art){const a=d.art,k=Math.max(PW/a.width,(PH-250)/a.height),w=a.width*k,h=a.height*k;z.imageSmoothingQuality='high';z.save();z.beginPath();z.rect(0,0,PW,PH-250);z.clip();z.drawImage(a,(PW-w)/2,(PH-250-h)/2,w,h);z.restore()}
   else scene(z,d.theme,'poster',PW,d.me);
   const f=fit(z,d.title,'400 #px "Bagel Fat One"',164,PW-150,2),lh=f.size*1.12;big(z,f.L,f.size,PW/2,92+f.size*.86,lh,'#fff');

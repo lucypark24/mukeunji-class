@@ -59,6 +59,7 @@
     <div class="tabs" id="tabs" role="group" aria-label="무엇을 만들까요"><button type="button">게임 포스터</button><button type="button">이야기책</button></div>
     <div class="fin" id="poster">
       <div class="show"><div class="frame"><canvas id="pcv" role="img"></canvas></div>
+        <p class="note" id="pNote"></p>
         <div class="acts big"><button type="button" class="btn draw" id="pSave">포스터 저장</button><button type="button" class="btn" id="pPrint">인쇄하기</button></div>
       </div>
       <div>
@@ -68,13 +69,13 @@
           <h3><label for="maker">만든 사람</label></h3><input id="maker" maxlength="16" placeholder="별명을 써도 좋아요" autocomplete="off">
         </div>
         <div class="box form">
-          <h3>포스터 그림</h3>
-          <div class="chips" id="arts"><button type="button">도트 그림</button><button type="button">AI가 그린 그림</button></div>
-          <div id="aiBox" hidden>
-            <ol class="how"><li>프롬프트를 복사해서 AI에 붙여 넣어요.</li><li>마음에 드는 그림을 내려받아요.</li><li>그림을 여기에 넣으면 제목이 저절로 올라가요.</li></ol>
+          <h3>어떻게 만들까요?</h3>
+          <div class="chips" id="arts"><button type="button">캔바·제미나이로 통째로</button><button type="button">AI 그림에 앱이 제목 넣기</button><button type="button">도트 그림</button></div>
+          <div id="aiBox">
+            <ol class="how"><li>프롬프트를 복사해서 AI에 붙여 넣어요.</li><li>마음에 안 들면 말로 고쳐 달라고 해요.</li><li>그림을 내려받아 여기에 넣어요.</li></ol>
             <pre id="out"></pre>
-            <div class="acts"><button type="button" class="btn" id="copy">프롬프트 복사</button><span id="ais" class="chips"></span></div>
-            <div class="acts"><label class="btn draw" id="putL">그림 넣기<input type="file" id="put" accept="image/*"></label><button type="button" class="line" id="unput">그림 빼기</button></div>
+            <div class="acts"><button type="button" class="btn draw" id="copy">프롬프트 복사</button><span id="ais" class="chips"></span></div>
+            <div class="acts"><label class="btn" id="putL">그림 넣기<input type="file" id="put" accept="image/*"></label><button type="button" class="line" id="unput">그림 빼기</button></div>
           </div>
         </div>
       </div>
@@ -84,9 +85,14 @@
         <div class="acts flip"><button type="button" class="line" id="bPrev">앞쪽</button><span id="bNo" aria-live="polite"></span><button type="button" class="line" id="bNext">다음 쪽</button></div></div>
       <div>
         <div class="box form"><h3>내 말로 고쳐 쓰기</h3><div id="edits"></div></div>
-        <div class="box form"><h3>종이 한 장으로 책 만들기</h3>
+        <div class="box form"><h3>캔바·제미나이로 그림책 만들기</h3>
+          <ol class="how"><li>프롬프트를 복사해서 AI에 붙여 넣어요.</li><li>한 쪽씩 읽어 보고, 마음에 안 드는 쪽은 말로 고쳐요.</li></ol>
+          <pre id="bOut"></pre>
+          <div class="acts"><button type="button" class="btn draw" id="bCopy">프롬프트 복사</button><span id="bAis" class="chips"></span></div>
+          <p class="note" style="margin-top:14px">제미나이 스토리북은 만 18세부터 쓸 수 있어요. 어린 학생은 선생님이 함께 만들어 주세요.</p></div>
+        <div class="box form"><h3>도트 그림책을 종이 한 장으로</h3>
           <ol class="how"><li>A4 종이에 가로로 인쇄해요.</li><li>여덟 칸으로 접었다가 펴요.</li><li>가운데 점선만 가위로 잘라요.</li><li>길게 반으로 접고 양 끝을 가운데로 밀면 책이 돼요.</li></ol>
-          <div class="acts"><button type="button" class="btn draw" id="bPrint">접는 책 인쇄하기</button><button type="button" class="btn" id="bSave">그림으로 저장</button></div></div>
+          <div class="acts"><button type="button" class="btn" id="bPrint">접는 책 인쇄하기</button><button type="button" class="btn" id="bSave">그림으로 저장</button></div></div>
       </div>
     </div>
     <div class="box give"><img src="assets/done.webp" alt=""><div><h3>이 이야기로 게임을 만들어 볼까요?</h3><p>주인공과 제목, 스테이지가 그대로 따라가요. 게임 종류와 규칙만 고르면 돼요.</p></div><a class="btn" id="toGame" href="../game/?story=1#make">나는야 게임개발자로 가기</a></div>
