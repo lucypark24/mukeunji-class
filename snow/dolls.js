@@ -4,14 +4,14 @@ import * as T from '../ski/vendor/three.min.js';
 
 const mats = {};
 const lam = c => mats[c] = mats[c] || new T.MeshLambertMaterial({ color: c, emissive: new T.Color(c).multiplyScalar(0.16) }); // 그늘진 쪽도 색이 살아 있게
-const ball = new T.SphereGeometry(1, 22, 16);
+export const ball = new T.SphereGeometry(1, 22, 16);
 const HALF = Math.PI / 2;
-function part(geo, color, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) {
+export function part(geo, color, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) {
   const m = new T.Mesh(geo, typeof color === 'string' ? lam(color) : color);
   m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); m.castShadow = true; return m;
 }
 const limb = (r, len) => { const g = new T.CapsuleGeometry(r, len, 5, 12); g.translate(0, -len / 2, 0); return g; };
-const ring = (R, r, color, y, sx = 1, sz = 1) => part(new T.TorusGeometry(R, r, 9, 26), color, 0, y, 0, sx, sz, 1, HALF);
+export const ring = (R, r, color, y, sx = 1, sz = 1) => part(new T.TorusGeometry(R, r, 9, 26), color, 0, y, 0, sx, sz, 1, HALF);
 
 /* ---------- 표정: 캔버스에 그려 얼굴 앞에 붙이기 ---------- */
 function faceTexture(draw) {
@@ -48,10 +48,10 @@ function makeFace(R, o, spanX = 1.9, spanY = 1.75) {
 }
 
 /* ---------- 머리 모양 ---------- */
-function mkHead(head) {
+function mkHead(head, K) {
   const HAIR = '#43302f', HAIR2 = '#5a403b', COAT = '#a487e6', CREAM = '#fff6e4', SKIN = '#ffe3d2';
   head.add(part(ball, SKIN, 0, 0, -0.05, 0.36, 0.34, 0.33));
-  const face = makeFace(0.345, { ink: '#3a2622', brow: '#5a403b', eye: 15, gap: 42, cheekX: 16, eyeY: 122, mouthY: 164, cheek: 'rgba(255,130,130,.5)' });
+  const face = makeFace(0.345, { ink: '#3a2622', brow: '#5a403b', eye: 15, gap: 42, cheekX: 16, eyeY: 122, mouthY: 164, cheek: 'rgba(255,130,130,.5)', mad: K.mad });
   face.mesh.position.set(0, 0, -0.06); face.mesh.scale.set(1.06, 1, 0.985); head.add(face.mesh);
   head.add(part(ball, HAIR, 0, 0.05, 0.075, 0.415, 0.39, 0.34));
   const hair = new T.Group(); hair.position.set(0, -0.08, 0.14); head.add(hair);
@@ -65,6 +65,10 @@ function mkHead(head) {
   hair.add(lock(-0.355, -0.24, 0.085, 0.56, 1), lock(0.355, -0.24, 0.085, 0.56, 3));
   // 앞머리
   [[-0.29, 0.1, -0.2, 0.1, 0.17, 0.5], [-0.17, 0.155, -0.31, 0.15, 0.085, 0.42], [-0.02, 0.185, -0.355, 0.13, 0.065, 0.2], [0.13, 0.165, -0.335, 0.15, 0.08, -0.38], [0.29, 0.1, -0.2, 0.1, 0.17, -0.5]].forEach(([x, y, z, w, h, r], i) => head.add(part(ball, i % 2 ? HAIR2 : HAIR, x, y, z, w, h, 0.06, 0.25, -x * 1.9, r)));
+  if (K.bare) { // 모자를 벗은 모습('무궁화 꽃이 피었습니다'에서 써요)
+    head.add(part(ball, HAIR, 0, 0.13, 0.04, 0.425, 0.35, 0.37)); for (const s of [-1, 1]) head.add(part(ball, '#ffc93c', s * 0.37, -0.16, -0.1, 0.045));
+    return { face, sway: hair };
+  }
   // 털모자와 귀마개
   head.add(part(new T.SphereGeometry(0.425, 24, 12, 0, Math.PI * 2, 0, HALF), COAT, 0, 0.25, 0.02, 1, 0.76, 0.98));
   const cuff = part(new T.TorusGeometry(0.4, 0.072, 10, 28), CREAM, 0, 0.275, 0.015, 1, 0.96, 1.1, HALF); head.add(cuff);
@@ -108,8 +112,9 @@ const KIND = {
       for (const y of [0.36, 0.22]) t.add(part(ball, '#fff6e4', 0.07, y, -0.255, 0.033));
     } },
   dr: { head: drHead, sleeve: '#fbeed8', cuff: '#fff9ee', mitt: '#e2563f', leg: '#fbf6f1', shoe: '#f3e6da', headY: 0.9,
-    torso(t) {
-      t.add(part(new T.CapsuleGeometry(0.255, 0.22, 6, 20), '#2c4192', 0, 0.3, 0, 1.06, 1, 0.9)); t.add(part(new T.CylinderGeometry(0.25, 0.39, 0.34, 22, 1), '#2c4192', 0, 0.04, 0, 1, 1, 0.9));
+    torso(t, K) {
+      const robe = K.robe || '#2c4192';
+      t.add(part(new T.CapsuleGeometry(0.255, 0.22, 6, 20), robe, 0, 0.3, 0, 1.06, 1, 0.9)); t.add(part(new T.CylinderGeometry(0.25, 0.39, 0.34, 22, 1), robe, 0, 0.04, 0, 1, 1, 0.9));
       t.add(ring(0.27, 0.045, '#f2b32c', 0.2, 1.05, 0.9)); t.add(part(new T.CylinderGeometry(0.09, 0.09, 0.06, 18), '#f2b32c', 0, 0.2, -0.27, 1, 1, 1, HALF)); t.add(part(new T.CylinderGeometry(0.05, 0.05, 0.07, 14), '#e2851d', 0, 0.2, -0.275, 1, 1, 1, HALF));
       for (const s of [-1, 1]) t.add(part(new T.BoxGeometry(0.05, 0.3, 0.03), '#fff9ee', s * 0.065, 0.44, -0.245, 1, 1, 1, -0.2, 0, -s * 0.42)); t.add(ring(0.19, 0.06, '#e2563f', 0.57));
       const tail = new T.Group(); tail.position.set(0, 0.02, 0.32); t.add(tail);
@@ -126,12 +131,13 @@ const SNOWBALL = new T.MeshLambertMaterial({ color: '#fff', emissive: '#8f9cc8' 
 const ballGeo = new T.IcosahedronGeometry(0.15, 2);
 export const newBall = () => { const m = new T.Mesh(ballGeo, SNOWBALL); m.castShadow = true; return m; };
 
-export function makeDoll(name) {
-  const K = KIND[name], big = K.big, group = new T.Group(), body = new T.Group(); group.add(body);
+/* look: 옷과 색을 바꾸고 싶을 때만 (KIND와 같은 이름으로 덮어써요) */
+export function makeDoll(name, look = {}) {
+  const K = { ...KIND[name], ...look }, big = K.big, group = new T.Group(), body = new T.Group(); group.add(body);
   const legs = [];
   if (!big) for (const s of [-1, 1]) { const leg = new T.Group(); leg.position.set(s * 0.155, 0.6, 0); leg.add(part(limb(0.12, 0.3), K.leg)); leg.add(part(ball, K.shoe, 0, -0.5, -0.05, 0.135, 0.1, 0.19)); body.add(leg); legs.push(leg); }
-  const torso = new T.Group(); body.add(torso); K.torso(torso);
-  const head = new T.Group(); head.position.y = K.headY; torso.add(head); const { face, sway } = K.head(head);
+  const torso = new T.Group(); body.add(torso); K.torso(torso, K);
+  const head = new T.Group(); head.position.y = K.headY; torso.add(head); const { face, sway } = K.head(head, K);
   const len = big ? 0.3 : 0.21, r = big ? 0.055 : 0.1;
   const arms = [-1, 1].map(s => {
     const up = new T.Group(); up.position.set(s * (big ? 0.44 : 0.29), big ? 0.66 : 0.45, 0); torso.add(up); up.add(part(limb(r, len), K.sleeve));
@@ -149,11 +155,11 @@ export function makeDoll(name) {
   let lean = 0, duck = 0, walk = 0, time = Math.random() * 9;
   const near = (a, b, k) => a + (b - a) * k;
   /* 상태: vx(-1~1), duck, wind(0~1 던지려고 든 만큼), both(두 손으로), toss(던진 뒤 지난 초, 아니면 -1), side(던지는 손 0/1),
-     ready(손에 눈이 있나), hit(맞은 뒤 남은 정도 0~1), out(쓰러짐 0~1), cheer, arms(카메라로 읽은 팔) */
+     ready(손에 눈이 있나), run(제자리 달리기 0~1), pose({a,f,b,e} 정해 둔 팔 모양), face(정해 둔 표정), hit(맞은 뒤 남은 정도 0~1), out(쓰러짐 0~1), cheer, arms(카메라로 읽은 팔) */
   function update(st, dt) {
     time += dt; const k = 1 - Math.exp(-dt * 13);
     lean = near(lean, st.vx, k); duck = near(duck, st.duck ? 1 : 0, 1 - Math.exp(-dt * 16));
-    const go = Math.min(1, Math.abs(lean) * 1.6); walk += dt * (6 + 9 * go) * (go > 0.08 ? 1 : 0);
+    const go = Math.max(Math.min(1, Math.abs(lean) * 1.6), st.run || 0); walk += dt * (6 + 9 * go) * (go > 0.08 ? 1 : 0);
     const hop = st.cheer ? Math.abs(Math.sin(time * 6.5)) * 0.32 : big ? Math.abs(Math.sin(walk * 0.55)) * 0.16 * go : Math.abs(Math.sin(walk)) * 0.05 * go;
     const hit = st.hit || 0, out = st.out || 0, tossing = st.toss >= 0 && st.toss < 0.32, tw = tossing ? Math.sin(Math.min(1, st.toss / 0.32) * Math.PI) : 0;
     const drop = big ? duck * 0.3 : duck * 0.4;
@@ -172,13 +178,14 @@ export function makeDoll(name) {
       if (st.wind > 0 && mine) { a = 0.35; f = near(f, 3.35, st.wind); b = 0; e = 0.55; }
       if (tossing && mine) { const q = Math.min(1, st.toss / 0.16); a = 0.2; f = near(3.4, 0.75, q); b = 0; e = 0.15; }
       if (duck > 0.5 && !(st.wind > 0) && !st.arms) { f = 0.9; e = 1.3; }
+      if (st.pose) ({ a, f, b, e } = Array.isArray(st.pose) ? st.pose[i] : st.pose);
       if (hit > 0.2) { a = 1.5; f = 0.2; b = 0.4; e = 0; }
       if (st.cheer) { a = 2.6 + Math.sin(time * 11 + i) * 0.2; f = 0; b = 0.2; e = 0; }
       const kk = tossing ? 1 - Math.exp(-dt * 40) : k; m.a = near(m.a, a, kk); m.b = near(m.b, b, kk); m.f = near(m.f, f, kk); m.e = near(m.e, e, kk);
       m.up.rotation.set(m.f, 0, m.s * m.a); m.low.rotation.set(m.e, 0, m.s * m.b);
       m.g = near(m.g, st.ready && mine && !hit ? 1 : 0, 1 - Math.exp(-dt * (st.ready ? 9 : 60))); m.held.visible = m.g > 0.05; m.held.scale.setScalar(Math.max(0.01, m.g) * (big ? 1.35 : 1));
     });
-    face.set(hit > 0.05 || out ? 'hit' : st.cheer ? 'happy' : st.wind > 0.1 || tossing ? 'aim' : 'idle');
+    face.set(st.face ? st.face : hit > 0.05 || out ? 'hit' : st.cheer ? 'happy' : st.wind > 0.1 || tossing ? 'aim' : 'idle');
     stars.visible = hit > 0.1 || out > 0; stars.rotation.y = time * 5;
   }
   const hand = (i, v) => { group.updateMatrixWorld(true); return arms[i].held.getWorldPosition(v); };

@@ -3,19 +3,19 @@ import * as T from '../ski/vendor/three.min.js';
 
 export const FOE_Z = -9.5, WALL_Z = -7.7, HALF = 4.1; // 상대 자리, 눈 담 자리, 옆으로 갈 수 있는 거리
 const col = new T.Color();
-const at = (x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz));
-function paint(geo, color, m) {
+export const at = (x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz));
+export function paint(geo, color, m) {
   const g = (geo.index ? geo.toNonIndexed() : geo).clone(); if (m) g.applyMatrix4(m); g.deleteAttribute('uv'); g.computeVertexNormals();
   col.set(color); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.toArray(a, i * 3);
   g.setAttribute('color', new T.BufferAttribute(a, 3)); return g;
 }
-const join = l => T.mergeGeometries(l), box = (x, y, z) => new T.BoxGeometry(x, y, z), cyl = (r, h, n = 10, r2 = r) => new T.CylinderGeometry(r2, r, h, n);
+export const join = l => T.mergeGeometries(l), box = (x, y, z) => new T.BoxGeometry(x, y, z), cyl = (r, h, n = 10, r2 = r) => new T.CylinderGeometry(r2, r, h, n);
 const ico = new T.IcosahedronGeometry(1, 2);
 const SNOW = '#f4f6ff', WOOD = '#5b3a30', TILE = '#3d4468', PLASTER = '#e9dcd2';
-function rng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+export function rng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /* 처마 끝이 살짝 올라간 기와지붕 */
-function roof(w, d, h, y, color, lift, thick) {
+export function roof(w, d, h, y, color, lift, thick) {
   const N = 18, M = 6, pos = [], pt = (i, j, up) => {
     const u = i / N * 2 - 1, v = j / M, s = Math.abs(u), hw = w / 2 * (0.7 + 0.3 * v);           // 위쪽은 좁고 아래쪽은 넓게
     return [u * hw, y + h * (1 - v) ** 1.35 + lift * s ** 3 * v + up, d / 2 * v];
