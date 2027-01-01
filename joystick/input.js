@@ -18,8 +18,8 @@ index();
 export const input = {
   /* 지금 조이스틱 입력을 가로챌지: app.js가 정해요. keys는 자판, mouse는 마우스 단추 */
   wants: { keys: () => false, mouse: () => false },
-  on: p => touch.has(p) || codes(p).some(c => down.has(c) || tapped.has(c) || padDown.has(c)),
-  hold(p, yes) { yes ? touch.add(p) : touch.delete(p); },
+  on: p => touch.has(p) || tapped.has(p) || codes(p).some(c => down.has(c) || tapped.has(c) || padDown.has(c)),
+  hold(p, yes) { if (!yes) { touch.delete(p); return; } if (!touch.has(p)) tapped.add(p); touch.add(p); },
   clear() { down.clear(); tapped.clear(); touch.clear(); },
   /* tapped: 한 장면보다 짧게 톡 눌러도 놓치지 않게 적어 둬요.
      한 번 부를 때마다 게임패드를 읽고, 새로 눌린 것을 알려 줘요 */
@@ -31,6 +31,7 @@ export const input = {
   },
   /* 맞추기: 다음에 눌리는 것을 받아요 */
   grab(fn) { grab = fn ? { fn, calm: false } : null; },
+  map: () => Object.fromEntries(PARTS.map(p => [p, codes(p)])),
   get custom() { return Object.keys(mine).length > 0; },
   save(map) { mine = { ...map }; try { Object.keys(mine).length ? localStorage.setItem(KEY, JSON.stringify(mine)) : localStorage.removeItem(KEY); } catch (e) {} index(); this.clear(); },
 };

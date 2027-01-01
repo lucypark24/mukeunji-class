@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>별 모으는 우주선</title>
+<style>
+  body { margin: 0; background: #0b1038; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// 숫자를 바꾸면 게임이 달라져요
+const SPEED = 420;      // 우주선 빠르기
+const ROCK_SPEED = 190; // 운석 빠르기
+const GOAL = 10;        // 모을 별의 수
+
+const c = document.getElementById('c'), x = c.getContext('2d');
+const W = 960, H = 540, keys = {};
+let state = 'start', ship, stars, rocks, score, life, shield, last = 0;
+
+function resize() { c.width = innerWidth; c.height = innerHeight; }
+addEventListener('resize', resize); resize();
+
+function reset() {
+  ship = { x: 160, y: 270 }; stars = []; rocks = []; score = 0; life = 3; shield = 0; state = 'play';
+}
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  if (e.code === 'Space' && !e.repeat) { if (state !== 'play') reset(); else if (shield <= -3) shield = 1.5; }
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+
+function update(dt) {
+  ship.x += ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * SPEED * dt;
+  ship.y += ((keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)) * SPEED * dt;
+  ship.x = Math.max(40, Math.min(W - 40, ship.x)); ship.y = Math.max(40, Math.min(H - 40, ship.y));
+  shield -= dt;
+  if (Math.random() < dt * 1.3) stars.push({ x: W + 30, y: 50 + Math.random() * (H - 100) });
+  if (Math.random() < dt * (0.7 + score * 0.08)) rocks.push({ x: W + 40, y: 40 + Math.random() * (H - 80), r: 20 + Math.random() * 20 });
+  for (const s of stars) { s.x -= 150 * dt; if (Math.hypot(s.x - ship.x, s.y - ship.y) < 46) { s.gone = true; score++; } }
+  for (const r of rocks) { r.x -= ROCK_SPEED * dt; if (Math.hypot(r.x - ship.x, r.y - ship.y) < r.r + 20) { r.gone = true; if (shield <= 0) life--; } }
+  stars = stars.filter(s => !s.gone && s.x > -40); rocks = rocks.filter(r => !r.gone && r.x > -60);
+  if (score >= GOAL) state = 'win'; else if (life <= 0) state = 'over';
+}
+function star(px, py, r) {
+  x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? r * 0.45 : r; x.lineTo(px + Math.cos(a) * d, py + Math.sin(a) * d); }
+  x.closePath(); x.fillStyle = '#ffd84a'; x.fill();
+}
+function text(t, y, size) { x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold ' + size + 'px sans-serif'; x.fillText(t, W / 2, y); }
+function draw() {
+  const k = Math.min(c.width / W, c.height / H);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#0b1038'; x.fillRect(0, 0, c.width, c.height);
+  x.setTransform(k, 0, 0, k, (c.width - W * k) / 2, (c.height - H * k) / 2);
+  x.fillStyle = '#8fa2ff'; for (let i = 0; i < 50; i++) x.fillRect((i * 197) % W, (i * 89) % H, 2, 2);
+  if (state === 'start') { star(W / 2, 130, 50); text('별 모으는 우주선', 270, 60); text('스틱으로 움직이고, 1번 버튼으로 방패를 써요', 330, 26); text('1번 버튼을 누르면 시작해요', 420, 32); return; }
+  for (const s of stars) star(s.x, s.y, 24);
+  for (const r of rocks) { x.fillStyle = '#a07a63'; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 7); x.fill(); x.fillStyle = '#7c5b48'; x.beginPath(); x.arc(r.x - 6, r.y - 5, r.r * 0.3, 0, 7); x.fill(); }
+  x.fillStyle = '#ff6b4a'; x.beginPath(); x.moveTo(ship.x - 30, ship.y - 9); x.lineTo(ship.x - 48, ship.y); x.lineTo(ship.x - 30, ship.y + 9); x.fill();
+  x.fillStyle = '#f4f6ff'; x.beginPath(); x.moveTo(ship.x + 36, ship.y); x.lineTo(ship.x - 30, ship.y - 24); x.lineTo(ship.x - 30, ship.y + 24); x.fill();
+  if (shield > 0) { x.strokeStyle = '#7fe3ff'; x.lineWidth = 5; x.beginPath(); x.arc(ship.x, ship.y, 48, 0, 7); x.stroke(); }
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = 'bold 26px sans-serif'; x.fillText('별 ' + score + ' / ' + GOAL + '   남은 기회 ' + life, 24, 42);
+  if (state === 'win') { text('성공!', 250, 80); text('1번 버튼으로 다시 해요', 320, 30); }
+  if (state === 'over') { text('아쉬워요!', 250, 80); text('1번 버튼으로 다시 해요', 320, 30); }
+}
+function loop(t) { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (state === 'play') update(dt); draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import { sound } from '../basket/sound.js';
 import { COLS, ROWS, MAXSTAGE, T, GAMES, ACTS, HEROES, PLACES, MONSTERS, ITEMS, SPEEDS, HEARTS, RULES, STEERS, canDo, fresh, pack, unpack, check } from './parts.js';
 import { Play, Painter, picture, W, H } from './game.js';
 import { input, PARTS } from './input.js';
+import { makeVibe, list as vibes, remove } from './vibe.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
@@ -24,9 +25,12 @@ function board(box, live) {
 const heroDeck = board($('heroDeck')), deck = board($('deck'), true), test = board($('testDeck')), touch = board($('touch'));
 deck.list.forEach((c, i) => { c.onclick = () => { tab = 'btn'; cap = i; drawPanel(); }; });
 /* 화면을 손으로 눌러서도 조종해요 */
-touch.list.forEach((c, i) => { c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); input.hold('b' + i, true); }; c.onpointerup = c.onpointercancel = () => input.hold('b' + i, false); });
-const slide = e => { const r = touch.s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, far = Math.hypot(x, y) > 0.14; const a = Math.abs(x), b = Math.abs(y); input.hold('left', far && x < 0 && a > b * 0.45); input.hold('right', far && x > 0 && a > b * 0.45); input.hold('up', far && y < 0 && b > a * 0.45); input.hold('down', far && y > 0 && b > a * 0.45); };
-touch.s.onpointerdown = e => { e.preventDefault(); touch.s.setPointerCapture(e.pointerId); slide(e); }; touch.s.onpointermove = e => { if (touch.s.hasPointerCapture(e.pointerId)) slide(e); }; touch.s.onpointerup = touch.s.onpointercancel = () => PARTS.slice(0, 4).forEach(p => input.hold(p, false));
+function handy(d) {
+  const s = d.s, slide = e => { const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, far = Math.hypot(x, y) > 0.14, a = Math.abs(x), b = Math.abs(y); input.hold('left', far && x < 0 && a > b * 0.45); input.hold('right', far && x > 0 && a > b * 0.45); input.hold('up', far && y < 0 && b > a * 0.45); input.hold('down', far && y > 0 && b > a * 0.45); };
+  d.list.forEach((c, i) => { c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); input.hold('b' + i, true); }; c.onpointerup = c.onpointercancel = () => input.hold('b' + i, false); });
+  s.onpointerdown = e => { e.preventDefault(); s.setPointerCapture(e.pointerId); slide(e); }; s.onpointermove = e => { if (s.hasPointerCapture(e.pointerId)) slide(e); }; s.onpointerup = s.onpointercancel = () => PARTS.slice(0, 4).forEach(p => input.hold(p, false));
+}
+handy(touch);
 
 /* ================= 저장: 이 컴퓨터에만 ================= */
 const KEY = 'mkjJoyGames';
@@ -38,12 +42,16 @@ const changed = () => { gift = false; clearTimeout(later); later = setTimeout(sa
 addEventListener('pagehide', () => { if (later) save(); });
 
 /* ================= 첫 화면 ================= */
-function go(to) { if (later) save(); at = to; document.body.dataset.at = to === 'home' ? 'home' : 'edit'; $('play').hidden = to !== 'play'; input.clear(); scrollTo(0, 0); if (to === 'home') drawMine(); if (to === 'edit') { $('name').value = g.name; drawStages(); drawPanel(); } }
+function go(to) { if (later) save(); if (at === 'vibe') vibe.close(); at = to; document.body.dataset.at = to === 'play' ? 'edit' : to; $('play').hidden = to !== 'play'; input.clear(); scrollTo(0, 0); if (to === 'home') drawMine(); if (to === 'edit') { $('name').value = g.name; drawStages(); drawPanel(); } }
 function open(game, key) { g = game; id = key || null; n = 0; past = []; tab = 'map'; cap = 0; tool = GAMES[g.game].tools[0][0]; cur = null; go('edit'); }
 const shows = Object.entries(GAMES).map(([k, v]) => { const b = el('button', 'kind'), c = el('canvas'), s = el('span'); s.append(el('b', '', v.name), v.say); b.append(c, s); b.onclick = () => open(fresh(k)); $('kinds').append(b); const game = fresh(k); return { game, paint: new Painter(c) }; });
+function line(name, kind, go, del) {
+  const li = el('li'), b = el('button', 'open', name || '이름 없는 게임'), d = el('button', 'del', '지우기'); b.append(el('small', '', kind)); b.onclick = go; li.append(b, d);
+  d.onclick = () => { if (!d.classList.contains('sure')) { d.classList.add('sure'); d.textContent = '정말 지우기'; return; } del(); drawMine(); }; return li;
+}
 function drawMine() {
-  const a = load(); $('mineBox').hidden = !a.length;
-  $('mine').replaceChildren(...a.map(o => { const game = unpack(o.code), li = el('li'), b = el('button', 'open', game.name || '이름 없는 게임'), d = el('button', 'del', '지우기'); b.append(el('small', '', `${GAMES[game.game].name}, ${game.maps.length}판`)); b.onclick = () => open(game, o.id); d.onclick = () => { if (!d.classList.contains('sure')) { d.classList.add('sure'); d.textContent = '정말 지우기'; return; } store(load().filter(q => q.id !== o.id)); drawMine(); }; li.append(b, d); return li; }));
+  const a = load(), c = vibes(); $('mineBox').hidden = !a.length && !c.length;
+  $('mine').replaceChildren(...a.map(o => { const game = unpack(o.code); return line(game.name, `${GAMES[game.game].name}, ${game.maps.length}판`, () => open(game, o.id), () => store(load().filter(q => q.id !== o.id))); }), ...c.map(o => line(o.name, '바이브코딩', () => toVibe(o), () => remove(o.id))));
 }
 $('back').onclick = () => { if (location.hash) history.replaceState(null, '', location.pathname); go('home'); };
 
@@ -178,8 +186,10 @@ function arrive() { const game = unpack(location.hash); if (!game) return false;
 addEventListener('hashchange', arrive);
 
 /* ================= 입력을 누가 쓸지, 화면 돌리기 ================= */
-const typing = () => { const a = document.activeElement; return a && a !== document.body && a.matches('input,button:focus-visible,a:focus-visible'); };
-input.wants.keys = () => $('check').open || (!$('sheet').open && (at === 'play' ? (p && p.state === 'run' && !paused) || !typing() : at === 'edit' && !typing()));
+const vibe = makeVibe({ $, el, pic, board, openCheck }); handy(vibe.deck);
+const toVibe = o => { go('vibe'); vibe.open(o); }; $('toVibe').onclick = () => toVibe(); $('vBack').onclick = () => go('home');
+const typing = () => { const a = document.activeElement; return a && a !== document.body && a.matches('input,textarea,summary:focus-visible,button:focus-visible,a:focus-visible'); };
+input.wants.keys = () => $('check').open || (!$('sheet').open && (at === 'play' ? (p && p.state === 'run' && !paused) || !typing() : (at === 'edit' || at === 'vibe') && !typing()));
 input.wants.mouse = e => $('check').open ? !e.target.closest('button') : at === 'play' && p && p.state === 'run' && !paused && !e.target.closest('button');
 addEventListener('click', e => { if (e.detail && e.target.closest('button')) e.target.closest('button').blur(); }); // 마우스로 누른 단추에 조이스틱 엔터가 또 걸리지 않게
 let last = performance.now();
@@ -188,6 +198,7 @@ function frame(t) {
   if ($('check').open) { test.show(now.now); return; }
   if (at === 'home') { heroDeck.show(now.now); for (const v of shows) { const m = v.game.maps[0]; v.paint.edit(v.game, m, s, null, null); } return; }
   if (at === 'edit') { deck.show(now.now); if (!$('sheet').open && !typing()) joyEdit(now, dt); paint.edit(g, g.maps[n], s, cur, mineImg); return; }
+  if (at === 'vibe') { vibe.tick(now.now); return; }
   touch.show(now.now); if (!p) return;
   if (!paused && p.state === 'run') { const btn = (set, name) => g.btn.some((a, i) => a === name && set['b' + i]), q = now.now; p.tick(dt, { x: q.right - q.left, y: q.down - q.up, up: now.hit.up, act: a => btn(q, a), hit: a => btn(now.hit, a), aim: g.steer === 'tilt' && !(q.left || q.right || q.up || q.down) && aim }); for (const c of $('keys').children) c.classList.toggle('on', q['b' + c.dataset.i]); }
   else { p.clock += dt; if ((now.hit.b0 || now.hit.b1) && performance.now() - wait > 700 && !typing()) { advance(); return; } }

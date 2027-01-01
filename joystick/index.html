@@ -33,6 +33,7 @@
   </header>
   <h2>어떤 게임을 만들까요?</h2>
   <div class="kinds" id="kinds"></div>
+  <button type="button" class="vibecard" id="toVibe"><img src="assets/coding.webp" alt="" width="185" height="151"><span><b>바이브코딩으로 만들기</b>만들고 싶은 게임을 말하면 AI가 코드를 써 줘요. 코드를 넣으면 조이스틱으로 바로 해요.</span></button>
   <section id="mineBox" hidden><h2>내가 만든 게임</h2><ul id="mine"></ul></section>
 </main>
 
@@ -50,6 +51,20 @@
     <div id="body"></div>
     <div class="foot"><button type="button" class="btn go" id="start">게임 시작</button><button type="button" class="line" id="one">이 판만 해 보기</button></div>
   </section>
+</main>
+
+<!-- 바이브코딩 -->
+<main id="vibe" class="wrap">
+  <header class="bar"><button type="button" class="line" id="vBack">처음으로</button><label class="name"><span class="sr">게임 이름</span><input id="vName" maxlength="20" autocomplete="off" placeholder="게임 이름을 지어요"></label><button type="button" class="line" id="vCheck">조이스틱 확인하기</button></header>
+  <section class="work">
+    <div class="screen"><div class="stagebox" id="vStage"><div class="wait" id="vWait"><p id="vWaitT"></p><button type="button" class="btn go" id="vSample"></button></div></div></div>
+    <div class="vbar"><button type="button" class="line" id="vFull">전체 화면으로 하기</button><button type="button" class="line" id="vAgain">처음부터 다시</button><button type="button" class="line" id="vPrev">고치기 전으로</button><button type="button" class="line" id="vFile">파일로 저장</button></div>
+    <p class="tip" id="vTip" aria-live="polite"></p>
+    <button type="button" class="fault" id="vFault" hidden>게임에서 오류가 났어요. AI에게 고쳐 달라고 해요.</button>
+    <div class="board" id="vDeck"></div>
+  </section>
+  <section class="panel"><div class="tabs" id="vTabs"></div><div class="vbody" id="vBody"></div></section>
+  <input type="file" id="vOpen" accept=".html,.htm,.txt" hidden>
 </main>
 
 <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
