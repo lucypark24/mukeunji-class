@@ -32,6 +32,8 @@ function inside(MAP, STD) {
 /* 게임은 서버로 아무것도 보낼 수 없어요(connect-src, form-action) */
 const RULE = "default-src https: data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src data: blob:; frame-src 'none'; form-action 'none'";
 export function dress(code, map) {
+  // 캔바 안에서만 열리는 파일(/_sdk/… 같은 상대 주소)은 여기 없어서 엉뚱한 오류가 나요. 줄 수는 그대로 두고 빼요
+  code = code.replace(/<script\b[^>]*\ssrc=["'](?!https?:|\/\/|data:|blob:)[^"']*["'][^>]*>\s*<\/script>/gi, m => m.replace(/[^\n]/g, ''));
   const safe = o => JSON.stringify(o).replace(/</g, '\\u003c'), head = `<meta http-equiv="Content-Security-Policy" content="${RULE}"><script>(${String(inside).replace(/\r?\n\s*/g, m => '\n')})(${safe(map)},${safe(STD)});</` + 'script>';
   const m = /<head\b[^>]*>/i.exec(code) || /<html\b[^>]*>/i.exec(code) || /<!doctype[^>]*>/i.exec(code); const at = m ? m.index + m[0].length : 0;
   return { html: code.slice(0, at) + head + code.slice(at), shift: head.split('\n').length - 1, from: code.slice(0, at).split('\n').length };
