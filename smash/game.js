@@ -51,7 +51,7 @@ motion.onframe = m => {
   }
 };
 
-const PLACE = { none: '카메라 앞에 한 명만 서 주세요. 양팔을 벌려도 화면에 들어오면 좋아요.', near: '너무 가까워요. 한 걸음 뒤로 가 주세요.', far: '너무 멀어요. 조금 앞으로 와 주세요.', top: '머리가 잘려요. 뒤로 가거나 화면을 세워 주세요.', low: '몸이 아래로 잘려요. 뒤로 가거나 화면을 숙여 주세요.', side: '가운데로 와 주세요.' };
+const PLACE = { none: '카메라 앞에 한 명만 있어 주세요. 앉아서 해도 돼요.', near: '너무 가까워요. 몸이나 의자를 조금 뒤로 빼 주세요.', far: '너무 멀어요. 조금 앞으로 와 주세요.', top: '머리가 잘려요. 뒤로 가거나 화면을 세워 주세요.', low: '몸이 아래로 잘려요. 뒤로 가거나 화면을 숙여 주세요.', side: '가운데로 와 주세요.' };
 const STEP = ['왼쪽으로 주먹을 쭉 뻗어 보세요.', '이번에는 오른쪽으로 뻗어 보세요.', '위로도 쭉 뻗어 보세요.'];
 let step = -1, okSince = 0, okAt = null, stepAt = 0;
 function setStep(n) {
@@ -66,7 +66,7 @@ function practice(b) {
     const p = b.placing(); $('mirror').classList.toggle('ok', p === 'ok');
     if (p !== 'ok') { okSince = 0; $('camMsg').textContent = PLACE[p]; return; }
     const still = okAt && Math.hypot(b.body.x - okAt.x, b.body.y - okAt.y) < b.body.w * 0.15; // 가만히 서 있을 때만 기준으로 삼기
-    if (!okSince || !still) { okSince = now; okAt = { ...b.body }; $('camMsg').textContent = '좋아요! 그대로 바르게 서 있어 주세요.'; }
+    if (!okSince || !still) { okSince = now; okAt = { ...b.body }; $('camMsg').textContent = '좋아요! 그대로 가만히 있어 주세요.'; }
     if (now - okSince > 1300) { b.calibrate(); sound.tick(); setStep(0); }
     return;
   }
