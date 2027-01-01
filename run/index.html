@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21386b">
+<title>불꽃 묵은지 달리기</title>
+<meta name="description" content="카메라 앞에서 팔을 힘껏 흔들수록 빨리 달리는 게임. 100미터 기록 도전과 우리 반 이어달리기">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="../assets/copyright.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="run.css">
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body data-view="home">
+<canvas id="game" aria-label="달리기 게임 화면"></canvas>
+
+<!-- 첫 화면 -->
+<main id="home" class="view">
+  <h1><small>불꽃 묵은지</small>달리기</h1>
+  <p class="ask">팔을 힘껏 흔들수록 빨리 달려요.</p>
+  <div class="picks">
+    <button class="pick" id="pickSolo" type="button"><b>100미터 달리기</b><span>혼자 내 최고 기록에 도전해요</span></button>
+    <button class="pick" id="pickRelay" type="button"><b>우리 반 이어달리기</b><span>10초씩 달리고 다음 친구에게 넘겨요</span></button>
+  </div>
+  <p class="best" id="best"></p>
+  <p class="mk-copy pin"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
+</main>
+
+<!-- 무엇으로 할지 고르기 -->
+<section id="set" class="view">
+  <div class="sheet">
+    <h2 id="setTitle"></h2>
+    <div class="teams"><div class="num"><span>모둠</span><button type="button" data-step="teams" data-by="-1" aria-label="모둠 줄이기">−</button><b id="teams"></b><button type="button" data-step="teams" data-by="1" aria-label="모둠 늘리기">+</button></div><div class="num"><span>한 모둠에</span><button type="button" data-step="people" data-by="-1" aria-label="한 모둠에 줄이기">−</button><b id="people"></b><button type="button" data-step="people" data-by="1" aria-label="한 모둠에 늘리기">+</button></div></div>
+    <p class="teams much" id="much"></p>
+    <h3>무엇으로 달릴까요?</h3>
+    <div class="picks">
+      <button class="pick tool" id="pickCam" type="button"><svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="58" cy="19" r="12" fill="currentColor"/><path d="M58 42v30M58 44 38 56l12 14M58 44l22 10 10-18" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50c-5 9-4 19 3 27M103 24c6 8 7 18 2 27" fill="none" stroke="#e8432e" stroke-width="6" stroke-linecap="round"/></svg><b>카메라</b><span>팔을 마구 흔들어요</span></button>
+      <button class="pick tool" id="pickHand" type="button"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="39" y="10" width="42" height="68" rx="21" fill="none" stroke="currentColor" stroke-width="7"/><path d="M60 24v12" stroke="#f2a900" stroke-width="7" stroke-linecap="round"/><path d="M22 36 10 48l12 12M98 36l12 12-12 12" fill="none" stroke="#e8432e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>마우스 · 키보드</b><span>좌우로 마구 흔들어요</span></button>
+    </div>
+    <div class="row"><button class="link" data-home type="button">처음으로</button></div>
+  </div>
+</section>
+
+<!-- 마우스·키보드 방법 -->
+<section id="hand" class="view">
+  <div class="sheet">
+    <h2>이렇게 달려요</h2>
+    <table class="keys"><tbody>
+      <tr><th>마우스</th><td>왼쪽, 오른쪽으로 빠르게 흔들어요</td></tr>
+      <tr><th>키보드</th><td><kbd>←</kbd><kbd>→</kbd>번갈아 빠르게 눌러요</td></tr>
+    </tbody></table>
+    <p class="touch">화면을 <b>손가락으로 좌우로</b> 빠르게 문질러요.</p>
+    <div class="row"><button class="btn" id="handGo" type="button">시작</button><button class="link" data-home type="button">처음으로</button></div>
+  </div>
+</section>
+
+<!-- 카메라 준비 -->
+<section id="cam" class="view">
+  <div class="sheet camsheet">
+    <div class="mirror" id="mirror"><video id="video" playsinline muted></video><canvas id="bones" width="640" height="480"></canvas>
+      <svg class="guide" viewBox="0 0 640 480" aria-hidden="true"><path d="M320 92c44 0 70 32 70 76 0 34-14 58-32 72 62 12 112 42 120 110l12 150H150l12-150c8-68 58-98 120-110-18-14-32-38-32-72 0-44 26-76 70-76z" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/></svg>
+      <div class="load" id="load"><span id="loadTxt">카메라를 켜고 있어요</span><i><b id="loadBar"></b></i></div>
+    </div>
+    <div class="side">
+      <h2 id="camTitle">카메라 준비</h2>
+      <p id="camMsg">화면 위쪽에 카메라를 써도 되는지 물어보면 '허용'을 눌러 주세요.</p>
+      <div class="warm"><span>팔 힘</span><i><b id="warmBar"></b></i></div>
+      <p class="safe">카메라 영상은 저장하거나 보내지 않아요.</p>
+      <div class="row"><button class="btn small" id="camSkip" type="button" hidden>바로 시작하기</button><button class="btn small" id="camHand" type="button" hidden>마우스 · 키보드로 하기</button><button class="btn small" id="camRetry" type="button" hidden>다시 해 보기</button><button class="link" data-home type="button">처음으로</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 게임 중 -->
+<div id="hud">
+  <div class="side"><b id="who"></b><span id="sub"></span></div>
+  <div class="mid"><b id="dist"></b><div class="road" id="road"><i id="dotRival"></i><i id="dotMe"></i></div></div>
+  <div class="side foe"><b id="left"></b><div class="clock"><i id="bar"></i></div></div>
+</div>
+<div id="power"><span>팔 힘</span><i><b id="powBar"></b></i></div>
+<div id="pip"><canvas id="pipCv" width="320" height="240"></canvas><span id="tag"></span></div>
+<div class="cheer" id="cheer" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
+<div id="count"></div>
+
+<section id="pause" class="view"><div class="sheet mini"><h2 id="pauseTitle">잠깐 멈췄어요</h2><p id="pauseMsg"></p><div class="row"><button class="btn" id="resume" type="button">이어서 하기</button><button class="link" data-home type="button">처음으로</button></div></div></section>
+
+<!-- 이어달리기: 다음 주자 -->
+<section id="next" class="view"><div class="sheet nextup">
+  <p class="done" id="nextDone"></p>
+  <h2 id="nextWho"></h2>
+  <p id="nextMsg"></p>
+  <div class="row"><button class="btn" id="nextGo" type="button">준비됐어요</button><p class="hold"><i><b id="nextBar"></b></i></p></div>
+</div></section>
+
+<!-- 결과 -->
+<section id="result" class="view">
+  <div class="sheet res">
+    <img id="resImg" src="assets/good.webp" alt="">
+    <div>
+      <h2 id="resTitle"></h2>
+      <p class="total"><b id="resTime"></b><span id="resUnit">초</span> <span id="resNew">최고 기록!</span></p>
+      <dl><div><dt>가장 빨랐을 때</dt><dd id="resTop"></dd></div><div><dt>팔 흔든 횟수</dt><dd id="resSwing"></dd></div><div><dt id="resPastT">지금까지 최고</dt><dd id="resPast"></dd></div></dl>
+      <div class="row"><button class="btn" id="again" type="button">한 번 더</button><button class="link" data-home type="button">처음으로</button></div>
+      <p class="hold"><i><b id="holdBar"></b></i>두 팔을 번쩍 들고 있으면 다시 시작해요</p>
+    </div>
+  </div>
+</section>
+
+<!-- 이어달리기 결과 -->
+<section id="rank" class="view"><div class="sheet ranks">
+  <h2 id="rankTitle"></h2>
+  <ol id="rankList"></ol>
+  <div class="row"><button class="btn" id="rankAgain" type="button">한 번 더</button><button class="link" data-home type="button">처음으로</button></div>
+</div></section>
+
+<div id="tools">
+  <button id="btnPause" type="button" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="btnFull" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="btnSound" type="button" aria-label="소리 켜기/끄기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5M22 9.5l-5 5"/></svg></button>
+  <a class="mk-home" href="../" aria-label="MUKEUNJI" tabindex="-1"><img src="../assets/logo-mini.webp" alt="" draggable="false"></a>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
