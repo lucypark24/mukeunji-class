@@ -37,6 +37,14 @@ body>div{flex:1}
 .safe{margin-top:14px;color:var(--soft);font-size:16px}
 
 #cardTiles{grid-template-columns:1fr}
+/* 움직여라! 내 게임(../mygame/)으로 가는 긴 카드 */
+.mygame{grid-column:1/-1}
+.mygame a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;background:#c6f24e;color:#1b2a14;border:3px solid transparent;border-radius:20px;padding:14px 24px 14px 20px;text-decoration:none;font-weight:700;font-size:18px}
+.mygame a:hover{border-color:#1b2a14}
+.mygame img{display:block;width:auto;height:112px}
+.mygame b{display:block;font:400 34px/1.2 "Do Hyeon",sans-serif;margin-bottom:4px}
+.mygame i{font:400 23px/1 "Do Hyeon",sans-serif;background:#1b2a14;color:#fff;border-radius:14px;padding:15px 26px}
+@media(max-width:560px){.mygame a{grid-template-columns:96px minmax(0,1fr);gap:10px 14px;padding:16px;font-size:16px}.mygame img{width:96px;height:auto}.mygame b{font-size:28px}.mygame i{grid-column:1/-1;text-align:center}}
 
 /* 윗줄 */
 .bar{background:var(--mint)}
