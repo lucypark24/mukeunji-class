@@ -20,8 +20,8 @@ main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:36px 4vw 28px;disp
 h1{font-size:clamp(38px,4.4vw,62px);line-height:1.12}
 .lead{margin-top:8px;font-size:clamp(17px,1.5vw,21px)}
 /* 앱마다 그 앱의 색을 그대로 써요 */
-.picks{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.pick{height:100%;display:flex;flex-direction:column;border-radius:28px;padding:22px 26px 26px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .18s}
+.picks{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pick{height:100%;display:flex;flex-direction:column;border-radius:28px;padding:22px 24px 26px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .18s}
 .pick:hover{transform:translateY(-5px)}
 .pick:focus-visible{outline:5px solid #FFD84D;outline-offset:4px}
 .pick b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;background:var(--ink);color:var(--bg)}
@@ -32,8 +32,10 @@ h1{font-size:clamp(38px,4.4vw,62px);line-height:1.12}
 .c1{--bg:#FFCB3D;--ink:#2A2438;--btn:#2A2438;--on:#fff}
 .c2{--bg:#1C1730;--ink:#fff;--btn:#FF5A1F;--on:#fff}
 .c3{--bg:#CFE0FF;--ink:#26308F;--btn:#4D6BFF;--on:#fff}
+.c4{--bg:#E23A2E;--ink:#fff;--btn:#1D1216;--on:#fff}
 .mk-home{position:absolute;right:18px;top:18px;width:28px;opacity:.5;cursor:default;-webkit-tap-highlight-color:transparent}
 .mk-home img{width:100%;height:auto;display:block;pointer-events:none}
+@media(min-width:861px) and (max-width:1180px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
   main{padding:28px 18px 20px;gap:20px;justify-content:flex-start}
   .picks{grid-template-columns:1fr;gap:14px}
@@ -56,6 +58,7 @@ h1{font-size:clamp(38px,4.4vw,62px);line-height:1.12}
     <li><a class="pick c1" href="../gamechar/"><b>1</b><img src="../gamechar/assets/maker.webp" alt=""><h2>게임 캐릭터 공작소</h2><p>게임에 나올 주인공을 내 마음대로 만들어요.</p><span class="go">시작</span></a></li>
     <li><a class="pick c2" href="../gamestory/"><b>2</b><img src="../gamestory/assets/jump.webp" alt=""><h2>뽑아라! 게임 스토리</h2><p>카드를 뽑아 주인공이 겪을 모험 이야기를 지어요.</p><span class="go">시작</span></a></li>
     <li><a class="pick c3" href="../game/"><b>3</b><img src="../game/assets/coding.png" alt=""><h2>나는야 게임개발자</h2><p>규칙을 골라 기획서를 쓰고, AI와 진짜 게임을 만들어요.</p><span class="go">시작</span></a></li>
+    <li><a class="pick c4" href="../joystick/"><b>4</b><img src="../joystick/assets/ready.webp" alt=""><h2>조이스틱 게임 공장</h2><p>지도를 그리고 버튼을 정해서 조이스틱으로 바로 해요.</p><span class="go">시작</span></a></li>
   </ol>
 </main>
 <p class="mk-copy"><span class="mk-say">생각을 현실로, 함께 만드는 디지털 세상</span><span class="mk-c">© 2026 MUKEUNJI. All rights reserved.</span><a class="mk-mail" href="mailto:hey4123@naver.com" title="묵은지 선생님께 한마디" aria-label="묵은지 선생님께 한마디, 메일 보내기"><img src="../assets/icons/ui/mail.svg" alt=""></a></p>
