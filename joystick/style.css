@@ -1,0 +1,151 @@
+/* 조이스틱 게임 공장: 빨간 오락기 몸통 + 번호마다 색이 다른 버튼(1 노랑, 2 파랑, 3 초록, 4 흰색). 조종판이 이 앱의 얼굴 */
+:root{--red:#e23a2e;--deep:#a81f1a;--ink:#1d1216;--soft:#6b5558;--pale:#fff1ec;--line:#f0cdc4;--b0:#ffc82e;--b1:#2f6bff;--b2:#12a567;--b3:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--red);color:#fff;font:500 17px/1.5 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,.btn,.tabs button,.cap b,.hud,.stages button{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none;border:0}
+:focus-visible{outline:3px solid var(--b0);outline-offset:3px}
+.panel :focus-visible,dialog :focus-visible{outline-color:var(--b1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 max(2.5vw,16px)}
+body:not([data-at=home]) #home,body:not([data-at=edit]) #edit{display:none}
+.btn{font-size:25px;padding:14px 28px;border-radius:12px;white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#40292f}
+.btn.go{background:var(--b0);color:var(--ink)}.btn.go:hover{background:#ffd95f}
+.line{border:2px solid currentColor;border-radius:12px;padding:9px 16px;font-weight:700;white-space:nowrap}
+.line:hover{background:rgba(255,255,255,.16)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 조종판 */
+.board{display:flex;align-items:center;justify-content:space-between;gap:26px;background:var(--deep);border-radius:20px;padding:14px 30px;color:#fff;user-select:none;-webkit-user-select:none}
+.stick{position:relative;flex:none;width:92px;height:92px;border-radius:50%;background:var(--ink);touch-action:none}
+.stick i{position:absolute;border:8px solid transparent;opacity:.45}
+.stick .up{left:38px;top:-1px;border-bottom-color:#fff}.stick .down{left:38px;bottom:-1px;border-top-color:#fff}.stick .left{top:38px;left:-1px;border-right-color:#fff}.stick .right{top:38px;right:-1px;border-left-color:#fff}
+.stick i.on{opacity:1;filter:drop-shadow(0 0 0 var(--b0))}
+.stick b{position:absolute;inset:20px;border-radius:50%;background:var(--red) radial-gradient(circle at 34% 30%,#ff9a8c 0 12%,transparent 13%);transform:translate(calc(var(--x,0)*17px),calc(var(--y,0)*17px));transition:transform .06s}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.cap{--c:var(--b0);display:flex;align-items:center;gap:11px;text-align:left;font-weight:700;border-radius:30px;touch-action:none}
+.cap[data-i="1"]{--c:var(--b1)}.cap[data-i="2"]{--c:var(--b2)}.cap[data-i="3"]{--c:var(--b3)}
+.cap b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--c);color:var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.cap[data-i="1"] b,.cap[data-i="2"] b{color:#fff}
+.cap.on b{transform:translateY(5px);box-shadow:0 0 0 4px #fff}
+.cap span{min-width:72px;white-space:nowrap}
+.cap.none span{opacity:.6}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:auto minmax(300px,420px) auto;align-items:end;justify-content:space-between;gap:26px;padding-top:26px}
+.hero>div:first-child{padding-bottom:30px}
+.hero h1{font-size:clamp(50px,6.2vw,92px);line-height:1}
+.hero p{font-size:20px;margin:14px 0 18px;font-weight:700}
+.hero img{height:clamp(190px,25vw,320px);width:auto;display:block}
+.hero .board{margin-bottom:38px;padding:24px 30px}
+.hero .cap span{display:none}
+#home h2{font-size:30px;margin:0 0 14px}
+.hero+h2{padding-top:22px;border-top:10px solid var(--ink)}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:34px}
+.kind{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .16s}
+.kind:hover{transform:translateY(-4px)}
+.kind canvas{width:100%;aspect-ratio:16/9;display:block;background:var(--pale)}
+.kind span{padding:13px 20px 17px}
+.kind b{display:block;font:400 30px/1.2 "Do Hyeon","Noto Sans KR",sans-serif}
+#mine{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:30px}
+#mine li{display:flex;align-items:center;background:var(--deep);border-radius:14px;padding:6px}
+#mine .open{flex:1;min-width:0;text-align:left;padding:9px 12px;font-weight:700;font-size:18px;border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mine .open small{display:block;font-size:15px;font-weight:500}
+#mine .open:hover{background:rgba(255,255,255,.12)}
+#mine .del{padding:10px 12px;font-weight:700;border-radius:10px;font-size:15px}
+#mine .del.sure{background:#fff;color:var(--deep)}
+
+/* 만들기 */
+#edit{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:12px 22px;align-items:start;padding-top:12px;padding-bottom:10px}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-right:40px}
+.name{flex:1;min-width:0}
+.name input{width:100%;background:none;border:0;border-bottom:3px solid rgba(255,255,255,.4);font:400 29px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;padding:3px 8px;color:#fff}
+.name input::placeholder{color:rgba(255,255,255,.75)}.name input:focus{outline:0;border-color:var(--b0)}
+.work{max-width:calc((100dvh - 290px)*16/9);min-width:0;width:100%;justify-self:center}
+.stages{display:flex;gap:6px;align-items:flex-end;padding:0 10px}
+.stages button{font-size:20px;padding:8px 17px 7px;border-radius:11px 11px 0 0;background:var(--deep)}
+.stages button[aria-pressed=true]{background:var(--ink)}
+.stages .more{background:none;text-decoration:underline;text-underline-offset:4px;font-size:18px;padding:8px 8px}
+.stages .push{margin-left:auto}
+.screen{background:var(--ink);border-radius:16px;padding:9px}
+#map{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:pointer;touch-action:none}
+.tip{min-height:26px;margin:7px 4px;font-weight:700}
+.tip.warn{background:#fff;color:var(--deep);border-radius:9px;padding:3px 12px}
+.panel{background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px 18px}
+.tabs{display:flex;gap:4px;background:var(--pale);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;font-size:21px;padding:10px 4px;border-radius:9px}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tool,.opt{border:3px solid transparent;background:var(--pale);border-radius:12px;font-weight:700;line-height:1.25}
+.tool{display:flex;align-items:center;gap:8px;text-align:left;padding:5px 7px;font-size:16px}
+.tool canvas{width:42px;height:42px;flex:none}
+.tool:hover,.opt:hover{border-color:var(--line)}
+.tool[aria-pressed=true],.opt[aria-pressed=true]{border-color:var(--ink);background:var(--b0)}
+.panel .line{border-color:var(--line)}.panel .line:hover{border-color:var(--ink);background:none}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .line{flex:1;padding:8px 6px;font-size:16px}
+.panel .foot{position:sticky;bottom:0;background:#fff;margin:4px -18px -18px;padding:10px 18px 18px;border-radius:0 0 18px 18px}.panel .foot .btn{flex:1;font-size:29px}
+.grp{margin-bottom:12px}
+.grp h3{font:400 20px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;margin-bottom:5px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{flex:1 1 0;min-width:66px;padding:6px 5px;font-size:15.5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.opt img,.opt canvas{width:42px;height:42px;object-fit:contain}
+.opt i{width:100%;height:24px;border-radius:6px}
+.btnpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.btnpick .cap{flex-direction:column;gap:9px;text-align:center;padding:10px 2px 7px;border:3px solid transparent;border-radius:14px;background:var(--pale);line-height:1.2;font-size:15.5px}
+.btnpick .cap span{min-width:0;white-space:normal}
+.btnpick .cap[aria-pressed=true]{border-color:var(--ink)}
+.acts{display:grid;gap:7px;margin-bottom:12px}
+.acts .opt{flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:7px 12px}
+.acts .opt b{font:400 20px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;min-width:80px}
+.acts .opt span{font-weight:500}
+.small{font-size:16px;line-height:1.55}
+.panel .small{color:var(--soft)}
+
+/* 게임하기 */
+#play{position:fixed;inset:0;z-index:5;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.hud{width:min(100%,calc((100dvh - 84px)*16/9));display:flex;align-items:center;gap:20px;font-size:25px;min-height:46px}
+#hearts{display:flex;gap:3px}#hearts svg{width:28px;height:26px}
+#got{display:flex;align-items:center;gap:7px}#got img{width:34px;height:34px;object-fit:contain}
+#where{font-weight:400;color:var(--b0)}
+#keys{margin-left:auto;display:flex;gap:14px;font-size:20px}
+#keys .cap{gap:6px;font-weight:400}#keys .cap b{width:27px;height:27px;font-size:17px;box-shadow:none}#keys .cap span{min-width:0}#keys .cap.on b{transform:none}#keys .cap.wait{opacity:.4}
+#time{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#stop{font-size:18px;padding:7px 13px}
+.arena{position:relative;width:min(100%,calc((100dvh - 84px)*16/9));aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+#view{display:block;width:100%;height:100%;touch-action:none}
+#play.tilt.run #view{cursor:none}
+.over{position:absolute;inset:0;background:rgba(29,18,22,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+.over img{height:34%;max-width:60%;object-fit:contain}
+.over h2{font-size:clamp(36px,6vw,84px)}
+.over p{font-size:clamp(17px,1.9vw,24px);font-weight:700;white-space:pre-line}
+.over div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.over .btn{font-size:clamp(21px,2.2vw,32px)}.over .dark{background:#fff;color:var(--ink)}.over .dark:hover{background:var(--pale)}
+#touch{display:none;width:100%;max-width:760px}
+@media(hover:none) and (pointer:coarse){#touch{display:flex}#keys{display:none}.arena,.hud{width:min(100%,calc((100dvh - 220px)*16/9))}#touch .stick{transform:scale(1.15)}#touch .cap b{width:54px;height:54px}
+  }
+@media(hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:560px){ /* 눕힌 휴대폰: 조종판을 화면 위에 겹쳐요 */
+  .arena,.hud{width:min(100%,calc((100dvh - 62px)*16/9))}#touch{position:absolute;inset:auto 0 0;max-width:none;background:none;pointer-events:none;padding:10px 18px}#touch>*{pointer-events:auto;opacity:.82}#touch .cap span{display:none}.over{z-index:2}}
+
+dialog{margin:auto;border:0;border-radius:20px;padding:26px 28px;width:min(620px,94vw);max-height:96dvh;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(29,18,22,.66)}
+dialog h2{font-size:33px;margin-bottom:8px}dialog p{margin-bottom:12px}dialog #checkP{font-weight:700;font-size:19px}
+dialog .line{border-color:var(--line)}dialog .line:hover{border-color:var(--ink)}
+dialog .foot .go{margin-left:auto}
+.test{position:relative;margin-bottom:14px}
+.test .board{padding:26px 34px}
+.test .ask{outline:5px solid var(--b0);outline-offset:5px}
+.test .cap.none span{opacity:1}
+#dot{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px;border:4px solid var(--b0);border-radius:50%;pointer-events:none;display:none}
+#qr{width:min(250px,60vw);margin:4px auto 12px}#qr svg{display:block;width:100%;height:auto}#sheet p{text-align:center}
+
+.mk-copy{margin-top:auto}
+.mk-home{position:absolute;right:14px;top:16px;width:28px;opacity:.5;cursor:default;-webkit-tap-highlight-color:transparent}
+.mk-home img{width:100%;height:auto;display:block;pointer-events:none}
+@media(max-width:1080px){.hero{grid-template-columns:1fr auto}.hero .board{display:none}}
+@media(max-width:900px){#edit{grid-template-columns:minmax(0,1fr)}.work{max-width:none}.kinds{grid-template-columns:1fr}.bar{flex-wrap:wrap}.name{order:3;flex-basis:100%}#deck{display:none}.hud{gap:10px;font-size:20px;flex-wrap:wrap}#where{display:none}#stop{margin-left:auto}#time{min-width:0}}
+@media(max-width:560px){.hero h1{font-size:46px}.hero p{font-size:17px}.hero img{height:150px}.hero{gap:8px}.test .board,#touch{padding:20px 16px;gap:12px}#touch .cap span{display:none}.test .cap span{min-width:0}.btn{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.kind{transition:none}}
